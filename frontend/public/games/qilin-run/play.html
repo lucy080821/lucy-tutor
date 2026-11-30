@@ -842,12 +842,23 @@ const app = $("#app"), stage = $("#stage"), cv = $("#cv"), ctx = cv.getContext("
 const CHAR_DIR = "/games/qilin-run/chars/";
 // 5 nhân vật để người chơi chọn. w = bề ngang tối đa khi vẽ trong game (px của khung 540 cao) để con nào dẹt cũng không quá to.
 const CHARS = [
-  { id: "qilin", name: "Qilin", alt: "Qilin, rồng nước đội mũ tốt nghiệp", w: 96 },
-  { id: "fox", name: "Hồ ly", alt: "Hồ ly chín đuôi màu tím", w: 118 },
-  { id: "unicorn", name: "Unicorn", alt: "Unicorn bờm cầu vồng", w: 118 },
-  { id: "griffin", name: "Griffin", alt: "Griffin đại bàng đầu sư tử", w: 126 },
-  { id: "phoenix", name: "Phượng hoàng", alt: "Phượng hoàng lửa", w: 122 },
+  { id: "qilin", name: "Qilin", alt: "Qilin, rồng nước đội mũ tốt nghiệp", w: 96, fx: "water" },
+  { id: "fox", name: "Hồ ly", alt: "Hồ ly chín đuôi màu tím", w: 118, fx: "soul" },
+  { id: "unicorn", name: "Unicorn", alt: "Unicorn bờm cầu vồng", w: 118, fx: "rainbow" },
+  { id: "griffin", name: "Griffin", alt: "Griffin đại bàng đầu sư tử", w: 126, fx: "leaf" },
+  { id: "phoenix", name: "Phượng hoàng", alt: "Phượng hoàng lửa", w: 122, fx: "fire" },
 ];
+// Hiệu ứng theo nguyên tố của nhân vật: nước / linh hồn / cầu vồng / lá cây / lửa.
+// g = trọng lực hạt (âm = bay lên), shape = dạng vẽ, spread = độ văng khi bắn tung.
+const RAINBOW = ["#ff4d4d", "#ff9a3c", "#ffe14d", "#4fd66a", "#4db8ff", "#8a6bff", "#e06bff"];
+const FX = {
+  water: { colors: ["#9fdcff", "#5bbcf5", "#ffffff", "#c9ecff"], g: 600, shape: null, life: 0.7, spread: 1.5, r: [2.5, 6] },
+  soul: { colors: ["rgba(200,180,255,.85)", "rgba(235,245,255,.9)", "rgba(150,230,255,.8)"], g: -140, shape: "glow", life: 1.0, spread: 0.8, r: [5, 11] },
+  rainbow: { colors: RAINBOW, g: 120, shape: "star", life: 0.8, spread: 1, r: [3, 6] },
+  leaf: { colors: ["#4caf50", "#7bc96f", "#2e8b57", "#a5d65a"], g: 140, shape: "leaf", life: 1.0, spread: 1, r: [5, 9] },
+  fire: { colors: ["#ff4a1c", "#ff8a1f", "#ffc22e", "#fff27a"], g: -220, shape: "glow", life: 0.7, spread: 1, r: [4, 9] },
+};
+const fxOf = () => FX[curChar().fx] || FX.water;
 for (const c of CHARS) { c.img = new Image(); c.img.src = CHAR_DIR + c.id + ".webp"; }
 
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
@@ -1247,8 +1258,8 @@ function releaseJump() {
 }
 function doJump(p, v, n) {
   p.vy = -v; p.ground = false; p.coyote = 0; p.jumps = n; p.buffer = 0; p.squash = -0.16;
-  if (n === 2) { p.spin = 1; sfx.jump2(); burst(p.x + p.w / 2, p.y + p.h, "#bfe9ff", 10, 160); }
-  else { sfx.jump(); burst(p.x + p.w / 2, p.y + p.h, "#ffffff", 6, 110); }
+  if (n === 2) { p.spin = 1; sfx.jump2(); elemBurst(p.x + p.w / 2, p.y + p.h, 14, 170); }
+  else { sfx.jump(); elemBurst(p.x + p.w / 2, p.y + p.h, 8, 120); }
 }
 function loseHeart() {
   G.hearts--; sfx.hurt(); hudHearts();
@@ -1268,6 +1279,26 @@ function burst(x, y, color, n, sp) {
     const a = Math.random() * Math.PI * 2, v = sp * (0.4 + Math.random() * 0.8);
     G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * 0.3, life: 0.6 + Math.random() * 0.3, max: 0.9, r: 2.5 + Math.random() * 3, color, g: 600 });
   }
+}
+// Bắn tung hạt theo nguyên tố của nhân vật (nhảy, tiếp đất, ăn chữ cái).
+function elemBurst(x, y, n, sp) {
+  const f = fxOf();
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = sp * f.spread * (0.4 + Math.random() * 0.8);
+    G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * 0.4, life: f.life * (0.8 + Math.random() * 0.5), max: f.life * 1.3, r: rand(f.r[0], f.r[1]), color: f.colors[(Math.random() * f.colors.length) | 0], g: f.g, shape: f.shape, rot: Math.random() * 6, spin: rand(-6, 6) });
+  }
+}
+// Vệt hạt phía sau khi chạy.
+function elemTrail(p) {
+  const f = fxOf(), id = curChar().fx;
+  const x = p.x - 6, y = p.y + p.h - 26 + rand(-8, 8);
+  if (id === "rainbow") {
+    // dải cầu vồng: 7 vạch màu xếp dọc, trôi về phía sau
+    for (let k = 0; k < RAINBOW.length; k++) G.parts.push({ x, y: p.y + p.h - 50 + k * 5, vx: -rand(80, 120), vy: 0, life: 0.55, max: 0.55, r: 3.2, color: RAINBOW[k], g: 0 });
+    return;
+  }
+  const pick = f.colors[(Math.random() * f.colors.length) | 0];
+  G.parts.push({ x, y, vx: -rand(40, 110), vy: -rand(20, 120), life: f.life * 0.6, max: f.life * 0.6, r: rand(f.r[0], f.r[1]) * (id === "water" ? 0.8 : 1), color: pick, g: f.g, shape: f.shape, rot: Math.random() * 6, spin: rand(-6, 6) });
 }
 function confetti(x, y) {
   for (let i = 0; i < 70; i++) {
@@ -1340,7 +1371,7 @@ function update(dt) {
     }
   }
   if (landed) {
-    if (!p.ground) { p.squash = 0.18; burst(p.x + p.w / 2, p.y + p.h, "#ffffff", 5, 90); }
+    if (!p.ground) { p.squash = 0.18; elemBurst(p.x + p.w / 2, p.y + p.h, 8, 110); }
     p.vy = 0; p.jumps = 0;
   }
   p.ground = landed;
@@ -1355,7 +1386,7 @@ function update(dt) {
   G.trailT -= dt;
   if (G.trailT <= 0) {
     G.trailT = p.ground ? 0.05 : 0.09;
-    G.parts.push({ x: p.x - 6, y: p.y + p.h - 26 + rand(-8, 8), vx: -rand(40, 110), vy: -rand(20, 120), life: 0.5, max: 0.5, r: rand(2, 4.5), color: "rgba(140,210,255,.9)", g: 500 });
+    elemTrail(p);
   }
 
   // pearls
@@ -1397,7 +1428,7 @@ function update(dt) {
 }
 
 function updateParts(dt) {
-  for (const pt of G.parts) { pt.life -= dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += (pt.g || 0) * dt; if (pt.rot != null) pt.rot += dt * 8; }
+  for (const pt of G.parts) { pt.life -= dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += (pt.g || 0) * dt; if (pt.rot != null) pt.rot += dt * (pt.spin != null ? pt.spin : 8); }
   G.parts = G.parts.filter((pt) => pt.life > 0);
   for (const t of G.toasts) { t.life -= dt; t.y -= 40 * dt; }
   G.toasts = G.toasts.filter((t) => t.life > 0);
@@ -1407,7 +1438,7 @@ function collectPearl(pr) {
   pr.taken = true;
   const z = G.zones[pr.zone]; z.got[pr.i] = true;
   G.score += 10; sfx.pearl(pr.i);
-  burst(pr.x, pr.y, "#bfe9ff", 10, 180);
+  elemBurst(pr.x, pr.y, 16, 200);
   G.toasts.push({ x: pr.x - 8, y: pr.y - 24, text: pr.ch.toUpperCase(), life: 0.8, color: "#ffffff", big: true });
   if (!z.done && z.got.every(Boolean)) {
     z.done = true; G.spelled++; G.score += 50; sfx.word(); speak(z.text);
@@ -1923,7 +1954,19 @@ function drawParts(cam) {
     const a = clamp(pt.life / pt.max, 0, 1);
     ctx.globalAlpha = a; ctx.fillStyle = pt.color;
     const x = pt.x - (pt.screen ? 0 : cam);
-    if (pt.rect) { ctx.save(); ctx.translate(x, pt.y); ctx.rotate(pt.rot); ctx.fillRect(-pt.r, -pt.r / 2, pt.r * 2, pt.r); ctx.restore(); }
+    if (pt.shape === "glow") {
+      ctx.globalAlpha = a * 0.35; ctx.beginPath(); ctx.arc(x, pt.y, pt.r * 1.8, 0, 7); ctx.fill();
+      ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, pt.y, pt.r * 0.8 * (0.5 + a * 0.5), 0, 7); ctx.fill();
+    } else if (pt.shape === "leaf") {
+      ctx.save(); ctx.translate(x, pt.y); ctx.rotate(pt.rot);
+      ctx.beginPath(); ctx.ellipse(0, 0, pt.r * 1.5, pt.r * 0.8, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(20,70,30,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-pt.r * 1.5, 0); ctx.lineTo(pt.r * 1.5, 0); ctx.stroke();
+      ctx.restore();
+    } else if (pt.shape === "star") {
+      ctx.save(); ctx.translate(x, pt.y); ctx.rotate(pt.rot); ctx.beginPath();
+      for (let k = 0; k < 8; k++) { const rr2 = k % 2 ? pt.r * 0.45 : pt.r * 1.4, an = (k / 8) * Math.PI * 2; ctx.lineTo(Math.cos(an) * rr2, Math.sin(an) * rr2); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    } else if (pt.rect) { ctx.save(); ctx.translate(x, pt.y); ctx.rotate(pt.rot); ctx.fillRect(-pt.r, -pt.r / 2, pt.r * 2, pt.r); ctx.restore(); }
     else if (pt.ring) { ctx.strokeStyle = pt.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, pt.y, pt.r * (2 - a), 0, 7); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(x, pt.y, pt.r, 0, 7); ctx.fill(); }
   }
