@@ -303,6 +303,8 @@ kbd{font:700 .72rem var(--body);background:#eef0f7;border:1px solid #d5d9e8;bord
 .part small{font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap}
 .part[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
 .part[aria-pressed="true"] b,.part[aria-pressed="true"] small{color:#fff}
+.part.gram{border-color:#f6d3a8;background:#fff8ee}
+.part.gram b{color:#9a4f08}
 .menu-cta .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .cta-btns{display:flex;gap:.5rem;flex:none}
 .cta-btns .btn-ghost{background:#fff}
@@ -542,12 +544,27 @@ function buildSgk(GR) {
       const key = u.label === "Starter" ? "STARTER" : u.label.replace("Unit ", "U");
       cards = (GRADE3[key] || []).map(([w, vi]) => sgkItem(3, { en: w, vi }));
     }
-    const parts = [];
-    for (let k = 0; k < cards.length; k += PART) parts.push(cards.slice(k, k + PART));
-    if (parts.length > 1 && parts[parts.length - 1].length < 5) { const tail = parts.pop(); parts[parts.length - 1] = parts[parts.length - 1].concat(tail); }
-    return { id: "g" + g + "-" + i, name: u.label, desc: u.title, items: cards, parts };
+    const chunks = [];
+    for (let k = 0; k < cards.length; k += PART) chunks.push(cards.slice(k, k + PART));
+    if (chunks.length > 1 && chunks[chunks.length - 1].length < 5) { const tail = chunks.pop(); chunks[chunks.length - 1] = chunks[chunks.length - 1].concat(tail); }
+    let from = 1;
+    const parts = chunks.map((c, k) => { const p = { kind: "word", items: c, name: "Phần " + (k + 1), sub: "Từ " + from + "–" + (from + c.length - 1) }; from += c.length; return p; });
+    return { id: "g" + g + "-" + i, name: u.label, desc: u.title, items: cards, gram: [], parts };
   });
-  SGK.push({ grade: g, units, count: units.reduce((n, u) => n + u.items.length, 0) });
+  // Ngữ pháp gắn thêm (SGK_GRAMMAR trong content.js): thêm các phần "Ngữ pháp" sau phần từ vựng của đúng Unit;
+  // Unit chưa có trong dữ liệu (vd lúc chưa tải xong) thì tạo mới để vẫn chơi được.
+  for (const ex of (typeof SGK_GRAMMAR !== "undefined" && SGK_GRAMMAR[g]) || []) {
+    let u = units.find((x) => x.name === ex.unit);
+    if (!u) {
+      u = { id: "g" + g + "-x-" + ex.unit.replace(/\W+/g, ""), name: ex.unit, desc: ex.desc, items: [], gram: [], parts: [] };
+      const num = (x) => (x.name === "Starter" ? 0 : parseInt(x.name.replace(/\D+/g, ""), 10) || 99);
+      units.push(u); units.sort((a, b) => num(a) - num(b));
+    }
+    const gp = ex.parts.filter((p) => p.rows).map((p) => ({ kind: "gram", items: parseGram(p.rows), name: p.name, sub: p.sub }));
+    u.gram = gp.flatMap((p) => p.items);
+    u.parts = u.parts.concat(gp, ex.parts.filter((p) => p.mix).map((p) => ({ kind: "gram", items: u.gram, name: p.name, sub: p.sub, mix: true })));
+  }
+  SGK.push({ grade: g, units, count: units.reduce((n, u) => n + u.items.length, 0), gramCount: units.reduce((n, u) => n + u.gram.length, 0) });
   }
 }
 buildSgk(GRADES_RAW);
@@ -595,8 +612,8 @@ const curGrade = () => SGK[gradeSel - 1];
 const sgkKey = () => "sgk" + gradeSel;
 function sgkUnit() {
   const gr = curGrade();
-  let u = gr.units.find((x) => x.id === topicPick[sgkKey()] && x.items.length);
-  if (!u) u = gr.units.find((x) => x.items.length) || null;
+  let u = gr.units.find((x) => x.id === topicPick[sgkKey()] && x.parts.length);
+  if (!u) u = gr.units.find((x) => x.parts.length) || null;
   return u;
 }
 const curCat = () => CATS.find((c) => c.id === catId);
@@ -607,8 +624,12 @@ const hasLevels = () => !isSgk();
 function setItems(topic = curTopic(), lv = levelId) {
   if (!topic) return [];
   if (hasLevels()) return topic.levels[lv];
-  return topic.parts[Math.min(partSel, topic.parts.length - 1)] || [];
+  const p = curPart(topic);
+  return p ? p.items : [];
 }
+function curPart(topic = curTopic()) { return topic && topic.parts.length ? topic.parts[Math.min(partSel, topic.parts.length - 1)] : null; }
+// Bộ đang chơi là ngữ pháp (chủ đề ngữ pháp hoặc phần ngữ pháp của 1 Unit SGK)
+const isGramSet = () => catId === "grammar" || (isSgk() && (curPart() || {}).kind === "gram");
 // Bộ GATES (=10) từ cho 1 lượt chơi. Chủ đề chỉ có 6 thẻ/mức → ghép thêm thẻ cùng chủ đề ở mức liền kề
 // (Dễ +4 Trung bình · Trung bình +2 Dễ +2 Khó · Khó +4 Trung bình). SGK: phần >10 từ thì bốc ngẫu nhiên 10,
 // phần <10 từ thì bù từ các phần/bài khác cùng lớp. Cùng 1 bộ này dùng cho cả màn flashcard và cổng kiến thức.
@@ -623,6 +644,8 @@ function pickRun() {
   if (hasLevels()) {
     for (const [lv, n] of NEIGH[levelId]) add(topic.levels[lv], n);
     add(LEVELS.flatMap((l) => topic.levels[l.id]), GATES);
+  } else if (isGramSet()) {
+    add(topic.gram, GATES); // phần ngữ pháp ít hơn 10 câu: bù câu ngữ pháp khác cùng Unit
   } else {
     add(topic.items, GATES);
     add(curGrade().units.flatMap((u) => u.items), GATES);
@@ -639,7 +662,7 @@ function setKey(topicId, lv = levelId) {
 function setTitle() {
   const t = curTopic(); if (!t) return "Lớp " + gradeSel;
   if (hasLevels()) return t.name + " · " + curLevel().label;
-  return "Lớp " + gradeSel + " · " + t.name + (t.parts.length > 1 ? " · Phần " + (Math.min(partSel, t.parts.length - 1) + 1) : "");
+  return "Lớp " + gradeSel + " · " + t.name + (t.parts.length > 1 ? " · " + curPart(t).name : "");
 }
 const bestKey = (k) => "lucy_run_best_" + k;
 function lettersOf(s) { return s.replace(/[^a-zA-Z]/g, "").split(""); }
@@ -909,7 +932,9 @@ function openStudy() {
   mode = "study";
   $("#menu").hidden = true; $("#result").hidden = true; $("#hud").hidden = true; $("#hProgress").hidden = true; $("#tapHint").hidden = true;
   $("#sTitle").textContent = curCat().short + " · " + setTitle();
-  $("#sHint").textContent = curCat().id === "grammar"
+  $("#sHint").textContent = isSgk() && isGramSet()
+    ? "Mẹo nhớ: TO V nhìn về phía trước, là việc CHƯA làm (hope, plan, decide, promise, want…). V-ING là việc ĐÃ/ĐANG có, thích/ghét, né tránh (enjoy, finish, admit, deny, avoid, mind…). Động từ gạch chân quyết định đáp án."
+    : curCat().id === "grammar"
     ? "Đọc câu, đoán từ điền vào chỗ trống rồi lật thẻ xem đáp án và quy tắc. Chú ý từ khoá được gạch chân."
     : "Đọc to từ mới, đoán nghĩa rồi lật thẻ để kiểm tra. 10 câu hỏi trong game chỉ lấy từ đúng 10 thẻ này.";
   $("#study").hidden = false;
@@ -1397,23 +1422,24 @@ function renderMenu() {
       const b = el("button", "grade"); b.type = "button";
       b.setAttribute("aria-pressed", String(gr.grade === gradeSel));
       if (!gr.count) b.classList.add("pending");
-      b.append(el("b", null, "Lớp " + gr.grade), el("small", null, gr.count ? gr.count + " từ" : "Đang cập nhật"));
+      b.append(el("b", null, "Lớp " + gr.grade), el("small", null, gr.count ? gr.count + " từ" : gr.gramCount ? gr.gramCount + " câu ngữ pháp" : "Đang cập nhật"));
       b.addEventListener("click", () => { gradeSel = gr.grade; lsSet("lucy_run_grade", gradeSel); partSel = 0; renderMenu(); });
       grades.appendChild(b);
     }
     const gr = curGrade(), sel = curTopic();
-    if (!gr.count) {
+    if (!gr.count && !gr.gramCount) {
       const e = $("#sgkEmpty"); e.hidden = false;
       e.querySelector("b").textContent = "Lớp " + gr.grade + " đang cập nhật từ vựng";
     } else {
       gr.units.forEach((u, i) => {
-        const [bg, fg] = TINTS[i % TINTS.length], ready = u.items.length > 0;
+        const [bg, fg] = TINTS[i % TINTS.length], ready = u.parts.length > 0;
         const b = el("button", "topic"); b.type = "button";
         b.setAttribute("aria-pressed", String(!!sel && u.id === sel.id));
         b.style.setProperty("--tint", ready ? bg : "#f1f2f6"); b.style.setProperty("--ink-t", ready ? fg : "#8a93ab");
         const ic = el("span", "topic-ic", u.name === "Starter" ? "S" : u.name.replace("Unit ", ""));
         const txt = el("span", "topic-txt");
-        txt.append(el("b", null, u.desc), el("small", null, ready ? u.name + " · " + u.items.length + " từ" : u.name + " · Đang cập nhật"));
+        const info = [u.items.length ? u.items.length + " từ" : "", u.gram.length ? u.gram.length + " câu ngữ pháp" : ""].filter(Boolean).join(" + ");
+        txt.append(el("b", null, u.desc), el("small", null, ready ? u.name + " · " + info : u.name + " · Đang cập nhật"));
         b.append(ic, txt); b.insertAdjacentHTML("beforeend", CHECK);
         if (!ready) { b.disabled = true; b.classList.add("pending"); }
         else b.addEventListener("click", () => { topicPick[sgkKey()] = u.id; lsSet("lucy_run_topic_" + sgkKey(), u.id); partSel = 0; renderMenu(); });
@@ -1454,14 +1480,13 @@ function renderMenu() {
     }
   } else {
     const parts = t ? t.parts : [];
-    $("#levelBlock").hidden = parts.length < 2; $("#stepThree").textContent = "Chọn phần (mỗi phần khoảng " + PART + " từ)";
+    const hasGram = parts.some((p) => p.kind === "gram");
+    $("#levelBlock").hidden = parts.length < 2; $("#stepThree").textContent = hasGram ? "Chọn phần (từ vựng hoặc ngữ pháp)" : "Chọn phần (mỗi phần khoảng " + PART + " từ)";
     if (partSel >= parts.length) partSel = 0;
-    let from = 1;
     parts.forEach((p, i) => {
-      const b = el("button", "part"); b.type = "button";
+      const b = el("button", "part" + (p.kind === "gram" ? " gram" : "")); b.type = "button";
       b.setAttribute("aria-pressed", String(i === partSel));
-      b.append(el("b", null, "Phần " + (i + 1)), el("small", null, "Từ " + from + "–" + (from + p.length - 1)));
-      from += p.length;
+      b.append(el("b", null, p.name), el("small", null, p.sub));
       b.addEventListener("click", () => { partSel = i; renderMenu(); });
       seg.appendChild(b);
     });
@@ -1474,7 +1499,7 @@ function renderMenu() {
     $("#selMeta").textContent = "Chọn lớp khác để chơi";
   } else {
     $("#selTopic").textContent = hasLevels() ? t.name : "Lớp " + gradeSel + " · " + t.name + " · " + t.desc;
-    $("#selMeta").textContent = cat.short + " · " + (hasLevels() ? curLevel().label + " (" + curLevel().cefr + ")" : (t.parts.length > 1 ? "Phần " + (partSel + 1) + "/" + t.parts.length : "Cả bài")) + " · " + n + " thẻ · " + GATES + " từ mỗi lượt";
+    $("#selMeta").textContent = cat.short + " · " + (hasLevels() ? curLevel().label + " (" + curLevel().cefr + ")" : (t.parts.length > 1 ? curPart(t).name : "Cả bài")) + " · " + n + (isGramSet() ? " câu · " + GATES + " câu mỗi lượt" : " thẻ · " + GATES + " từ mỗi lượt");
   }
 }
 
