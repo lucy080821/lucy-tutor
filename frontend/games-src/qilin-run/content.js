@@ -277,67 +277,80 @@ He is no ___ than his brother; they're both lazy.|better|good|best|lazy|no bette
 // 10 câu từ mọi phần ngữ pháp của Unit (ôn trộn để phân biệt).
 // Lớp 9 Unit 6: động từ + to V / V-ing (theo sách bài tập giáo viên dùng, 12/2026).
 const SGK_GRAMMAR = {
-  9: [{ unit: "Unit 6", desc: "Vietnamese lifestyle: then and now", parts: [
-    { name: "Động từ + to V (1)", sub: "Việc sắp làm", rows: `She agreed ___ this old house.|to buy|buying|buy|agreed|agree + to V: đồng ý làm gì. Mẹo: TO V = việc CHƯA làm, nhìn về phía trước.|A2
-He appears ___ very tired today.|to be|being|be|appears|appear + to V: có vẻ như, dường như. TO V = việc chưa/sắp làm.|B1
-My family can't afford ___ a new car.|to buy|buying|buy|afford|afford + to V: có đủ khả năng (tiền, thời gian) để làm gì.|B1
-The little boy begged ___ to the zoo with us.|to go|going|go|begged|beg + to V: van xin, xin phép được làm gì.|B1
-He claims ___ the cousin of a famous singer.|to be|being|be|claims|claim + to V: khẳng định, tự nhận là.|B1
-The manager demands ___ my report today.|to see|seeing|see|demands|demand + to V: đòi, yêu cầu được làm gì.|B1
-I expect ___ the exam this summer.|to pass|passing|pass|expect|expect + to V: mong đợi, dự kiến sẽ làm gì.|A2
-She failed ___ the meal on time.|to cook|cooking|cook|failed|fail + to V: không làm được việc gì.|A2
-Don't hesitate ___ me if you need help.|to contact|contacting|contact|hesitate|hesitate + to V: ngần ngại làm gì.|B1
-I hope ___ you again soon.|to see|seeing|see|hope|hope + to V: hy vọng sẽ làm gì. Hy vọng luôn hướng tới tương lai → TO V.|A2
-Sorry, I didn't intend ___ you.|to hurt|hurting|hurt|intend|intend + to V: có ý định làm gì.|B1` },
-    { name: "Động từ + to V (2)", sub: "Dự định, hứa, quyết định", rows: `They have decided ___ a holiday in Nha Trang.|to take|taking|take|decided|decide + to V: quyết định làm gì. Quyết định rồi mới làm → TO V.|A2
-My little brother is learning ___ a bike.|to ride|riding|ride|learning|learn + to V: học cách làm gì.|A2
-He managed ___ all the boxes alone.|to carry|carrying|carry|managed|manage + to V: xoay xở làm được việc gì (dù khó).|B1
-He offered ___ a photo of us.|to take|taking|take|offered|offer + to V: đề nghị (sẵn lòng) làm gì giúp ai.|A2
-I plan ___ abroad after university.|to study|studying|study|plan|plan + to V: lên kế hoạch làm gì.|A2
-The team is preparing ___ for Hue tomorrow.|to leave|leaving|leave|preparing|prepare + to V: chuẩn bị làm gì.|B1
-Let's pretend ___ ghosts!|to be|being|be|pretend|pretend + to V: giả vờ làm gì.|A2
-I promise ___ back before dinner.|to come|coming|come|promise|promise + to V: hứa sẽ làm gì. Lời hứa luôn hướng tới tương lai → TO V.|A2
-Carol refused ___ for that company.|to work|working|work|refused|refuse + to V: từ chối làm gì.|A2
-Your sister seems ___ happy today.|to be|being|be|seems|seem + to V: có vẻ như.|A2
-I want ___ a cup of coffee.|to have|having|have|want|want + to V: muốn làm gì.|A2` },
-    { name: "Động từ + V-ing (1)", sub: "Việc đã / đang làm", rows: `He admitted ___ the money.|taking|to take|take|admitted|admit + V-ing: thừa nhận ĐÃ làm gì. Mẹo: V-ING = việc đã/đang có thật.|B1
-You should avoid ___ too much fast food.|eating|to eat|eat|avoid|avoid + V-ing: tránh làm gì.|A2
-Teachers don't appreciate ___ in exams.|cheating|to cheat|cheat|appreciate|appreciate + V-ing: đánh giá cao, tán thành việc gì.|B1
-He delayed ___ her the bad news.|telling|to tell|tell|delayed|delay + V-ing: trì hoãn làm gì.|B1
-He denies ___ anything about the accident.|knowing|to know|know|denies|deny + V-ing: chối là ĐÃ làm gì.|B1
-My uncle detests ___ letters.|writing|to write|write|detests|detest + V-ing: rất ghét làm gì.|B1
-I dislike ___ about other people's private lives.|talking|to talk|talk|dislike|dislike + V-ing: không thích làm gì. Thích/ghét → V-ING.|A2
-She enjoys ___ tennis after school.|playing|to play|play|enjoys|enjoy + V-ing: thích thú làm gì.|A2
-Do you fancy ___ ice cream tonight?|eating|to eat|eat|fancy|fancy + V-ing: thích, muốn làm gì (cách nói thân mật).|B1` },
-    { name: "Động từ + V-ing (2)", sub: "Thích/ghét, né tránh, tiếp tục", rows: `He finished ___ the book in two days.|reading|to read|read|finished|finish + V-ing: làm xong việc gì.|A2
-Can you imagine ___ that much money?|earning|to earn|earn|imagine|imagine + V-ing: tưởng tượng làm gì.|B1
-She kept ___ the same question again and again.|asking|to ask|ask|kept|keep + V-ing: cứ, tiếp tục làm gì.|A2
-Do you mind ___ the door for me?|opening|to open|open|mind|mind + V-ing: phiền làm gì (Do you mind…?).|A2
-He postponed ___ her until Monday.|calling|to call|call|postponed|postpone + V-ing: hoãn lại việc gì.|B1
-You should practice ___ English every day.|speaking|to speak|speak|practice|practice + V-ing: luyện tập làm gì.|A2
-My dad quit ___ ten years ago.|smoking|to smoke|smoke|quit|quit + V-ing: từ bỏ việc gì.|B1
-She suggested ___ to Nha Trang by car.|going|to go|go|suggested|suggest + V-ing: gợi ý làm gì (không nói "suggest to go").|B1` },
-    { name: "Đổi nghĩa", sub: "remember, stop, try, regret, forget", rows: `Don't worry, I remember ___ the door.|closing|to close|close|remember|remember + V-ing: nhớ là ĐÃ làm (việc trong quá khứ).|B1
-Remember ___ the door after class.|to close|closing|close|Remember|remember + to V: nhớ PHẢI làm (việc chưa làm).|B1
-I stopped ___ two months ago, so I feel healthier.|smoking|to smoke|smoke|stopped|stop + V-ing: thôi hẳn, bỏ việc đang làm.|B1
-I was working in the garden, then I stopped ___ some water.|to drink|drinking|drink|stopped|stop + to V: dừng việc khác lại ĐỂ làm gì.|B1
-The machine doesn't work. Try ___ the red button.|pressing|to press|press|Try|try + V-ing: thử làm gì xem kết quả ra sao.|B1
-We always try ___ harder before exams.|to work|working|work|try|try + to V: cố gắng làm gì.|B1
-I regret ___ him that secret. Now he is angry.|telling|to tell|tell|regret|regret + V-ing: hối hận vì ĐÃ làm.|B1
-We regret ___ you that the flight is cancelled.|to inform|informing|inform|regret|regret + to V: lấy làm tiếc PHẢI nói/báo (tin xấu).|B1
-I will never forget ___ the sea for the first time.|seeing|to see|see|forget|forget + V-ing: quên việc ĐÃ làm (thường: never forget).|B1
-Don't forget ___ your dictionary tomorrow.|to bring|bringing|bring|forget|forget + to V: quên PHẢI làm.|B1` },
-    { name: "V + ai + to V", sub: "encourage, ask, advise, tell…", rows: `My grandmother encouraged me ___ part in the singing contest.|to take|taking|take|encouraged|encourage + sb + to V: khuyến khích ai làm gì.|B1
-Lan asked her friends ___ that joke.|to stop|stopping|stop|asked|ask + sb + to V: yêu cầu ai làm gì.|A2
-She advised me not ___ that book.|to buy|buying|buy|advised|advise + sb + (not) to V: khuyên ai (không) làm gì.|B1
-It takes me three hours ___ my computer.|to fix|fixing|fix|takes|It takes + sb + thời gian + to V: ai mất bao lâu để làm gì.|B1
-The teacher reminded us ___ our homework.|to do|doing|do|reminded|remind + sb + to V: nhắc ai làm gì.|A2
-The school rules forbid students ___ phones in class.|to use|using|use|forbid|forbid + sb + to V: cấm ai làm gì.|B1
-Mum persuaded Dad ___ a new fridge.|to buy|buying|buy|persuaded|persuade + sb + to V: thuyết phục ai làm gì.|B1
-They invited us ___ their wedding.|to attend|attending|attend|invited|invite + sb + to V: mời ai làm gì.|A2
-The doctor warned him not ___ too much sugar.|to eat|eating|eat|warned|warn + sb + (not) to V: cảnh báo ai (đừng) làm gì.|B1
-My dad taught me ___ when I was six.|to swim|swimming|swim|taught|teach + sb + to V: dạy ai làm gì.|A2
-Mr Nam told the students ___ quietly.|to sit|sitting|sit|told|tell + sb + to V: bảo ai làm gì.|A2` },
+  9: [{ unit: "Unit 6", desc: "Vietnamese lifestyle: then and now", groups: {
+    muon: { form: "to V", name: "Muốn, mong, đòi", hook: "Mong muốn là việc CHƯA có → TO V" },
+    dinh: { form: "to V", name: "Định, quyết định, chuẩn bị", hook: "Định làm = chưa làm → TO V" },
+    hua: { form: "to V", name: "Hứa, đồng ý, từ chối, đề nghị", hook: "Nói về việc SẼ làm → TO V" },
+    coxoay: { form: "to V", name: "Học, cố xoay xở, thất bại, ngại", hook: "Nhắm tới 1 việc phía trước → TO V" },
+    cove: { form: "to V", name: "Có vẻ, giả vờ, tự nhận", hook: "seem / appear / pretend / claim + TO BE" },
+    thich: { form: "V-ing", name: "Thích, ghét, phiền", hook: "Cảm xúc về 1 việc có thật → V-ING" },
+    tranh: { form: "V-ing", name: "Tránh, hoãn", hook: "Né / dời 1 việc đã có sẵn → V-ING" },
+    nhan: { form: "V-ing", name: "Thừa nhận, chối", hook: "Nói về việc ĐÃ làm → V-ING" },
+    dien: { form: "V-ing", name: "Xong, bỏ, cứ tiếp tục, luyện", hook: "Việc ĐANG diễn ra → V-ING" },
+    nghi: { form: "V-ing", name: "Tưởng tượng, gợi ý", hook: "Hình dung / gợi ra 1 hoạt động → V-ING" },
+    doi: { form: "both", name: "Đổi nghĩa", hook: "V-ING = việc đã làm · TO V = việc chưa làm / để làm" },
+    obj: { form: "ai + to V", name: "Bảo, khiến ai làm gì", hook: "Động từ + AI + TO V" },
+  }, parts: [
+    { name: "Động từ + to V (1)", sub: "Việc sắp làm", rows: `She agreed ___ this old house.|to buy|buying|buy|agreed|agree + to V: đồng ý làm gì. Mẹo: TO V = việc CHƯA làm, nhìn về phía trước.|A2|agree|hua
+He appears ___ very tired today.|to be|being|be|appears|appear + to V: có vẻ như, dường như. TO V = việc chưa/sắp làm.|B1|appear|cove
+My family can't afford ___ a new car.|to buy|buying|buy|afford|afford + to V: có đủ khả năng (tiền, thời gian) để làm gì.|B1|afford|coxoay
+The little boy begged ___ to the zoo with us.|to go|going|go|begged|beg + to V: van xin, xin phép được làm gì.|B1|beg|muon
+He claims ___ the cousin of a famous singer.|to be|being|be|claims|claim + to V: khẳng định, tự nhận là.|B1|claim|cove
+The manager demands ___ my report today.|to see|seeing|see|demands|demand + to V: đòi, yêu cầu được làm gì.|B1|demand|muon
+I expect ___ the exam this summer.|to pass|passing|pass|expect|expect + to V: mong đợi, dự kiến sẽ làm gì.|A2|expect|muon
+She failed ___ the meal on time.|to cook|cooking|cook|failed|fail + to V: không làm được việc gì.|A2|fail|coxoay
+Don't hesitate ___ me if you need help.|to contact|contacting|contact|hesitate|hesitate + to V: ngần ngại làm gì.|B1|hesitate|coxoay
+I hope ___ you again soon.|to see|seeing|see|hope|hope + to V: hy vọng sẽ làm gì. Hy vọng luôn hướng tới tương lai → TO V.|A2|hope|muon
+Sorry, I didn't intend ___ you.|to hurt|hurting|hurt|intend|intend + to V: có ý định làm gì.|B1|intend|dinh` },
+    { name: "Động từ + to V (2)", sub: "Dự định, hứa, quyết định", rows: `They have decided ___ a holiday in Nha Trang.|to take|taking|take|decided|decide + to V: quyết định làm gì. Quyết định rồi mới làm → TO V.|A2|decide|dinh
+My little brother is learning ___ a bike.|to ride|riding|ride|learning|learn + to V: học cách làm gì.|A2|learn|coxoay
+He managed ___ all the boxes alone.|to carry|carrying|carry|managed|manage + to V: xoay xở làm được việc gì (dù khó).|B1|manage|coxoay
+He offered ___ a photo of us.|to take|taking|take|offered|offer + to V: đề nghị (sẵn lòng) làm gì giúp ai.|A2|offer|hua
+I plan ___ abroad after university.|to study|studying|study|plan|plan + to V: lên kế hoạch làm gì.|A2|plan|dinh
+The team is preparing ___ for Hue tomorrow.|to leave|leaving|leave|preparing|prepare + to V: chuẩn bị làm gì.|B1|prepare|dinh
+Let's pretend ___ ghosts!|to be|being|be|pretend|pretend + to V: giả vờ làm gì.|A2|pretend|cove
+I promise ___ back before dinner.|to come|coming|come|promise|promise + to V: hứa sẽ làm gì. Lời hứa luôn hướng tới tương lai → TO V.|A2|promise|hua
+Carol refused ___ for that company.|to work|working|work|refused|refuse + to V: từ chối làm gì.|A2|refuse|hua
+Your sister seems ___ happy today.|to be|being|be|seems|seem + to V: có vẻ như.|A2|seem|cove
+I want ___ a cup of coffee.|to have|having|have|want|want + to V: muốn làm gì.|A2|want|muon` },
+    { name: "Động từ + V-ing (1)", sub: "Việc đã / đang làm", rows: `He admitted ___ the money.|taking|to take|take|admitted|admit + V-ing: thừa nhận ĐÃ làm gì. Mẹo: V-ING = việc đã/đang có thật.|B1|admit|nhan
+You should avoid ___ too much fast food.|eating|to eat|eat|avoid|avoid + V-ing: tránh làm gì.|A2|avoid|tranh
+Teachers don't appreciate ___ in exams.|cheating|to cheat|cheat|appreciate|appreciate + V-ing: đánh giá cao, tán thành việc gì.|B1|appreciate|thich
+He delayed ___ her the bad news.|telling|to tell|tell|delayed|delay + V-ing: trì hoãn làm gì.|B1|delay|tranh
+He denies ___ anything about the accident.|knowing|to know|know|denies|deny + V-ing: chối là ĐÃ làm gì.|B1|deny|nhan
+My uncle detests ___ letters.|writing|to write|write|detests|detest + V-ing: rất ghét làm gì.|B1|detest|thich
+I dislike ___ about other people's private lives.|talking|to talk|talk|dislike|dislike + V-ing: không thích làm gì. Thích/ghét → V-ING.|A2|dislike|thich
+She enjoys ___ tennis after school.|playing|to play|play|enjoys|enjoy + V-ing: thích thú làm gì.|A2|enjoy|thich
+Do you fancy ___ ice cream tonight?|eating|to eat|eat|fancy|fancy + V-ing: thích, muốn làm gì (cách nói thân mật).|B1|fancy|thich` },
+    { name: "Động từ + V-ing (2)", sub: "Thích/ghét, né tránh, tiếp tục", rows: `He finished ___ the book in two days.|reading|to read|read|finished|finish + V-ing: làm xong việc gì.|A2|finish|dien
+Can you imagine ___ that much money?|earning|to earn|earn|imagine|imagine + V-ing: tưởng tượng làm gì.|B1|imagine|nghi
+She kept ___ the same question again and again.|asking|to ask|ask|kept|keep + V-ing: cứ, tiếp tục làm gì.|A2|keep|dien
+Do you mind ___ the door for me?|opening|to open|open|mind|mind + V-ing: phiền làm gì (Do you mind…?).|A2|mind|thich
+He postponed ___ her until Monday.|calling|to call|call|postponed|postpone + V-ing: hoãn lại việc gì.|B1|postpone|tranh
+You should practice ___ English every day.|speaking|to speak|speak|practice|practice + V-ing: luyện tập làm gì.|A2|practice|dien
+My dad quit ___ ten years ago.|smoking|to smoke|smoke|quit|quit + V-ing: từ bỏ việc gì.|B1|quit|dien
+She suggested ___ to Nha Trang by car.|going|to go|go|suggested|suggest + V-ing: gợi ý làm gì (không nói "suggest to go").|B1|suggest|nghi` },
+    { name: "Đổi nghĩa", sub: "remember, stop, try, regret, forget", rows: `Don't worry, I remember ___ the door.|closing|to close|close|remember|remember + V-ing: nhớ là ĐÃ làm (việc trong quá khứ).|B1|remember|doi
+Remember ___ the door after class.|to close|closing|close|Remember|remember + to V: nhớ PHẢI làm (việc chưa làm).|B1|remember|doi
+I stopped ___ two months ago, so I feel healthier.|smoking|to smoke|smoke|stopped|stop + V-ing: thôi hẳn, bỏ việc đang làm.|B1|stop|doi
+I was working in the garden, then I stopped ___ some water.|to drink|drinking|drink|stopped|stop + to V: dừng việc khác lại ĐỂ làm gì.|B1|stop|doi
+The machine doesn't work. Try ___ the red button.|pressing|to press|press|Try|try + V-ing: thử làm gì xem kết quả ra sao.|B1|try|doi
+We always try ___ harder before exams.|to work|working|work|try|try + to V: cố gắng làm gì.|B1|try|doi
+I regret ___ him that secret. Now he is angry.|telling|to tell|tell|regret|regret + V-ing: hối hận vì ĐÃ làm.|B1|regret|doi
+We regret ___ you that the flight is cancelled.|to inform|informing|inform|regret|regret + to V: lấy làm tiếc PHẢI nói/báo (tin xấu).|B1|regret|doi
+I will never forget ___ the sea for the first time.|seeing|to see|see|forget|forget + V-ing: quên việc ĐÃ làm (thường: never forget).|B1|forget|doi
+Don't forget ___ your dictionary tomorrow.|to bring|bringing|bring|forget|forget + to V: quên PHẢI làm.|B1|forget|doi` },
+    { name: "V + ai + to V", sub: "encourage, ask, advise, tell…", rows: `My grandmother encouraged me ___ part in the singing contest.|to take|taking|take|encouraged|encourage + sb + to V: khuyến khích ai làm gì.|B1|encourage|obj
+Lan asked her friends ___ that joke.|to stop|stopping|stop|asked|ask + sb + to V: yêu cầu ai làm gì.|A2|ask|obj
+She advised me not ___ that book.|to buy|buying|buy|advised|advise + sb + (not) to V: khuyên ai (không) làm gì.|B1|advise|obj
+It takes me three hours ___ my computer.|to fix|fixing|fix|takes|It takes + sb + thời gian + to V: ai mất bao lâu để làm gì.|B1|it takes|obj
+The teacher reminded us ___ our homework.|to do|doing|do|reminded|remind + sb + to V: nhắc ai làm gì.|A2|remind|obj
+The school rules forbid students ___ phones in class.|to use|using|use|forbid|forbid + sb + to V: cấm ai làm gì.|B1|forbid|obj
+Mum persuaded Dad ___ a new fridge.|to buy|buying|buy|persuaded|persuade + sb + to V: thuyết phục ai làm gì.|B1|persuade|obj
+They invited us ___ their wedding.|to attend|attending|attend|invited|invite + sb + to V: mời ai làm gì.|A2|invite|obj
+The doctor warned him not ___ too much sugar.|to eat|eating|eat|warned|warn + sb + (not) to V: cảnh báo ai (đừng) làm gì.|B1|warn|obj
+My dad taught me ___ when I was six.|to swim|swimming|swim|taught|teach + sb + to V: dạy ai làm gì.|A2|teach|obj
+Mr Nam told the students ___ quietly.|to sit|sitting|sit|told|tell + sb + to V: bảo ai làm gì.|A2|tell|obj` },
     { name: "Trộn ôn tập", sub: "10 câu ngẫu nhiên to V / V-ing", mix: true },
   ] }],
 };
