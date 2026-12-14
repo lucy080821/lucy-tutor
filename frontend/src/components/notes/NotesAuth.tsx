@@ -28,7 +28,14 @@ async function post(path: string, body: unknown) {
   return data;
 }
 
-export default function NotesAuth({ onLoggedIn }: { onLoggedIn: () => void }) {
+const GAME_BENEFITS = [
+  "Lưu tên và thứ hạng của bạn trên bảng xếp hạng Qilin Run",
+  "Không cần vào lớp hay chọn giáo viên — đăng nhập là chơi được ngay",
+  "Dùng thêm Lucy Notes (sổ ghi chú có AI) miễn phí trên cùng tài khoản",
+];
+
+export default function NotesAuth({ onLoggedIn, variant = "notes" }: { onLoggedIn: () => void; variant?: "notes" | "game" }) {
+  const game = variant === "game";
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<AuthMode>("signup");
   const [forgot, setForgot] = useState(false);
@@ -63,7 +70,7 @@ export default function NotesAuth({ onLoggedIn }: { onLoggedIn: () => void }) {
       if (mode === "signup") {
         const u = await post("/api/notes-auth/signup", { name, email, password, website });
         finish(u.id, u.role);
-        Swal.fire({ icon: "success", title: "Đã tạo tài khoản Ghi chú", text: "Từ giờ ghi chú được lưu an toàn trên tài khoản của bạn.", timer: 2200, showConfirmButton: false });
+        Swal.fire({ icon: "success", title: game ? "Đã tạo tài khoản" : "Đã tạo tài khoản Ghi chú", text: game ? "Từ giờ điểm của bạn được lưu vào bảng xếp hạng." : "Từ giờ ghi chú được lưu an toàn trên tài khoản của bạn.", timer: 2200, showConfirmButton: false });
       } else {
         const u = await post("/api/notes-auth/signin", { email, password });
         if (u.mustChangePassword) setPending({ id: u.id, role: u.role, password });
@@ -72,7 +79,7 @@ export default function NotesAuth({ onLoggedIn }: { onLoggedIn: () => void }) {
     } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   };
 
-  const title = pending ? "Đặt mật khẩu mới" : forgot ? "Quên mật khẩu" : mode === "signup" ? "Tạo tài khoản Ghi chú miễn phí" : "Đăng nhập Ghi chú";
+  const title = pending ? "Đặt mật khẩu mới" : forgot ? "Quên mật khẩu" : mode === "signup" ? (game ? "Tạo tài khoản miễn phí để lưu xếp hạng" : "Tạo tài khoản Ghi chú miễn phí") : (game ? "Đăng nhập để lưu xếp hạng" : "Đăng nhập Ghi chú");
   return (
     <Modal open={open} onClose={() => { if (!busy) setOpen(false); }} title={title}>
       {pending ? (
@@ -91,10 +98,10 @@ export default function NotesAuth({ onLoggedIn }: { onLoggedIn: () => void }) {
           </div>
           {mode === "signup" ? (
             <ul className="space-y-1.5 text-sm">
-              {ACCOUNT_BENEFITS.map((b) => <li key={b} className="flex gap-2"><span className="text-emerald-600 font-bold">✓</span><span>{b}</span></li>)}
+              {(game ? GAME_BENEFITS : ACCOUNT_BENEFITS).map((b) => <li key={b} className="flex gap-2"><span className="text-emerald-600 font-bold">✓</span><span>{b}</span></li>)}
             </ul>
           ) : (
-            <p className="text-sm text-muted">Dùng tài khoản Ghi chú, hoặc tài khoản <b>học viên / giáo viên</b> Lucy Tutor bạn đang có.</p>
+            <p className="text-sm text-muted">Dùng tài khoản {game ? "đã tạo ở đây" : "Ghi chú"}, hoặc tài khoản <b>học viên / giáo viên</b> Lucy Tutor bạn đang có.</p>
           )}
           <form onSubmit={submit} className="space-y-3">
             {mode === "signup" && (
@@ -120,7 +127,7 @@ export default function NotesAuth({ onLoggedIn }: { onLoggedIn: () => void }) {
               {mode === "login" && <button type="button" onClick={() => setForgot(true)} className="font-bold text-primary hover:underline">Quên mật khẩu?</button>}
             </div>
             {error && <p className="text-sm text-red-700 bg-red-50 rounded-lg px-3 py-2" role="alert">{error}</p>}
-            <button type="submit" disabled={busy} className="btn-primary w-full py-3">{busy ? "Đang xử lý…" : mode === "signup" ? "Tạo tài khoản & lưu ghi chú" : "Đăng nhập"}</button>
+            <button type="submit" disabled={busy} className="btn-primary w-full py-3">{busy ? "Đang xử lý…" : mode === "signup" ? (game ? "Tạo tài khoản" : "Tạo tài khoản & lưu ghi chú") : "Đăng nhập"}</button>
           </form>
           {mode === "signup" && (
             <p className="text-xs text-muted">Tài khoản Ghi chú chỉ dùng cho Ghi chú, tách biệt với các khoá học. Muốn học tiếng Anh cùng Lucy Tutor? <Link href="/auth?role=STUDENT" className="font-bold text-primary hover:underline">Đăng ký tài khoản học viên</Link> — tài khoản học viên cũng dùng được Ghi chú.</p>
