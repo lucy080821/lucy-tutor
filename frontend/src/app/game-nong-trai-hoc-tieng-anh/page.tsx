@@ -19,7 +19,7 @@ import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, ToolNextSteps, type Faq } fro
 const PATH = "/game-nong-trai-hoc-tieng-anh";
 const TITLE = "Game Nông Trại Học Tiếng Anh – Qilin Farm";
 const DESCRIPTION =
-  "Game nông trại học từ vựng tiếng Anh: trồng từ thành cây, ôn theo lịch SRS để thu hoạch, giao đơn, nuôi Qilin. Dùng thử miễn phí 3 ngày.";
+  "Game nông trại học từ vựng tiếng Anh: trồng từ thành cây, ôn theo lịch SRS để thu hoạch, giao đơn, nuôi Qilin. Miễn phí.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -36,7 +36,7 @@ const CRUMBS = [{ name: "Game học tiếng Anh", href: "/game-hoc-tieng-anh" },
 
 const FAQS: Faq[] = [
   { q: "Game nông trại học tiếng Anh Qilin Farm là gì?", a: "Qilin Farm (Nông Trại Qilin) là game nông trại chạy trên trình duyệt, nơi mỗi ô đất là một từ vựng, một thẻ ngữ pháp hoặc một thẻ phát âm tiếng Anh. Bạn trồng từ, chờ cây chín theo đúng lịch ôn tập ngắt quãng (SRS) rồi thu hoạch bằng cách nhớ lại từ đó. Nhớ đúng thì được xu, kinh nghiệm và nông sản, nhớ sai thì cây héo và bạn học lại." },
-  { q: "Chơi game có mất phí không?", a: "Bạn tạo tài khoản học viên và dùng thử miễn phí 3 ngày, không cần thẻ tín dụng. Sau thời gian dùng thử, học viên tự do được giáo viên phụ trách kích hoạt theo học phí tháng; học viên đã vào lớp của giáo viên Lucy Tutor không bị giới hạn dùng thử. Game chạy trên máy tính, điện thoại và máy tính bảng, không cần cài ứng dụng." },
+  { q: "Chơi game có mất phí không?", a: "Không. Bạn chỉ cần tạo tài khoản học viên miễn phí, không cần thẻ tín dụng và không bị giới hạn thời gian. Game chạy trên máy tính, điện thoại và máy tính bảng, không cần cài ứng dụng." },
   { q: "Vì sao cây phải chờ lâu mới chín? Có mua để chín nhanh được không?", a: "Thời gian cây lớn chính là khoảng cách đến lần ôn tiếp theo mà thuật toán SM-2 tính cho từ đó: từ mới chín sau 10 phút, từ càng nhớ chắc thì khoảng chờ càng dài (có thể lên tới vài tuần). Vì vậy xu và kim cương không mua được thời gian chờ. Muốn rút ngắn, bạn phải học thêm: Ôn sớm một từ chưa tới hạn, hoặc Tưới nước bằng cách gõ lại một từ đã học khác." },
   { q: "Cây chờ càng lâu có lời hơn không?", a: "Có. Phần thưởng xu, kinh nghiệm và số nông sản nhân theo độ dài chu kỳ: cây chờ 1 giờ thưởng ×1,15, 1 ngày ×1,8, 7 ngày ×3,2 và từ 14 ngày trở lên ×4. Từ bạn nhớ càng lâu thì thu hoạch càng lớn." },
   { q: "Game dạy những nội dung gì?", a: "Có 20 chủ đề từ vựng (360 từ, từ A1 đến B2), 9 bộ ngữ pháp (99 thẻ: các thì, câu bị động, câu điều kiện, mệnh đề quan hệ, giới từ…), 6 bộ phát âm (72 thẻ: đuôi -ed, đuôi -s/-es, trọng âm, cặp âm dễ nhầm, phiên âm IPA) và từ vựng sách giáo khoa Global Success lớp 1–12 theo Unit. Từ vựng trong deck ôn tập Lucy Tutor của bạn cũng trồng được." },
@@ -62,7 +62,7 @@ export default function Page() {
       <ToolJsonLd name={TITLE} path={PATH} description={DESCRIPTION} crumbs={CRUMBS} faqs={FAQS} image={PHOTOS.farmScene} free={false} />
       <ToolBanner crumbs={CRUMBS} title="Game Nông Trại Học Tiếng Anh: Trồng Từ Vựng, Thu Hoạch Bằng Trí Nhớ"
         subtitle="Mỗi ô đất là một từ vựng, ngữ pháp hoặc phát âm. Cây chín đúng lịch ôn tập SRS, bạn nhớ lại từ để thu hoạch, giao đơn hàng, nuôi rồng Qilin và xây nông trại của riêng mình."
-        photo={PHOTOS.qilinRun} highlights={["531 thẻ từ vựng, ngữ pháp, phát âm", "Thêm từ vựng SGK lớp 1–12"]} badges={["Dùng thử miễn phí 3 ngày", "Chơi ngay trên trình duyệt"]}
+        photo={PHOTOS.qilinRun} highlights={["531 thẻ từ vựng, ngữ pháp, phát âm", "Thêm từ vựng SGK lớp 1–12"]} badges={["Miễn phí", "Chơi ngay trên trình duyệt"]}
         actions={
           <div className="flex flex-col sm:flex-row gap-3">
             <Link href="/auth?role=STUDENT" className="btn-primary lp-shine px-7 py-3.5 text-base text-center">Đăng ký chơi thử miễn phí</Link>
@@ -141,7 +141,7 @@ export default function Page() {
               <tbody>
                 <tr><td>Kiểu chơi</td><td>Game nông trại, chơi từng đợt ngắn mỗi ngày</td><td>Game chạy nhảy 2D, mỗi lượt vài phút</td></tr>
                 <tr><td>Mục tiêu học</td><td>Ghi nhớ lâu bằng lịch ôn SRS</td><td>Luyện phản xạ và ôn nhanh một bộ thẻ</td></tr>
-                <tr><td>Tài khoản</td><td>Cần tài khoản, dùng thử 3 ngày</td><td>Miễn phí, không cần đăng nhập</td></tr>
+                <tr><td>Tài khoản</td><td>Cần tài khoản miễn phí</td><td>Miễn phí, không cần đăng nhập</td></tr>
                 <tr><td>Lưu tiến độ</td><td>Lưu trên tài khoản, dùng được nhiều thiết bị</td><td>Kỷ lục lưu trên trình duyệt</td></tr>
               </tbody>
             </table>

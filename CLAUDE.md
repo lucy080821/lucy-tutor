@@ -151,6 +151,8 @@ Hiển thị 8 feature card (`FEATURES`): AI Phân Tích Điểm Yếu, Luyện 
 
 ## Học viên tự do — Dùng thử & học phí theo tháng
 
+> ⚠️ **14/12/2026: ĐÃ TẮT toàn bộ cơ chế khoá này** (`TRIAL_ENABLED = false` trong [backend/src/utils/freeTrial.js](backend/src/utils/freeTrial.js)): đăng ký mới không còn `accessExpiresAt`, `computeAccessStatus` luôn trả `accessLocked: false` nên màn hình khoá, banner nhắc hạn và insight "đã bị khoá" không bao giờ hiện; mọi học viên tự do dùng miễn phí không giới hạn. Dữ liệu cũ (`accessExpiresAt`, `FreeStudentPayment`) và tab "Học viên tự do"/nút "Xác Nhận Đóng Phí" giữ nguyên nhưng không còn tác dụng khoá; trang admin hiển thị học viên tự do là "miễn trừ". Đặt `TRIAL_ENABLED = true` để bật lại (nhớ sửa lại các câu quảng cáo "miễn phí" ở trang chủ/auth/công cụ). Phần mô tả bên dưới là hành vi khi bật.
+
 Áp dụng riêng cho học viên **không tham gia lớp nào** (`classroomsJoined.length === 0`) đăng ký **từ 01/08/2026 trở đi** — tài khoản tạo trước mốc này được miễn trừ hoàn toàn (không bị khoá).
 
 - **Chọn giáo viên phụ trách lúc đăng ký** (xem mục `/auth` phía trên) — lưu vào `User.managerTeacherId` (self-relation trên `User`).

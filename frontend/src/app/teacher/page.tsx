@@ -2675,7 +2675,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
         {/* ── FREE_STUDENTS ── */}
         {activeTab === "FREE_STUDENTS" && (
           <div className="space-y-6 w-full max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <PageBanner title="Học Viên Tự Do" description="Học viên đăng ký không tham gia lớp nào, chọn bạn làm giáo viên phụ trách. Dùng thử 3 ngày, sau đó cần xác nhận đóng học phí mỗi tháng để tiếp tục sử dụng." />
+            <PageBanner title="Học Viên Tự Do" description="Học viên đăng ký không tham gia lớp nào, chọn bạn làm giáo viên phụ trách. Hiện tất cả học viên tự do được dùng miễn phí, không bị khoá." />
             <div className="flex flex-wrap gap-3">
               <div className="relative flex-1 sm:flex-none min-w-[220px]">
                 <input

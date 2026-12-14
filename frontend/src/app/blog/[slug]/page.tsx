@@ -225,11 +225,11 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           {/* Bình luận: tải phía client (không nằm trong HTML server-render) — xem components/blog/BlogComments.tsx */}
           <BlogComments slug={post.slug} />
 
-          {/* CTA cuối bài — chỉ nhắc tính năng có thật (dùng thử 3 ngày), không số liệu/testimonial */}
+          {/* CTA cuối bài — chỉ nhắc tính năng có thật (miễn phí), không số liệu/testimonial */}
           <div className="ui-hero mt-10 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex-1">
               <p className="text-xl font-bold">Luyện thi Tiếng Anh cùng Lucy Tutor</p>
-              <p className="text-sm opacity-90 mt-1">Dùng thử miễn phí 3 ngày · Không cần thẻ tín dụng</p>
+              <p className="text-sm opacity-90 mt-1">Học miễn phí · Không cần thẻ tín dụng</p>
             </div>
             <Link href="/auth?role=STUDENT" className="btn-highlight shrink-0 text-center">Đăng ký miễn phí</Link>
           </div>

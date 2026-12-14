@@ -86,7 +86,7 @@ const STEPS = [
   {
     num: "01",
     title: "Tạo tài khoản học viên",
-    desc: "Nhập mã lớp giáo viên cấp, hoặc học tự do và chọn giáo viên phụ trách — được dùng thử miễn phí 3 ngày.",
+    desc: "Nhập mã lớp giáo viên cấp, hoặc học tự do và chọn giáo viên phụ trách — miễn phí.",
   },
   {
     num: "02",
@@ -148,12 +148,12 @@ const TEACHER_FEATURES = [
 
 const FAQS = [
   {
-    q: "Học viên tự do được dùng thử bao lâu?",
-    a: "Học viên đăng ký mà không tham gia lớp nào được dùng thử miễn phí 3 ngày, không cần thẻ tín dụng. Khi đăng ký, bạn chọn một giáo viên phụ trách. Sau thời gian dùng thử, giáo viên phụ trách xác nhận học phí để gia hạn quyền sử dụng thêm 1 tháng; trước khi hết hạn 7 ngày, ứng dụng sẽ hiện thông báo nhắc.",
+    q: "Học viên tự do có mất phí không?",
+    a: "Học viên đăng ký mà không tham gia lớp nào được học miễn phí, không cần thẻ tín dụng và không bị giới hạn thời gian. Khi đăng ký, bạn chọn một giáo viên phụ trách để được hỗ trợ khi cần.",
   },
   {
     q: "Tham gia lớp học bằng mã có gì khác?",
-    a: "Khi nhập mã lớp do giáo viên cấp (lúc đăng ký hoặc trong phần Cài Đặt), tài khoản của bạn không còn bị giới hạn thời gian dùng thử. Học phí khi đó được giáo viên quản lý theo lớp qua hệ thống Điểm Danh & Học Phí.",
+    a: "Khi nhập mã lớp do giáo viên cấp (lúc đăng ký hoặc trong phần Cài Đặt), tài khoản của bạn được gắn vào lớp đó. Học phí lớp (nếu có) được giáo viên quản lý theo lớp qua hệ thống Điểm Danh & Học Phí.",
   },
   {
     q: "Có thể cài Lucy Tutor lên điện thoại không?",
@@ -214,7 +214,7 @@ export default function Home() {
             </nav>
             {/* Trial callout — ưu đãi thật, không phải số liệu dàn dựng */}
             <p className="lp-enter flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted" style={d(400)}>
-              <span className="ui-badge-new">Dùng thử miễn phí 3 ngày</span>
+              <span className="ui-badge-new">Học miễn phí</span>
               <span aria-hidden="true">·</span>
               <span>Không cần thẻ tín dụng</span>
             </p>
@@ -476,7 +476,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 items-start">
           <div data-reveal className="space-y-4 text-center lg:text-left">
             <h2 id="faq-title" className="ui-section-title text-2xl md:text-3xl font-extrabold inline-block lg:block">Câu hỏi thường gặp</h2>
-            <p className="text-muted">Những thắc mắc phổ biến về tài khoản, dùng thử và cách chấm điểm.</p>
+            <p className="text-muted">Những thắc mắc phổ biến về tài khoản, học phí và cách chấm điểm.</p>
             {/* Ảnh người (tách nền) đứng trên vòng tròn xanh nhạt + thẻ nổi hotline */}
             <div className="hidden sm:block relative max-w-sm mx-auto lg:mx-0 h-[400px]">
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex justify-center">
@@ -525,7 +525,7 @@ export default function Home() {
           </span>
           <div className="relative space-y-5 p-6 sm:p-10 md:pb-12 text-center md:text-left">
             <h2 id="cta-title" className="text-3xl md:text-4xl font-extrabold leading-tight">Bắt đầu học ngay hôm nay</h2>
-            <p className="text-white/80 text-base sm:text-lg">Không cần thẻ tín dụng. Dùng thử miễn phí 3 ngày.</p>
+            <p className="text-white/80 text-base sm:text-lg">Không cần thẻ tín dụng. Học miễn phí.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <Link href="/auth?role=STUDENT" className="btn-highlight lp-shine px-7 py-3 text-base">
                 Học viên đăng ký
@@ -562,7 +562,7 @@ export default function Home() {
             />
             <div className="lp-pop-float absolute left-2 md:-left-6 top-1/3 bg-white text-left rounded-2xl shadow-card px-4 py-2.5">
               <p className="text-xs text-muted">Học viên tự do</p>
-              <p className="text-sm font-bold text-primary">Dùng thử miễn phí 3 ngày</p>
+              <p className="text-sm font-bold text-primary">Học miễn phí</p>
             </div>
           </div>
         </div>

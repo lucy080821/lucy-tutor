@@ -1,7 +1,7 @@
 const express = require('express');
 const prisma = require('../lib/prisma');
 const { flushPageViews } = require('./track.routes');
-const { FREE_TRIAL_CUTOFF, TRIAL_DAYS } = require('../utils/freeTrial');
+const { TRIAL_ENABLED, FREE_TRIAL_CUTOFF, TRIAL_DAYS } = require('../utils/freeTrial');
 
 // Tab "Lượt truy cập" + "Sức khoẻ kinh doanh" ở /administrator (mount /api/admin/analytics, sau requireAdmin
 // của admin.routes.js). Mọi gom nhóm theo ngày/tháng dùng giờ Việt Nam (server + DB lưu UTC).
@@ -422,7 +422,7 @@ async function businessReport(days) {
     trial.ended++;
     if (paid) trial.paid++;
     else if (joined) trial.joinedClass++;
-    else if (exp !== null && exp <= now.getTime()) trial.lockedNeverPaid++;
+    else if (TRIAL_ENABLED && exp !== null && exp <= now.getTime()) trial.lockedNeverPaid++;
   });
   // Thuê bao học viên tự do (đã từng đóng phí): còn hạn / đã hết hạn chưa gia hạn
   trialStudents.forEach((u) => {

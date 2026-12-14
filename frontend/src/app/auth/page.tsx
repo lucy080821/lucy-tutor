@@ -152,7 +152,7 @@ function AuthForm() {
 
           {/* Trial callout — an honest, concrete offer instead of vanity metrics */}
           <p className="bg-white border border-line rounded-xl px-4 py-3 text-sm text-muted leading-snug">
-            Học tự do được <span className="font-bold text-primary">dùng thử miễn phí 3 ngày</span> — không cần thẻ tín dụng.
+            Lucy Tutor <span className="font-bold text-primary">miễn phí</span> — không cần thẻ tín dụng.
           </p>
         </div>
       </div>
@@ -307,7 +307,7 @@ function AuthForm() {
                         <option value="">-- Chọn giáo viên --</option>
                         {teachers.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
                       </select>
-                      <p className="text-xs text-muted mt-1.5">Học tự do được dùng thử miễn phí 3 ngày. Giáo viên phụ trách sẽ kích hoạt lại mỗi tháng sau khi bạn đóng học phí.</p>
+                      <p className="text-xs text-muted mt-1.5">Giáo viên phụ trách sẽ hỗ trợ bạn khi cần (ví dụ cấp lại mật khẩu). Học tự do hoàn toàn miễn phí.</p>
                     </div>
                   )}
                 </div>

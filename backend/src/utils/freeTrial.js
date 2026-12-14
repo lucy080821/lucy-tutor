@@ -2,9 +2,13 @@
 // Only applies to students who signed up on/after this cutoff and never joined a classroom.
 const FREE_TRIAL_CUTOFF = new Date('2026-08-01T00:00:00+07:00');
 const TRIAL_DAYS = 3;
+// 14/12/2026: BỎ khoá dùng thử/học phí tháng cho học viên tự do — mọi tài khoản dùng miễn phí, không ai bị khoá.
+// Đặt true để bật lại cơ chế cũ (đăng ký mới có hạn 3 ngày + giáo viên xác nhận đóng phí); dữ liệu cũ (accessExpiresAt,
+// FreeStudentPayment) vẫn giữ nguyên nên bật lại là chạy tiếp.
+const TRIAL_ENABLED = false;
 
 function isCutoffReached(at = new Date()) {
-  return at >= FREE_TRIAL_CUTOFF;
+  return TRIAL_ENABLED && at >= FREE_TRIAL_CUTOFF;
 }
 
 function addDays(date, days) {
@@ -28,6 +32,7 @@ function addOneMonth(date) {
 
 // user must include: role, classroomsJoined (array, at least length), accessExpiresAt
 function computeAccessStatus(user) {
+  if (!TRIAL_ENABLED) return { accessLocked: false, accessDaysRemaining: null };
   const isFreeStudent = user.role === 'STUDENT' && (!user.classroomsJoined || user.classroomsJoined.length === 0) && !!user.accessExpiresAt;
   if (!isFreeStudent) {
     return { accessLocked: false, accessDaysRemaining: null };
@@ -37,4 +42,4 @@ function computeAccessStatus(user) {
   return { accessLocked: msRemaining <= 0, accessDaysRemaining };
 }
 
-module.exports = { FREE_TRIAL_CUTOFF, TRIAL_DAYS, isCutoffReached, addDays, addOneMonth, computeAccessStatus };
+module.exports = { TRIAL_ENABLED, FREE_TRIAL_CUTOFF, TRIAL_DAYS, isCutoffReached, addDays, addOneMonth, computeAccessStatus };

@@ -1,4 +1,5 @@
 const express = require('express');
+const { TRIAL_ENABLED } = require('../utils/freeTrial');
 const bcrypt = require('bcryptjs');
 
 const prisma = require('../lib/prisma');
@@ -122,7 +123,7 @@ router.put('/change-password', async (req, res) => {
 
 // Học viên tự do (0 lớp): miễn trừ (tạo trước mốc dùng thử, không có hạn) / dùng thử / đang hoạt động (đã đóng phí) / đã khoá
 function freeStudentStatus(u) {
-  if (!u.accessExpiresAt) return 'EXEMPT';
+  if (!TRIAL_ENABLED || !u.accessExpiresAt) return 'EXEMPT';
   if (new Date(u.accessExpiresAt).getTime() <= Date.now()) return 'LOCKED';
   return u._count.freeStudentPaymentsMade > 0 ? 'ACTIVE' : 'TRIAL';
 }

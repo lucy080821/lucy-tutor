@@ -133,7 +133,7 @@ export function ToolFaq({ faqs, title = "Câu hỏi thường gặp" }: { faqs: 
   );
 }
 
-/** Lời mời dùng thử — chỉ nêu ưu đãi có thật (dùng thử 3 ngày). */
+/** Lời mời dùng thử — chỉ nêu ưu đãi có thật (miễn phí). */
 export function ToolCta({ text }: { text: string }) {
   return (
     <section className="mt-12 ui-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 justify-between">
@@ -142,7 +142,7 @@ export function ToolCta({ text }: { text: string }) {
         <p className="text-muted mt-1">{text}</p>
       </div>
       <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-        <Link href="/auth?role=STUDENT" className="btn-primary px-6 py-3 text-center">Dùng thử miễn phí 3 ngày</Link>
+        <Link href="/auth?role=STUDENT" className="btn-primary px-6 py-3 text-center">Đăng ký học miễn phí</Link>
       </div>
     </section>
   );

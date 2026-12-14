@@ -4,7 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://lucytutor.
 export const SITE_NAME = "Lucy Tutor";
 // < 160 ký tự (meta description trang chủ)
 export const SITE_DESCRIPTION =
-  "Học tiếng Anh online miễn phí cùng AI: kiểm tra trình độ, chấm IELTS Writing, flashcard Global Success, luyện thi THPT & IELTS 4 kỹ năng. Dùng thử 3 ngày.";
+  "Học tiếng Anh online miễn phí cùng AI: kiểm tra trình độ, chấm IELTS Writing, flashcard Global Success, luyện thi THPT & IELTS 4 kỹ năng.";
 
 // openGraph của layout con sẽ ghi đè toàn bộ openGraph của layout cha (merge nông),
 // nên các layout con spread object này để giữ siteName/locale/type.

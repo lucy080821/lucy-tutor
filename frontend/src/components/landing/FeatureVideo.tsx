@@ -96,7 +96,7 @@ export default function FeatureVideo() {
         muted
         playsInline
         preload="none"
-        aria-label="Video giới thiệu các tính năng của Lucy Tutor: luyện 4 kỹ năng, AI chấm Writing theo tiêu chí IELTS, đề thi thử THPT Quốc Gia và dùng thử miễn phí 3 ngày"
+        aria-label="Video giới thiệu các tính năng của Lucy Tutor: luyện 4 kỹ năng, AI chấm Writing theo tiêu chí IELTS, đề thi thử THPT Quốc Gia và học miễn phí"
         onLoadedMetadata={(e) => prepare(e.currentTarget)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

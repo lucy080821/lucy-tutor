@@ -156,7 +156,7 @@ export default async function Page() {
         </section>
 
         <ToolNextSteps links={[
-          { href: "/game-nong-trai-hoc-tieng-anh", label: "Game nông trại học tiếng Anh Qilin Farm", text: "Trồng từ vựng, cây chín theo lịch ôn SRS để nhớ lâu hơn (cần tài khoản, dùng thử 3 ngày)." },
+          { href: "/game-nong-trai-hoc-tieng-anh", label: "Game nông trại học tiếng Anh Qilin Farm", text: "Trồng từ vựng, cây chín theo lịch ôn SRS để nhớ lâu hơn (cần tài khoản miễn phí)." },
           { href: "/flashcard-tieng-anh", label: "Flashcard tiếng Anh lớp 1–12", text: "In bộ thẻ từ vựng theo Unit để ôn lại trên giấy." },
           { href: "/kiem-tra-trinh-do-tieng-anh", label: "Kiểm tra trình độ tiếng Anh", text: "Làm bài 30 câu để biết nên chọn mức Dễ, Trung bình hay Khó." },
           { href: "/games/lop-3", label: "Trò chơi tiếng Anh lớp 3", text: "5 trò chơi nhỏ ôn từ vựng và mẫu câu Global Success 3." },

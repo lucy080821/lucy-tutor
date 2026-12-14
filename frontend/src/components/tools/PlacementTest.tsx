@@ -141,7 +141,7 @@ export default function PlacementTest() {
       </div>
 
       <div className="ui-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-primary-soft">
-        <p className="text-sm sm:text-base">Luyện 4 kỹ năng theo đúng cấp độ <b>{result.level === "PRE_A1" ? "A1" : result.level}</b> cùng AI — dùng thử miễn phí 3 ngày, không cần thẻ.</p>
+        <p className="text-sm sm:text-base">Luyện 4 kỹ năng theo đúng cấp độ <b>{result.level === "PRE_A1" ? "A1" : result.level}</b> cùng AI — miễn phí, không cần thẻ.</p>
         <Link href="/auth?role=STUDENT" className="btn-primary px-6 py-3 shrink-0 text-center">Đăng ký luyện tập</Link>
       </div>
 

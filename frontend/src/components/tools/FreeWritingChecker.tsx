@@ -114,7 +114,7 @@ export default function FreeWritingChecker() {
         {error && <p className="mt-4 rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm">{error}</p>}
         {remaining === 0 && (
           <p className="mt-4 rounded-xl bg-primary-soft px-4 py-3 text-sm">
-            Bạn đã dùng hết lượt chấm miễn phí hôm nay. <Link href="/auth?role=STUDENT" className="font-bold text-primary underline">Đăng ký dùng thử 3 ngày</Link> để luyện viết và được AI chấm chi tiết không giới hạn lượt.
+            Bạn đã dùng hết lượt chấm miễn phí hôm nay. <Link href="/auth?role=STUDENT" className="font-bold text-primary underline">Đăng ký miễn phí</Link> để luyện viết và được AI chấm chi tiết không giới hạn lượt.
           </p>
         )}
         <button onClick={submit} disabled={disabled} className="btn-primary mt-5 px-8 py-3 text-base disabled:opacity-50">
