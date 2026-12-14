@@ -48,6 +48,7 @@ const blogCommentRoutes = require('./routes/blogComments.routes');
 const adminRoutes = require('./routes/admin.routes');
 const passwordResetRoutes = require('./routes/passwordReset.routes');
 const freeToolsRoutes = require('./routes/freeTools.routes');
+const gameScoresRoutes = require('./routes/gameScores.routes');
 const trackRoutes = require('./routes/track.routes');
 const seoReportRoutes = require('./routes/seoReport.routes');
 const notesRoutes = require('./routes/notes.routes');
@@ -83,6 +84,7 @@ app.use('/api/blog-comments', blogCommentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/password-reset', passwordResetRoutes);
 app.use('/api/free-tools', freeToolsRoutes);
+app.use('/api/game-scores', gameScoresRoutes);
 app.use('/api/track', trackRoutes);
 app.use('/api/seo-report', seoReportRoutes);
 app.use('/api/notes', notesRoutes);
@@ -106,7 +108,7 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
   // Open the DB connection at boot so the first user request doesn't pay the ~1.5s cold connect.
-  require('./lib/prisma').$connect().then(() => require('./lib/farmSchemaGuard').ensureFarmColumns()).catch(err => console.error('Prisma warm-up failed:', err.message));
+  require('./lib/prisma').$connect().then(() => require('./lib/farmSchemaGuard').ensureFarmColumns()).then(() => require('./lib/gameScoreGuard').ensureGameScoreTable()).catch(err => console.error('Prisma warm-up failed:', err.message));
   // Quét từ vựng cho trang /flashcard-tieng-anh ngay lúc khởi động, sau đó mỗi ngày 23:30 giờ VN
   require('./utils/flashcardCatalog').startFlashcardScanner();
   // Đồng bộ số liệu Google Search Console (tab SEO Performance) 30 giây sau khởi động, sau đó mỗi ngày 06:00 giờ VN

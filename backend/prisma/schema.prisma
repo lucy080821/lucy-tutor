@@ -1621,3 +1621,23 @@ model FarmVisit {
   @@unique([fromId, toId, day, type])
   @@index([toId])
 }
+
+
+// Bảng xếp hạng game Qilin Run (/api/game-scores). Bảng được lib/gameScoreGuard.js tự tạo lúc khởi động.
+model GameScore {
+  id        Int      @id @default(autoincrement())
+  playerKey String   // "u:<userId>" hoặc "g:<sha256 mã khách>" — không bao giờ trả ra API công khai
+  name      String
+  verified  Boolean  @default(false)
+  charId    String   @default("qilin")
+  level     String   @default("easy")
+  score     Int
+  correct   Int      @default(0)
+  won       Boolean  @default(false)
+  weekKey   String
+  createdAt DateTime @default(now())
+
+  @@index([weekKey, score(sort: Desc)])
+  @@index([playerKey])
+  @@index([score(sort: Desc)])
+}

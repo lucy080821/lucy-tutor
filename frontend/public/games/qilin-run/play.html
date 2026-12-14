@@ -219,6 +219,23 @@ details.memo-box summary{cursor:pointer;font-weight:800;color:var(--navy);font-s
 .char[aria-pressed="true"]{border-color:var(--navy);background:#eef2ff;box-shadow:inset 0 0 0 2px var(--navy)}
 .char:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (max-width:520px){.char{width:3.9rem}.char img{height:2.6rem}}
+.acct{margin:0;font-size:.8rem;color:var(--muted);line-height:1.35}
+.acct b{color:var(--navy)}
+.linkbtn{border:0;background:none;padding:0;font:700 .8rem var(--body);color:var(--navy);text-decoration:underline;cursor:pointer}
+.lb-note{background:#fff7e8;border:1px solid #f3d9a8;border-radius:14px;padding:.6rem .8rem;font-size:.88rem;color:var(--ink);line-height:1.4;display:flex;flex-direction:column;gap:.45rem;align-items:flex-start}
+.lb-rank{font:800 1.05rem var(--display);color:var(--navy)}
+#board{z-index:30}
+.lb-tabs{display:flex;gap:.4rem}
+.lb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.lb-row{display:grid;grid-template-columns:2rem 2rem minmax(0,1fr) auto;align-items:center;gap:.5rem;background:#fff;border:1px solid #e3e7f3;border-radius:12px;padding:.3rem .6rem}
+.lb-row.top1{background:#fff4d6;border-color:#f0d08a}
+.lb-row.me{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.lb-n{font:800 1rem var(--display);color:var(--muted);text-align:center}
+.lb-row img{width:1.9rem;height:1.9rem;object-fit:contain}
+.lb-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-name i{font-style:normal;color:#14905f;margin-left:.25rem}
+.lb-score{font:800 1.05rem var(--display);color:var(--navy);font-variant-numeric:tabular-nums}
+.lb-empty{color:var(--muted);text-align:center;padding:1rem 0;font-size:.92rem}
 .menu-title{display:flex;flex-direction:column;gap:.45rem;min-width:0;flex:1}
 .name-pill{display:flex;align-items:center;gap:.5rem;background:#fff;border:2px solid #dde2f0;border-radius:999px;padding:.25rem .5rem .25rem .9rem;max-width:20rem;cursor:text}
 .name-pill:focus-within{border-color:var(--navy)}
@@ -378,6 +395,7 @@ details.memo-box summary{cursor:pointer;font-weight:800;color:var(--navy);font-s
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
         </label>
         <div class="chars" id="charRow" role="group" aria-label="Chọn nhân vật"></div>
+        <p class="acct" id="acctLine"></p>
       </div>
     </header>
 
@@ -413,12 +431,24 @@ details.memo-box summary{cursor:pointer;font-weight:800;color:var(--navy);font-s
         <small id="selMeta"></small>
       </div>
       <div class="cta-btns">
+        <button class="btn btn-ghost" id="btnBoard">Xếp hạng</button>
         <button class="btn btn-ghost" id="btnQuick" title="Bỏ qua flashcard, chạy ngay">Vào game luôn</button>
         <button class="btn btn-primary" id="btnStart">Học flashcard
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="screen full" id="board" hidden>
+  <div class="card">
+    <h2>Bảng xếp hạng</h2>
+    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Kỳ xếp hạng"></div>
+    <div id="lbMe" class="lb-rank"></div>
+    <ol class="lb-list" id="lbList"></ol>
+    <div id="lbNote"></div>
+    <div class="row end"><button class="btn btn-primary" id="btnBoardBack">Đóng</button></div>
   </div>
 </section>
 
@@ -489,6 +519,7 @@ details.memo-box summary{cursor:pointer;font-weight:800;color:var(--navy);font-s
       <div class="score-box best"><span>Kỷ lục bài này</span><b id="rBest">0</b></div>
     </div>
     <dl class="stats" id="rStats"></dl>
+    <div id="rBoard" hidden></div>
     <div id="rMemoWrap" hidden>
       <p class="label">Bảng ghi nhớ · xanh = đúng, đỏ = cần ôn lại</p>
       <div class="memo" id="rMemo"></div>
@@ -1260,7 +1291,8 @@ function startGame() {
     items, p: newPlayer(), score: 0, hearts: 3, combo: 0, correct: 0, gatesPassed: 0, spelled: 0, dropCount: 0,
     baseSpeed: base, speed: base, time: 0, parts: [], toasts: [], trailT: 0, cam: 0, over: false, won: false, endT: 0, quizGate: null, hintT: 4,
   });
-  $("#menu").hidden = true; $("#study").hidden = true; $("#result").hidden = true; $("#pause").hidden = true;
+  $("#menu").hidden = true; $("#study").hidden = true; $("#result").hidden = true; $("#pause").hidden = true; $("#board").hidden = true;
+  startScoreToken();
   $("#hud").hidden = false; $("#hProgress").hidden = false; $("#tapHint").hidden = false; $("#tapHint").style.opacity = 1;
   const setTapText = () => { $("#tapHint").textContent = matchMedia("(orientation: portrait)").matches ? "Bấm nút Nhảy bên dưới, bấm 2 lần để nhảy đôi" : "Chạm màn hình hoặc nhấn Space để nhảy"; };
   setTapText(); window.addEventListener("resize", setTapText);
@@ -1796,6 +1828,7 @@ function showResult() {
   }
   $("#result").hidden = false; $("#tapHint").hidden = true;
   $("#btnReplay").focus();
+  submitScore();
 }
 
 /* ---------- Menu ---------- */
@@ -2410,6 +2443,101 @@ $("#btnResume").addEventListener("click", resumeGame);
 $("#btnQuit").addEventListener("click", toMenu);
 $("#qNext").addEventListener("click", closeQuiz);
 $("#btnSound").addEventListener("click", () => { muted = !muted; lsSet("lucy_run_muted", muted ? "1" : "0"); if (muted && "speechSynthesis" in window) speechSynthesis.cancel(); renderSound(); });
+
+
+/* ---------- Bảng xếp hạng ---------- */
+// API do trang nhúng truyền qua ?api= (game chạy trong iframe, không biết địa chỉ backend). Không có API → ẩn toàn bộ phần xếp hạng.
+const SCORE_API = (new URLSearchParams(location.search).get("api") || "").replace(/\/+$/, "");
+function guestId() {
+  let g = lsGet("lucy_run_gid", "");
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(g)) { g = Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 32); lsSet("lucy_run_gid", g); }
+  return g;
+}
+// Cùng quy tắc với lib/session.ts: 2 nơi lưu khác nhau → coi như chưa đăng nhập
+function sessionUser() {
+  try { const l = localStorage.getItem("userId"), s = sessionStorage.getItem("userId"); if (l && s && l !== s) return null; return s || l || null; } catch (e) { return null; }
+}
+async function scoreApi(path, body) {
+  if (!SCORE_API) return null;
+  try {
+    const r = await fetch(SCORE_API + "/api/game-scores" + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+const loggedIn = () => !!sessionUser();
+function requestLogin() {
+  if (window.parent !== window) window.parent.postMessage({ type: "qilin-run:login" }, location.origin);
+  else location.href = "/game-hoc-tieng-anh?login=1#bat-dau";
+}
+function loginNote(extra) {
+  const d = el("div", "lb-note");
+  d.append(el("span", null, (extra ? extra + " " : "") + "Đăng nhập miễn phí để lưu tên và thứ hạng của bạn — không cần vào lớp nào. Chưa đăng nhập thì bạn chơi bằng tên tự đặt."));
+  const b = el("button", "btn btn-primary", "Đăng nhập / Tạo tài khoản"); b.style.cssText = "padding:.5rem 1rem;font-size:.95rem"; b.addEventListener("click", requestLogin); d.append(b);
+  return d;
+}
+function renderAcct() {
+  const a = $("#acctLine"); if (!a) return;
+  a.textContent = "";
+  if (!SCORE_API) return;
+  if (loggedIn()) { const b = el("b", null, "Đã đăng nhập"); a.append(b, " · điểm của bạn được lưu vào bảng xếp hạng theo tài khoản."); }
+  else { a.append("Đang chơi bằng tên tự đặt. "); const b = el("button", "linkbtn", "Đăng nhập để lưu xếp hạng"); b.type = "button"; b.addEventListener("click", requestLogin); a.append(b); }
+}
+function startScoreToken() {
+  const g = G; if (!g || !SCORE_API) return;
+  scoreApi("/start", {}).then((r) => { if (r && r.token) g.scoreToken = r.token; });
+}
+async function submitScore() {
+  const box = $("#rBoard"); box.hidden = true; box.textContent = "";
+  if (!SCORE_API || !G) return;
+  const g = G, token = g.scoreToken;
+  if (!token || g.score <= 0) { if (!loggedIn()) { box.append(loginNote()); box.hidden = false; } return; }
+  const res = await scoreApi("/submit", { token, userId: sessionUser(), guestId: guestId(), name: playerName, charId: curChar().id, level: hasLevels() ? curLevel().id : "sgk", score: g.score, correct: g.correct, won: !!g.won });
+  if (mode !== "result") return;
+  box.textContent = "";
+  if (res && res.ok) {
+    const w = res.week, a = res.all;
+    box.append(el("div", "lb-rank", w ? "Hạng tuần này: #" + w.rank + (a ? " · Mọi thời đại: #" + a.rank : "") : "Điểm đã được ghi nhận"));
+    const b = el("button", "btn btn-ghost", "Xem bảng xếp hạng"); b.addEventListener("click", () => openBoard()); box.append(b);
+    if (!res.verified) box.append(loginNote("Bạn đang xếp hạng với tên «" + res.name + "» (khách)."));
+  } else if (!loggedIn()) box.append(loginNote());
+  box.hidden = !box.childNodes.length;
+}
+let lbPeriod = "week";
+async function openBoard(period) {
+  if (period) lbPeriod = period;
+  $("#board").hidden = false;
+  const tabs = $("#lbTabs"); tabs.textContent = "";
+  for (const [id, label] of [["week", "Tuần này"], ["all", "Mọi thời đại"]]) {
+    const b = el("button", "tab", label); b.type = "button"; b.setAttribute("aria-selected", String(id === lbPeriod)); b.style.cssText = id === lbPeriod ? "background:var(--navy);color:#fff;border-color:var(--navy)" : "";
+    b.addEventListener("click", () => openBoard(id)); tabs.append(b);
+  }
+  const list = $("#lbList"); list.textContent = ""; $("#lbMe").textContent = ""; $("#lbNote").textContent = "";
+  list.append(el("li", "lb-empty", "Đang tải…"));
+  const uid = sessionUser();
+  const data = await scoreApi("?period=" + lbPeriod + (uid ? "&userId=" + encodeURIComponent(uid) : "") + "&guestId=" + encodeURIComponent(guestId()));
+  list.textContent = "";
+  if (!data || data.error) { list.append(el("li", "lb-empty", "Chưa tải được bảng xếp hạng. Thử lại sau nhé.")); return; }
+  if (!data.rows.length) list.append(el("li", "lb-empty", lbPeriod === "week" ? "Tuần này chưa có ai. Hãy là người đầu tiên!" : "Chưa có ai trên bảng. Hãy là người đầu tiên!"));
+  for (const r of data.rows) {
+    const li = el("li", "lb-row" + (r.rank === 1 ? " top1" : "") + (data.me && data.me.rank === r.rank && data.me.score === r.score ? " me" : ""));
+    const ch = CHARS.find((c) => c.id === r.charId) || CHARS[0], img = el("img"); img.src = ch.img.src; img.alt = ch.name;
+    const nm = el("span", "lb-name", r.name); if (r.verified) nm.append(el("i", null, "✓"));
+    li.append(el("span", "lb-n", String(r.rank)), img, nm, el("span", "lb-score", r.score.toLocaleString("vi-VN")));
+    list.append(li);
+  }
+  if (data.me) $("#lbMe").textContent = "Hạng của bạn: #" + data.me.rank + " · " + data.me.score.toLocaleString("vi-VN") + " điểm";
+  if (!loggedIn()) $("#lbNote").append(loginNote());
+}
+$("#btnBoard").addEventListener("click", () => openBoard());
+$("#btnBoardBack").addEventListener("click", () => { $("#board").hidden = true; });
+window.addEventListener("message", (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.type !== "qilin-run:session") return;
+  renderAcct();
+  if (!$("#board").hidden) openBoard(); else if (mode === "result") submitScore();
+});
+window.addEventListener("focus", renderAcct);
+if (!SCORE_API) $("#btnBoard").hidden = true;
+renderAcct();
 
 // Từ SGK: có bản lưu lần tải thành công gần nhất (localStorage) để mở game là có ngay, kể cả khi máy chủ đang khởi động lại;
 // tải lỗi hoặc trả rỗng thì thử lại vài lần (2s/5s/12s/30s/60s) thay vì bỏ cuộc — trước đây 1 lần rỗng là mất từ SGK suốt phiên chơi.
