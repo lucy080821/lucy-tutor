@@ -10,7 +10,7 @@
 const express = require('express');
 const { Groq } = require('groq-sdk');
 const { GROQ_TEXT_MODEL } = require('../lib/aiModel');
-const { getFlashcardSnapshot } = require('../utils/flashcardCatalog');
+const { getFlashcardSnapshotReady } = require('../utils/flashcardCatalog');
 
 const router = express.Router();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || 'fake_key_for_now' });
@@ -71,9 +71,12 @@ const TASK_INFO = {
 };
 
 // Từ vựng flashcard lớp 1–12 theo Unit — bản chụp quét từ bài học của giáo viên (xem utils/flashcardCatalog.js)
-router.get('/flashcards', (req, res) => {
-  res.set('Cache-Control', 'public, max-age=300');
-  res.json(getFlashcardSnapshot());
+router.get('/flashcards', async (req, res) => {
+  const snap = await getFlashcardSnapshotReady();
+  const hasWords = snap.grades.some((g) => g.units.some((u) => u.cards.length));
+  // Bản rỗng (đang khởi động/quét lỗi) không được cache để lần sau lấy được bản đầy đủ
+  res.set('Cache-Control', hasWords ? 'public, max-age=300' : 'no-store');
+  res.json(snap);
 });
 
 router.get('/writing-check/quota', (req, res) => {

@@ -108,16 +108,28 @@ async function scan() {
   };
 }
 
+const wordsOf = (snap) => snap.grades.reduce((s, g) => s + g.units.reduce((t, u) => t + u.cards.length, 0), 0);
+let firstScan = null; // Promise của lượt quét đầu tiên — route chờ nó thay vì trả bản rỗng lúc server vừa khởi động
+let retryTimer = null;
+let attempts = 0;
+
+// Trả true nếu snapshot đang có từ. Lỗi DB/quét ra rỗng → GIỮ bản cũ (nếu có) và thử lại sau 15s/30s/1p/2p/5p…,
+// không đợi tới 23:30 hôm sau (trước đây 1 lần quét lỗi lúc khởi động = trang flashcard + game SGK trống cả ngày).
 async function refresh() {
   try {
     const next = await scan();
-    const words = next.grades.reduce((s, g) => s + g.units.reduce((t, u) => t + u.cards.length, 0), 0);
-    snapshot = next;
+    const words = wordsOf(next);
+    if (words > 0 || wordsOf(snapshot) === 0) snapshot = next;
     console.log(`[flashcards] Đã quét: ${next.grades.length} lớp, ${words} từ`);
+    if (wordsOf(snapshot) > 0) { attempts = 0; return true; }
   } catch (err) {
-    // Giữ bản chụp cũ nếu lần quét này lỗi (vd DB tạm mất kết nối)
     console.error('[flashcards] Quét thất bại:', err.message);
   }
+  const wait = Math.min(300000, 15000 * 2 ** Math.min(attempts++, 5));
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(refresh, wait);
+  retryTimer.unref?.();
+  return false;
 }
 
 // Mốc 23:30 giờ VN (UTC+7, không có giờ mùa hè) kế tiếp
@@ -135,10 +147,15 @@ function scheduleNext() {
 }
 
 function startFlashcardScanner() {
-  refresh();
+  firstScan = refresh();
   scheduleNext();
 }
 
 const getFlashcardSnapshot = () => snapshot;
+// Dùng trong route: nếu lượt quét đầu chưa xong (server vừa khởi động) thì chờ tối đa vài giây rồi mới trả lời
+async function getFlashcardSnapshotReady(maxWaitMs = 8000) {
+  if (!snapshot.scannedAt && firstScan) await Promise.race([firstScan, new Promise((r) => setTimeout(r, maxWaitMs))]);
+  return snapshot;
+}
 
-module.exports = { startFlashcardScanner, getFlashcardSnapshot };
+module.exports = { startFlashcardScanner, getFlashcardSnapshot, getFlashcardSnapshotReady, wordsOf };

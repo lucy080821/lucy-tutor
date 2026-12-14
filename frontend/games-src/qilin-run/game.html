@@ -2044,8 +2044,23 @@ $("#btnQuit").addEventListener("click", toMenu);
 $("#qNext").addEventListener("click", closeQuiz);
 $("#btnSound").addEventListener("click", () => { muted = !muted; lsSet("lucy_run_muted", muted ? "1" : "0"); if (muted && "speechSynthesis" in window) speechSynthesis.cancel(); renderSound(); });
 
+// Từ SGK: có bản lưu lần tải thành công gần nhất (localStorage) để mở game là có ngay, kể cả khi máy chủ đang khởi động lại;
+// tải lỗi hoặc trả rỗng thì thử lại vài lần (2s/5s/12s/30s/60s) thay vì bỏ cuộc — trước đây 1 lần rỗng là mất từ SGK suốt phiên chơi.
+const SGK_CACHE = "lucy_run_sgk_v1";
+const sgkWords = (d) => Object.values(d || {}).reduce((n, us) => n + (Array.isArray(us) ? us.reduce((m, u) => m + ((u && u.cards) || []).length, 0) : 0), 0);
+let sgkLoaded = false;
+try { const c = JSON.parse(lsGet(SGK_CACHE, "null")); if (sgkWords(c) > 0) buildSgk(c); } catch (e) {}
 renderSound(); renderMenu(); fit();
-if (GRADES_URL) fetch(GRADES_URL).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { buildSgk(d); if (mode === "menu") renderMenu(); } }).catch(() => {});
+function loadSgk(attempt) {
+  if (!GRADES_URL || sgkLoaded) return;
+  fetch(GRADES_URL + (attempt ? "?r=" + attempt : ""), { cache: attempt ? "no-store" : "default" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (sgkWords(d) > 0) {
+      sgkLoaded = true; lsSet(SGK_CACHE, JSON.stringify(d));
+      if (mode === "menu" || mode === "result") { buildSgk(d); if (mode === "menu") renderMenu(); } else buildSgk(d);
+    } else throw new Error("empty");
+  }).catch(() => { const wait = [2000, 5000, 12000, 30000, 60000][attempt]; if (wait) setTimeout(() => loadSgk(attempt + 1), wait); });
+}
+loadSgk(0);
 requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
 })();
 </script>
