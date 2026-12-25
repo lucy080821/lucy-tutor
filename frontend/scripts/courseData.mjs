@@ -3,7 +3,6 @@ import { registerHooks } from "node:module";
 registerHooks({ resolve(s, ctx, next) { try { return next(s, ctx); } catch (e) { if (s.startsWith(".")) return next(`${s}.ts`, ctx); throw e; } } });
 export const { COURSE_LESSONS } = await import("../src/lib/courseLessons/index.ts");
 export const { plain, clipSrc, isRight } = await import("../src/lib/courseLessons/types.ts");
-export const { TALKS } = await import("../src/lib/courseLessons/talks.ts");
 export const { audioSrc } = await import("../src/lib/speaking/lessons.ts");
 export const { VOICES } = await import("../src/lib/speaking/voices.ts");
 
@@ -19,7 +18,6 @@ export function audioNeeded() {
     if (b.t === "words") b.items.forEach((w) => line(w.en));
     if (b.t === "model" && b.voice) b.parts.forEach((p) => line(p.text, b.voice));
     for (const r of [...(b.read ?? []), ...(b.t === "lines" ? b.items : [])]) line(plain(r.en));
-    if (b.t === "talk") TALKS[`${l.course}/${l.slug}`].tasks.forEach((t) => line(t.say, t.voice));
   }
   return [...all.values()];
 }

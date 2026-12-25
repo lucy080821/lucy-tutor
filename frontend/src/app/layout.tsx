@@ -77,7 +77,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#1E3A8A",
-  // App chỉ có giao diện sáng — chặn Chrome/Edge "Auto Dark Mode" tự đảo màu làm vỡ giao diện
+  // Mặc định sáng, giao diện tối do ThemeToggle bật (globals.css đặt lại color-scheme). Chặn "Auto Dark Mode" của Chrome tự đảo màu
   colorScheme: "only light",
 };
 
@@ -89,6 +89,8 @@ export default function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning>
       <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-background">
+        {/* Chạy trước khi vẽ trang để giao diện tối không nháy trắng */}
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("lucy_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}' }} />
         <PWARegister />
         <AnalyticsTracker />
         <AccountAreaGuard />

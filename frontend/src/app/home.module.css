@@ -7,11 +7,11 @@
 .left { left: max(-1vw, calc(50% - 780px)); }
 .right { right: max(-2vw, calc(50% - 800px)); }
 .stage > .arc { position: absolute; inset: 0; pointer-events: none; }
-.arc span { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; rotate: var(--a); padding: 9px 20px; border-radius: 26px 26px 26px 5px; font-size: clamp(17px, 1.75vw, 25px); line-height: 1.25; letter-spacing: 0; white-space: nowrap; background: var(--primary); color: #fff; }
-.arc span:nth-child(even) { background: #fff; color: var(--primary); box-shadow: var(--shadow-card); }
-.arc span:nth-child(3) { background: var(--highlight); color: var(--foreground); }
+.arc span { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; rotate: var(--a); padding: 9px 20px; border-radius: 26px 26px 26px 5px; font-size: clamp(17px, 1.75vw, 25px); line-height: 1.25; letter-spacing: 0; white-space: nowrap; background: var(--solid); color: #fff; }
+.arc span:nth-child(even) { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-card); }
+.arc span:nth-child(3) { background: var(--highlight); color: #1c2233; }
 .arc span:nth-child(n + 4) { border-radius: 26px 26px 5px 26px; }
-.strip { position: relative; z-index: 3; background: #fff; border-top: 1px solid var(--line); }
+.strip { position: relative; z-index: 3; background: var(--surface); border-top: 1px solid var(--line); }
 .strip ul { display: flex; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
 .strip li { flex: none; }
 

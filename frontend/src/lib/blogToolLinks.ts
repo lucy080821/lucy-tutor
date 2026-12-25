@@ -7,6 +7,7 @@ import { FREE_TOOLS, type FreeTool } from "@/lib/freeTools";
 // So khớp trên chữ đã bỏ dấu + viết thường (xem normalize) nên từ khoá viết không dấu
 const TOOL_KEYWORDS: Record<string, string[]> = {
   "/tieng-anh-giao-tiep-cho-nguoi-di-lam": ["nguoi di lam", "cong so", "phong van", "thuyet trinh", "dam phan", "email cong viec", "business english", "dong nghiep"],
+  "/ielts-speaking": ["ielts speaking", "speaking part 1", "ielts", "giam khao", "band speaking"],
   "/tieng-anh-giao-tiep-cho-hoc-sinh": ["giao tiep", "luyen noi", "speaking", "nguoi nuoc ngoai", "hoi thoai", "noi tieng anh", "phan xa"],
   "/cach-phat-am-ed-s-es": ["am cuoi", "nuot am", "duoi ed", "duoi -ed", "duoi s", "duoi -s", "/iz/", "/id/", "so nhieu", "qua khu don"],
   "/phonetics": ["phat am", "phien am", "ipa", "schwa", "nguyen am", "phu am", "trong am", "am tiet"],

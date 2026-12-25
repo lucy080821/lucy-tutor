@@ -4,7 +4,7 @@ import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, us
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
-import { ChartBlock, Compose, Essay, EssayReview, Model, Talk, TalkReview } from "./WritingSpeakingBlocks";
+import { ChartBlock, Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
 const H3 = "ui-serif text-2xl md:text-[1.7rem]";
@@ -55,8 +55,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         {lesson.steps.flatMap((st) => st.blocks.map((x, k) => {
           const stepHref = `#${st.id}`, key = `${st.id}${k}`;
           return x.t === "test" ? <Review key={key} test={x} storeKey={storeKey} stepHref={stepHref} />
-            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} />
-              : x.t === "talk" ? <TalkReview key={key} b={x} id={`${lesson.course}/${lesson.slug}`} storeKey={storeKey} stepHref={stepHref} /> : null;
+            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} /> : null;
         }))}
       </div>
     );
@@ -64,7 +63,6 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     case "compose": return <Compose b={b} storeKey={storeKey} />;
     case "chart": return <ChartBlock b={b} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
-    case "talk": return <Talk b={b} id={`${lesson.course}/${lesson.slug}`} storeKey={storeKey} />;
     case "words": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
@@ -87,7 +85,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
 function Marked({ text }: { text: string }) {
   return <span lang="en">{text.split(/(\{[^}]*\}|<[^>]*>|\[[^\]]*\])/).map((p, i) =>
     p[0] === "{" ? <span key={i} className="text-primary underline decoration-2 underline-offset-4">{p.slice(1, -1)}</span>
-      : p[0] === "<" ? <span key={i} className="text-[#9a4a00] underline decoration-dotted decoration-2 underline-offset-4">{p.slice(1, -1)}</span>
+      : p[0] === "<" ? <span key={i} className="text-orange-800 underline decoration-dotted decoration-2 underline-offset-4">{p.slice(1, -1)}</span>
         : p[0] === "[" ? <span key={i} className="text-emerald-800 underline decoration-wavy decoration-2 underline-offset-4">{p.slice(1, -1)}</span> : p)}</span>;
 }
 
@@ -147,7 +145,7 @@ function Demo({ b }: { b: Of<"demo"> }) {
     <div className="max-w-[46em]">
       <h3 className={H3}>{b.title}</h3>
       <p lang="en" className="mt-3 rounded-2xl bg-white p-5 md:p-7 text-lg leading-[1.9]">
-        {b.sentences.map((s) => <span key={s.text} className={!on ? "" : s.keep ? "bg-[#fde3c4] box-decoration-clone px-1 -mx-1 rounded" : "text-[#767c8f]"}>{s.text} </span>)}
+        {b.sentences.map((s) => <span key={s.text} className={!on ? "" : s.keep ? "bg-orange-200 box-decoration-clone px-1 -mx-1 rounded" : "text-muted/80"}>{s.text} </span>)}
       </p>
       <button type="button" aria-pressed={on} onClick={() => setOn(!on)} className="btn-outline mt-4 min-h-11 cursor-pointer">{on ? "Hiện cả đoạn" : "Tô câu cần đọc"}</button>
       <p aria-live="polite" className="mt-3 text-lg">{on && b.note}</p>

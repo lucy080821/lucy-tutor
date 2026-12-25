@@ -1,5 +1,6 @@
 import { SPEAKING_LEVELS, SPEAKING_LESSONS, SPEAKING_PATH } from "./speaking/lessons";
 import { WORK_LEVELS, WORK_LESSONS, WORK_PATH } from "./speaking/work";
+import { IELTS, IELTS_PATH } from "./speaking/ielts";
 import { FREE_TOOLS } from "./freeTools";
 
 // Danh mục khóa học: nguồn chung cho trang chủ, /khoa-hoc và /khoa-hoc/[slug].
@@ -18,6 +19,8 @@ export type Course = {
   open: boolean;
   /** Số buổi đầu khóa đã soạn xong (khóa chưa mở hẳn). checkCourses.mjs so với courseLessons. */
   ready?: number;
+  /** Đơn vị đếm bài, mặc định "buổi" */
+  unit?: string;
   modules: CourseModule[];
   /** Công cụ dùng được ngay trong lúc chờ khóa mở */
   meanwhile?: { href: string; label: string };
@@ -65,15 +68,10 @@ export const IELTS_COURSES: Course[] = [
     ]),
   },
   {
-    slug: "ielts-speaking", href: "/khoa-hoc/ielts-speaking", name: "IELTS Speaking", short: "IELTS Speaking", open: false, ready: 4,
-    desc: "Nói đủ 3 part, ghi âm từng câu trả lời và nhận góp ý ngay.",
+    slug: "ielts-speaking", href: IELTS_PATH, name: "IELTS Speaking", short: "IELTS Speaking", open: true, unit: "chủ đề",
+    desc: "Đã có Part 1: câu mẫu band 6 và 7+, giám khảo AI hỏi, ước tính band và sửa từng câu.",
     thumb: photo("luyen-phat-am-cung-ai"), alt: "Micro thu âm dùng để luyện IELTS Speaking",
-    meanwhile: { href: WORK_PATH, label: "Luyện nói với AI ở khóa Giao tiếp" },
-    modules: modules(IELTS_MODULES, [
-      ["Part 1: trả lời đủ ý về bản thân", "Thêm lý do và ví dụ", "Kể chuyện bằng thì quá khứ", "Nói gì khi bí ý"],
-      ["Part 2: ghi chú trong 1 phút", "Tả người và nơi chốn", "Kể một trải nghiệm", "Nói đủ 2 phút"],
-      ["Part 3: nêu và bảo vệ ý kiến", "So sánh và dự đoán", "Ngữ điệu và nhấn từ", "Thi thử đủ 3 part"],
-    ]),
+    modules: fromSpeaking(IELTS.levels.map((lv) => ({ id: lv.id, name: lv.name, grades: lv.desc })), IELTS.lessons),
   },
 ];
 
@@ -105,6 +103,6 @@ export const OTHER_COURSES: Course[] = [
 
 export const ALL_COURSES: Course[] = [...IELTS_COURSES, ...OTHER_COURSES];
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.lessons.length, 0);
-export const courseStatus = (c: Course) => (c.open ? `${lessonCount(c)} buổi, học ngay` : c.ready ? `${c.ready} buổi đầu học ngay` : "Sắp mở");
-/** Công cụ miễn phí không tính 2 khóa giao tiếp (đã đứng ở danh mục khóa học) */
-export const TOOLS_ONLY = FREE_TOOLS.filter((t) => t.href !== WORK_PATH && t.href !== SPEAKING_PATH);
+export const courseStatus = (c: Course) => (c.open ? `${lessonCount(c)} ${c.unit ?? "buổi"}, học ngay` : c.ready ? `${c.ready} buổi đầu học ngay` : "Sắp mở");
+/** Công cụ miễn phí không tính 3 khóa nói (đã đứng ở danh mục khóa học) */
+export const TOOLS_ONLY = FREE_TOOLS.filter((t) => ![WORK_PATH, SPEAKING_PATH, IELTS_PATH].includes(t.href));

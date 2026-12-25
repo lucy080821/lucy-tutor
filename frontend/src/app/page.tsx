@@ -29,7 +29,7 @@ export default function Home() {
         </div>
         <h1 id="hero-title" className="ui-serif text-foreground">Cất tiếng nói.<br />Tiếng Anh bắt đầu từ đây.</h1>
         <p className="max-w-[29em] mt-3 mb-3 md:mt-5 md:mb-6 text-[17px] md:text-lg text-muted">
-          Học tiếng Anh online theo khóa: giao tiếp, phát âm và IELTS 4 kỹ năng. Hai khóa giao tiếp đã mở, học ngay không cần tài khoản.
+          Học tiếng Anh online theo khóa: giao tiếp, phát âm và IELTS 4 kỹ năng. Học miễn phí, xem trước thoải mái.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
           <Link href="/kiem-tra-trinh-do-tieng-anh" className="btn-primary min-h-[46px]">Kiểm tra đầu vào</Link>

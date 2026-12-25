@@ -3,13 +3,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ALL_COURSES, type Course } from "@/lib/courses";
 import { COURSES } from "@/lib/speaking/courses";
+import { IELTS } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+type Open = { path: string; lessons: { slug: string; title: string; level: number }[]; steps: { id: string; name: string }[] };
+const OPEN: Open[] = [...Object.values(COURSES), IELTS];
 const byHref = (href: string): Course => ALL_COURSES.find((c) => c.href === href)!;
 
 /** Đầu dashboard: học tiếp buổi đang dở, tiến độ các khóa đang mở, việc hôm nay.
- *  shortcut: tiến độ đọc từ localStorage nên chỉ đúng trên thiết bị đang học; chuyển lên server khi mở khóa cần đăng nhập. */
+ *  shortcut: chưa có 4 khóa đang soạn dở (Listening, Reading, Writing, Phát âm); thêm khi các khóa đó mở đủ buổi. */
 export default function MyCourses({ userId }: { userId: string }) {
   const [done] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
@@ -24,7 +27,7 @@ export default function MyCourses({ userId }: { userId: string }) {
     return () => ctrl.abort();
   }, [userId]);
 
-  const rows = Object.values(COURSES).map((c) => {
+  const rows = OPEN.map((c) => {
     const next = c.lessons.find((l) => !done[l.slug]);
     const step = next && c.steps.find((s) => !stepDone(next.slug, s.id));
     return {
@@ -45,13 +48,13 @@ export default function MyCourses({ userId }: { userId: string }) {
             <>
               <p className="text-white/85">Học tiếp: {now.info.name}</p>
               <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{now.next!.title}</h1>
-              <p className="text-white/85">Buổi {now.lessons.indexOf(now.next!) + 1}{now.step && `, bước ${now.step.name}`}</p>
+              <p className="text-white/85">{now.info.unit === "chủ đề" ? "Chủ đề" : "Buổi"} {now.lessons.indexOf(now.next!) + 1}{now.step && `, bước ${now.step.name}`}</p>
               <Link href={now.nextHref} className="btn-outline mt-2 min-h-[46px]">Học tiếp</Link>
             </>
           ) : (
             <>
               <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{mine.length ? "Bạn đã xong khóa đang học" : "Chọn khóa đầu tiên của bạn"}</h1>
-              <p className="text-white/85">{mine.length ? "Chọn một khóa khác để học tiếp." : "Hai khóa giao tiếp đang mở, mỗi khóa 12 buổi, tự học khoảng 45 phút một buổi."}</p>
+              <p className="text-white/85">{mine.length ? "Chọn một khóa khác để học tiếp." : "Hai khóa giao tiếp và IELTS Speaking Part 1 đã mở, học miễn phí."}</p>
               <Link href="/khoa-hoc" className="btn-outline mt-2 min-h-[46px]">Xem khóa học</Link>
             </>
           )}
@@ -68,7 +71,7 @@ export default function MyCourses({ userId }: { userId: string }) {
                 <Link href={r.path} className="group block py-4">
                   <span className="flex flex-wrap justify-between gap-x-4">
                     <h3 className="ui-serif text-[1.4rem] group-hover:underline decoration-1 underline-offset-4">{r.info.name}</h3>
-                    <span className="text-muted">{r.started ? `${r.count}/${r.lessons.length} buổi` : "Chưa bắt đầu"}</span>
+                    <span className="text-muted">{r.started ? `${r.count}/${r.lessons.length} ${r.info.unit ?? "buổi"}` : "Chưa bắt đầu"}</span>
                   </span>
                   <span aria-hidden="true" className="mt-2.5 flex gap-1">
                     {r.lessons.map((l, i) => (
@@ -80,7 +83,6 @@ export default function MyCourses({ userId }: { userId: string }) {
             ))}
           </ul>
           <Link href="/khoa-hoc" className="mt-1 min-h-11 inline-flex items-center font-bold text-primary underline underline-offset-4">Tất cả khóa học</Link>
-          <p className="text-sm text-muted">Tiến độ khóa giao tiếp đang lưu trên thiết bị này.</p>
         </section>
         <section aria-labelledby="hom-nay">
           <h2 id="hom-nay" className="ui-serif text-3xl">Hôm nay</h2>

@@ -335,7 +335,7 @@ export default function GrammarGymPage() {
                   </div>
 
                   {/* Available words */}
-                  <div className="p-4 bg-[#f7f9fc] border border-line rounded-xl flex flex-wrap gap-2 items-center justify-center">
+                  <div className="p-4 bg-background border border-line rounded-xl flex flex-wrap gap-2 items-center justify-center">
                     {availableWords.map((word, idx) => (
                       <button 
                         key={`avail-${idx}`} 

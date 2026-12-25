@@ -5,7 +5,8 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import StudyOverview from './_components/StudyOverview';
 import InstallPWAButton from "@/components/InstallPWAButton";
 import { useIeltsProgress } from "@/components/ielts/IeltsProgress";
 import { useNotesInsights } from "@/components/notes/useNotesInsights";
@@ -429,6 +430,7 @@ export default function StudentDashboard() {
       ["CONVERSATION_LINK", "Luyện Nói", "message", "/conversation", "speaking_conversation"],
       ["READING_LINK", "Luyện Đọc", "bookOpen", "/reading", "reading"],
       ["WRITING_LINK", "Luyện Viết", "penLine", "/writing", "writing"],
+      ["IELTS_SPEAKING_LINK", "IELTS Speaking", "mic", "/ielts-speaking"],
       ["MOCK_TEST_LINK", "Đề Thi Thử THPT", "flag", "/mock-test", "mock_test"],
       ["IELTS_LINK", "IELTS Cambridge", "award", "/ielts", "ielts"],
       ["GYM_LINK", "Phòng Gym Từ Vựng", "letters", "/gym", "gym"],
@@ -575,13 +577,13 @@ export default function StudentDashboard() {
     const items: StudentInsight[] = [];
     const numAvgScore = parseFloat(avgScore);
 
-    if (totalExams === 0) {
+    if (totalExams === 0 && (CLASSES_ENABLED || !Object.values(skillProgress).some((k) => k.hasData))) {
       items.push(!CLASSES_ENABLED
         ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Học thử 1 buổi giao tiếp, hoặc luyện nói, đọc, viết cùng AI để hệ thống bắt đầu đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Khóa Giao Tiếp', href: '/tieng-anh-giao-tiep-cho-nguoi-di-lam' } }
         : !user?.classroomsJoined?.length
         ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn đang học tự do nên chưa có Bài Tập/Đề Thi từ giáo viên. Hãy thử Vocab Gym, Grammar Gym hoặc Huấn Luyện 4 Kỹ Năng cùng AI để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Vocab Gym', href: '/gym' } }
         : { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn chưa hoàn thành bài kiểm tra nào. Hãy làm thử một bài trong mục Bài Tập/Đề Thi để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Xem Bài Tập', tab: 'PRACTICE' } });
-    } else {
+    } else if (totalExams > 0) {
       if (percentToTarget < 50) {
         items.push({ level: 'warning', icon: '🎯', title: 'Còn cách xa mục tiêu', message: `Điểm trung bình hiện tại (${avgScore}) mới đạt ${percentToTarget}% mục tiêu ${user?.targetScore}+. Hãy ôn lại Sổ Tay Lỗi Sai và làm thêm bài luyện tập để rút ngắn khoảng cách.`, cta: { label: 'Xem Sổ Tay Lỗi Sai', tab: 'NOTEBOOK' } });
       } else if (numAvgScore >= (user?.targetScore || 999)) {
@@ -750,6 +752,31 @@ export default function StudentDashboard() {
     </div>
   );
 
+  const showLevels = () => { Swal.fire({
+    title: 'Cẩm Nang Cày Cấp',
+    html: `
+      <div style="text-align: left; font-size: 15px; line-height: 1.6;">
+        <p>Bạn sẽ kiếm được điểm <b>XP</b> để thăng cấp và đạt các Danh hiệu danh giá. Cấp càng cao, lượng XP yêu cầu để thăng cấp càng lớn!</p>
+        <div style="background: var(--background); padding: 15px; border-radius: 10px; margin: 15px 0;">
+          <b>Hệ Thống Danh Hiệu:</b><br/>
+          🌱 Tân Binh (Cấp 1 - 4)<br/>
+          📖 Học Giả (Cấp 5 - 9)<br/>
+          🥈 Tinh Anh (Cấp 10 - 14)<br/>
+          🥇 Bậc Thầy (Cấp 15 - 19)<br/>
+          💎 Huyền Thoại (Cấp 20+)
+        </div>
+        <p><b>Cách nhận XP:</b></p>
+        <ul style="padding-left: 20px;">
+          <li>✅ <b>Làm Bài Tập/Kiểm Tra:</b> Nhận tới 100 XP cho mỗi bài xuất sắc.</li>
+          <li>📅 <b>Điểm Danh:</b> Đăng nhập mỗi ngày để nhận XP khởi động.</li>
+        </ul>
+        <p style="margin-top: 15px; font-weight: bold; color: #ef4444;">🔥 Chúc bạn leo rank thần tốc!</p>
+      </div>
+    `,
+    confirmButtonText: 'Đã Rõ!',
+    confirmButtonColor: '#3b82f6',
+  }); };
+
   return (
     <div className="flex h-[calc(100vh-80px)] overflow-hidden w-full relative">
 
@@ -806,109 +833,22 @@ export default function StudentDashboard() {
           </div>
         )}
 
-        {user && activeTab === "OVERVIEW" && <MyCourses userId={user.id} />}
-
-        {/* Dashboard Header - User Info Sync */}
-        {user && (
-          <div className="ui-hero mb-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 px-5 sm:px-6 py-5 shadow-card">
-            <div className="flex items-center gap-4 w-full sm:w-auto min-w-0">
-              <label className="w-14 h-14 shrink-0 bg-white/15 ring-2 ring-white/40 text-white rounded-full flex items-center justify-center text-2xl font-bold cursor-pointer relative overflow-hidden group">
-                <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
-                {user.avatar ? (
-                  <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
-                ) : (
-                  user.name.charAt(0)
-                )}
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="text-xs font-medium">Đổi</span>
-                </div>
-              </label>
-              <div className="min-w-0">
-                <h2 className="text-2xl font-extrabold text-white">{user.name}</h2>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1.5">
-                  <p className="text-sm text-white/75 font-medium">
-                    {!CLASSES_ENABLED ? `Chuỗi học ${user.streakCount || 0} ngày` : user.classroomsJoined?.length > 0 ? `Lớp: ${user.classroomsJoined.map((c: any) => c.name).join(', ')}` : 'Chưa tham gia lớp học'}
-                  </p>
-                  <span className="text-white/40">•</span>
-                  {(() => {
-                    const xp = user.totalXP || 0;
-                    const level = Math.floor((1 + Math.sqrt(1 + 4 * xp / 50)) / 2);
-                    const currentLevelXP = 50 * level * (level - 1);
-                    const nextLevelXP = 50 * (level + 1) * level;
-                    const xpInCurrentLevel = xp - currentLevelXP;
-                    const xpNeededForNext = nextLevelXP - currentLevelXP;
-
-                    let rank = { label: 'Tân Binh', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' };
-                    if (level >= 20) rank = { label: 'Huyền Thoại', color: 'text-cyan-700 bg-cyan-50 border-cyan-200' };
-                    else if (level >= 15) rank = { label: 'Bậc Thầy', color: 'text-amber-800 bg-amber-50 border-amber-200' };
-                    else if (level >= 10) rank = { label: 'Tinh Anh', color: 'text-slate-700 bg-slate-50 border-slate-200' };
-                    else if (level >= 5) rank = { label: 'Học Giả', color: 'text-primary bg-primary-soft border-white/60' };
-                    
-                    return (
-                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span 
-                          onClick={() => {
-                            Swal.fire({
-                              title: 'Cẩm Nang Cày Cấp',
-                              html: `
-                                <div style="text-align: left; font-size: 15px; line-height: 1.6;">
-                                  <p>Bạn sẽ kiếm được điểm <b>XP</b> để thăng cấp và đạt các Danh hiệu danh giá. Cấp càng cao, lượng XP yêu cầu để thăng cấp càng lớn!</p>
-                                  <div style="background: rgba(0,0,0,0.05); padding: 15px; border-radius: 10px; margin: 15px 0;">
-                                    <b>Hệ Thống Danh Hiệu:</b><br/>
-                                    🌱 Tân Binh (Cấp 1 - 4)<br/>
-                                    📖 Học Giả (Cấp 5 - 9)<br/>
-                                    🥈 Tinh Anh (Cấp 10 - 14)<br/>
-                                    🥇 Bậc Thầy (Cấp 15 - 19)<br/>
-                                    💎 Huyền Thoại (Cấp 20+)
-                                  </div>
-                                  <p><b>Cách nhận XP:</b></p>
-                                  <ul style="padding-left: 20px;">
-                                    <li>✅ <b>Làm Bài Tập/Kiểm Tra:</b> Nhận tới 100 XP cho mỗi bài xuất sắc.</li>
-                                    <li>📅 <b>Điểm Danh:</b> Đăng nhập mỗi ngày để nhận XP khởi động.</li>
-                                  </ul>
-                                  <p style="margin-top: 15px; font-weight: bold; color: #ef4444;">🔥 Chúc bạn leo rank thần tốc!</p>
-                                </div>
-                              `,
-                              confirmButtonText: 'Đã Rõ!',
-                              confirmButtonColor: '#3b82f6',
-                            });
-                          }}
-                          className={`px-3 py-1.5 rounded-full border text-xs font-bold ${rank.color} whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity inline-flex items-center`}
-                        >
-                          Cấp {level} - {rank.label}
-                        </span>
-                        <div className="flex items-center gap-2" title={`Cấp ${level}: ${xpInCurrentLevel} / ${xpNeededForNext} XP`}>
-                          <div className="w-24 h-2 bg-white/20 rounded-full overflow-hidden relative group">
-                            <div className="h-full bg-highlight rounded-full" style={{ width: `${(xpInCurrentLevel / xpNeededForNext) * 100}%` }} />
-                          </div>
-                          <span className="text-xs text-white/75 font-bold">{xpInCurrentLevel}/{xpNeededForNext}</span>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-              </div>
-            </div>
-            <div className="shrink-0 flex items-center gap-6 self-stretch lg:self-auto">
-              <InstallPWAButton />
-              {activeTab === "OVERVIEW" && (
-                <img
-                  src="/images/photos/app/illus/study-progress.webp"
-                  alt="Minh hoạ học viên theo dõi tiến độ học tập"
-                  width={800}
-                  height={600}
-                  loading="eager"
-                  className="hidden lg:block w-52 xl:w-60 h-auto -my-3"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
         {/* VIEW: OVERVIEW */}
         {activeTab === "OVERVIEW" && (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-10">
-            <h2 className="ui-serif text-3xl pt-4">Luyện thêm</h2>
+            <MyCourses userId={user.id} />
+            <div>
+              <h2 className="ui-serif text-3xl mb-4">Kết quả luyện tập</h2>
+              <StudyOverview
+                userId={user.id} skills={skillProgress} target={user.targetScore || 7} streak={user.streakCount || 0} xp={totalXP}
+                onLevel={showLevels} actions={<InstallPWAButton />}
+                insights={studentInsights.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {studentInsights.map((insight, i) => <InsightCard key={i} insight={insight} onNavigateTab={setActiveTab} />)}
+                  </div>
+                ) : <p className="ov-tile text-muted">Chưa đủ dữ liệu để gợi ý. Luyện thêm vài bài nhé.</p>}
+              />
+            </div>
 
             {/* Nông Trại Qilin — trò chơi nổi bật: luôn có lối vào rõ ràng + nhắc việc đang chờ */}
             <div className="ui-card overflow-hidden border-l-4 border-l-highlight">
@@ -1100,29 +1040,6 @@ export default function StudentDashboard() {
               );
             })()}
 
-            {/* Learning insights — auto-generated recommendations from live profile/history/skill data */}
-            <div className="ui-card p-5 sm:p-6">
-              <div className="mb-5 flex items-start justify-between gap-3 flex-wrap">
-                <div>
-                  <h3 className="ui-section-title text-lg">Nhận Định & Gợi Ý Học Tập</h3>
-                  <p className="text-sm text-muted mt-2">Tự động phân tích từ điểm số, kỹ năng và lỗi sai của bạn để biết cần cải thiện gì</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Tự động cập nhật mỗi 30 giây
-                </span>
-              </div>
-              {studentInsights.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                  {studentInsights.map((insight, i) => <InsightCard key={i} insight={insight} onNavigateTab={setActiveTab} />)}
-                </div>
-              ) : (
-                <p className="text-sm text-muted italic">Chưa đủ dữ liệu để đưa ra gợi ý. Hãy làm thêm bài tập và luyện tập các kỹ năng để hệ thống phân tích chính xác hơn.</p>
-              )}
-            </div>
-
-            {/* 4 Skills Panel */}
-            <SkillsPanel progress={skillProgress} />
-
             {/* 3 bài blog mới nhất (tự ẩn nếu chưa có bài) */}
             <LatestBlogPosts />
 
@@ -1140,18 +1057,18 @@ export default function StudentDashboard() {
                 <div className="h-[250px] sm:h-[300px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 20, right: 20, bottom: 5, left: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eaecef" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#5b6b82', fontSize: 12}} dy={10} />
-                      <YAxis yAxisId="left" domain={[0, 10]} axisLine={false} tickLine={false} tick={{fill: '#5b6b82', fontSize: 12}} dx={-10} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--line)" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: 'var(--muted)', fontSize: 12}} dy={10} />
+                      <YAxis yAxisId="left" domain={[0, 10]} axisLine={false} tickLine={false} tick={{fill: 'var(--muted)', fontSize: 12}} dx={-10} />
                       <YAxis yAxisId="right" orientation="right" axisLine={false} tickLine={false} tick={{fill: '#3b82f6', opacity: 0.7, fontSize: 12}} dx={10} />
                       <Tooltip
-                        contentStyle={{ borderRadius: '12px', border: '1px solid #eaecef', boxShadow: '0 8px 20px rgba(30,58,138,.08)', backgroundColor: '#ffffff', color: '#1f2d3d' }}
+                        contentStyle={{ borderRadius: '12px', border: '1px solid var(--line)', boxShadow: '0 8px 20px rgba(30,58,138,.08)', backgroundColor: 'var(--surface)', color: 'var(--foreground)' }}
                         itemStyle={{ fontWeight: '800', fontSize: '1rem' }}
                         formatter={(value: any, name: any) => [name === 'score' ? `${value} Điểm` : `${value} Phút`, name === 'score' ? 'Điểm số' : 'Thời gian']}
-                        labelStyle={{ color: '#5b6b82', margin: 0, paddingBottom: '8px', fontWeight: 'bold' }}
+                        labelStyle={{ color: 'var(--muted)', margin: 0, paddingBottom: '8px', fontWeight: 'bold' }}
                       />
-                      <Line yAxisId="left" type="monotone" dataKey="score" name="score" stroke="#1E3A8A" strokeWidth={3} dot={{ r: 4, fill: '#ffffff', strokeWidth: 2 }} activeDot={{ r: 6, strokeWidth: 0 }} animationDuration={1500} />
-                      <Line yAxisId="right" type="monotone" dataKey="attempts" name="attempts" stroke="#3b82f6" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4, fill: '#ffffff', strokeWidth: 2 }} activeDot={{ r: 6, strokeWidth: 0 }} animationDuration={1500} />
+                      <Line yAxisId="left" type="monotone" dataKey="score" name="score" stroke="var(--primary)" strokeWidth={3} dot={{ r: 4, fill: 'var(--surface)', strokeWidth: 2 }} activeDot={{ r: 6, strokeWidth: 0 }} animationDuration={1500} />
+                      <Line yAxisId="right" type="monotone" dataKey="attempts" name="attempts" stroke="#3b82f6" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4, fill: 'var(--surface)', strokeWidth: 2 }} activeDot={{ r: 6, strokeWidth: 0 }} animationDuration={1500} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -1673,7 +1590,7 @@ export default function StudentDashboard() {
             ) : (
               <div className="ui-card overflow-hidden">
                 {leaderboardPagination.pageItems.map((u, idx) => (
-                  <div key={u.id} className={`flex items-center px-4 py-3 border-b border-line last:border-0 hover:bg-[#fafbfd] transition-colors ${u.id === user?.id ? 'bg-primary-soft shadow-[inset_3px_0_0_var(--primary)]' : ''}`}>
+                  <div key={u.id} className={`flex items-center px-4 py-3 border-b border-line last:border-0 hover:bg-background transition-colors ${u.id === user?.id ? 'bg-primary-soft shadow-[inset_3px_0_0_var(--primary)]' : ''}`}>
                     <div className="w-12 text-center font-bold text-muted">#{u.rank}</div>
                     <div className="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center overflow-hidden mr-4 shrink-0 font-bold text-sm">
                       {u.avatar ? <img src={u.avatar} className="w-full h-full object-cover"/> : u.name.charAt(0)}
@@ -2192,107 +2109,6 @@ function InsightCard({ insight, onNavigateTab }: { insight: StudentInsight; onNa
   );
 }
 
-// Skill progress comes from the parent's `skillProgress` (fetched on mount + OVERVIEW poll) —
-// this panel used to fetch the same endpoint again on its own.
-function SkillsPanel({ progress }: { progress: Record<string, { score: number; hasData: boolean }> }) {
-
-  const skills = [
-    {
-      key: "READING",
-      label: "Reading",
-      color: "#1E3A8A",
-      bgClass: "bg-primary-soft border-primary/15",
-      textClass: "text-primary",
-      href: "/reading",
-    },
-    {
-      key: "LISTENING",
-      label: "Listening",
-      color: "#3b82f6",
-      bgClass: "bg-blue-50 border-blue-100",
-      textClass: "text-blue-700",
-      href: "/listening",
-    },
-    {
-      key: "SPEAKING",
-      label: "Speaking",
-      color: "#10b981",
-      bgClass: "bg-emerald-50 border-emerald-100",
-      textClass: "text-emerald-700",
-      href: "/conversation",
-    },
-    {
-      key: "WRITING",
-      label: "Writing",
-      color: "#f9a95a",
-      bgClass: "bg-orange-50 border-orange-100",
-      textClass: "text-orange-700",
-      href: "/writing",
-    },
-  ].map(s => ({ ...s, score: progress[s.key]?.score ?? 0, hasData: progress[s.key]?.hasData ?? false }));
-
-  const radarData = skills.map(s => ({
-    skill: s.label,
-    score: s.hasData ? s.score : 0,
-    fullMark: 10,
-  }));
-
-  return (
-    <div className="ui-card p-5 sm:p-6">
-      <div className="mb-6">
-        <h4 className="ui-section-title text-lg">Tiến Độ 4 Kỹ Năng</h4>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Skill bars */}
-        <div className="space-y-5">
-          {skills.map(s => {
-            const pct = s.hasData ? (s.score / 10) * 100 : 0;
-            const scoreLabel = s.hasData ? s.score.toFixed(1) : "--";
-            return (
-              <div key={s.key}>
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`font-bold text-sm px-3 py-1 rounded-full border ${s.bgClass} ${s.textClass}`}>{s.label}</span>
-                  <div className="flex items-center gap-3">
-                    {!s.hasData && (
-                      <Link href={s.href} className="text-xs font-bold px-3 py-1.5 rounded-full border border-primary text-primary bg-white hover:bg-primary-soft transition-colors">
-                        Bắt đầu luyện →
-                      </Link>
-                    )}
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-background text-foreground border border-line">
-                      {scoreLabel}/10
-                    </span>
-                  </div>
-                </div>
-                <div className="w-full h-2.5 bg-background rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all duration-1000"
-                    style={{ width: `${pct}%`, backgroundColor: s.color }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-          <p className="text-xs text-muted pt-2">
-            * Điểm mỗi kỹ năng là trung bình các lần luyện tập gần nhất — luyện tập thêm để cập nhật.
-          </p>
-        </div>
-
-        {/* Radar chart */}
-        <div className="flex items-center justify-center">
-          <ResponsiveContainer width="100%" height={220}>
-            <RadarChart data={radarData} margin={{ top: 10, right: 20, bottom: 10, left: 20 }}>
-              <PolarGrid stroke="#eaecef" />
-              <PolarAngleAxis dataKey="skill" tick={{ fontSize: 12, fontWeight: 700, fill: '#5b6b82' }} />
-              <Radar name="Score" dataKey="score" stroke="#1E3A8A" fill="#1E3A8A" fillOpacity={0.18} strokeWidth={2} />
-            </RadarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function NotebookEntry({ topic, mistakes, correctCount = 0, status = 'NEEDS_WORK', theory, isExpanded, onClick }: { topic: string, mistakes: number, correctCount?: number, status?: string, theory: string, isExpanded: boolean, onClick: () => void }) {
   const isResolved = status === 'RESOLVED';
 
@@ -2300,7 +2116,7 @@ function NotebookEntry({ topic, mistakes, correctCount = 0, status = 'NEEDS_WORK
     <div className={`ui-card overflow-hidden transition-all ${isResolved ? 'border-emerald-200' : ''}`}>
       <div 
         onClick={onClick}
-        className={`p-5 flex justify-between items-center cursor-pointer transition-colors ${isResolved ? 'hover:bg-emerald-50/50' : 'hover:bg-[#fafbfd]'}`}
+        className={`p-5 flex justify-between items-center cursor-pointer transition-colors ${isResolved ? 'hover:bg-emerald-50/50' : 'hover:bg-background'}`}
       >
         <div className="flex items-center gap-4 flex-1">
           {isResolved ? (

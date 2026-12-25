@@ -39,7 +39,7 @@ function TB({ on, active, title, children, disabled }: { on: () => void; active?
   return (
     <button type="button" title={title} aria-label={title} disabled={disabled}
       onMouseDown={(e) => e.preventDefault()} onClick={on}
-      className={`h-9 min-w-9 px-2 rounded-lg text-sm font-bold transition-colors disabled:opacity-40 ${active ? "bg-primary-soft text-primary" : "text-foreground/70 hover:bg-[#f3f6fb] hover:text-primary"}`}>
+      className={`h-9 min-w-9 px-2 rounded-lg text-sm font-bold transition-colors disabled:opacity-40 ${active ? "bg-primary-soft text-primary" : "text-foreground/70 hover:bg-primary-soft hover:text-primary"}`}>
       {children}
     </button>
   );

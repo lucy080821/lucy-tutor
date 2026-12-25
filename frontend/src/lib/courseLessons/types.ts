@@ -55,9 +55,7 @@ export type Block =
   | { t: "chart"; title: string; unit: string; x: string[]; series: { name: string; values: number[] }[] }
   /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
   | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
-  /** Phần tự nói AI chấm: câu hỏi ở courseTalks.json theo khóa "<khóa>/<buổi>" vì máy chủ phải tự giữ đề */
-  | { t: "talk"; intro: string; samples: string[] }
-  /** Chữa mọi bài có chấm của buổi (test, essay, talk) */
+  /** Chữa mọi bài có chấm của buổi (test, essay) */
   | { t: "review" }
   | { t: "words"; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }

@@ -10,7 +10,7 @@ const { isBlogAdmin } = require('../utils/blogAccess');
 // - Đã đăng nhập (STUDENT/TEACHER, gửi kèm userId như mọi route khác): tên + avatar lấy theo tài khoản, hiện ngay.
 //   Học viên gửi bình luận có link thì chờ duyệt (đăng ký học viên là công khai → chặn spam tạo tài khoản rác).
 // - Khách: tự nhập tên (+ email tuỳ chọn, không hiển thị công khai). Chế độ theo BLOG_GUEST_COMMENT_MODE:
-//     moderate (mặc định) = mọi bình luận của khách chờ duyệt · open = hiện ngay, trừ bình luận có link · off = khoá
+//     moderate = mọi bình luận của khách chờ duyệt · open = hiện ngay, trừ bình luận có link · off (mặc định) = phải đăng nhập
 //   Khách được nhận diện bằng visitorId ngẫu nhiên lưu trong localStorage → tự xoá được bình luận của mình,
 //   thấy bình luận đang chờ duyệt của mình, và thả emoji. Server chỉ lưu sha256 của mã này.
 // Người duyệt: giáo viên là tác giả bài viết, hoặc admin blog (BLOG_ADMIN_EMAILS).
@@ -26,7 +26,7 @@ const MAX_COMMENTS_PER_POST = 500;
 const MANAGE_PAGE_SIZE = 20;
 const GUEST_MODE = ['open', 'moderate', 'off'].includes(process.env.BLOG_GUEST_COMMENT_MODE)
   ? process.env.BLOG_GUEST_COMMENT_MODE
-  : 'moderate';
+  : 'off';
 
 const publicWhere = () => ({ status: 'PUBLISHED', publishedAt: { lte: new Date() } });
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');

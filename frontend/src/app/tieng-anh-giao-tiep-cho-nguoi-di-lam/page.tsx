@@ -25,7 +25,7 @@ const faqs: Faq[] = [
   { q: "Trang này có giáo viên dạy kèm không?", a: "Trang cung cấp giáo án, màn hình trình chiếu và phiếu bài tập để giáo viên của bạn dạy. Muốn hỏi về lớp học có giáo viên, hãy liên hệ Lucy Tutor ở cuối trang Khóa học." },
   { q: "Tôi nên bắt đầu từ buổi nào?", a: "Nếu còn ngại mở lời, bắt đầu từ buổi 1. Nếu đã nói được những chuyện thường ngày thì vào Module 2 (B1). Module 3 (B2) dành cho người cần phỏng vấn, thuyết trình và đàm phán. Buổi nào cũng mở sẵn, bạn vào thẳng buổi mình cần cũng được." },
   { q: "AI có nói giống người thật không?", a: "AI có tính cách riêng, phản ứng theo câu bạn nói và đưa ra chuyện bất ngờ giữa chừng, ví dụ khách đòi giảm thêm hay hạn chót bị dời. Càng về module sau, AI càng khó tính. Hiện AI nói theo lượt: bạn nói xong thì AI mới trả lời." },
-  { q: "Có mất phí hay cần đăng nhập không?", a: "Không. Tiến độ được lưu trên trình duyệt bạn đang dùng, nên đổi máy thì sẽ bắt đầu lại. Ghi âm chỉ dùng để nghe ra chữ, không lưu lại." },
+  { q: "Có mất phí hay cần đăng nhập không?", a: "Khóa học miễn phí. Xem lộ trình và nội dung từng buổi thì không cần tài khoản, bấm vào học mới cần đăng nhập bằng email. Tiến độ được lưu vào tài khoản, đổi máy vẫn học tiếp được. Ghi âm chỉ dùng để nghe ra chữ, không lưu lại." },
 ];
 
 export default function Page() {
@@ -37,7 +37,7 @@ export default function Page() {
         <a href="#bat-dau" className="btn-outline min-h-[46px]">Xem 12 buổi học</a>
       </CourseHero>
 
-      <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
+      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="work" />
         <section aria-labelledby="lo-trinh">
           <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 3 module, 12 buổi</h2>

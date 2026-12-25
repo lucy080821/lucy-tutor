@@ -85,7 +85,7 @@
 
 /* Panel modal — bottom sheet trên mobile, hộp giữa màn hình trên desktop */
 .farm-modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 0; }
-.farm-modal { background: #fff; width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; box-shadow: var(--shadow-card-hover); animation: farm-sheet-up .28s cubic-bezier(.22,1,.36,1) both; }
+.farm-modal { background: var(--surface); width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; box-shadow: var(--shadow-card-hover); animation: farm-sheet-up .28s cubic-bezier(.22,1,.36,1) both; }
 @keyframes farm-sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @media (min-width: 640px) {
   .farm-modal-backdrop { align-items: center; padding: 24px; }
@@ -157,8 +157,8 @@
 /* ───────── Thanh công cụ nổi trên cảnh ───────── */
 .farm-tools { position: absolute; top: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-end; gap: 8px; z-index: 5; pointer-events: none; }
 .farm-tools > * { pointer-events: auto; }
-.farm-tool { width: 40px; height: 40px; border-radius: 14px; background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.95); color: var(--primary); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(15,23,42,.2); cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1), background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
-.farm-tool:hover { transform: scale(1.08); background: #fff; }
+.farm-tool { width: 40px; height: 40px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--primary); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(15,23,42,.2); cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1), background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.farm-tool:hover { transform: scale(1.08); }
 .farm-tool:active { transform: scale(.94); }
 .farm-tool-on { background: var(--primary); color: #fff; }
 .farm-tool:disabled { opacity: .45; cursor: default; transform: none; }
@@ -166,7 +166,7 @@
 .farm-phase { position: absolute; left: 12px; bottom: 10px; z-index: 5; font-size: 11px; font-weight: 800; color: #1e3a8a; background: rgba(255,255,255,.88); border-radius: 999px; padding: 4px 10px; box-shadow: 0 2px 6px rgba(15,23,42,.15); pointer-events: none; }
 
 /* ───────── Thanh điều hướng dạng game (Dock) ───────── */
-.farm-dock { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 7px 6px 6px; background: rgba(255,255,255,.97); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 -3px 16px rgba(30,58,138,.1), var(--shadow-card); }
+.farm-dock { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 7px 6px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 -3px 16px rgba(30,58,138,.1), var(--shadow-card); }
 .farm-dock-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 1px 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; min-width: 0; }
 .farm-dock-ico { width: 40px; height: 40px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 4px 10px color-mix(in srgb, var(--c2) 38%, transparent), inset 0 -3px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.38); transition: transform .16s cubic-bezier(.22,1,.36,1), box-shadow .16s; }
 .farm-dock-ico svg { width: 21px; height: 21px; }
@@ -189,7 +189,7 @@
 }
 
 /* ───────── Nhiệm vụ / thành tựu / bảng vàng ───────── */
-.farm-chip-reward { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 3px 9px 3px 6px; border-radius: 999px; background: #f8fafc; border: 1px solid var(--line); color: var(--foreground); }
+.farm-chip-reward { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 3px 9px 3px 6px; border-radius: 999px; background: var(--background); border: 1px solid var(--line); color: var(--foreground); }
 .farm-ring { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--primary-soft); color: var(--primary); }
 .farm-ring-done { background: #d1fae5; color: #047857; }
 .farm-ring-gold { background: #fef3c7; color: #b45309; }
@@ -234,7 +234,7 @@
   .farm-dock { transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s; }
   .farm-dock-hidden { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
   .farm-dock-off { padding-bottom: 12px; }
-  .farm-dock-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 5px; position: fixed; right: 14px; bottom: calc(8px + env(safe-area-inset-bottom) + 76px); z-index: 41; height: 26px; min-width: 38px; padding: 0 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--primary); box-shadow: 0 3px 10px rgba(15,23,42,.2); font-size: 12px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: bottom .25s cubic-bezier(.22,1,.36,1); }
+  .farm-dock-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 5px; position: fixed; right: 14px; bottom: calc(8px + env(safe-area-inset-bottom) + 76px); z-index: 41; height: 26px; min-width: 38px; padding: 0 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--primary); box-shadow: 0 3px 10px rgba(15,23,42,.2); font-size: 12px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: bottom .25s cubic-bezier(.22,1,.36,1); }
   .farm-dock-toggle-off { bottom: calc(10px + env(safe-area-inset-bottom)); height: 40px; padding: 0 14px; background: var(--primary); color: #fff; border-color: transparent; font-size: 13px; }
 }
 @media (max-width: 480px) {

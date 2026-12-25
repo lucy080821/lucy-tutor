@@ -1,4 +1,5 @@
 "use client";
+import { inLightTheme } from "@/lib/pdfExport";
 import { useState, useEffect, useRef, useMemo, useCallback, createRef } from "react";
 import { getSessionUserId, clearSession, redirectToOwnArea } from "@/lib/session";
 import Link from "next/link";
@@ -1324,7 +1325,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
       setIsExporting(true);
       // Brief timeout to let any styles settle (the libs load in parallel with it)
       const [{ jsPDF, toPng }] = await Promise.all([loadPdfExportLibs(), new Promise(r => setTimeout(r, 100))]);
-      const imgData = await toPng(el, { pixelRatio: 2, cacheBust: true });
+      const imgData = await inLightTheme(() => toPng(el, { pixelRatio: 2, cacheBust: true }));
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [800, 1131] });
       pdf.addImage(imgData, 'PNG', 0, 0, 800, 1131);
       pdf.save(`${studentName.replace(/\s+/g, '_')}_${attMonth.replace('-', '_')}.pdf`);
@@ -1345,7 +1346,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
       for (const sr of attReport.report) {
         const el = invoiceRefs.current[sr.user.id];
         if (el) {
-          const imgData = await toPng(el, { pixelRatio: 2, cacheBust: true });
+          const imgData = await inLightTheme(() => toPng(el, { pixelRatio: 2, cacheBust: true }));
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [800, 1131] });
           pdf.addImage(imgData, 'PNG', 0, 0, 800, 1131);
           const pdfBlob = pdf.output('blob');
@@ -3225,9 +3226,9 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
                       <>
                         <div className="border border-line rounded-xl overflow-x-auto mb-4">
                           <table className="text-left text-sm border-collapse">
-                            <thead className="bg-[#f7f9fc] text-muted">
+                            <thead className="bg-background text-muted">
                               <tr>
-                                <th className="p-3 font-bold border-b border-r border-line sticky left-0 bg-[#f7f9fc] z-10 min-w-[180px]">Học Viên</th>
+                                <th className="p-3 font-bold border-b border-r border-line sticky left-0 bg-background z-10 min-w-[180px]">Học Viên</th>
                                 {Array.from({ length: attDaysInMonth }, (_, i) => i + 1).map(day => {
                                   const weekday = new Date(attYear, attMonthNum - 1, day).getDay();
                                   const isToday = day === attTodayDay;
@@ -3718,7 +3719,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
                   <button type="button" onClick={() => setLessonGrammars([...lessonGrammars, { title: '', structure: '', explanation: '' }])} className="btn-outline px-4 py-2 text-sm cursor-pointer">+ Thêm Ngữ Pháp</button>
                 </div>
                 {lessonGrammars.map((g, i) => (
-                  <div key={i} className="p-4 border border-line rounded-xl bg-[#fafbfd] space-y-3 relative">
+                  <div key={i} className="p-4 border border-line rounded-xl bg-background space-y-3 relative">
                     <button type="button" onClick={() => setLessonGrammars(lessonGrammars.filter((_, idx) => idx !== i))} className="absolute top-2 right-2 text-red-600 font-bold cursor-pointer hover:underline text-xs px-2 py-1">Xóa</button>
                     <input type="text" placeholder="Tên điểm ngữ pháp (VD: Thì hiện tại đơn)" className="w-full p-2 border-b border-line bg-transparent font-bold outline-none" value={g.title} onChange={e => { const n = [...lessonGrammars]; n[i].title = e.target.value; setLessonGrammars(n); }} />
                     <input type="text" placeholder="Công thức (S + V + O)" className="w-full p-2 border-b border-line bg-transparent outline-none text-primary font-mono text-sm" value={g.structure} onChange={e => { const n = [...lessonGrammars]; n[i].structure = e.target.value; setLessonGrammars(n); }} />
@@ -3878,7 +3879,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
 
                 {/* Student picker */}
                 {createAssignMode === 'STUDENT' && createClassroomId && (
-                  <div className="p-4 border border-line rounded-xl bg-[#fafbfd]">
+                  <div className="p-4 border border-line rounded-xl bg-background">
                     <label className="ui-label">Chọn học viên</label>
                     <div className="space-y-1 max-h-36 overflow-y-auto">
                       {classrooms.find(c => c.id === createClassroomId)?.students?.map((s: any) => (
@@ -4205,7 +4206,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
             ) : (
               <div className="ui-card overflow-hidden">
                 {leaderboardPagination.pageItems.map((u, idx) => (
-                  <div key={u.id} className="flex items-center p-4 border-b border-line last:border-0 hover:bg-[#fafbfd] transition-colors">
+                  <div key={u.id} className="flex items-center p-4 border-b border-line last:border-0 hover:bg-background transition-colors">
                     <div className="w-12 text-center font-bold text-muted">#{u.rank}</div>
                     <div className="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center overflow-hidden mr-4 shrink-0 font-bold text-sm">
                       {u.avatar ? <img src={u.avatar} className="w-full h-full object-cover"/> : u.name.charAt(0)}
@@ -4385,7 +4386,7 @@ const IELTS_TEST_STATUS_LABEL: Record<string, { label: string; className: string
                   const isEssay = q.question.type === 'ESSAY';
                   const opts = (() => { try { return JSON.parse(q.question.options || '[]'); } catch { return []; } })();
                   return (
-                    <div key={i} className="p-5 bg-[#fafbfd] border border-line rounded-xl">
+                    <div key={i} className="p-5 bg-background border border-line rounded-xl">
                       <div className="flex items-start gap-3">
                         <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${isEssay ? 'bg-blue-50 text-secondary' : 'bg-primary text-white'}`}>{i + 1}</span>
                         <div className="flex-1">

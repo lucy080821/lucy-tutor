@@ -1,11 +1,9 @@
 // Kiểm tra dữ liệu buổi học của khóa mới: cd frontend && node scripts/checkCourses.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { COURSE_LESSONS, TALKS, audioNeeded, isRight } from "./courseData.mjs";
+import { COURSE_LESSONS, audioNeeded, isRight } from "./courseData.mjs";
 
 const { IELTS_COURSES, OTHER_COURSES } = await import("../src/lib/courses.ts");
-const text = (rel) => fs.readFileSync(new URL(rel, import.meta.url), "utf8");
-assert.equal(text("../src/lib/courseLessons/courseTalks.json"), text("../../backend/src/data/courseTalks.json"), "courseTalks.json hai bên khác nhau");
 
 // Chấm câu điền
 const q = { accept: ["4.50"] };
@@ -42,9 +40,8 @@ for (const l of COURSE_LESSONS) {
       const words = b.sample.match(/[A-Za-z0-9'’-]+/g).length;
       assert.ok(b.prompt.length <= 600 && b.min >= 50 && words >= b.min && words <= 350, `${id}: đề hoặc bài mẫu sai độ dài (${words} từ)`);
     }
-    if (b.t === "talk") assert.equal(TALKS[id]?.tasks.length, b.samples.length, `${id}: số câu mẫu`);
   }
-  assert.ok(blocks.some((b) => ["test", "essay", "talk"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
+  assert.ok(blocks.some((b) => ["test", "essay"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
 }
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);

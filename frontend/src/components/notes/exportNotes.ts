@@ -1,4 +1,5 @@
 // Xuất ghi chú: Markdown (1 trang hoặc cả kho dạng ZIP kèm JSON gốc) — để người dùng không bị khoá dữ liệu trong app.
+import { inLightTheme } from "@/lib/pdfExport";
 import type { JSONContent } from "@tiptap/react";
 import { notesApi } from "./api";
 import { linesCss, sheetCss, type PageStyle } from "./pageStyle";
@@ -136,7 +137,7 @@ export async function exportPagePng(title: string, editorDom: HTMLElement, style
     const { toPng } = await import("html-to-image");
     // Canvas trình duyệt giới hạn khoảng 16.000px mỗi chiều → trang rất dài thì giảm độ phân giải
     const pixelRatio = Math.max(0.6, Math.min(2, 15000 / Math.max(1, box.scrollHeight)));
-    const url = await toPng(box, { pixelRatio, cacheBust: true, backgroundColor: style?.bg || "#ffffff" });
+    const url = await inLightTheme(() => toPng(box, { pixelRatio, cacheBust: true, backgroundColor: style?.bg || "#ffffff" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = `${safeName(title)}.png`;

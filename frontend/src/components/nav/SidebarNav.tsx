@@ -29,11 +29,11 @@ function Item({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) 
   const cls = `group/nav flex items-center gap-3 w-full rounded-[10px] px-3 py-2 text-[14px] font-semibold transition-colors ${
     item.active
       ? "bg-primary-soft text-primary shadow-[inset_3px_0_0_var(--primary)]"
-      : "text-foreground/70 hover:bg-[#f3f6fb] hover:text-primary"
+      : "text-foreground/70 hover:bg-primary-soft hover:text-primary"
   }`;
   const inner = (
     <>
-      <NavIcon name={item.icon} className={`w-[18px] h-[18px] ${item.active ? "text-primary" : "text-[#8a97ab] group-hover/nav:text-primary"}`} />
+      <NavIcon name={item.icon} className={`w-[18px] h-[18px] ${item.active ? "text-primary" : "text-muted group-hover/nav:text-primary"}`} />
       <span className="truncate">{item.label}</span>
       <Badge n={item.badge} />
     </>
@@ -123,7 +123,7 @@ export function SidebarUserCard({ name, role, avatar, onAvatarChange, onSettings
 }) {
   const iconBtn = "w-9 h-9 shrink-0 flex items-center justify-center rounded-full transition-colors cursor-pointer";
   return (
-    <div className="flex items-center gap-3 rounded-2xl p-2 hover:bg-[#f3f6fb] transition-colors">
+    <div className="flex items-center gap-3 rounded-2xl p-2 hover:bg-primary-soft transition-colors">
       <label className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shrink-0 cursor-pointer relative overflow-hidden group/av" title="Đổi ảnh đại diện">
         <input type="file" accept="image/*" className="hidden" onChange={onAvatarChange} />
         {avatar ? <img src={avatar} alt="Ảnh đại diện" className="w-full h-full object-cover" /> : (name.charAt(0).toUpperCase() || "?")}
@@ -135,12 +135,12 @@ export function SidebarUserCard({ name, role, avatar, onAvatarChange, onSettings
       </div>
       {onSettings && (
         <button type="button" onClick={onSettings} aria-label="Cài đặt tài khoản" title="Cài đặt tài khoản"
-          className={`${iconBtn} ${settingsActive ? "bg-primary-soft text-primary" : "text-[#8a97ab] hover:bg-primary-soft hover:text-primary"}`}>
+          className={`${iconBtn} ${settingsActive ? "bg-primary-soft text-primary" : "text-muted hover:bg-primary-soft hover:text-primary"}`}>
           <NavIcon name="settings" />
         </button>
       )}
       <button type="button" onClick={onLogout} aria-label="Đăng xuất" title="Đăng xuất"
-        className={`${iconBtn} text-[#8a97ab] hover:bg-red-50 hover:text-red-600`}>
+        className={`${iconBtn} text-muted hover:bg-red-50 hover:text-red-600`}>
         <NavIcon name="logout" />
       </button>
     </div>
@@ -176,11 +176,11 @@ export function SidebarCreateMenu({ actions, onNavigate }: {
         <div role="menu" className="absolute left-0 right-0 top-full mt-2 z-20 bg-white rounded-2xl border border-line shadow-card p-1.5">
           {actions.map((a) => a.href ? (
             <Link key={a.id} role="menuitem" href={a.href} onClick={done} className={itemCls}>
-              <NavIcon name={a.icon} className="w-[18px] h-[18px] text-[#8a97ab]" />{a.label}
+              <NavIcon name={a.icon} className="w-[18px] h-[18px] text-muted" />{a.label}
             </Link>
           ) : (
             <button key={a.id} role="menuitem" type="button" onClick={() => { a.onClick?.(); done(); }} className={itemCls}>
-              <NavIcon name={a.icon} className="w-[18px] h-[18px] text-[#8a97ab]" />{a.label}
+              <NavIcon name={a.icon} className="w-[18px] h-[18px] text-muted" />{a.label}
             </button>
           ))}
         </div>

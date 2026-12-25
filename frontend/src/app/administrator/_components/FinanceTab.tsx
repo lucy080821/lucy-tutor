@@ -315,7 +315,7 @@ export default function FinanceTab({ onAuthLost }: { onAuthLost: () => void }) {
                     <td className="text-right text-muted">{formatVND(m.appTuition + m.appFreeStudent)}</td>
                   </tr>
                 ))}
-                <tr className="[&>td]:font-extrabold [&>td]:bg-[#f7f9fc]">
+                <tr className="[&>td]:font-extrabold [&>td]:bg-background">
                   <td>Cả năm</td>
                   <td className="text-right">{formatVND(summary.total.income)}</td>
                   <td className="text-right">{formatVND(summary.total.expense)}</td>

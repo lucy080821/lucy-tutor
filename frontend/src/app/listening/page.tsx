@@ -605,7 +605,7 @@ export default function ListeningPracticePage() {
 
                   <div className="mt-6 pt-6 border-t border-line text-left">
                     <p className="text-xs font-bold text-muted uppercase tracking-widest mb-2 text-center">Toàn Bộ Transcript</p>
-                    <p className="text-sm text-foreground leading-7 whitespace-pre-wrap bg-[#f7f9fc] border border-line rounded-xl p-4">
+                    <p className="text-sm text-foreground leading-7 whitespace-pre-wrap bg-background border border-line rounded-xl p-4">
                       {highlightWords(currentClip.fullScript, [currentClip.tokens[currentClip.targetTokenIndex]])}
                     </p>
                     <button
@@ -689,7 +689,7 @@ export default function ListeningPracticePage() {
                 <h2 className="ui-section-title">{examData.clip.title}</h2>
                 <button onClick={() => setExamData(null)} className="btn-outline px-4 py-2 text-xs">↺ Tạo đề khác</button>
               </div>
-              <audio controls src={examData.clip.audioUrl} className="w-full rounded-full bg-[#f7f9fc]" />
+              <audio controls src={examData.clip.audioUrl} className="w-full rounded-full bg-background" />
 
               <div className="space-y-4">
                 {examData.questions.map((q, qi) => (

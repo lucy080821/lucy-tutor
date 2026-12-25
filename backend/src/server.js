@@ -87,6 +87,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/password-reset', passwordResetRoutes);
 app.use('/api/free-tools', freeToolsRoutes);
 app.use('/api/speaking-kids', speakingKidsRoutes);
+app.use('/api/learn-progress', require('./routes/learnProgress.routes'));
 app.use('/api/game-scores', gameScoresRoutes);
 app.use('/api/track', trackRoutes);
 app.use('/api/seo-report', seoReportRoutes);

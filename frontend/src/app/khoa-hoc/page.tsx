@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 // công cụ (#cong-cu-mien-phi), luyện cùng AI, hỏi đáp, liên hệ (#lien-he).
 export const metadata = pageMetadata({
   title: "Khóa Học Tiếng Anh Online Miễn Phí",
-  description: "Khóa giao tiếp cho người đi làm và học sinh lớp 3–9 học ngay, khóa phát âm và IELTS 4 kỹ năng sắp mở. Kèm công cụ học tiếng Anh miễn phí.",
+  description: "Khóa giao tiếp cho người đi làm và học sinh lớp 3–9 học ngay, khóa phát âm và IELTS 4 kỹ năng. Kèm công cụ học tiếng Anh miễn phí.",
   path: "/khoa-hoc",
   image: PHOTOS.ielts,
   keywords: ["khóa học tiếng anh online", "khóa học tiếng anh online miễn phí", "khóa học ielts online", "khóa học phát âm tiếng anh", "khóa học tiếng anh giao tiếp"],
@@ -57,7 +57,7 @@ export default function CoursesPage() {
       <BreadcrumbJsonLd items={[{ name: "Khóa học", href: "/khoa-hoc" }]} />
       <header className={`${WRAP} pt-9 md:pt-12 pb-9 grid lg:grid-cols-[1.5fr_1fr] gap-x-14 gap-y-4 items-end`}>
         <h1 className="ui-serif text-[2.2rem] sm:text-5xl lg:text-[3.5rem]">Khóa học tiếng Anh, học từng buổi là nói được</h1>
-        <p className="text-lg text-muted">Hai khóa giao tiếp đã mở đủ các buổi, học ngay không cần tài khoản. Phát âm và IELTS sắp mở, bạn xem trước đề cương ở đây.</p>
+        <p className="text-lg text-muted">Hai khóa giao tiếp và IELTS Speaking Part 1 đã mở, đăng nhập bằng email là học. Phát âm, Listening, Reading và Writing học thử được 4 buổi đầu, không cần tài khoản.</p>
       </header>
 
       <section aria-labelledby="ielts" className="bg-primary text-white">
@@ -100,7 +100,7 @@ export default function CoursesPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="chua-biet" className="bg-[#dfe3f7]">
+      <section aria-labelledby="chua-biet" className="bg-primary-soft">
         <div className={`${WRAP} flex items-center gap-14`}>
           <img src={PHOTOS.homeFaq.src} alt="" width={PHOTOS.homeFaq.width} height={PHOTOS.homeFaq.height} loading="lazy" className="hidden md:block h-[290px] w-auto mt-5 self-end" />
           <div className="py-9 space-y-3.5">

@@ -24,7 +24,7 @@ export default function LatestBlogPosts() {
       <div className="mb-5 flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h3 className="ui-section-title text-lg">Bài Viết Mới Từ Blog</h3>
-          <p className="text-sm text-muted mt-2">Kinh nghiệm luyện thi và phương pháp học từ giáo viên Lucy Tutor</p>
+          <p className="text-sm text-muted mt-2">Kinh nghiệm luyện thi và phương pháp học từ Lucy Tutor</p>
         </div>
         <Link href="/blog" className="btn-outline text-sm shrink-0">Xem tất cả</Link>
       </div>
