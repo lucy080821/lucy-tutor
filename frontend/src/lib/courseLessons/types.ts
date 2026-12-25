@@ -2,23 +2,36 @@
 // rồi khai báo trong index.ts; giao diện ở components/courses/CourseLesson.tsx dựng theo từng loại `block`.
 import type { Voice } from "../speaking/voices";
 
-/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm dài /iː/ (hoặc âm 1), <i> = âm ngắn /ɪ/ (hoặc âm 2) */
-export const plain = (s: string) => s.replace(/[{}<>]/g, "");
+/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3 */
+export const plain = (s: string) => s.replace(/[{}<>[\]]/g, "");
+
+/** Bài nghe nhiều lượt nói, courseAudio.mjs ghép thành 1 file mp3 */
+export type Clip = { id: string; turns: { who?: string; text: string; voice: Voice }[] };
+export const clipSrc = (c: Clip) => `/audio/courses/${c.id}.mp3`;
 
 export type Question = {
   id: string;
   /** Câu hỏi hiện trên màn hình */
   q: string;
+  /** Rỗng khi là câu điền (`accept`) */
   options: string[];
   answer: number;
+  /** Câu điền: mọi cách viết được chấp nhận, cách đầu tiên hiện làm đáp án. Chỗ trống trong `q` ghi "___". */
+  accept?: string[];
   /** Vì sao đúng / vì sao các đáp án kia sai (tiếng Việt) */
   why: string;
-  /** Câu làm bằng chứng, chép nguyên văn từ bài đọc */
+  /** Câu làm bằng chứng, chép nguyên văn từ bài đọc hoặc lời thoại */
   evidence?: string;
   /** Câu hỏi nghe: đọc chuỗi này lên thay vì hiện ra */
   say?: { text: string; voice: Voice };
 };
+/** Bỏ hoa thường, dấu, khoảng trắng; dấu phân cách giữa hai chữ số giữ lại (4.50, 8:45). Không dùng lookbehind: Safari cũ lỗi. */
+const norm = (s: string) => s.normalize("NFD").toLowerCase().replace(/(\d)[:.](?=\d)/g, "$1_").replace(/[^a-z0-9_]/g, "");
+export const isRight = (q: Question, a: number | string | undefined) => q.accept ? typeof a === "string" && q.accept.some((x) => norm(x) === norm(a)) : a === q.answer;
+export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.answer];
+
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
+export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round";
 export type Block =
   | { t: "text"; title?: string; body: string[] }
   | { t: "rules"; title: string; items: { name: string; desc: string }[] }
@@ -28,13 +41,23 @@ export type Block =
   | { t: "demo"; title: string; sentences: { text: string; keep: boolean }[]; note: string }
   /** Bấm vào câu chứa ý chính */
   | { t: "pick"; title: string; items: { id: string; sentences: string[]; answer: number; why: string }[] }
-  | { t: "quiz"; title: string; intro?: string; qs: Question[] }
-  | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: "wide" | "relaxed"; examples: string[]; spelling: string }[] }
+  | { t: "quiz"; title: string; intro?: string; passage?: Passage; clip?: Clip; qs: Question[] }
+  | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: Mouth; examples: string[]; spelling: string }[] }
   /** Cặp từ chỉ khác 1 âm: nghe, đọc, máy cho biết nghe ra từ nào */
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
   | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }
   /** Bài có chấm: 1 trong 2 phần có thể trống. Kết quả lưu lại cho bước Chữa bài. */
-  | { t: "test"; intro: string; minutes: number; passage?: Passage; qs: Question[]; read?: { en: string; vi: string }[] }
+  | { t: "test"; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
+  /** Bài mẫu tách thành phần có nhãn; `voice`: nghe được từng phần */
+  | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
+  /** Tự viết từng câu rồi so với câu mẫu, không chấm */
+  | { t: "compose"; title: string; intro: string; items: { cue: string; sample: string; note?: string }[] }
+  | { t: "chart"; title: string; unit: string; x: string[]; series: { name: string; values: number[] }[] }
+  /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
+  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
+  /** Phần tự nói AI chấm: câu hỏi ở courseTalks.json theo khóa "<khóa>/<buổi>" vì máy chủ phải tự giữ đề */
+  | { t: "talk"; intro: string; samples: string[] }
+  /** Chữa mọi bài có chấm của buổi (test, essay, talk) */
   | { t: "review" }
   | { t: "words"; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
@@ -50,4 +73,3 @@ export type CourseLesson = {
   steps: LessonStep[];
 };
 export type Test = Extract<Block, { t: "test" }>;
-export const testOf = (l: CourseLesson) => l.steps.flatMap((s) => s.blocks).find((b): b is Test => b.t === "test")!;

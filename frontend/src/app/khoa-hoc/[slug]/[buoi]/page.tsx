@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonPlayer from "@/components/courses/CourseLesson";
 import { ALL_COURSES } from "@/lib/courses";
-import { COURSE_LESSONS, lessonHref } from "@/lib/courseLessons";
+import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string; buoi: string }> };
@@ -16,7 +16,7 @@ const find = async ({ params }: Props) => {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const l = await find(props);
   if (!l) return {};
-  // Buổi học thử, khóa chưa mở → chưa cho Google lập chỉ mục
+  // Khóa chưa mở → chưa cho Google lập chỉ mục
   return { ...pageMetadata({ title: l.title, description: l.goal, path: lessonHref(l), keywords: [l.title] }), robots: { index: false, follow: true } };
 }
 
@@ -25,9 +25,11 @@ export default async function Page(props: Props) {
   if (!lesson) notFound();
   const course = ALL_COURSES.find((c) => c.slug === lesson.course)!;
   const at = course.modules.findIndex((m) => m.lessons.includes(lesson.title));
-  const number = course.modules.flatMap((m) => m.lessons).indexOf(lesson.title) + 1;
+  const titles = course.modules.flatMap((m) => m.lessons);
+  const number = titles.indexOf(lesson.title) + 1;
+  const next = findLesson(course.slug, titles[number]);
   return (
     <CourseLessonPlayer lesson={lesson} course={{ name: course.name, href: course.href }}
-      place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} />
+      place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} next={next && { title: next.title, href: lessonHref(next) }} />
   );
 }

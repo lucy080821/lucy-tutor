@@ -15,7 +15,7 @@ const { askJson } = require('../lib/speakingAi');
 const { moderate, moderateAdult } = require('../utils/kidSafety');
 const { speakingScore, clamp } = require('../utils/speakingScore');
 const SCENES = require('../data/speakingScenes.json');
-const TESTS = require('../data/speakingTests.json'); // bản chép của frontend/src/lib/speaking/tests.json (checkSpeaking.mjs so 2 bản)
+const TESTS = { ...require('../data/speakingTests.json'), ...require('../data/courseTalks.json') }; // bản chép của frontend/src/lib/speaking/tests.json (checkSpeaking.mjs so 2 bản); courseTalks.json = phần tự nói của khóa IELTS Speaking (checkCourses.mjs so)
 
 const router = express.Router();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || 'fake_key_for_now' });
@@ -195,7 +195,7 @@ router.post('/test', async (req, res) => {
   const { id, answers } = req.body || {};
   const test = Object.hasOwn(TESTS, String(id)) ? TESTS[id] : null;
   if (!test || !Array.isArray(answers) || answers.length !== test.tasks.length) return res.status(400).json({ error: 'Yêu cầu không hợp lệ.' });
-  const adult = String(id).startsWith('work');
+  const adult = !String(id).startsWith('kids');
   const check = adult ? moderateAdult : moderate;
   const said = answers.map((a) => cleanText(a).slice(0, 2000));
   if (!said.some(Boolean)) return res.status(400).json({ error: 'Bạn chưa nói câu nào ở phần tự nói.' });
@@ -209,7 +209,7 @@ router.post('/test', async (req, res) => {
   const you = adult ? 'bạn' : 'em';
   try {
     const out = await askJson(groq, [
-      { role: 'system', content: `You are a fair but demanding examiner grading an unscripted spoken English test taken by a Vietnamese ${adult ? 'working adult' : 'school child'}. Expected level: ${test.level}. You read speech-recognition transcripts, so ignore punctuation, spelling and capital letters, and do not comment on pronunciation.
+      { role: 'system', content: `You are a fair but demanding examiner grading an unscripted spoken English test taken by a Vietnamese ${adult ? 'adult or older teenager' : 'school child'}. Expected level: ${test.level}. You read speech-recognition transcripts, so ignore punctuation, spelling and capital letters, and do not comment on pronunciation.
 SCORING, integers 0-10. 7 = solid for the expected level, 9-10 = clearly above it, 5 = understandable but thin or with frequent errors. Be a little stricter than a friendly teacher; native-like English is NOT required.
 - "task" per answer: did they respond to the prompt and cover the listed points with their own details? One word or one very short sentence scores 3 at most. Off-topic or just repeating the prompt scores 2 at most.
 - "clarity": ideas in a logical order and linked. "vocabulary": range and natural word choice. "grammar": accuracy and control. Judge these over all answers together.

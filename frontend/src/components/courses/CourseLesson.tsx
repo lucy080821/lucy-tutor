@@ -8,7 +8,7 @@ import BlockView from "./LessonBlocks";
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
 /** Khung 1 buổi học: mục lục bước, nội dung bước đang mở, Quay lại / Tiếp. Bước nằm trên #hash nên gửi link thẳng được. */
-export default function CourseLesson({ lesson, course, place }: { lesson: Lesson; course: { name: string; href: string }; place: string }) {
+export default function CourseLesson({ lesson, course, place, next }: { lesson: Lesson; course: { name: string; href: string }; place: string; next?: { title: string; href: string } }) {
   const key = `${lesson.course}/${lesson.slug}`;
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
   const at = Math.max(0, lesson.steps.findIndex((s) => s.id === hash));
@@ -61,7 +61,7 @@ export default function CourseLesson({ lesson, course, place }: { lesson: Lesson
             {at > 0 ? <button type="button" onClick={() => go(at - 1)} className="btn-ghost min-h-[46px] cursor-pointer">Quay lại</button> : <span />}
             {last
               ? allDone
-                ? <p role="status" className="font-bold text-primary">Bạn đã xong buổi này. <Link href={course.href} className="underline underline-offset-4">Về đề cương khóa</Link></p>
+                ? <p role="status" className="font-bold text-primary">Bạn đã xong buổi này. {next ? <Link href={next.href} className="underline underline-offset-4">Học tiếp: {next.title}</Link> : <Link href={course.href} className="underline underline-offset-4">Về đề cương khóa</Link>}</p>
                 : <button type="button" onClick={() => markStep(key, step.id)} className="btn-primary min-h-[46px] cursor-pointer">Xong buổi học</button>
               : <button type="button" onClick={() => { markStep(key, step.id); go(at + 1); }} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {lesson.steps[at + 1].name}</button>}
           </div>

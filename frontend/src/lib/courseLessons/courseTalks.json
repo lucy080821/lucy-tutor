@@ -1,0 +1,228 @@
+{
+  "ielts-speaking/tra-loi-du-y-ve-ban-than": {
+    "level": "IELTS Speaking Part 1, target Band 4.0-5.0 (CEFR A2-B1). Good answers are 2-4 sentences",
+    "tasks": [
+      {
+        "type": "answer",
+        "voice": "uk-m2",
+        "say": "Where is your hometown?",
+        "vi": "Quê bạn ở đâu?",
+        "seconds": 30,
+        "points": [
+          "a clear direct answer",
+          "one or two personal details"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-m2",
+        "say": "What do you like most about it?",
+        "vi": "Bạn thích điều gì nhất ở đó?",
+        "seconds": 30,
+        "points": [
+          "a clear direct answer",
+          "one or two personal details"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-m2",
+        "say": "Do you work or are you a student?",
+        "vi": "Bạn đi làm hay đi học?",
+        "seconds": 30,
+        "points": [
+          "a clear direct answer",
+          "one or two personal details"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-m2",
+        "say": "What do you usually do in your free time?",
+        "vi": "Bạn thường làm gì lúc rảnh?",
+        "seconds": 30,
+        "points": [
+          "a clear direct answer",
+          "one or two personal details"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-m2",
+        "say": "Who do you like to spend your weekends with?",
+        "vi": "Bạn thích dành cuối tuần với ai?",
+        "seconds": 30,
+        "points": [
+          "a clear direct answer",
+          "one or two personal details"
+        ]
+      }
+    ]
+  },
+  "ielts-speaking/them-ly-do-va-vi-du": {
+    "level": "IELTS Speaking Part 1, target Band 4.0-5.0 (CEFR A2-B1). Good answers are 2-4 sentences",
+    "tasks": [
+      {
+        "type": "answer",
+        "voice": "uk-f2",
+        "say": "Do you like cooking?",
+        "vi": "Bạn có thích nấu ăn không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a reason",
+          "a personal example"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-f2",
+        "say": "Do you prefer to study in the morning or in the evening?",
+        "vi": "Bạn thích học buổi sáng hay buổi tối?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a reason",
+          "a personal example"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-f2",
+        "say": "Is breakfast important to you?",
+        "vi": "Bữa sáng có quan trọng với bạn không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a reason",
+          "a personal example"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "uk-f2",
+        "say": "Do you often use buses or trains?",
+        "vi": "Bạn có hay đi xe buýt hoặc tàu không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a reason",
+          "a personal example"
+        ]
+      }
+    ]
+  },
+  "ielts-speaking/ke-chuyen-bang-thi-qua-khu": {
+    "level": "IELTS Speaking Part 1, target Band 4.0-5.0 (CEFR A2-B1). Good answers are 2-4 sentences. The questions are about the past, so check past tense verbs carefully",
+    "tasks": [
+      {
+        "type": "answer",
+        "voice": "au-m2",
+        "say": "What did you do last weekend?",
+        "vi": "Cuối tuần trước bạn đã làm gì?",
+        "seconds": 40,
+        "points": [
+          "a clear direct answer",
+          "past tense verbs",
+          "how they felt"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "au-m2",
+        "say": "Tell me about the last trip you took.",
+        "vi": "Kể về chuyến đi gần nhất của bạn.",
+        "seconds": 45,
+        "points": [
+          "where and when",
+          "past tense verbs",
+          "how they felt"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "au-m2",
+        "say": "Did you enjoy school when you were a child?",
+        "vi": "Hồi nhỏ bạn có thích đi học không?",
+        "seconds": 40,
+        "points": [
+          "a clear direct answer",
+          "past tense verbs",
+          "one memory"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "au-m2",
+        "say": "What was the last gift you gave to someone?",
+        "vi": "Món quà gần nhất bạn tặng ai đó là gì?",
+        "seconds": 40,
+        "points": [
+          "a clear direct answer",
+          "past tense verbs",
+          "the person's reaction"
+        ]
+      }
+    ]
+  },
+  "ielts-speaking/noi-gi-khi-bi-y": {
+    "level": "IELTS Speaking Part 1, target Band 4.0-5.0 (CEFR A2-B1). Good answers are 2-4 sentences. The questions are unusual on purpose: reward a natural way to win time followed by a simple, honest answer",
+    "tasks": [
+      {
+        "type": "answer",
+        "voice": "us-f1",
+        "say": "Do you like maps?",
+        "vi": "Bạn có thích bản đồ không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a simple reason"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "us-f1",
+        "say": "What number is special to you?",
+        "vi": "Con số nào đặc biệt với bạn?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a simple reason"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "us-f1",
+        "say": "Do you prefer the sky in the morning or at night?",
+        "vi": "Bạn thích bầu trời buổi sáng hay ban đêm hơn?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a simple reason"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "us-f1",
+        "say": "Would you like to have a robot at home?",
+        "vi": "Bạn có muốn có một con robot ở nhà không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a simple reason"
+        ]
+      },
+      {
+        "type": "answer",
+        "voice": "us-f1",
+        "say": "How often do you look at yourself in the mirror?",
+        "vi": "Bạn có hay soi gương không?",
+        "seconds": 35,
+        "points": [
+          "a clear direct answer",
+          "a simple reason"
+        ]
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ const TASKS: { id: TaskType; label: string; hint: string }[] = [
   { id: "GENERAL", label: "Đoạn văn / bài luận", hint: "Bài viết THPT, đoạn văn tự do — ước tính trình độ CEFR" },
 ];
 
-type Result = {
+export type Result = {
   taskType: TaskType;
   words: number;
   overallBand: number;
@@ -74,8 +74,6 @@ export default function FreeWritingChecker() {
     }
   };
 
-  const scaleLabel = result?.taskType === "GENERAL" ? "Điểm ước tính (thang 0–9)" : "Band ước tính";
-
   return (
     <div className="space-y-6">
       <div className="ui-card p-5 sm:p-8">
@@ -122,65 +120,71 @@ export default function FreeWritingChecker() {
         </button>
       </div>
 
-      {result && (
-        <div id="writing-result" className="space-y-6 scroll-mt-20">
-          <div className="ui-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 items-center">
-            <div className="text-center md:pr-6 md:border-r border-line">
-              <p className="text-sm text-muted">{scaleLabel}</p>
-              <p className="text-5xl font-extrabold text-primary mt-1">{result.overallBand.toFixed(1)}</p>
-              {result.cefr && <p className="mt-1 font-semibold">Trình độ ~ {result.cefr}</p>}
-              <p className="text-xs text-muted mt-1">{result.words} từ</p>
-            </div>
-            <div>
-              <p className="leading-relaxed">{result.overall}</p>
-              {result.strengths.length > 0 && (
-                <ul className="mt-3 space-y-1 text-sm">
-                  {result.strengths.map((s) => <li key={s} className="text-emerald-700">✓ {s}</li>)}
-                </ul>
-              )}
-            </div>
-          </div>
+      {result && <div id="writing-result" className="scroll-mt-20"><WritingResult result={result} /></div>}
+    </div>
+  );
+}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {result.criteria.map((c) => (
-              <div key={c.key} className="ui-card p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-bold text-primary">{c.name}</h3>
-                  <span className="text-2xl font-extrabold text-primary">{c.band.toFixed(1)}</span>
-                </div>
-                <p className="text-sm text-muted mt-2 leading-relaxed">{c.comment}</p>
-              </div>
+/** Kết quả AI chấm bài viết, dùng cả ở buổi học IELTS Writing */
+export function WritingResult({ result }: { result: Result }) {
+  const scaleLabel = result.taskType === "GENERAL" ? "Điểm ước tính (thang 0–9)" : "Band ước tính";
+  return (
+    <div className="space-y-6">
+      <div className="ui-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 items-center">
+        <div className="text-center md:pr-6 md:border-r border-line">
+          <p className="text-sm text-muted">{scaleLabel}</p>
+          <p className="text-5xl font-extrabold text-primary mt-1">{result.overallBand.toFixed(1)}</p>
+          {result.cefr && <p className="mt-1 font-semibold">Trình độ ~ {result.cefr}</p>}
+          <p className="text-xs text-muted mt-1">{result.words} từ</p>
+        </div>
+        <div>
+          <p className="leading-relaxed">{result.overall}</p>
+          {result.strengths.length > 0 && (
+            <ul className="mt-3 space-y-1 text-sm">
+              {result.strengths.map((s) => <li key={s} className="text-emerald-700">✓ {s}</li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {result.criteria.map((c) => (
+          <div key={c.key} className="ui-card p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-bold text-primary">{c.name}</h3>
+              <span className="text-2xl font-extrabold text-primary">{c.band.toFixed(1)}</span>
+            </div>
+            <p className="text-sm text-muted mt-2 leading-relaxed">{c.comment}</p>
+          </div>
+        ))}
+      </div>
+
+      {result.mistakes.length > 0 && (
+        <div className="ui-card p-5 sm:p-6">
+          <h3 className="font-bold text-primary mb-4">Lỗi cần sửa</h3>
+          <ol className="space-y-4">
+            {result.mistakes.map((m, i) => (
+              <li key={i} className="text-sm">
+                <p><span className="line-through text-red-700 bg-red-50 px-1 rounded">{m.original}</span> <span aria-hidden="true">→</span> <span className="text-emerald-700 bg-emerald-50 px-1 rounded font-semibold">{m.corrected}</span></p>
+                {m.explanation && <p className="text-muted mt-1">{m.explanation}</p>}
+              </li>
             ))}
-          </div>
-
-          {result.mistakes.length > 0 && (
-            <div className="ui-card p-5 sm:p-6">
-              <h3 className="font-bold text-primary mb-4">Lỗi cần sửa</h3>
-              <ol className="space-y-4">
-                {result.mistakes.map((m, i) => (
-                  <li key={i} className="text-sm">
-                    <p><span className="line-through text-red-700 bg-red-50 px-1 rounded">{m.original}</span> <span aria-hidden="true">→</span> <span className="text-emerald-700 bg-emerald-50 px-1 rounded font-semibold">{m.corrected}</span></p>
-                    {m.explanation && <p className="text-muted mt-1">{m.explanation}</p>}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
-          {result.improvements.length > 0 && (
-            <div className="ui-card p-5 sm:p-6">
-              <h3 className="font-bold text-primary mb-3">Gợi ý để tăng điểm</h3>
-              <ul className="space-y-2 text-sm">
-                {result.improvements.map((s) => <li key={s} className="flex gap-2"><span className="text-primary font-bold">→</span>{s}</li>)}
-              </ul>
-            </div>
-          )}
-
-          <p className="text-xs text-muted">
-            Điểm do AI ước tính dựa trên tiêu chí chấm công khai của IELTS, chỉ dùng để tự luyện — không thay thế điểm của giám khảo trong kỳ thi thật.
-          </p>
+          </ol>
         </div>
       )}
+
+      {result.improvements.length > 0 && (
+        <div className="ui-card p-5 sm:p-6">
+          <h3 className="font-bold text-primary mb-3">Gợi ý để tăng điểm</h3>
+          <ul className="space-y-2 text-sm">
+            {result.improvements.map((s) => <li key={s} className="flex gap-2"><span className="text-primary font-bold">→</span>{s}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <p className="text-xs text-muted">
+        Điểm do AI ước tính dựa trên tiêu chí chấm công khai của IELTS, chỉ dùng để tự luyện — không thay thế điểm của giám khảo trong kỳ thi thật.
+      </p>
     </div>
   );
 }
