@@ -53,7 +53,7 @@ export default function IeltsPath() {
                   <li>
                     <Link href={`${path}/kiem-tra-noi/${lv.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 min-h-12 hover:bg-primary-soft">
                       <StepTick on={!!mock} />
-                      <span className="min-w-0 flex-1"><b className="block text-primary">Thi thử Part 1</b><span className="text-sm text-muted">3 chủ đề, 12 câu, có band</span></span>
+                      <span className="min-w-0 flex-1"><b className="block text-primary">Thi thử Part 1</b><span className="text-sm text-muted">Giám khảo hỏi liên tục 5 phút, có band</span></span>
                       {mock ? <span className="ui-badge shrink-0">Band {mock.toFixed(1)}</span> : null}
                     </Link>
                   </li>

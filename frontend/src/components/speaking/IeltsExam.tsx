@@ -1,18 +1,17 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ProgressBar } from "@/components/games/GameKit";
-import { IELTS, buildExam, examinerOf, type ExamItem } from "@/lib/speaking/ielts";
+import { buildExam, examinerOf, type ExamItem } from "@/lib/speaking/ielts";
 import { AccentTag, MicButton, PlayButton, SPEAKING_API, playLine, stopLine, useRecorder, useStored } from "./kit";
 
 const SECONDS = 40;
 const MAX_TRIES = 2;
-type Answer = { text: string; seconds: number; tries: number };
+export type Answer = { text: string; seconds: number; tries: number };
 type Draft = { items: ExamItem[]; answers: (Answer | null)[] };
-type Graded = { band: number; fluency: number; vocabulary: number; grammar: number; items: ({ note: string; better: string } | null)[]; strength: string; focus: string };
+export type Graded = { band: number; fluency: number; vocabulary: number; grammar: number; items: ({ note: string; better: string } | null)[]; strength: string; focus: string };
 const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
-const topicName = (slug: string) => IELTS.lessons.find((l) => l.slug === slug)?.en.toLowerCase() ?? "";
 
-/** Giám khảo hỏi lần lượt, học viên trả lời bằng giọng nói, AI ước tính band. Dùng cho 1 chủ đề (5 câu) và thi thử (12 câu). */
+/** Giám khảo hỏi lần lượt, học viên trả lời bằng giọng nói, AI ước tính band. Luyện 1 chủ đề; thi thử nằm ở IeltsLive. */
 export default function IeltsExam({ id, pool, onGraded, after }: { id: string; pool: Record<string, { q: string; vi: string }[]>; onGraded: (band: number) => void; after?: ReactNode }) {
   // Đề + câu trả lời giữ trên máy: tải lại trang hay AI bận thì không phải nói lại
   const [raw, setRaw] = useStored(`lucy_ielts_draft_${id}`);
@@ -25,8 +24,7 @@ export default function IeltsExam({ id, pool, onGraded, after }: { id: string; p
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => stopLine, []);
 
-  const mock = Object.keys(pool).length > 1;
-  const total = draft?.items.length ?? (mock ? 12 : 5);
+  const total = draft?.items.length ?? 5;
   const answered = draft?.answers.filter(Boolean).length ?? 0;
   const need = Math.ceil(total / 2);
 
@@ -68,10 +66,10 @@ export default function IeltsExam({ id, pool, onGraded, after }: { id: string; p
   return (
     <div ref={top} className="scroll-mt-20">
       {result && draft ? (
-        <Result result={result} draft={draft} after={after} onRestart={start} />
+        <Result result={result} items={draft.items} answers={draft.answers} after={after} onRestart={start} />
       ) : at < 0 || !draft ? (
         <div className="ui-card p-5 sm:p-7 space-y-5">
-          <h2 className="ui-section-title text-xl">{mock ? "Thi thử Part 1: 3 chủ đề, 12 câu" : "Giám khảo hỏi 5 câu về chủ đề này"}</h2>
+          <h2 className="ui-section-title text-xl">Giám khảo hỏi 5 câu về chủ đề này</h2>
           <ol className="list-decimal pl-5 space-y-2 text-foreground">
             <li><b>Nghe câu hỏi.</b> Chữ ẩn đi như thi thật. Nghe không kịp thì bấm hiện chữ.</li>
             <li><b>Trả lời 2 đến 4 câu,</b> khoảng 15 đến 25 giây. Trả lời thẳng, thêm lý do, thêm một ví dụ của bạn.</li>
@@ -85,7 +83,6 @@ export default function IeltsExam({ id, pool, onGraded, after }: { id: string; p
         </div>
       ) : at < total ? (
         <Question key={at} n={at + 1} total={total} item={draft.items[at]} answer={draft.answers[at] ?? null}
-          newTopic={mock && draft.items[at].topic !== draft.items[at - 1]?.topic}
           onSave={(text, seconds) => save(at, { text, seconds, tries: (draft.answers[at]?.tries ?? 0) + 1 })} onNext={() => go(at + 1)} onBack={at > 0 ? () => go(at - 1) : null} />
       ) : (
         <div className="ui-card p-5 sm:p-7">
@@ -107,7 +104,7 @@ export default function IeltsExam({ id, pool, onGraded, after }: { id: string; p
   );
 }
 
-function Question({ n, total, item, answer, newTopic, onSave, onNext, onBack }: { n: number; total: number; item: ExamItem; answer: Answer | null; newTopic: boolean; onSave: (text: string, seconds: number) => void; onNext: () => void; onBack: (() => void) | null }) {
+function Question({ n, total, item, answer, onSave, onNext, onBack }: { n: number; total: number; item: ExamItem; answer: Answer | null; onSave: (text: string, seconds: number) => void; onNext: () => void; onBack: (() => void) | null }) {
   const voice = examinerOf(item.topic);
   const spoke = useRef(0);
   const { state, error, toggle } = useRecorder((text) => onSave(text, spoke.current), { seconds: SECONDS });
@@ -124,7 +121,6 @@ function Question({ n, total, item, answer, newTopic, onSave, onNext, onBack }: 
     <div className="ui-card p-5 sm:p-7">
       <ProgressBar value={(n - 1) / total} />
       <h2 className="text-sm font-bold text-muted">Câu {n}/{total}</h2>
-      {newTopic && <p className="mt-3 text-lg text-foreground" lang="en">Let&apos;s talk about {topicName(item.topic)}.</p>}
       <div className="mt-4 rounded-2xl bg-primary-soft p-4">
         <div className="flex flex-wrap items-center gap-2">
           <PlayButton text={item.q} voice={voice} label="Nghe lại câu hỏi" />
@@ -149,7 +145,7 @@ function Question({ n, total, item, answer, newTopic, onSave, onNext, onBack }: 
   );
 }
 
-function Result({ result, draft, after, onRestart }: { result: Graded; draft: Draft; after?: ReactNode; onRestart: () => void }) {
+export function Result({ result, items, answers, clarity, after, onRestart }: { result: Graded; items: ExamItem[]; answers: (Answer | null)[]; clarity?: number | null; after?: ReactNode; onRestart: () => void }) {
   return (
     <div className="space-y-6">
       <div className="ui-card p-5 sm:p-7">
@@ -165,6 +161,7 @@ function Result({ result, draft, after, onRestart }: { result: Graded; draft: Dr
         </dl>
         <p className="mt-5 text-foreground"><b className="text-emerald-700">Làm tốt:</b> {result.strength}</p>
         <p className="mt-1 text-foreground"><b className="text-primary">Tập thêm:</b> {result.focus}</p>
+        {typeof clarity === "number" && <p className="mt-1 text-foreground"><b className="text-primary">Độ rõ khi nói:</b> {clarity >= 0.8 ? "máy nghe rõ gần hết lời bạn." : clarity >= 0.65 ? "máy nghe được phần lớn, có vài chỗ chưa chắc. Nói rõ âm cuối hơn nhé." : "nhiều chỗ máy nghe chưa chắc. Nói chậm lại, rõ âm cuối, hoặc thử nơi yên tĩnh hơn."}</p>}
         <p className="mt-4 text-sm text-muted">AI đọc bản chữ của bài nói nên không chấm phát âm, tiêu chí thứ tư khi thi thật. Band này để theo dõi tiến bộ, không thay cho điểm của giám khảo.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <button type="button" onClick={onRestart} className="btn-outline bg-white px-6 py-2.5 cursor-pointer">Làm đề mới</button>
@@ -174,13 +171,13 @@ function Result({ result, draft, after, onRestart }: { result: Graded; draft: Dr
       <section aria-labelledby="tung-cau" className="ui-card p-5 sm:p-7">
         <h2 id="tung-cau" className="ui-section-title text-xl mb-5">Sửa từng câu</h2>
         <ol className="space-y-5">
-          {draft.items.map((x, i) => {
+          {items.map((x, i) => {
             const g = result.items[i];
             return (
               <li key={x.q} className="rounded-2xl border border-line p-4">
                 <p className="font-extrabold text-primary" lang="en">{x.q}</p>
                 {!g ? <p className="mt-1 text-muted">Bỏ qua.</p> : <>
-                  <p className="mt-2 text-foreground"><b>Bạn nói:</b> <span lang="en">{draft.answers[i]?.text}</span></p>
+                  <p className="mt-2 text-foreground"><b>Bạn nói:</b> <span lang="en">{answers[i]?.text}</span></p>
                   {g.note && <p className="mt-2 text-amber-900">{g.note}</p>}
                   <div className="mt-3 rounded-xl bg-primary-soft p-4">
                     <p className="text-sm font-bold text-muted">Cũng ý của bạn, cao hơn khoảng một band. Nghe rồi nói lại, đừng học thuộc.</p>

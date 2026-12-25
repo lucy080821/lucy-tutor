@@ -47,6 +47,11 @@ export function buildExam(pool: Record<string, { q: string; vi: string }[]>, ran
   const opener = OPENERS.filter((s) => pool[s]);
   const first = all.length > 1 ? pick(opener, 1, rand) : all;
   const topics = [...first, ...pick(all.filter((s) => !OPENERS.includes(s)), all.length > 1 ? 2 : 0, rand)];
-  return topics.flatMap((topic) => pick(pool[topic], all.length > 1 ? 4 : 5, rand).map((x) => ({ topic, ...x })));
+  // Câu đầu của chủ đề là câu dẫn nhập nên luôn hỏi trước; các câu sau bốc ngẫu nhiên, giữ thứ tự soạn
+  return topics.flatMap((topic) => {
+    const [first, ...rest] = pool[topic];
+    const chosen = new Set(pick(rest, all.length > 1 ? 3 : 4, rand));
+    return [first, ...rest.filter((x) => chosen.has(x))].map((x) => ({ topic, ...x }));
+  });
 }
 export const OPENERS = ["part-1/work-and-study", "part-1/hometown", "part-1/home"];
