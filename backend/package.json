@@ -17,6 +17,7 @@
   },
   "description": "",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@prisma/client": "^6.19.3",
     "@supabase/supabase-js": "^2.106.2",
     "bcryptjs": "^3.0.3",
