@@ -13,7 +13,7 @@ import { PHOTOS } from "@/lib/photos";
 // "Landing motion" cuối globals.css. d(ms) = độ trễ so le, truyền qua biến CSS --d.
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-/* 4 kỹ năng — nay hiển thị ngay trong lưới luyện tập (mục 3) thay vì tab chuyển đổi. */
+/* Lưới luyện tập (mục 3). Luyện Nghe và IELTS cần nội dung giáo viên đưa lên nên đang ẩn (lib/features.ts). */
 const PRACTICE_ITEMS = [
   {
     title: "Reading",
@@ -22,14 +22,6 @@ const PRACTICE_ITEMS = [
     thumb: "/images/photos/home/luyen-doc-hieu-tieng-anh.webp",
     alt: "Học viên đeo kính đọc sách luyện đọc hiểu Tiếng Anh",
     href: "/reading",
-  },
-  {
-    title: "Listening",
-    desc: "Bài nghe theo chuẩn IELTS/TOEIC với audio chất lượng cao. Luyện tập nhiều lần, track kết quả theo từng phần.",
-    meta: "Nghe hiểu · Giọng UK / US / AUS",
-    thumb: "/images/photos/home/luyen-nghe-tieng-anh.webp",
-    alt: "Học viên đeo tai nghe luyện nghe Tiếng Anh",
-    href: "/listening",
   },
   {
     title: "Speaking",
@@ -56,14 +48,6 @@ const PRACTICE_ITEMS = [
     href: "/mock-test",
   },
   {
-    title: "IELTS Cambridge",
-    desc: "Làm đề Listening, Reading, Writing, Speaking từ bộ sách Cambridge do giáo viên đưa lên, chấm theo band 0–9.",
-    meta: "4 kỹ năng · Chấm theo band IELTS",
-    thumb: "/images/photos/home/sach-luyen-thi-ielts.webp",
-    alt: "Chồng sách luyện thi IELTS Cambridge",
-    href: "/ielts",
-  },
-  {
     title: "Luyện Ngữ Pháp",
     desc: "Luyện tập ngữ pháp theo chuyên đề, tích hợp ôn tập ngắt quãng để ghi nhớ lâu.",
     meta: "Theo chuyên đề · Tự chấm điểm",
@@ -86,7 +70,7 @@ const STEPS = [
   {
     num: "01",
     title: "Tạo tài khoản học viên",
-    desc: "Nhập mã lớp giáo viên cấp, hoặc học tự do và chọn giáo viên phụ trách — miễn phí.",
+    desc: "Nhập email, nhận mã 6 số là vào học ngay — miễn phí, không cần mật khẩu.",
   },
   {
     num: "02",
@@ -95,8 +79,8 @@ const STEPS = [
   },
   {
     num: "03",
-    title: "Luyện 4 kỹ năng theo cấp độ",
-    desc: "Chọn cấp độ A1–C1 và mục đích (IELTS hoặc giao tiếp) cho Reading, Listening, Writing, Speaking.",
+    title: "Luyện kỹ năng theo cấp độ",
+    desc: "Chọn cấp độ A1–C1 và mục đích (IELTS hoặc giao tiếp) cho Reading, Writing, Speaking.",
   },
   {
     num: "04",
@@ -106,12 +90,12 @@ const STEPS = [
   {
     num: "05",
     title: "Làm đề thi thử có tính giờ",
-    desc: "Đề thi thử THPT Quốc Gia do AI sinh, đề IELTS Cambridge và bài thi giáo viên giao, chấm điểm tự động.",
+    desc: "Đề thi thử THPT Quốc Gia do AI sinh theo đúng cấu trúc 5 phần, chấm điểm tự động.",
   },
   {
     num: "06",
     title: "Theo dõi tiến độ & sửa lỗi",
-    desc: "Biểu đồ 4 kỹ năng, Sổ Tay Lỗi Sai và bảng Nhận Định & Gợi Ý Học Tập giúp bạn biết cần ôn gì.",
+    desc: "Biểu đồ kỹ năng, Sổ Tay Lỗi Sai và bảng Nhận Định & Gợi Ý Học Tập giúp bạn biết cần ôn gì.",
   },
 ];
 
@@ -119,11 +103,9 @@ const FEATURES = [
   { title: "AI Phân Tích Điểm Yếu", desc: "Tự động nhận diện lỗi sai theo từng chủ điểm ngữ pháp, từ vựng, gợi ý bài luyện tập phù hợp.", thumb: "/images/photos/home/ai-phan-tich-diem-yeu.webp", alt: "Màn hình máy tính hiển thị biểu đồ phân tích điểm yếu" },
   { title: "Luyện Phát Âm Cùng AI", desc: "Ghi âm giọng nói, AI so khớp với từ mẫu và chỉ ra lỗi phát âm thường gặp của người Việt.", thumb: "/images/photos/home/luyen-phat-am-cung-ai.webp", alt: "Micro thu âm dùng để luyện phát âm Tiếng Anh cùng AI" },
   { title: "Đề Thi Thử THPT Quốc Gia", desc: "AI tự sinh đề đúng cấu trúc đề thi thật (ngữ âm, ngữ pháp, đọc hiểu...), làm có tính giờ và chấm điểm tự động.", thumb: "/images/photos/home/phieu-tra-loi-trac-nghiem.webp", alt: "Học sinh tô phiếu trả lời trắc nghiệm đề thi thử" },
-  { title: "Biểu Đồ Tiến Độ 4 Kỹ Năng", desc: "Dashboard riêng cho từng kỹ năng Reading, Listening, Speaking, Writing với biểu đồ theo dõi theo thời gian.", thumb: "/images/photos/home/bieu-do-tien-do-hoc-tap.webp", alt: "Biểu đồ đường theo dõi tiến độ học tập 4 kỹ năng" },
-  { title: "SRS Vocabulary", desc: "Thuật toán SM-2 lên lịch ôn từ vựng khoa học — tự thêm từ của riêng bạn hoặc ôn từ giáo viên giao.", thumb: "/images/photos/home/tu-vung-tieng-anh-srs.webp", alt: "Các ô chữ cái xếp thành từ vựng Tiếng Anh" },
-  { title: "Ngân Hàng Câu Hỏi", desc: "Đề thi THPT, IELTS, TOEIC được phân loại rõ ràng. Giáo viên nhập câu hỏi hàng loạt từ file Excel mẫu.", thumb: "/images/photos/home/ngan-hang-cau-hoi.webp", alt: "Tủ hồ sơ chứa ngân hàng câu hỏi và đề thi" },
-  { title: "Gamification & Streak", desc: "Tích XP, giữ streak học mỗi ngày, leo bảng xếp hạng lớp học — tạo động lực học tập bền vững.", thumb: "/images/photos/home/bang-xep-hang-thanh-tich.webp", alt: "Những chiếc cúp thành tích cho bảng xếp hạng học tập" },
-  { title: "Dashboard Giáo Viên Pro", desc: "Quản lý lớp học, điểm danh, học phí, giao đề thi — tất cả trên một nền tảng, không cần bảng tính Excel.", thumb: "/images/photos/home/dashboard-giao-vien.webp", alt: "Giáo viên dạy học online, quản lý lớp trên máy tính" },
+  { title: "Biểu Đồ Tiến Độ Kỹ Năng", desc: "Theo dõi Reading, Speaking, Writing bằng biểu đồ điểm theo thời gian.", thumb: "/images/photos/home/bieu-do-tien-do-hoc-tap.webp", alt: "Biểu đồ đường theo dõi tiến độ học tập 4 kỹ năng" },
+  { title: "SRS Vocabulary", desc: "Thuật toán SM-2 lên lịch ôn từ vựng khoa học — tự thêm từ của riêng bạn để ôn.", thumb: "/images/photos/home/tu-vung-tieng-anh-srs.webp", alt: "Các ô chữ cái xếp thành từ vựng Tiếng Anh" },
+  { title: "Gamification & Streak", desc: "Tích XP, giữ streak học mỗi ngày, leo bảng xếp hạng — tạo động lực học tập bền vững.", thumb: "/images/photos/home/bang-xep-hang-thanh-tich.webp", alt: "Những chiếc cúp thành tích cho bảng xếp hạng học tập" },
 ];
 
 /* Mô tả chung của khung CEFR cho từng cấp — không phải số liệu. */
@@ -135,25 +117,14 @@ const LEVEL_DESC: Record<string, string> = {
   C1: "Sử dụng ngôn ngữ linh hoạt, hiệu quả cho học tập và công việc.",
 };
 
-const TEACHER_FEATURES = [
-  "Quản lý lớp học, mã tham gia lớp và thêm học viên thủ công",
-  "Điểm danh dạng lưới theo tháng, tính học phí theo buổi hoặc theo tháng",
-  "Xuất hóa đơn học phí PDF và báo cáo Excel",
-  "Soạn đề thi, nhập câu hỏi hàng loạt từ file Excel mẫu",
-  "Studio Luyện Nghe: đưa audio và script lên, gán cho lớp hoặc học viên",
-  "Tự soạn đề IELTS đủ 4 kỹ năng, AI chấm band và giao cho học viên",
-  "Kiểm soát gian lận khi làm bài: ghi nhận rời tab, copy/paste",
-  "Tổng quan doanh thu, tỷ lệ nộp bài và gợi ý theo dữ liệu lớp",
-];
-
 const FAQS = [
   {
-    q: "Học viên tự do có mất phí không?",
-    a: "Học viên đăng ký mà không tham gia lớp nào được học miễn phí, không cần thẻ tín dụng và không bị giới hạn thời gian. Khi đăng ký, bạn chọn một giáo viên phụ trách để được hỗ trợ khi cần.",
+    q: "Học Lucy Tutor có mất phí không?",
+    a: "Không. Bạn được học miễn phí, không cần thẻ tín dụng và không bị giới hạn thời gian.",
   },
   {
-    q: "Tham gia lớp học bằng mã có gì khác?",
-    a: "Khi nhập mã lớp do giáo viên cấp (lúc đăng ký hoặc trong phần Cài Đặt), tài khoản của bạn được gắn vào lớp đó. Học phí lớp (nếu có) được giáo viên quản lý theo lớp qua hệ thống Điểm Danh & Học Phí.",
+    q: "Đăng nhập bằng cách nào khi không có mật khẩu?",
+    a: "Bạn nhập email, Lucy Tutor gửi về hộp thư một mã 6 số dùng được trong 10 phút. Nhập mã là vào học, lần đầu chỉ cần cho biết thêm tên. Thiết bị được ghi nhớ nên những lần sau không phải nhập lại mã.",
   },
   {
     q: "Có thể cài Lucy Tutor lên điện thoại không?",
@@ -161,7 +132,7 @@ const FAQS = [
   },
   {
     q: "Bài Writing và Speaking được chấm như thế nào?",
-    a: "Bài viết và bài nói được AI chấm và nhận xét chi tiết. Với đề IELTS Cambridge, Writing được chấm theo 4 tiêu chí chính thức (Task Achievement/Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy) và Speaking theo 4 tiêu chí (Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation), quy ra band 0–9.",
+    a: "Bài viết và bài nói được AI chấm và nhận xét chi tiết. Mỗi nhận xét gồm điểm từng tiêu chí, lỗi cụ thể và gợi ý sửa để bạn biết cần luyện gì tiếp theo.",
   },
   {
     q: "Điểm phát âm có chính xác tuyệt đối không?",
@@ -188,14 +159,11 @@ export default function Home() {
               </span>
             </h1>
             <p className="lp-enter text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed" style={d(200)}>
-              Lộ trình học cá nhân hóa · Luyện 4 kỹ năng Reading, Listening, Speaking, Writing · AI phân tích điểm yếu tức thì · Giáo viên quản lý lớp không cần Excel.
+              Lộ trình học cá nhân hóa · Khóa giao tiếp cho người đi làm và học sinh · Luyện nói, đọc, viết cùng AI · AI phân tích điểm yếu tức thì.
             </p>
             <div className="lp-enter flex flex-col sm:flex-row gap-3 justify-center lg:justify-start" style={d(300)}>
               <Link href="/auth?role=STUDENT" className="btn-primary lp-shine px-8 py-3.5 text-base">
-                Dành cho Học Sinh
-              </Link>
-              <Link href="/auth?role=TEACHER" className="btn-outline px-8 py-3.5 text-base">
-                Dành cho Giáo Viên
+                Bắt đầu học miễn phí
               </Link>
             </div>
             {/* Link nội bộ tới các công cụ miễn phí ngay trong hero (anchor text = từ khoá của từng trang) */}
@@ -285,7 +253,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div data-reveal className="text-center mb-8 space-y-3">
             <h2 id="video-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Xem Lucy Tutor hoạt động</h2>
-            <p className="text-muted max-w-2xl mx-auto">Một vòng hơn 1 phút qua luyện 4 kỹ năng, AI chấm bài viết, đề thi thử có tính giờ và hơn thế nữa.</p>
+            <p className="text-muted max-w-2xl mx-auto">Một vòng hơn 1 phút qua luyện kỹ năng, AI chấm bài viết, đề thi thử có tính giờ và hơn thế nữa.</p>
           </div>
           <div data-reveal="zoom" className="ui-card overflow-hidden p-0">
             <FeatureVideo />
@@ -319,10 +287,10 @@ export default function Home() {
       <section className="bg-white px-4 sm:px-6 py-14" aria-labelledby="practice-title">
         <div className="max-w-7xl mx-auto">
           <div data-reveal className="text-center mb-10 space-y-3">
-            <h2 id="practice-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Luyện tập 4 kỹ năng & đề thi thử</h2>
+            <h2 id="practice-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Luyện nói, đọc, viết & đề thi thử</h2>
             <p className="text-muted max-w-2xl mx-auto">Mỗi kỹ năng được track độc lập với lộ trình, bài tập và báo cáo riêng biệt.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {PRACTICE_ITEMS.map((item, i) => (
               <div key={item.href} data-reveal style={d((i % 4) * 100)} className="h-full">
               <article className="group ui-card ui-card-hover overflow-hidden flex flex-col h-full">
@@ -349,7 +317,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div data-reveal className="text-center mb-10 space-y-3">
             <h2 id="levels-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Lộ trình theo cấp độ A1 – C1</h2>
-            <p className="text-muted max-w-2xl mx-auto">Reading, Writing, Speaking và Listening đều cho phép chọn cấp độ theo khung CEFR, để bài luyện luôn vừa sức với bạn.</p>
+            <p className="text-muted max-w-2xl mx-auto">Reading, Writing và Speaking đều cho phép chọn cấp độ theo khung CEFR, để bài luyện luôn vừa sức với bạn.</p>
           </div>
           <ol data-reveal className="relative grid grid-cols-1 md:grid-cols-5 gap-5">
             <span aria-hidden="true" className="lp-line hidden md:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-primary/20" />
@@ -380,9 +348,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div data-reveal className="text-center mb-10 space-y-3">
             <h2 id="features-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Mọi thứ bạn cần để bứt phá</h2>
-            <p className="text-muted max-w-2xl mx-auto">8 tính năng nổi bật dành cho học viên và giáo viên.</p>
+            <p className="text-muted max-w-2xl mx-auto">6 tính năng nổi bật dành cho học viên.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {FEATURES.map((f, i) => (
               <div key={f.title} data-reveal style={d((i % 4) * 100)} className="h-full">
                 <article className="group ui-card ui-card-hover overflow-hidden h-full">
@@ -428,55 +396,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 5. Dành cho giáo viên ── */}
-      <section className="bg-background px-4 sm:px-6 py-14" aria-labelledby="teacher-title">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div data-reveal="left" className="order-2 lg:order-1">
-            <div className="relative max-w-xl mx-auto">
-              <span aria-hidden="true" className="absolute -left-4 -bottom-4 w-2/3 h-2/3 rounded-3xl bg-primary/10" />
-              <img
-                src="/images/photos/home/giao-vien-day-hoc-bang-tuong-tac.webp"
-                alt="Giáo viên đứng lớp, giảng bài trên bảng tương tác cho học sinh"
-                width={1000}
-                height={750}
-                loading="lazy"
-                decoding="async"
-                className="relative w-full h-auto rounded-3xl shadow-card"
-              />
-              <div className="lp-pop-float absolute -right-2 sm:-right-5 top-6 bg-white rounded-2xl shadow-card border border-line px-4 py-2.5">
-                <p className="text-xs text-muted">Quản lý lớp học</p>
-                <p className="text-sm font-bold text-primary">Điểm danh · Học phí · Giao đề</p>
-              </div>
-            </div>
-          </div>
-          <div data-reveal="right" className="order-1 lg:order-2 space-y-5">
-            <h2 id="teacher-title" className="ui-section-title text-2xl md:text-3xl font-extrabold">Dashboard dành cho Giáo Viên</h2>
-            <p className="text-muted leading-relaxed">
-              Quản lý lớp học, điểm danh, học phí, giao đề thi — tất cả trên một nền tảng, không cần bảng tính Excel.
-            </p>
-            <ul className="space-y-3">
-              {TEACHER_FEATURES.map((t, i) => (
-                <li key={t} data-reveal="left" style={d(150 + i * 70)} className="flex items-start gap-3 text-foreground">
-                  <svg aria-hidden="true" className="w-5 h-5 mt-0.5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                  <span className="text-sm sm:text-base">{t}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/auth?role=TEACHER" className="btn-primary px-7 py-3 text-base">
-              Đăng nhập Giáo Viên
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ── 6. FAQ ── */}
       <section className="bg-white px-4 sm:px-6 py-14" aria-labelledby="faq-title">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-10 items-start">
           <div data-reveal className="space-y-4 text-center lg:text-left">
             <h2 id="faq-title" className="ui-section-title text-2xl md:text-3xl font-extrabold inline-block lg:block">Câu hỏi thường gặp</h2>
-            <p className="text-muted">Những thắc mắc phổ biến về tài khoản, học phí và cách chấm điểm.</p>
+            <p className="text-muted">Những thắc mắc phổ biến về tài khoản và cách chấm điểm.</p>
             {/* Ảnh người (tách nền) đứng trên vòng tròn xanh nhạt + thẻ nổi hotline */}
             <div className="hidden sm:block relative max-w-sm mx-auto lg:mx-0 h-[400px]">
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 flex justify-center">
@@ -530,9 +455,6 @@ export default function Home() {
               <Link href="/auth?role=STUDENT" className="btn-highlight lp-shine px-7 py-3 text-base">
                 Học viên đăng ký
               </Link>
-              <Link href="/auth?role=TEACHER" className="inline-flex items-center justify-center rounded-full border-2 border-white/70 px-7 py-3 text-base font-bold text-white hover:bg-white hover:text-primary transition-colors">
-                Dành cho Giáo Viên
-              </Link>
             </div>
             <div className="rounded-2xl bg-white/10 p-4 sm:p-5 text-left">
               <h3 className="font-bold">Liên hệ với Lucy Tutor</h3>
@@ -561,7 +483,7 @@ export default function Home() {
               className="h-full w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]"
             />
             <div className="lp-pop-float absolute left-2 md:-left-6 top-1/3 bg-white text-left rounded-2xl shadow-card px-4 py-2.5">
-              <p className="text-xs text-muted">Học viên tự do</p>
+              <p className="text-xs text-muted">Mọi học viên</p>
               <p className="text-sm font-bold text-primary">Học miễn phí</p>
             </div>
           </div>
@@ -578,14 +500,13 @@ export default function Home() {
                 <span className="text-lg font-black text-primary">LUCY<span className="text-muted">TUTOR</span></span>
               </div>
               <p className="text-sm text-muted leading-relaxed">
-                Nền tảng luyện thi Tiếng Anh thông minh dành cho học viên và giáo viên Việt Nam.
+                Nền tảng luyện thi Tiếng Anh thông minh dành cho người Việt.
               </p>
             </div>
             <nav aria-label="Luyện tập kỹ năng">
               <h3 className="text-primary font-bold mb-3 text-sm uppercase tracking-wide">Luyện kỹ năng</h3>
               <ul className="space-y-2 text-sm">
                 <li><Link href="/reading" className="hover:text-primary transition-colors">Luyện Đọc Hiểu</Link></li>
-                <li><Link href="/listening" className="hover:text-primary transition-colors">Luyện Nghe</Link></li>
                 <li><Link href="/writing" className="hover:text-primary transition-colors">Luyện Viết</Link></li>
                 <li><Link href="/conversation" className="hover:text-primary transition-colors">Luyện Nói Cùng AI</Link></li>
                 <li><Link href="/pronunciation" className="hover:text-primary transition-colors">Luyện Phát Âm</Link></li>
@@ -604,22 +525,19 @@ export default function Home() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/auth?role=STUDENT" className="hover:text-primary transition-colors">Đăng ký miễn phí</Link></li>
                 <li><Link href="/mock-test" className="hover:text-primary transition-colors">Đề Thi Thử THPT Quốc Gia</Link></li>
-                <li><Link href="/ielts" className="hover:text-primary transition-colors">IELTS Cambridge</Link></li>
                 <li><Link href="/exam" className="hover:text-primary transition-colors">Demo bài thi</Link></li>
                 <li><Link href="/grammar-gym" className="hover:text-primary transition-colors">Luyện ngữ pháp</Link></li>
                 <li><Link href="/gym" className="hover:text-primary transition-colors">Phòng Gym Từ Vựng</Link></li>
                 <li><Link href="/ghi-chu-ai" className="hover:text-primary transition-colors">Ghi chú AI</Link></li>
-                <li><Link href="/blog" className="hover:text-primary transition-colors">Blog chia sẻ</Link></li>
               </ul>
             </nav>
-            <nav aria-label="Dành cho giáo viên">
-              <h3 className="text-primary font-bold mb-3 text-sm uppercase tracking-wide">Giáo viên</h3>
+            <div>
+              <h3 className="text-primary font-bold mb-3 text-sm uppercase tracking-wide">Liên hệ</h3>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/auth?role=TEACHER" className="hover:text-primary transition-colors">Đăng nhập Giáo Viên</Link></li>
                 <li><a href="tel:+84869603164" className="hover:text-primary transition-colors">Hotline: 0869.603.164</a></li>
                 <li><a href="mailto:admin@lucytutor.online" className="hover:text-primary transition-colors break-all">Hỗ trợ: admin@lucytutor.online</a></li>
               </ul>
-            </nav>
+            </div>
           </div>
           <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-muted/80 text-center">
             <span>© 2026 Lucy Tutor. Đã đăng ký bản quyền.</span>

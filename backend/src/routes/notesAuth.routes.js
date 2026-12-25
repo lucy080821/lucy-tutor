@@ -1,6 +1,6 @@
 // Tài khoản cho Lucy Notes (mount /api/notes-auth). Loại tài khoản thứ 4: role "NOTES" — CHỈ dùng cho Ghi chú, không vào
-// được app học (/api/auth/signin từ chối, frontend chặn các trang học). Đăng nhập ở đây nhận cả tài khoản NOTES lẫn
-// học viên/giáo viên có sẵn (họ dùng chung 1 sổ ghi chú theo tài khoản); ADMIN không bao giờ đăng nhập qua đây.
+// được app học (/api/auth/otp từ chối, frontend chặn các trang học). Đăng nhập ở đây chỉ nhận tài khoản NOTES;
+// học viên vào bằng mã email ở /auth rồi mở /notes (dùng chung phiên).
 // Xem CLAUDE.md mục "/notes — Lucy Notes".
 const express = require('express');
 const bcrypt = require('bcryptjs');
@@ -8,7 +8,6 @@ const prisma = require('../lib/prisma');
 
 const router = express.Router();
 const BCRYPT_ROUNDS = 10;
-const NOTES_LOGIN_ROLES = ['NOTES', 'STUDENT', 'TEACHER'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Chặn dò mật khẩu / tạo tài khoản hàng loạt: đếm theo IP (+ email khi đăng nhập), lưu RAM, 15 phút
@@ -40,7 +39,7 @@ router.post('/signup', async (req, res) => {
       return res.status(409).json({
         error: existing.role === 'ADMIN' ? 'Email này không dùng được. Vui lòng dùng email khác.'
           : existing.role === 'NOTES' ? 'Email này đã có tài khoản Ghi chú — hãy đăng nhập.'
-            : 'Email này đã có tài khoản Lucy Tutor (học viên/giáo viên). Hãy đăng nhập bằng tài khoản đó — ghi chú dùng chung.',
+            : 'Email này đã có tài khoản học viên. Hãy vào bằng trang đăng nhập học viên — ghi chú dùng chung.',
       });
     }
     const user = await prisma.user.create({
@@ -62,7 +61,7 @@ router.post('/signin', async (req, res) => {
     if (!user || !user.password || !(await bcrypt.compare(String(req.body.password || ''), user.password))) {
       return res.status(401).json({ error: 'Email hoặc mật khẩu không đúng' });
     }
-    if (!NOTES_LOGIN_ROLES.includes(user.role)) {
+    if (user.role !== 'NOTES') {
       return res.status(403).json({ error: 'Tài khoản này không dùng để đăng nhập Ghi chú.' });
     }
     prisma.user.update({ where: { id: user.id }, data: { lastActive: new Date() } }).catch(() => {});

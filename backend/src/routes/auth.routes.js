@@ -2,120 +2,12 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const prisma = require('../lib/prisma');
 const router = express.Router();
-const { isCutoffReached, addDays, TRIAL_DAYS, computeAccessStatus } = require('../utils/freeTrial');
+const { computeAccessStatus } = require('../utils/freeTrial');
 const { compressAvatarDataUrl } = require('../utils/avatarCompress');
 const { CLEAR_TEMP_PASSWORD } = require('../utils/tempPassword');
 
+// Học viên đăng nhập bằng mã email (otp.routes.js); tài khoản Ghi chú: notesAuth.routes.js; quản trị: admin.routes.js
 const BCRYPT_ROUNDS = 10;
-
-router.post('/signup', async (req, res) => {
-  try {
-    const { name, email, password, role, classCode, managerTeacherId } = req.body;
-    // Case-insensitive duplicate check so "Test@Example.com" and "test@example.com" are
-    // treated as the same account (also catches legacy mixed-case rows created before
-    // this normalization existed).
-    const normalizedEmail = (email || '').trim().toLowerCase();
-
-    const trimmedCode = (classCode || '').trim().toUpperCase();
-
-    // Duplicate-email check, join-code/teacher lookup and password hashing are independent —
-    // run them in parallel (1 DB round trip instead of 2 sequential ones). Validation order
-    // of the error responses below is unchanged.
-    const [existing, lookedUpClassroom, lookedUpTeacher, hashedPassword] = await Promise.all([
-      prisma.user.findFirst({ where: { email: { equals: normalizedEmail, mode: 'insensitive' } }, select: { id: true } }),
-      trimmedCode ? prisma.classroom.findUnique({ where: { joinCode: trimmedCode }, select: { id: true } }) : null,
-      !trimmedCode && managerTeacherId
-        ? prisma.user.findUnique({ where: { id: managerTeacherId }, select: { role: true } })
-        : null,
-      bcrypt.hash(password, BCRYPT_ROUNDS)
-    ]);
-
-    if (existing) {
-      return res.status(400).json({ error: 'Email đã được sử dụng. Vui lòng chọn email khác.' });
-    }
-
-    // Public signup is student-only — teacher accounts are provisioned by an admin, never self-registered.
-    if (role && role !== 'STUDENT') {
-      return res.status(403).json({ error: 'Không thể tự đăng ký tài khoản Giáo Viên. Vui lòng liên hệ quản trị viên để được cấp tài khoản.' });
-    }
-
-    const data = { name, email: normalizedEmail, password: hashedPassword, role: 'STUDENT' };
-
-    // Only STUDENT signups branch into "joined a class" vs "free-standing student".
-    // Teachers, and students who supply a valid join code, never get a trial lock.
-    if (data.role === 'STUDENT') {
-      if (trimmedCode) {
-        const classroom = lookedUpClassroom;
-        if (!classroom) {
-          return res.status(400).json({ error: 'Mã lớp học không hợp lệ.' });
-        }
-        data.classroomsJoined = { connect: { id: classroom.id } };
-      } else {
-        if (!managerTeacherId) {
-          return res.status(400).json({ error: 'Vui lòng chọn giáo viên phụ trách hoặc nhập mã lớp học.' });
-        }
-        const teacher = lookedUpTeacher;
-        if (!teacher || teacher.role !== 'TEACHER') {
-          return res.status(400).json({ error: 'Giáo viên phụ trách không hợp lệ.' });
-        }
-        data.managerTeacherId = managerTeacherId;
-        if (isCutoffReached()) {
-          data.accessExpiresAt = addDays(new Date(), TRIAL_DAYS);
-        }
-      }
-    }
-
-    const user = await prisma.user.create({ data });
-    res.json(user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// List of all teachers — used by the signup form's "Giáo viên phụ trách" picker for
-// free-standing students who don't enter a class join code.
-router.get('/teachers', async (req, res) => {
-  try {
-    const teachers = await prisma.user.findMany({
-      where: { role: 'TEACHER' },
-      select: { id: true, name: true, email: true, phone: true },
-      orderBy: { name: 'asc' }
-    });
-    res.json(teachers);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-router.post('/signin', async (req, res) => {
-  try {
-    const { email, password, role } = req.body;
-    // Case-insensitive lookup — an account created with e.g. "Test@Example.com" must still
-    // be reachable when the user types "test@example.com" (or vice versa) at login.
-    const user = await prisma.user.findFirst({ where: { email: { equals: (email || '').trim(), mode: 'insensitive' } }, omit: { password: false } });
-    if (!user || !user.password || !(await bcrypt.compare(password, user.password))) {
-      return res.status(401).json({ error: 'Invalid credentials' });
-    }
-    // 3 loại tài khoản tách biệt: tài khoản quản trị (ADMIN) chỉ đăng nhập ở /administrator, không bao giờ qua đây
-    if (user.role === 'ADMIN') {
-      return res.status(403).json({ error: 'Tài khoản quản trị không dùng để đăng nhập ở đây. Vui lòng đăng nhập tại trang quản trị.' });
-    }
-    // Tài khoản Ghi chú (role NOTES, tạo ở /notes) chỉ dùng cho Lucy Notes — không vào app học, kể cả khi client không gửi role
-    if (user.role === 'NOTES') {
-      return res.status(403).json({ error: 'Đây là tài khoản Ghi chú, chỉ dùng cho Lucy Notes. Vui lòng đăng nhập tại trang Ghi chú (lucytutor.online/notes).' });
-    }
-    // One account is locked to the role it registered with — a student picking "Giáo Viên"
-    // (or vice versa) on the login toggle must not be let in under the wrong role.
-    if (role && user.role !== role) {
-      const actualLabel = user.role === 'TEACHER' ? 'Giáo Viên' : 'Học Viên';
-      return res.status(403).json({ error: `Tài khoản này đã đăng ký với vai trò ${actualLabel}. Vui lòng chọn đúng vai trò để đăng nhập.` });
-    }
-    const { password: _hash, ...safeUser } = user;
-    res.json(safeUser);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
 
 // Change password — verifies the current password before setting a new (hashed) one.
 router.put('/change-password', async (req, res) => {

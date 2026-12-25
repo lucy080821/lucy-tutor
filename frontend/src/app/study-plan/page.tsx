@@ -338,8 +338,8 @@ export default function StudyPlanPage() {
               <Link href="/conversation" className="btn-outline py-3 text-sm">
                 Luyện Nói Cùng AI
               </Link>
-              <Link href="/listening" className="btn-outline py-3 text-sm">
-                Luyện Listening
+              <Link href="/reading" className="btn-outline py-3 text-sm">
+                Luyện Đọc Hiểu
               </Link>
             </div>
           </>

@@ -3,11 +3,9 @@ import { useState } from "react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-// Email đăng nhập thường không phải hộp thư thật -> không gửi link đặt lại qua email.
-// Yêu cầu được chuyển tới giáo viên phụ trách (học viên) hoặc quản trị viên (giáo viên), người đó cấp mật khẩu tạm
-// rồi nhắn qua SĐT/Zalo học viên ghi ở đây. Xem backend/src/routes/passwordReset.routes.js
-/** audience="notes": mở từ Lucy Notes — tài khoản Ghi chú không có giáo viên, yêu cầu do quản trị viên xử lý */
-export function ForgotPasswordForm({ defaultEmail, onBack, audience = "app" }: { defaultEmail: string; onBack: () => void; audience?: "app" | "notes" }) {
+// Chỉ tài khoản Ghi chú có mật khẩu (học viên vào bằng mã email). Yêu cầu được chuyển tới quản trị viên, người này cấp
+// mật khẩu tạm rồi nhắn qua SĐT/Zalo ghi ở đây. Xem backend/src/routes/passwordReset.routes.js
+export function ForgotPasswordForm({ defaultEmail, onBack }: { defaultEmail: string; onBack: () => void }) {
   const [email, setEmail] = useState(defaultEmail);
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
@@ -41,7 +39,7 @@ export function ForgotPasswordForm({ defaultEmail, onBack, audience = "app" }: {
         <h1 className="text-[24px] font-extrabold text-primary text-center leading-tight mb-3 tracking-tight">Đã gửi yêu cầu</h1>
         <div className="bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg p-4 text-sm leading-relaxed mb-4">{doneMessage}</div>
         <p className="text-sm text-muted leading-relaxed mb-5">
-          {audience === "notes" ? "Muốn nhanh hơn, bạn có thể gọi/nhắn Zalo hotline 0869.603.164." : "Muốn nhanh hơn, bạn có thể nhắn trực tiếp cho giáo viên của mình."} Khi có mật khẩu tạm, hãy đăng nhập bằng mật khẩu đó — hệ thống sẽ yêu cầu bạn đặt mật khẩu mới ngay sau đó.
+          Muốn nhanh hơn, bạn có thể gọi/nhắn Zalo hotline 0869.603.164. Khi có mật khẩu tạm, hãy đăng nhập bằng mật khẩu đó — hệ thống sẽ yêu cầu bạn đặt mật khẩu mới ngay sau đó.
         </p>
         <button onClick={onBack} className="btn-primary w-full py-3 cursor-pointer">← Quay lại đăng nhập</button>
       </div>
@@ -52,9 +50,7 @@ export function ForgotPasswordForm({ defaultEmail, onBack, audience = "app" }: {
     <div>
       <h1 className="text-[24px] font-extrabold text-primary text-center leading-tight mb-1.5 tracking-tight">Quên mật khẩu</h1>
       <p className="text-center text-muted text-[13.5px] mb-6">
-        {audience === "notes"
-          ? "Tài khoản Ghi chú: yêu cầu được gửi tới quản trị viên Lucy Tutor. Tài khoản học viên/giáo viên: gửi tới giáo viên phụ trách/quản trị viên. Người xử lý sẽ cấp mật khẩu tạm và nhắn cho bạn qua số điện thoại/Zalo bạn để lại."
-          : "Yêu cầu sẽ được gửi tới giáo viên phụ trách của bạn (tài khoản giáo viên: gửi tới quản trị viên). Họ sẽ cấp mật khẩu tạm và nhắn cho bạn."}
+        Yêu cầu được gửi tới quản trị viên Lucy Tutor. Quản trị viên sẽ cấp mật khẩu tạm và nhắn cho bạn qua số điện thoại/Zalo bạn để lại.
       </p>
       {error && <div className="bg-red-50 text-red-700 p-3 text-sm mb-5 font-medium text-center rounded-lg border border-red-100">{error}</div>}
       <form onSubmit={submit} className="space-y-4">
@@ -68,7 +64,7 @@ export function ForgotPasswordForm({ defaultEmail, onBack, audience = "app" }: {
         </div>
         <div>
           <label htmlFor="fp-note" className="ui-label">Ghi chú — Tuỳ chọn</label>
-          <textarea id="fp-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} className="ui-input" placeholder="Vd: Họ tên, lớp đang học..." />
+          <textarea id="fp-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} className="ui-input" placeholder="Vd: Họ tên..." />
         </div>
         <button type="submit" disabled={submitting} className="btn-primary w-full py-3 text-base cursor-pointer">
           {submitting ? "Đang gửi..." : "Gửi Yêu Cầu"}

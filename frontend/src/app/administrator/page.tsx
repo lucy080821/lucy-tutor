@@ -11,7 +11,7 @@ import SeoTab from "./_components/SeoTab";
 import SocialTab from "./_components/SocialTab";
 
 // Trang quản trị toàn app (/administrator). 3 loại tài khoản tách biệt: chỉ tài khoản role ADMIN (tài khoản riêng,
-// tạo bằng backend/scripts/createAdmin.js) đăng nhập được ở đây; tài khoản học viên/giáo viên không vào được, và
+// tạo bằng backend/scripts/createAdmin.js) đăng nhập được ở đây; tài khoản học viên không vào được, và
 // tài khoản ADMIN không vào được /dashboard hay /teacher. Phiên admin tách khỏi phiên userId của lib/session.ts.
 // Xem backend/src/routes/admin.routes.js.
 
@@ -23,7 +23,7 @@ const TABS: { id: Tab; label: string; description: string }[] = [
   { id: "SEO", label: "SEO Performance", description: "Hiệu suất trên Google Search: click, lượt hiển thị, CTR, vị trí và bài phân tích hằng tuần" },
   { id: "SOCIAL", label: "Mạng xã hội", description: "YouTube và Facebook: lượt xem, người theo dõi mới và tỷ lệ chuyển đổi từ lượt xem sang follow" },
   { id: "FINANCE", label: "Thu chi & lợi nhuận", description: "Sổ thu chi nhập tay, lợi nhuận theo tháng" },
-  { id: "USERS", label: "Người dùng", description: "Tài khoản học viên, giáo viên" },
+  { id: "USERS", label: "Người dùng", description: "Tài khoản học viên, Ghi chú và quản trị" },
 ];
 const TAB_KEY = "lucy_admin_tab";
 
@@ -174,7 +174,7 @@ function AdminLogin({ notice, onLoggedIn }: { notice: string; onLoggedIn: (admin
       <form onSubmit={submit} className="ui-card w-full max-w-sm p-6 sm:p-8 space-y-4">
         <div>
           <h1 className="ui-page-title !text-2xl">Quản trị Lucy Tutor</h1>
-          <p className="ui-page-subtitle">Chỉ dành cho tài khoản quản trị. Tài khoản học viên/giáo viên không đăng nhập được ở đây.</p>
+          <p className="ui-page-subtitle">Chỉ dành cho tài khoản quản trị. Học viên đăng nhập ở trang riêng.</p>
         </div>
         {notice && <p className="rounded-lg bg-amber-50 text-amber-800 text-sm px-3 py-2">{notice}</p>}
         <div>

@@ -7,7 +7,7 @@ const {
   ADMIN_ROLE, createAdminToken, requireAdmin,
   loginBlocked, recordFailedLogin, clearFailedLogins,
 } = require('../utils/adminAuth');
-const { tempPasswordData, issueTempPassword } = require('../utils/tempPassword');
+const { issueTempPassword } = require('../utils/tempPassword');
 
 // Trang quản trị /administrator: tổng quan hệ thống, sổ thu chi nhập tay + lợi nhuận theo tháng, quản lý tài khoản.
 // Chỉ tài khoản role ADMIN (tài khoản riêng, tạo bằng backend/scripts/createAdmin.js) mới vào được.
@@ -369,37 +369,14 @@ router.get('/users', async (req, res) => {
   }
 });
 
-// Giáo viên không tự đăng ký được (xem /auth) -> admin tạo tài khoản với mật khẩu tạm, giáo viên bị bắt đổi ở lần đăng nhập đầu
-router.post('/users/teacher', async (req, res) => {
-  try {
-    const name = String(req.body?.name || '').trim();
-    const email = String(req.body?.email || '').trim().toLowerCase();
-    const phone = String(req.body?.phone || '').trim() || null;
-    if (!name) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
-
-    const exists = await prisma.user.findUnique({ where: { email }, select: { id: true } });
-    if (exists) return res.status(409).json({ error: 'Email này đã có tài khoản' });
-
-    const temp = await tempPasswordData();
-    const user = await prisma.user.create({
-      data: { name, email, phone, role: 'TEACHER', ...temp.data },
-      select: { id: true, name: true, email: true },
-    });
-    res.status(201).json({ user, tempPassword: temp.tempPassword });
-  } catch (err) {
-    sendError(res, err);
-  }
-});
-
-// Chỉ áp dụng cho tài khoản học viên/giáo viên — mật khẩu admin chỉ đổi bằng chính admin đó hoặc script createAdmin.js
+// Chỉ áp dụng cho tài khoản Ghi chú (học viên vào bằng mã email, không có mật khẩu) — mật khẩu admin chỉ đổi bằng chính admin đó hoặc script createAdmin.js
 // (để 1 admin không chiếm được tài khoản admin khác)
 router.post('/users/:id/reset-password', async (req, res) => {
   try {
     const user = await prisma.user.findFirst({
-      where: { id: req.params.id, role: { in: ['STUDENT', 'TEACHER', 'NOTES'] } }, select: { id: true },
+      where: { id: req.params.id, role: 'NOTES' }, select: { id: true },
     });
-    if (!user) return res.status(404).json({ error: 'Không tìm thấy tài khoản học viên/giáo viên này' });
+    if (!user) return res.status(404).json({ error: 'Không tìm thấy tài khoản Ghi chú này' });
     res.json({ tempPassword: await issueTempPassword(user.id, req.admin.uid) });
   } catch (err) {
     sendError(res, err);

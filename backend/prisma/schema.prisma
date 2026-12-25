@@ -112,6 +112,17 @@ model User {
 }
 
 // Yêu cầu "Quên mật khẩu" gửi từ /auth — học viên: giáo viên phụ trách xử lý; giáo viên: admin xử lý (admin thấy tất cả)
+// Mã đăng nhập gửi qua email (otp.routes.js), mỗi email 1 dòng
+model LoginCode {
+  email     String   @id
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  sentAt    DateTime
+  sends     Int      @default(1)
+  windowAt  DateTime
+}
+
 model PasswordResetRequest {
   id           String    @id @default(uuid())
   userId       String

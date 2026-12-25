@@ -57,6 +57,7 @@ const notesAiRoutes = require('./routes/notesAi.routes');
 const notesAuthRoutes = require('./routes/notesAuth.routes');
 const farmRoutes = require('./routes/farm.routes');
 
+app.use('/api/auth/otp', require('./routes/otp.routes'));
 app.use('/api/auth', authRoutes);
 app.use('/api/questions', questionRoutes);
 app.use('/api/exams', examRoutes);

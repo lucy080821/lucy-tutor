@@ -32,12 +32,12 @@ export const metadata = pageMetadata({
 });
 
 const FAQS: Faq[] = [
-  { q: "Lucy Notes có miễn phí không? Có cần đăng nhập không?", a: "Miễn phí và không cần đăng nhập: mở trang Ghi chú là dùng được ngay, ghi chú được lưu trên trình duyệt của bạn. AI cũng dùng được khi chưa đăng nhập (10 lượt AI và 1 lượt chuyển ghi âm mỗi ngày). Chỉ cần đăng nhập khi muốn nối ghi chú với dữ liệu trong Lucy Tutor: đồng bộ nhiều thiết bị, đưa từ vựng vào deck ôn tập, liên kết bài học/đề thi của lớp, gửi trang cho giáo viên góp ý." },
-  { q: "Tài khoản Ghi chú khác tài khoản học viên thế nào?", a: "Tài khoản Ghi chú là tài khoản miễn phí chỉ dùng cho Lucy Notes: lưu ghi chú trên máy chủ, đồng bộ mọi thiết bị, có nhiều lượt AI hơn. Nó tách biệt với các khoá học — không vào được bài học, đề thi hay phòng luyện tập. Nếu bạn đã có tài khoản học viên hoặc giáo viên Lucy Tutor thì không cần tạo thêm: đăng nhập Ghi chú bằng chính tài khoản đó, và còn liên kết được ghi chú với bài học của lớp." },
+  { q: "Lucy Notes có miễn phí không? Có cần đăng nhập không?", a: "Miễn phí và không cần đăng nhập: mở trang Ghi chú là dùng được ngay, ghi chú được lưu trên trình duyệt của bạn. AI cũng dùng được khi chưa đăng nhập (10 lượt AI và 1 lượt chuyển ghi âm mỗi ngày). Chỉ cần đăng nhập khi muốn nối ghi chú với dữ liệu trong Lucy Tutor: đồng bộ nhiều thiết bị, đưa từ vựng vào deck ôn tập." },
+  { q: "Tài khoản Ghi chú khác tài khoản học viên thế nào?", a: "Tài khoản Ghi chú là tài khoản miễn phí chỉ dùng cho Lucy Notes: lưu ghi chú trên máy chủ, đồng bộ mọi thiết bị, có nhiều lượt AI hơn. Nó tách biệt với các khoá học — không vào được bài học, đề thi hay phòng luyện tập. Nếu bạn đã là học viên Lucy Tutor thì không cần tạo thêm: đăng nhập học viên rồi mở Ghi chú." },
   { q: "Ghi chú khi chưa đăng nhập được lưu ở đâu?", a: "Trên chính trình duyệt bạn đang dùng (bộ nhớ IndexedDB), không gửi lên máy chủ trừ khi bạn bấm dùng tính năng AI. Ghi chú có thể mất nếu xoá dữ liệu trình duyệt, dùng tab ẩn danh, đổi máy, hoặc trên Safari không mở trang trong 7 ngày — nên tạo tài khoản Ghi chú miễn phí (hoặc xuất file định kỳ). Khi đăng nhập, bạn có thể đưa toàn bộ ghi chú trên máy lên tài khoản chỉ với 1 lần bấm." },
   { q: "Ghi âm bài giảng thành ghi chú hoạt động thế nào?", a: "Bạn bấm ghi âm ngay trong trang (hoặc chọn file ghi âm có sẵn), tối đa 30 phút mỗi bản. AI chép lời tiếng Việt hoặc tiếng Anh, chia thành ý chính, từ vựng, việc cần làm và câu hỏi cần làm rõ. Mỗi ý có mốc thời gian — bấm vào là nghe lại đúng đoạn đó. AI có thể nghe nhầm tên riêng hoặc thuật ngữ hiếm, nên hãy đối chiếu với bản ghi khi cần." },
   { q: "“Hỏi sổ ghi chú” có tự bịa câu trả lời không?", a: "AI chỉ trả lời dựa trên các đoạn tìm được trong ghi chú của chính bạn (gồm cả chữ trong ảnh và bản chép lời ghi âm), kèm nguồn để bấm mở đúng trang. Nếu ghi chú không có thông tin, AI sẽ nói là không tìm thấy thay vì tự trả lời." },
-  { q: "Giáo viên có đọc được ghi chú của tôi không?", a: "Không. Mọi trang mặc định là riêng tư. Giáo viên chỉ đọc được trang khi bạn chủ động bấm “Gửi cho giáo viên” để nhờ góp ý, và bạn có thể ngừng chia sẻ bất cứ lúc nào. Liên kết một trang với bài học hay đề thi của lớp chỉ để bạn mở nhanh nội dung gốc, không làm lộ trang." },
+  { q: "Người khác có đọc được ghi chú của tôi không?", a: "Không. Mọi trang ghi chú đều riêng tư, chỉ mở được bằng tài khoản của bạn." },
   { q: "AI có đọc toàn bộ ghi chú của tôi không?", a: "Nội dung chỉ được gửi cho AI khi bạn bấm dùng một tính năng AI (tóm tắt, tạo flashcard, hỏi sổ ghi chú…). Bạn có thể bật “Tắt AI cho sổ này” với từng sổ tay — nội dung sổ đó sẽ không bao giờ được gửi cho AI, kể cả khi hỏi sổ ghi chú." },
   { q: "Có giới hạn số ghi chú hay dung lượng không?", a: "Khi chưa đăng nhập: 200MB trên trình duyệt, 10 lượt AI và 1 lượt chuyển ghi âm mỗi ngày. Có tài khoản: tối đa 5.000 trang, 200MB file đính kèm (ảnh được nén tự động), 40 lượt AI chữ và 6 lượt chuyển ghi âm mỗi ngày. Lượt AI bị lỗi không bị tính." },
   { q: "Tôi có lấy dữ liệu ra được không?", a: "Có. Mỗi trang tải được dạng Markdown hoặc PDF, và nút “Xuất toàn bộ” tải về 1 file ZIP gồm tất cả trang dạng Markdown theo thư mục sổ tay/mục cùng file dữ liệu gốc JSON." },
@@ -179,26 +179,6 @@ export default function Page() {
               <li key={t} data-reveal="zoom"><div className="ui-card p-5 h-full"><h3 className="font-bold text-primary">{t}</h3><p className="text-sm text-muted mt-1.5 leading-relaxed">{d}</p></div></li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="class-title" className="grid lg:grid-cols-2 gap-6">
-          <p className="lg:col-span-2 text-center text-muted -mb-2">Các tính năng dưới đây cần đăng nhập vì nối ghi chú với dữ liệu lớp học trong Lucy Tutor.</p>
-          <div className="ui-card p-6 sm:p-8" data-reveal="left">
-            <h2 id="class-title" className="text-xl sm:text-2xl font-extrabold text-primary">Dành cho học viên trong lớp</h2>
-            <ul className="mt-4 space-y-2.5 text-foreground/90 leading-relaxed list-disc pl-5">
-              <li>Liên kết trang ghi chú với bài học, đề thi, tài liệu của lớp — mở bài học là thấy ngay ghi chú của mình cho bài đó.</li>
-              <li>Gửi dàn ý, bài viết, nhật ký tiếng Anh cho giáo viên để nhận góp ý ngay trong trang.</li>
-              <li>Xem ghi chú bài giảng giáo viên chia sẻ cho lớp, tạo bản sao để ghi thêm.</li>
-            </ul>
-          </div>
-          <div className="ui-card p-6 sm:p-8" data-reveal="right">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-primary">Dành cho giáo viên</h2>
-            <ul className="mt-4 space-y-2.5 text-foreground/90 leading-relaxed list-disc pl-5">
-              <li>Soạn giáo án trong ghi chú rồi để AI chuyển thành Bài học (kèm từ vựng) hoặc file đề thi đúng mẫu nhập Excel.</li>
-              <li>Ghi chú riêng về từng học viên (luôn riêng tư) — AI gộp với điểm số, chuyên cần để soạn nhận xét gửi phụ huynh.</li>
-              <li>Tìm lỗ hổng kiến thức chung của lớp từ các trang học viên gửi (ẩn danh), gợi ý nội dung buổi sau.</li>
-            </ul>
-          </div>
         </section>
 
         <section aria-labelledby="cornell-title" className="ui-card p-6 sm:p-8 text-foreground/90 leading-relaxed" data-reveal="">

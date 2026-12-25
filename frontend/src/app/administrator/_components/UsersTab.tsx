@@ -3,26 +3,18 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
 import Pagination from "@/components/Pagination";
 import { usePagination } from "@/lib/usePagination";
-import { adminFetch, AdminAuthError, formatVNDate, FREE_STATUS_LABEL, ROLE_LABEL, type AdminUser, type FreeStatus, type PasswordRequest } from "@/lib/adminApi";
+import { adminFetch, AdminAuthError, formatVNDate, ROLE_LABEL, type AdminUser, type PasswordRequest } from "@/lib/adminApi";
 import { SITE_URL } from "@/lib/seo";
-import { ErrorBlock, LoadingBlock, Modal, SectionCard } from "./ui";
+import { ErrorBlock, LoadingBlock, SectionCard } from "./ui";
 
 const PAGE_SIZE = 20;
-type RoleFilter = "ALL" | "STUDENT" | "FREE" | "TEACHER" | "NOTES" | "ADMIN";
+type RoleFilter = "ALL" | "STUDENT" | "NOTES" | "ADMIN";
 const ROLE_FILTERS: { id: RoleFilter; label: string }[] = [
   { id: "ALL", label: "Tất cả" },
   { id: "STUDENT", label: "Học viên" },
-  { id: "FREE", label: "Học viên tự do" },
-  { id: "TEACHER", label: "Giáo viên" },
   { id: "NOTES", label: "Tài khoản Ghi chú" },
   { id: "ADMIN", label: "Quản trị" },
 ];
-const FREE_STATUS_STYLE: Record<FreeStatus, string> = {
-  TRIAL: "bg-blue-50 text-blue-700",
-  ACTIVE: "bg-emerald-50 text-emerald-700",
-  LOCKED: "bg-red-50 text-red-700",
-  EXEMPT: "bg-slate-100 text-slate-600",
-};
 
 // Tên/email do người dùng tự nhập -> phải escape trước khi chèn vào HTML của SweetAlert
 const HTML_ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -31,7 +23,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
 // Bỏ dấu để tìm "tuan" ra "Tuấn"
 // Tin nhắn soạn sẵn gửi mật khẩu tạm qua Zalo/điện thoại (email đăng nhập thường không phải hộp thư thật)
 const loginMessage = (email: string, tempPassword: string) =>
-  `Lucy Tutor — thông tin đăng nhập của bạn:\nEmail: ${email}\nMật khẩu tạm: ${tempPassword}\nĐăng nhập tại ${SITE_URL}/auth — hệ thống sẽ yêu cầu bạn đặt mật khẩu mới ngay sau đó.`;
+  `Lucy Tutor — thông tin đăng nhập của bạn:\nEmail: ${email}\nMật khẩu tạm: ${tempPassword}\nĐăng nhập tại ${SITE_URL}/notes?auth=login — hệ thống sẽ yêu cầu bạn đặt mật khẩu mới ngay sau đó.`;
 const copyText = async (text: string) => {
   try {
     await navigator.clipboard.writeText(text);
@@ -55,9 +47,6 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("ALL");
-  const [creating, setCreating] = useState(false);
-  const [newTeacher, setNewTeacher] = useState({ name: "", email: "", phone: "" });
-  const [saving, setSaving] = useState(false);
   const [reloadTick, setReloadTick] = useState(0);
   const [requests, setRequests] = useState<PasswordRequest[]>([]);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -85,8 +74,6 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
     const q = fold(query.trim());
     return (users || []).filter((u) => {
       if (roleFilter === "STUDENT" && u.role !== "STUDENT") return false;
-      if (roleFilter === "FREE" && !u.freeStatus) return false;
-      if (roleFilter === "TEACHER" && u.role !== "TEACHER") return false;
       if (roleFilter === "NOTES" && u.role !== "NOTES") return false;
       if (roleFilter === "ADMIN" && u.role !== "ADMIN") return false;
       return !q || fold(`${u.name} ${u.email} ${u.phone || ""}`).includes(q);
@@ -97,29 +84,9 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
   const counts = useMemo(() => ({
     ALL: users?.length || 0,
     STUDENT: users?.filter((u) => u.role === "STUDENT").length || 0,
-    FREE: users?.filter((u) => u.freeStatus).length || 0,
-    TEACHER: users?.filter((u) => u.role === "TEACHER").length || 0,
     NOTES: users?.filter((u) => u.role === "NOTES").length || 0,
     ADMIN: users?.filter((u) => u.role === "ADMIN").length || 0,
   }), [users]);
-
-  const createTeacher = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    try {
-      const r = await adminFetch<{ user: { name: string; email: string }; tempPassword: string }>("/users/teacher", {
-        method: "POST", body: JSON.stringify(newTeacher),
-      });
-      setCreating(false);
-      setNewTeacher({ name: "", email: "", phone: "" });
-      showTempPassword("Đã tạo tài khoản giáo viên", r.user.name, r.user.email, r.tempPassword);
-      reload();
-    } catch (err) {
-      handleError(err, "Không tạo được tài khoản");
-    } finally {
-      setSaving(false);
-    }
-  };
 
   const resetPassword = async (u: { id: string; name: string; email: string }) => {
     const ok = await Swal.fire({
@@ -149,12 +116,11 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
   if (error) return <ErrorBlock message={error} onRetry={() => { setError(""); reload(); }} />;
 
   return (
-    <SectionCard title="Người dùng" subtitle={users ? `${users.length.toLocaleString("vi-VN")} tài khoản` : undefined}
-      actions={<button onClick={() => setCreating(true)} className="btn-primary px-4 py-2 text-sm cursor-pointer">+ Tạo tài khoản giáo viên</button>}>
+    <SectionCard title="Người dùng" subtitle={users ? `${users.length.toLocaleString("vi-VN")} tài khoản` : undefined}>
       {requests.length > 0 && (
         <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
           <p className="font-bold text-foreground mb-1">Yêu cầu quên mật khẩu ({requests.length})</p>
-          <p className="text-xs text-muted mb-3">Gửi từ trang đăng nhập. Yêu cầu của giáo viên chỉ admin xử lý; yêu cầu của học viên thường do giáo viên phụ trách xử lý — admin làm thay nếu cần.</p>
+          <p className="text-xs text-muted mb-3">Từ tài khoản Ghi chú. Học viên vào bằng mã email nên không có mật khẩu để quên.</p>
           <ul className="divide-y divide-line">
             {requests.map((r) => (
               <li key={r.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
@@ -190,13 +156,11 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
       ) : (
         <>
           <div className="overflow-x-auto -mx-4 sm:mx-0">
-            <table className="ui-table min-w-[960px] text-sm">
+            <table className="ui-table min-w-[760px] text-sm">
               <thead>
                 <tr>
                   <th>Người dùng</th>
                   <th>Vai trò</th>
-                  <th>Lớp</th>
-                  <th>Trạng thái</th>
                   <th>Đăng ký</th>
                   <th>Hoạt động gần nhất</th>
                   <th>Mật khẩu tạm</th>
@@ -211,18 +175,6 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
                       <p className="text-xs text-muted break-all">{u.email}{u.phone ? ` · ${u.phone}` : ""}</p>
                     </td>
                     <td>{u.role === "ADMIN" ? <span className="ui-badge">{ROLE_LABEL.ADMIN}</span> : ROLE_LABEL[u.role] || u.role}</td>
-                    <td className="text-muted">
-                      {u.role === "TEACHER" ? `Dạy ${u.classroomsOwned} lớp` : u.role === "ADMIN" || u.role === "NOTES" ? "—" : u.classroomsJoined ? `${u.classroomsJoined} lớp` : "Chưa vào lớp"}
-                    </td>
-                    <td>
-                      {u.freeStatus ? (
-                        <div>
-                          <span className={`text-xs font-bold rounded-full px-2 py-0.5 ${FREE_STATUS_STYLE[u.freeStatus]}`}>{FREE_STATUS_LABEL[u.freeStatus]}</span>
-                          {u.accessExpiresAt && <p className="text-[11px] text-muted mt-1">Hạn: {formatVNDate(u.accessExpiresAt)}</p>}
-                          {u.managerTeacherName && <p className="text-[11px] text-muted">GV: {u.managerTeacherName}</p>}
-                        </div>
-                      ) : <span className="text-muted">—</span>}
-                    </td>
                     <td className="text-muted whitespace-nowrap">{formatVNDate(u.createdAt)}</td>
                     <td className="text-muted whitespace-nowrap">{formatVNDate(u.lastActive)}</td>
                     <td className="whitespace-nowrap">
@@ -235,8 +187,8 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
                       ) : <span className="text-muted">—</span>}
                     </td>
                     <td className="text-right">
-                      {/* Mật khẩu admin chỉ do chính admin đó đổi (hoặc script createAdmin.js) */}
-                      {u.role !== "ADMIN" && <button onClick={() => resetPassword(u)} className="text-xs font-semibold text-primary hover:underline px-2 py-2 cursor-pointer whitespace-nowrap">
+                      {/* Học viên không có mật khẩu; mật khẩu admin chỉ do chính admin đó đổi (hoặc script createAdmin.js) */}
+                      {u.role === "NOTES" && <button onClick={() => resetPassword(u)} className="text-xs font-semibold text-primary hover:underline px-2 py-2 cursor-pointer whitespace-nowrap">
                         Đặt lại mật khẩu
                       </button>}
                     </td>
@@ -248,30 +200,6 @@ export default function UsersTab({ onAuthLost }: { onAuthLost: () => void }) {
           <Pagination page={pagination.page} totalPages={pagination.totalPages} totalItems={pagination.totalItems}
             pageSize={PAGE_SIZE} onPageChange={pagination.setPage} />
         </>
-      )}
-
-      {creating && (
-        <Modal title="Tạo tài khoản giáo viên" onClose={() => setCreating(false)}>
-          <form onSubmit={createTeacher} className="space-y-4">
-            <div>
-              <label htmlFor="t-name" className="ui-label">Họ tên</label>
-              <input id="t-name" required value={newTeacher.name} onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })} className="ui-input" />
-            </div>
-            <div>
-              <label htmlFor="t-email" className="ui-label">Email đăng nhập</label>
-              <input id="t-email" type="email" required value={newTeacher.email} onChange={(e) => setNewTeacher({ ...newTeacher, email: e.target.value })} className="ui-input" />
-            </div>
-            <div>
-              <label htmlFor="t-phone" className="ui-label">Số điện thoại <span className="text-muted font-normal">(tuỳ chọn)</span></label>
-              <input id="t-phone" type="tel" value={newTeacher.phone} onChange={(e) => setNewTeacher({ ...newTeacher, phone: e.target.value })} className="ui-input" />
-            </div>
-            <p className="text-xs text-muted">Tài khoản được tạo với mật khẩu tạm ngẫu nhiên — mật khẩu hiện sau khi tạo để bạn gửi cho giáo viên; giáo viên phải đặt mật khẩu mới ở lần đăng nhập đầu.</p>
-            <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setCreating(false)} className="btn-ghost px-4 py-2 cursor-pointer">Huỷ</button>
-              <button type="submit" disabled={saving} className="btn-primary px-5 py-2 cursor-pointer">{saving ? "Đang tạo..." : "Tạo tài khoản"}</button>
-            </div>
-          </form>
-        </Modal>
       )}
     </SectionCard>
   );

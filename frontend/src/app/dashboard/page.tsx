@@ -25,6 +25,7 @@ const fireConfetti = (opts: any) => {
 import { usePagination } from "@/lib/usePagination";
 import Pagination from "@/components/Pagination";
 import { compressImageToBase64 } from "@/lib/imageCompress";
+import { CLASSES_ENABLED } from "@/lib/features";
 import LatestBlogPosts from "@/components/blog/LatestBlogPosts";
 import SidebarNav, { SidebarUserCard, type NavItem, type NavSection } from "@/components/nav/SidebarNav";
 import type { NavIconName } from "@/components/nav/NavIcon";
@@ -76,11 +77,7 @@ export default function StudentDashboard() {
   const [lessonClassFilter, setLessonClassFilter] = useState("");
   const [skillProgress, setSkillProgress] = useState<Record<string, { score: number; hasData: boolean }>>({});
 
-  // ── SETTINGS tab: change password + free-standing student account status ──
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmNewPassword, setConfirmNewPassword] = useState("");
-  const [changingPassword, setChangingPassword] = useState(false);
+  // ── SETTINGS tab: free-standing student account status ──
   const [paymentHistory, setPaymentHistory] = useState<any[]>([]);
 
   useEffect(() => {
@@ -91,39 +88,6 @@ export default function StudentDashboard() {
         .catch(() => {});
     }
   }, [activeTab, user?.id, user?.managerTeacher]);
-
-  const handleChangePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user?.id) return;
-    if (newPassword !== confirmNewPassword) {
-      Swal.fire('Lỗi', 'Mật khẩu mới nhập lại không khớp.', 'error');
-      return;
-    }
-    if (newPassword.length < 6) {
-      Swal.fire('Lỗi', 'Mật khẩu mới phải có ít nhất 6 ký tự.', 'error');
-      return;
-    }
-    setChangingPassword(true);
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/auth/change-password`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, currentPassword, newPassword })
-      });
-      const data = await res.json();
-      if (res.ok) {
-        Swal.fire('Thành công', 'Đã đổi mật khẩu thành công!', 'success');
-        setCurrentPassword(""); setNewPassword(""); setConfirmNewPassword("");
-      } else {
-        Swal.fire('Lỗi', data.error || 'Không thể đổi mật khẩu', 'error');
-      }
-    } catch (err) {
-      console.error(err);
-      Swal.fire('Lỗi', 'Không thể đổi mật khẩu', 'error');
-    } finally {
-      setChangingPassword(false);
-    }
-  };
 
   // Stable key for "which classrooms am I in" — effects below depend on this instead of the whole
   // `user` object, which is replaced every 30s by the OVERVIEW poll (and on check-in/avatar/etc.)
@@ -432,10 +396,13 @@ export default function StudentDashboard() {
   // Sidebar: gom theo mục tiêu học (Lớp của tôi / 4 kỹ năng / Luyện thi / Nền tảng / Tiến độ). Mục là trang
   // riêng (href) bị ẩn nếu lớp học tắt tính năng đó (featureKey ∉ enabledFeatures). Học viên chưa vào lớp nào:
   // nhóm "Lớp Của Tôi" xuống cuối vì chưa có nội dung giáo viên giao.
+  // Luyện Nghe và IELTS chỉ có nội dung do giáo viên đưa lên → ẩn cùng khu giáo viên
+  const canPractice = (item: { href: string; featureKey?: string }) =>
+    (!item.featureKey || enabledFeatures.has(item.featureKey)) && (CLASSES_ENABLED || !['/listening', '/ielts'].includes(item.href));
   const tabItem = (id: string, label: string, icon: NavIconName): NavItem =>
     ({ id, label, icon, active: activeTab === id, onClick: () => setActiveTab(id) });
   const linkItems = (list: [string, string, NavIconName, string, string?][]): NavItem[] =>
-    list.filter(([, , , , fk]) => !fk || enabledFeatures.has(fk)).map(([id, label, icon, href]) => ({ id, label, icon, href }));
+    list.filter(([, , , href, fk]) => canPractice({ href, featureKey: fk })).map(([id, label, icon, href]) => ({ id, label, icon, href }));
   const classSection: NavSection = {
     id: "CLASS", label: "Lớp Của Tôi", items: [
       tabItem("LESSONS", "Bài Học", "book"),
@@ -447,7 +414,11 @@ export default function StudentDashboard() {
     ]
   };
   const practiceSections: NavSection[] = [
-    { id: "SKILLS", label: "Luyện 4 Kỹ Năng", items: linkItems([
+    { id: "SPEAKING_COURSES", label: "Khóa Giao Tiếp", items: linkItems([
+      ["COURSE_WORK_LINK", "Người Đi Làm", "message", "/tieng-anh-giao-tiep-cho-nguoi-di-lam"],
+      ["COURSE_KIDS_LINK", "Học Sinh Lớp 3–9", "message", "/tieng-anh-giao-tiep-cho-hoc-sinh"],
+    ]) },
+    { id: "SKILLS", label: CLASSES_ENABLED ? "Luyện 4 Kỹ Năng" : "Luyện Kỹ Năng", items: linkItems([
       ["LISTENING_LINK", "Luyện Nghe", "headphones", "/listening", "listening"],
       ["CONVERSATION_LINK", "Luyện Nói", "message", "/conversation", "speaking_conversation"],
       ["READING_LINK", "Luyện Đọc", "bookOpen", "/reading", "reading"],
@@ -473,7 +444,7 @@ export default function StudentDashboard() {
   ];
   const navSections: NavSection[] = [
     { id: "MAIN", items: [tabItem("OVERVIEW", "Tổng Quan", "dashboard"), { id: "FARM_LINK", label: "Nông Trại Qilin", icon: "sprout", href: "/farm", badge: farmAlerts > 0 ? farmAlerts : undefined }, { id: "NOTES_LINK", label: "Ghi Chú", icon: "stickyNote", href: "/notes" }] },
-    ...(isClassless ? [...practiceSections, classSection] : [classSection, ...practiceSections]),
+    ...(!CLASSES_ENABLED ? practiceSections : isClassless ? [...practiceSections, classSection] : [classSection, ...practiceSections]),
   ];
 
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
@@ -608,7 +579,9 @@ export default function StudentDashboard() {
     const numAvgScore = parseFloat(avgScore);
 
     if (totalExams === 0) {
-      items.push(!user?.classroomsJoined?.length
+      items.push(!CLASSES_ENABLED
+        ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Học thử 1 buổi giao tiếp, hoặc luyện nói, đọc, viết cùng AI để hệ thống bắt đầu đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Khóa Giao Tiếp', href: '/tieng-anh-giao-tiep-cho-nguoi-di-lam' } }
+        : !user?.classroomsJoined?.length
         ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn đang học tự do nên chưa có Bài Tập/Đề Thi từ giáo viên. Hãy thử Vocab Gym, Grammar Gym hoặc Huấn Luyện 4 Kỹ Năng cùng AI để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Vocab Gym', href: '/gym' } }
         : { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn chưa hoàn thành bài kiểm tra nào. Hãy làm thử một bài trong mục Bài Tập/Đề Thi để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Xem Bài Tập', tab: 'PRACTICE' } });
     } else {
@@ -649,7 +622,7 @@ export default function StudentDashboard() {
         items.push({ level: 'warning', icon: '🧩', title: `Kỹ năng ${weakest.label} cần cải thiện`, message: `Kỹ năng ${weakest.label} hiện chỉ đạt ${weakest.score.toFixed(1)}/10 — thấp nhất trong 4 kỹ năng của bạn. Dành thêm thời gian luyện tập tại mục Huấn Luyện 4 Kỹ Năng để cải thiện.`, cta: { label: `Luyện ${weakest.label} Ngay`, href: skillHref[weakest.key] } });
       }
     }
-    const untrained = skillList.find(s => !s.hasData);
+    const untrained = skillList.find(s => !s.hasData && canPractice({ href: skillHref[s.key] }));
     if (untrained && skillsWithData.length > 0) {
       items.push({ level: 'info', icon: '🌱', title: `Chưa luyện tập kỹ năng ${untrained.label}`, message: `Bạn chưa có dữ liệu luyện tập ${untrained.label}. Thử ngay để có bức tranh đầy đủ về năng lực 4 kỹ năng của mình.`, cta: { label: `Luyện ${untrained.label} Ngay`, href: skillHref[untrained.key] } });
     }
@@ -855,7 +828,7 @@ export default function StudentDashboard() {
                 <h2 className="text-2xl font-extrabold text-white">{user.name}</h2>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1.5">
                   <p className="text-sm text-white/75 font-medium">
-                    {user.classroomsJoined?.length > 0 ? `Lớp: ${user.classroomsJoined.map((c: any) => c.name).join(', ')}` : 'Chưa tham gia lớp học'}
+                    {!CLASSES_ENABLED ? `Chuỗi học ${user.streakCount || 0} ngày` : user.classroomsJoined?.length > 0 ? `Lớp: ${user.classroomsJoined.map((c: any) => c.name).join(', ')}` : 'Chưa tham gia lớp học'}
                   </p>
                   <span className="text-white/40">•</span>
                   {(() => {
@@ -969,7 +942,7 @@ export default function StudentDashboard() {
               </div>
             </div>
 
-            {!user?.classroomsJoined?.length && (
+            {CLASSES_ENABLED && !user?.classroomsJoined?.length && (
               <div className="ui-card p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-l-4 border-l-primary">
                 <div className="flex items-center gap-4 w-full">
                   <div>
@@ -1007,6 +980,8 @@ export default function StudentDashboard() {
               </div>
             )}
 
+            {/* 4 số liệu này tính từ đề thi giáo viên giao; XP và cấp độ đã có ở đầu trang */}
+            {CLASSES_ENABLED && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <div className="ui-card ui-card-hover p-5 sm:p-6 flex flex-col justify-center border-t-4 border-t-primary">
                 <div className="min-w-0">
@@ -1045,11 +1020,12 @@ export default function StudentDashboard() {
                 </div>
               </div>
             </div>
+            )}
 
             {/* Practice grid (IOT-style) — built only from the self-practice links already in the sidebar, same featureKey gating */}
             {(() => {
               const practiceLinks = [...fourSkillsGroup.subItems, ...trainingCenterGroup.subItems, ...gamesGroup.subItems]
-                .filter((item: any) => !item.featureKey || enabledFeatures.has(item.featureKey));
+                .filter(canPractice);
               if (practiceLinks.length === 0) return null;
               const groups = PRACTICE_GROUPS
                 .map((g) => ({
@@ -1226,7 +1202,7 @@ export default function StudentDashboard() {
               </div>
             )}
             
-            {history.length === 0 && (
+            {CLASSES_ENABLED && history.length === 0 && (
               <div className="ui-card p-8 sm:p-12 flex flex-col justify-center items-center text-center">
                 <EmptyIllustration />
                 <h2 className="text-xl font-bold text-primary mb-2">Chưa có dữ liệu</h2>
@@ -1737,7 +1713,7 @@ export default function StudentDashboard() {
         {activeTab === "SETTINGS" && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl">
             <h1 className="ui-page-title">Cài Đặt Tài Khoản</h1>
-            <p className="ui-page-subtitle mb-6">Quản lý thông tin cá nhân, bảo mật và lớp học của bạn.</p>
+            <p className="ui-page-subtitle mb-6">Quản lý thông tin cá nhân của bạn.</p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             <div className="space-y-6">
@@ -1810,40 +1786,6 @@ export default function StudentDashboard() {
                 Lưu Thay Đổi
               </button>
             </form>
-
-            <form onSubmit={handleChangePassword} className="ui-card p-5 sm:p-7 space-y-5">
-              <div className="flex items-center gap-4 mb-1">
-                                <div>
-                  <h2 className="text-lg font-bold text-primary">Đổi Mật Khẩu</h2>
-                  <p className="text-xs text-muted">Bảo mật tài khoản của bạn</p>
-                </div>
-              </div>
-
-              <div>
-                <label className="ui-label">Mật khẩu hiện tại</label>
-                <input
-                  type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} required
-                  className="ui-input"
-                />
-              </div>
-              <div>
-                <label className="ui-label">Mật khẩu mới</label>
-                <input
-                  type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required minLength={6}
-                  className="ui-input"
-                />
-              </div>
-              <div>
-                <label className="ui-label">Nhập lại mật khẩu mới</label>
-                <input
-                  type="password" value={confirmNewPassword} onChange={e => setConfirmNewPassword(e.target.value)} required minLength={6}
-                  className="ui-input"
-                />
-              </div>
-              <button type="submit" disabled={changingPassword} className="btn-primary w-full py-3 cursor-pointer disabled:opacity-50">
-                {changingPassword ? 'Đang xử lý...' : 'Đổi Mật Khẩu'}
-              </button>
-            </form>
             </div>
 
             <div className="space-y-6">
@@ -1902,6 +1844,7 @@ export default function StudentDashboard() {
               );
             })()}
 
+            {CLASSES_ENABLED && (<>
             <div className="ui-card p-5 sm:p-7 space-y-5">
               <div className="flex items-center gap-4 mb-1">
                                 <div>
@@ -1958,6 +1901,7 @@ export default function StudentDashboard() {
                 </button>
               </form>
             </div>
+            </>)}
 
             <div className="ui-card p-5 sm:p-7 space-y-4">
               <div className="flex items-center gap-4 mb-1">
@@ -2083,8 +2027,8 @@ export default function StudentDashboard() {
 
 // Nhóm hiển thị + chip lọc cho lưới "Luyện tập" ở OVERVIEW (route không thuộc nhóm nào sẽ không hiện)
 const PRACTICE_GROUPS: { id: string; label: string; description: string; hrefs: string[] }[] = [
-  { id: 'SKILLS', label: '4 Kỹ Năng', description: 'Nghe, Nói, Đọc, Viết cùng AI', hrefs: ['/listening', '/conversation', '/reading', '/writing'] },
-  { id: 'EXAM', label: 'Luyện Thi', description: 'Đề thi thử THPT Quốc Gia và IELTS Cambridge', hrefs: ['/ielts', '/mock-test'] },
+  { id: 'SKILLS', label: CLASSES_ENABLED ? '4 Kỹ Năng' : 'Kỹ Năng', description: CLASSES_ENABLED ? 'Nghe, Nói, Đọc, Viết cùng AI' : 'Nói, Đọc, Viết cùng AI', hrefs: ['/listening', '/conversation', '/reading', '/writing'] },
+  { id: 'EXAM', label: 'Luyện Thi', description: CLASSES_ENABLED ? 'Đề thi thử THPT Quốc Gia và IELTS Cambridge' : 'Đề thi thử THPT Quốc Gia', hrefs: ['/ielts', '/mock-test'] },
   { id: 'FOUNDATION', label: 'Từ Vựng & Ngữ Pháp', description: 'Ôn từ vựng SRS, ngữ pháp theo chuyên đề và lộ trình học', hrefs: ['/gym', '/grammar-gym', '/study-plan'] },
   { id: 'PRONUNCIATION', label: 'Phát Âm', description: 'Bảng âm IPA và luyện phát âm cùng AI', hrefs: ['/phonetics', '/pronunciation'] },
   { id: 'GAMES', label: 'Trò Chơi', description: 'Vừa chơi vừa ôn từ vựng và mẫu câu theo sách', hrefs: ['/farm', '/game-hoc-tieng-anh', '/games/lop-3'] },

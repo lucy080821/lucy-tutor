@@ -113,11 +113,6 @@ function buildInsights(d: Business): Insight[] {
   d.features.filter((x) => x.prevUses >= 10 && x.uses < x.prevUses * 0.5).slice(0, 2).forEach((x) =>
     out.push({ level: "info", title: `"${x.name}" giảm ${Math.round((1 - x.uses / x.prevUses) * 100)}% lượt dùng`, text: `${n(x.uses)} lượt so với ${n(x.prevUses)} của kỳ trước.` }));
 
-  // Giáo viên
-  if (d.teachers.emptyClassrooms > 0) out.push({ level: "info", title: `${n(d.teachers.emptyClassrooms)} lớp chưa có học viên`, text: "Lớp tạo ra nhưng chưa ai tham gia — cơ hội tuyển sinh hoặc lớp cần dọn dẹp." });
-  const idleTeachers = d.teachers.total - d.teachers.active30;
-  if (idleTeachers > 0) out.push({ level: "info", title: `${n(idleTeachers)} giáo viên không hoạt động 30 ngày`, text: "Giáo viên không đăng nhập trong 30 ngày qua." });
-
   return out.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]).slice(0, 8);
 }
 
@@ -159,7 +154,7 @@ function BusinessBody({ data: d }: { data: Business }) {
         <KpiCard label="Doanh thu / người trả" value={formatVND(thisMonth.arppu)} hint={`tháng trước ${formatVND(lastMonth.arppu)}`} />
         <KpiCard label="Học viên hoạt động 30 ngày" value={n(d.active.mau)} delta={pctChange(d.active.mau, d.active.prevMau)} hint={`WAU ${n(d.active.wau)} · hôm nay ${n(d.active.dau)}`} />
         <KpiCard label="Độ gắn bó (DAU/MAU)" value={formatPct(d.active.stickiness, 0)} hint={`TB ${d.active.avgDau.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} học viên/ngày`} />
-        <KpiCard label={`Đăng ký mới ${d.days} ngày`} value={n(signupsNow)} delta={pctChange(signupsNow, signupsPrev)} hint={`${n(d.signups.students)} học viên · ${n(d.signups.teachers)} giáo viên`} />
+        <KpiCard label={`Đăng ký mới ${d.days} ngày`} value={n(signupsNow)} delta={pctChange(signupsNow, signupsPrev)}/>
       </div>
 
       <SectionCard title="Doanh thu ghi nhận qua app" subtitle="12 tháng · học phí lớp giáo viên xác nhận đã nộp + phí học viên tự do">
@@ -216,24 +211,7 @@ function BusinessBody({ data: d }: { data: Business }) {
               );
             })}
           </ol>
-          <p className="text-xs text-muted mt-3">Bước 1–2 chỉ có số liệu từ khi bật đếm lượt truy cập. Khách là học viên trong lớp do giáo viên tạo tài khoản sẽ không qua bước đăng ký.</p>
-        </SectionCard>
-
-        <SectionCard title="Học viên tự do: dùng thử → trả phí" subtitle="Học viên đăng ký từ 01/08/2026 có chọn giáo viên phụ trách">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <Stat label="Đã đăng ký dùng thử" value={n(d.trial.started)} />
-            <Stat label="Đang trong 3 ngày thử" value={n(d.trial.inTrial)} />
-            <Stat label="Đã hết dùng thử" value={n(d.trial.ended)} />
-            <Stat label="Đã đóng phí" value={n(d.trial.paid)} sub={d.trial.ended ? formatPct(d.trial.paid / d.trial.ended, 0) : undefined} tone="good" />
-            <Stat label="Chuyển sang vào lớp" value={n(d.trial.joinedClass)} sub={d.trial.ended ? formatPct(d.trial.joinedClass / d.trial.ended, 0) : undefined} />
-            <Stat label="Bị khoá, chưa đóng phí" value={n(d.trial.lockedNeverPaid)} sub={d.trial.ended ? formatPct(d.trial.lockedNeverPaid / d.trial.ended, 0) : undefined} tone="bad" />
-          </div>
-          <p className="text-xs font-bold uppercase tracking-wide text-muted mt-5 mb-2">Thuê bao (học viên tự do đã từng đóng phí)</p>
-          <div className="grid grid-cols-3 gap-3">
-            <Stat label="Còn hạn" value={n(d.subscriptions.active)} tone="good" />
-            <Stat label="Hết hạn chưa gia hạn" value={n(d.subscriptions.lapsed)} sub={d.subscriptions.everPaid ? formatPct(d.subscriptions.lapsed / d.subscriptions.everPaid, 0) : undefined} tone="bad" />
-            <Stat label="Hết hạn trong 7 ngày" value={n(d.subscriptions.expiringIn7)} />
-          </div>
+          <p className="text-xs text-muted mt-3">Bước 1–2 chỉ có số liệu từ khi bật đếm lượt truy cập.</p>
         </SectionCard>
       </div>
 
@@ -287,20 +265,6 @@ function BusinessBody({ data: d }: { data: Business }) {
             </table>
           </div>
           <p className="text-xs text-muted mt-3">&quot;Ôn từ vựng SRS&quot; đếm số thẻ được ôn (mỗi thẻ tính lần ôn gần nhất). IELTS gộp 4 kỹ năng.</p>
-        </SectionCard>
-
-        <SectionCard title="Giáo viên & lớp học" subtitle="Năng lực phục vụ">
-          <BarList items={[
-            { name: "Giáo viên", value: d.teachers.total },
-            { name: "Hoạt động 30 ngày", value: d.teachers.active30 },
-            { name: "Đang có học viên", value: d.teachers.withStudents },
-          ]} />
-          <dl className="mt-4 space-y-2 text-sm">
-            <div className="flex justify-between gap-3"><dt className="text-muted">Học viên trong lớp</dt><dd className="font-bold">{n(d.teachers.classStudents)}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted">TB học viên / giáo viên có lớp</dt>
-              <dd className="font-bold">{d.teachers.withStudents ? (d.teachers.classStudents / d.teachers.withStudents).toLocaleString("vi-VN", { maximumFractionDigits: 1 }) : "—"}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted">Lớp chưa có học viên</dt><dd className="font-bold">{n(d.teachers.emptyClassrooms)}</dd></div>
-          </dl>
         </SectionCard>
       </div>
     </>

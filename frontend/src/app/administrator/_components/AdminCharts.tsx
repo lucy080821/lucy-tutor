@@ -37,7 +37,6 @@ export function SignupChart({ data }: { data: { label: string; students: number;
         <Tooltip cursor={{ fill: "#eef2fb" }} contentStyle={tooltipStyle} />
         <Legend iconType="circle" wrapperStyle={{ paddingTop: "12px", fontSize: "13px" }} />
         <Bar dataKey="students" name="Học viên" stackId="u" fill="#1E3A8A" barSize={22} />
-        <Bar dataKey="teachers" name="Giáo viên" stackId="u" fill="#f9a95a" radius={[4, 4, 0, 0]} barSize={22} />
       </BarChart>
     </ResponsiveContainer>
   );

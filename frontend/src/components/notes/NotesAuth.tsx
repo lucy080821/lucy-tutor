@@ -1,6 +1,6 @@
 "use client";
 // Đăng nhập / tạo tài khoản ngay trong /notes. Tài khoản Ghi chú (role NOTES) chỉ dùng cho Ghi chú, tách biệt app học;
-// đăng nhập ở đây nhận cả tài khoản học viên/giáo viên có sẵn. Mở từ mọi nơi trong Ghi chú bằng openNotesAuth().
+// học viên vào bằng mã email ở /auth (dùng chung phiên). Mở từ mọi nơi trong Ghi chú bằng openNotesAuth().
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
@@ -30,7 +30,7 @@ async function post(path: string, body: unknown) {
 
 const GAME_BENEFITS = [
   "Lưu tên và thứ hạng của bạn trên bảng xếp hạng Qilin Run",
-  "Không cần vào lớp hay chọn giáo viên — đăng nhập là chơi được ngay",
+  "Đăng nhập là chơi được ngay",
   "Dùng thêm Lucy Notes (sổ ghi chú có AI) miễn phí trên cùng tài khoản",
 ];
 
@@ -85,7 +85,7 @@ export default function NotesAuth({ onLoggedIn, variant = "notes" }: { onLoggedI
       {pending ? (
         <ForceChangePassword userId={pending.id} currentPassword={pending.password} onDone={() => finish(pending.id, pending.role)} onCancel={() => setPending(null)} />
       ) : forgot ? (
-        <ForgotPasswordForm audience="notes" defaultEmail={email} onBack={() => setForgot(false)} />
+        <ForgotPasswordForm defaultEmail={email} onBack={() => setForgot(false)} />
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-background p-1">
@@ -101,7 +101,7 @@ export default function NotesAuth({ onLoggedIn, variant = "notes" }: { onLoggedI
               {(game ? GAME_BENEFITS : ACCOUNT_BENEFITS).map((b) => <li key={b} className="flex gap-2"><span className="text-emerald-600 font-bold">✓</span><span>{b}</span></li>)}
             </ul>
           ) : (
-            <p className="text-sm text-muted">Dùng tài khoản {game ? "đã tạo ở đây" : "Ghi chú"}, hoặc tài khoản <b>học viên / giáo viên</b> Lucy Tutor bạn đang có.</p>
+            <p className="text-sm text-muted">Dùng tài khoản {game ? "đã tạo ở đây" : "Ghi chú"}. Bạn là học viên? <Link href="/auth?next=/notes" className="font-bold text-primary hover:underline">Vào bằng mã gửi về email</Link>.</p>
           )}
           <form onSubmit={submit} className="space-y-3">
             {mode === "signup" && (

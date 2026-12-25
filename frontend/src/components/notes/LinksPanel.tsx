@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import { notesApi, errMsg } from "./api";
+import { CLASSES_ENABLED } from "@/lib/features";
 import { openNotesAuth } from "./NotesAuth";
 import { Modal, Spinner } from "./ui";
 import { LINK_TYPE_LABEL, type Bootstrap, type FullPage, type LinkType, type NoteLink, type Share } from "./types";
@@ -86,10 +87,11 @@ export default function LinksPanel({ page, boot, onChange, onOpenPage, onClose }
   return (
     <aside className="flex flex-col h-full bg-white" aria-label="Liên kết và chia sẻ">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
-        <h2 className="font-bold text-primary">Liên kết & chia sẻ</h2>
+        <h2 className="font-bold text-primary">{CLASSES_ENABLED ? "Liên kết & chia sẻ" : "Liên kết"}</h2>
         <button type="button" onClick={onClose} className="ml-auto btn-ghost w-9 h-9 p-0 text-xl" aria-label="Đóng">×</button>
       </div>
       <div className="flex-1 overflow-y-auto p-4 space-y-6">
+        {CLASSES_ENABLED && (<>
         <section>
           <h3 className="ui-label">Nội dung lớp học</h3>
           {boot.user.guest ? (
@@ -148,6 +150,7 @@ export default function LinksPanel({ page, boot, onChange, onOpenPage, onClose }
             </>
           )}
         </section>
+        </>)}
 
         <section>
           <h3 className="ui-label">Trang nhắc tới trang này</h3>

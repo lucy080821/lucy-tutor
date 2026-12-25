@@ -8,6 +8,7 @@ import NoteEditor, { type AiSelectionAction } from "./editor/NoteEditor";
 import { notesApi, aiApi, errMsg, ApiError } from "./api";
 import { Modal, Spinner, safeHtml, timeAgo } from "./ui";
 import AiPanel from "./ai/AiPanel";
+import { CLASSES_ENABLED } from "@/lib/features";
 import LinksPanel from "./LinksPanel";
 import Recorder, { type RecordResult } from "./Recorder";
 import OcrCapture, { compressImage } from "./OcrCapture";
@@ -463,7 +464,7 @@ export default function PageView({ pageId, boot, onOpenPage, onChanged, onRemove
               <div className="note-chips flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible min-w-0 flex-1 sm:flex-initial -ml-4 pl-4 sm:ml-0 sm:pl-0">
               <button type="button" onClick={() => setPanel(panel === "ai" ? null : "ai")} className={`ui-chip text-xs ${panel === "ai" ? "ui-chip-active" : ""}`}>Trợ lý AI</button>
               <button type="button" onClick={() => setPanel(panel === "style" ? null : "style")} className={`ui-chip text-xs ${panel === "style" ? "ui-chip-active" : ""}`}>Giao diện</button>
-              <button type="button" onClick={() => setPanel(panel === "links" ? null : "links")} className={`ui-chip text-xs ${panel === "links" ? "ui-chip-active" : ""}`}>Liên kết & chia sẻ{page.links.length + page.shares.length ? ` (${page.links.length + page.shares.length})` : ""}</button>
+              <button type="button" onClick={() => setPanel(panel === "links" ? null : "links")} className={`ui-chip text-xs ${panel === "links" ? "ui-chip-active" : ""}`}>{CLASSES_ENABLED ? "Liên kết & chia sẻ" : "Liên kết"}{page.links.length + page.shares.length ? ` (${page.links.length + page.shares.length})` : ""}</button>
               <button type="button" onClick={() => patchMeta({ pinned: !page.pinned }, { pinned: !page.pinned })} className={`ui-chip text-xs ${page.pinned ? "ui-chip-active" : ""}`}>{page.pinned ? "Đã ghim" : "Ghim"}</button>
               <button type="button" onClick={remind} className="ui-chip text-xs">Nhắc tôi</button>
               <button type="button" onClick={() => patchMeta({ study: !page.studyDueAt }, { studyDueAt: page.studyDueAt ? null : new Date(Date.now() + 86400000).toISOString() })} className={`ui-chip text-xs ${page.studyDueAt ? "ui-chip-active" : ""}`} title="Nhắc ôn lại sau 1, 3, 7, 14, 30 ngày">{page.studyDueAt ? "Đang ôn lại" : "Ôn lại trang này"}</button>

@@ -1,4 +1,5 @@
 "use client";
+import { CLASSES_ENABLED } from "@/lib/features";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
@@ -143,7 +144,7 @@ export default function Sidebar({ boot, view, onView, onNewPage, onAsk, onAgent,
         <Row label="Đã ghim" count={c.pinned} active={view.kind === "pinned"} onClick={() => go({ kind: "pinned" })} />
         <Row label="Việc cần làm" count={c.overdue || c.today} alert={c.overdue > 0} active={view.kind === "tasks"} onClick={() => go({ kind: "tasks" })} />
         <Row label="Ôn hôm nay" count={c.studyDue} alert={c.studyDue > 0} active={view.kind === "study"} onClick={() => go({ kind: "study" })} />
-        {!boot.user.guest && boot.user.role !== "NOTES" && <Row label={boot.user.role === "TEACHER" ? "Học viên gửi" : "Được chia sẻ"} count={c.sharedIn} alert={boot.user.role === "TEACHER" && c.sharedIn > 0} active={view.kind === "shared"} onClick={() => go({ kind: "shared" })} />}
+        {CLASSES_ENABLED && !boot.user.guest && boot.user.role !== "NOTES" && <Row label={boot.user.role === "TEACHER" ? "Học viên gửi" : "Được chia sẻ"} count={c.sharedIn} alert={boot.user.role === "TEACHER" && c.sharedIn > 0} active={view.kind === "shared"} onClick={() => go({ kind: "shared" })} />}
 
         <div className="flex items-center pt-4 pb-1 px-3">
           <span className="ui-nav-group-label p-0">Sổ tay</span>

@@ -117,7 +117,6 @@ export default function RootLayout({
                 <Link href="/" className="hidden sm:inline-block text-sm font-bold text-foreground hover:text-primary transition-colors px-2 py-2">Trang chủ</Link>
                 {/* Khối "Công cụ miễn phí" trên trang chủ (section#cong-cu-mien-phi) */}
                 <Link href="/#cong-cu-mien-phi" className="text-[13px] sm:text-sm font-bold text-foreground hover:text-primary transition-colors px-1 sm:px-2 py-2">Công cụ</Link>
-                <Link href="/blog" className="text-[13px] sm:text-sm font-bold text-foreground hover:text-primary transition-colors px-1 sm:px-2 py-2">Blog</Link>
                 {/* Khối liên hệ nằm cuối trang chủ (section#lien-he) */}
                 <Link href="/#lien-he" className="text-[13px] sm:text-sm font-bold text-foreground hover:text-primary transition-colors px-1 sm:px-2 py-2">Liên hệ</Link>
               </nav>

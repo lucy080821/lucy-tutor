@@ -26,7 +26,7 @@ function rateLimited(ip) {
 }
 
 const GENERIC_REPLY = {
-  message: 'Nếu email đăng nhập đúng, yêu cầu đã được gửi tới giáo viên phụ trách (với học viên) hoặc quản trị viên (với giáo viên). Bạn sẽ nhận được mật khẩu tạm qua số điện thoại/Zalo đã ghi.',
+  message: 'Nếu email đăng nhập đúng, yêu cầu đã được gửi tới quản trị viên. Bạn sẽ nhận được mật khẩu tạm qua số điện thoại/Zalo đã ghi.',
 };
 
 router.post('/request', async (req, res) => {
@@ -41,7 +41,7 @@ router.post('/request', async (req, res) => {
     if (rateLimited(ip)) return res.status(429).json({ error: 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau 15 phút.' });
 
     const user = await prisma.user.findFirst({
-      where: { email: { equals: email, mode: 'insensitive' }, role: { in: ['STUDENT', 'TEACHER', 'NOTES'] } },
+      where: { email: { equals: email, mode: 'insensitive' }, role: 'NOTES' },
       select: { id: true },
     });
     // Trả lời giống nhau dù email có tồn tại hay không -> không dò được tài khoản
