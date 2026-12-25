@@ -20,10 +20,10 @@ export const FREE_TOOLS: FreeTool[] = [
   },
   {
     href: "/ielts-speaking",
-    title: "IELTS Speaking Part 1",
+    title: "IELTS Speaking",
     desc: "42 chủ đề hay gặp, câu mẫu band 6 và 7+. Giám khảo AI hỏi, ước tính band và sửa từng câu bạn nói.",
     thumb: "/images/photos/home/ielts-speaking-part-1.webp",
-    alt: "Trang luyện IELTS Speaking Part 1: câu hỏi của giám khảo và câu trả lời mẫu band 7+",
+    alt: "Trang luyện IELTS Speaking: câu hỏi của giám khảo và câu trả lời mẫu band 7+",
     tag: "42 chủ đề",
   },
   {

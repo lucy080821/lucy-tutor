@@ -33,6 +33,7 @@ export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
 export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round";
 export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
+export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
   | { t: "text"; title?: string; body: string[] }
   | { t: "rules"; title: string; items: { name: string; desc: string }[] }
@@ -61,7 +62,9 @@ export type Block =
   | { t: "map"; title: string; panels: { name: string; items: MapItem[] }[] }
   /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
   | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; /** Số liệu của hình, chỉ gửi cho AI vì AI không nhìn được hình */ facts?: string; min: number; sample: string; checklist: string[] }
-  /** Chữa mọi bài có chấm của buổi (test, essay) */
+  /** IELTS Speaking Part 2 (thẻ đề, `prep` giây chuẩn bị) hoặc Part 3 (giám khảo đọc câu hỏi), AI ước tính band. `strict`: ẩn chữ, nói 1 lần */
+  | { t: "speak"; part: 2 | 3; intro: string; voice: Voice; prep?: number; seconds: number; strict?: boolean; items: SpeakItem[] }
+  /** Chữa mọi bài có chấm của buổi (test, essay, speak) */
   | { t: "review" }
   | { t: "words"; /** Chưa có mp3, dùng giọng trình duyệt */ tts?: boolean; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
@@ -77,3 +80,5 @@ export type CourseLesson = {
   steps: LessonStep[];
 };
 export type Test = Extract<Block, { t: "test" }>;
+/** Khóa Speaking có trang riêng nên slug đã đủ cả đường dẫn ("part-2/…") */
+export const lessonKey = (l: { course: string; slug: string }) => (l.course === "ielts-speaking" ? l.slug : `${l.course}/${l.slug}`);

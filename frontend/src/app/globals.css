@@ -739,3 +739,6 @@ mark.user-hl.user-hl-noted {
 .dark .recharts-wrapper [stroke="#eaecef" i] { stroke: var(--line); }
 .dark .recharts-default-tooltip { background: var(--surface) !important; border-color: var(--line-strong) !important; }
 .dark .recharts-legend-item-text { color: var(--muted) !important; }
+
+/* Thanh thời gian nói ở buổi IELTS Speaking */
+@keyframes speak-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

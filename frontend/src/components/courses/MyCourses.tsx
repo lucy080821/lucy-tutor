@@ -4,17 +4,19 @@ import Link from "next/link";
 import { ALL_COURSES, OUTLINED, type Course } from "@/lib/courses";
 import { STEPS } from "@/lib/courseLessons/build";
 import { COURSES } from "@/lib/speaking/courses";
-import { IELTS } from "@/lib/speaking/ielts";
+import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-type Open = { path: string; /** Gốc của đường dẫn bài, mặc định là path */ base?: string; lessons: { slug: string; title: string; level: number }[]; steps: { id: string; name: string }[] };
+type Open = { path: string; /** Gốc của đường dẫn bài, mặc định là path */ base?: string; lessons: { slug: string; title: string; level: number; /** Bước riêng của bài, mặc định theo khóa */ steps?: Step[] }[]; steps: Step[] };
+type Step = { id: string; name: string };
+const SIX: Step[] = STEPS.map(([id, name]) => ({ id, name }));
 // Khóa theo buổi: tiến độ ghi theo "<khóa>/<buổi>", đường dẫn trang cũng vậy nên gốc là /khoa-hoc
 const OUTLINE: Open[] = OUTLINED.map((c) => {
   const titles = c.modules.flatMap((m, level) => m.lessons.map((title) => ({ title, level })));
-  return { path: c.href, base: "/khoa-hoc", lessons: (c.slugs ?? []).map((s, i) => ({ slug: `${c.slug}/${s}`, ...titles[i] })), steps: STEPS.map(([id, name]) => ({ id, name })) };
+  return { path: c.href, base: "/khoa-hoc", lessons: (c.slugs ?? []).map((s, i) => ({ slug: `${c.slug}/${s}`, ...titles[i] })), steps: SIX };
 });
-const OPEN: Open[] = [...OUTLINE, ...Object.values(COURSES), IELTS];
+const OPEN: Open[] = [...OUTLINE, ...Object.values(COURSES), { ...IELTS, lessons: [...IELTS.lessons, ...IELTS_MORE.flatMap((m, i) => m.lessons.map((l) => ({ ...l, level: 7 + i, steps: SIX })))] }];
 const byHref = (href: string): Course => ALL_COURSES.find((c) => c.href === href)!;
 
 /** Đầu dashboard: học tiếp buổi đang dở, tiến độ các khóa, việc hôm nay. */
@@ -33,13 +35,14 @@ export default function MyCourses({ userId }: { userId: string }) {
   }, [userId]);
 
   const rows = OPEN.map((c) => {
-    const done = (slug: string) => !!doneMap[slug] || c.steps.every((s) => stepDone(slug, s.id));
+    const stepsOf = (slug: string) => c.lessons.find((l) => l.slug === slug)?.steps ?? c.steps;
+    const done = (slug: string) => !!doneMap[slug] || stepsOf(slug).every((s) => stepDone(slug, s.id));
     const next = c.lessons.find((l) => !done(l.slug));
-    const step = next && c.steps.find((s) => !stepDone(next.slug, s.id));
+    const step = next && stepsOf(next.slug).find((s) => !stepDone(next.slug, s.id));
     return {
       path: c.path, info: byHref(c.path), lessons: c.lessons, next, step, done,
       count: c.lessons.filter((l) => done(l.slug)).length,
-      started: c.lessons.some((l) => c.steps.some((s) => stepDone(l.slug, s.id))),
+      started: c.lessons.some((l) => stepsOf(l.slug).some((s) => stepDone(l.slug, s.id))),
       nextHref: next ? `${c.base ?? c.path}/${next.slug}${step ? `#${step.id}` : ""}` : c.path,
     };
   });
@@ -54,7 +57,7 @@ export default function MyCourses({ userId }: { userId: string }) {
             <>
               <p className="text-white/85">Học tiếp: {now.info.name}</p>
               <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{now.next!.title}</h1>
-              <p className="text-white/85">{now.info.unit === "chủ đề" ? "Chủ đề" : "Buổi"} {now.lessons.indexOf(now.next!) + 1}{now.step && `, bước ${now.step.name}`}</p>
+              <p className="text-white/85">{now.info.unit === "bài" ? "Bài" : "Buổi"} {now.lessons.indexOf(now.next!) + 1}{now.step && `, bước ${now.step.name}`}</p>
               <Link href={now.nextHref} className="btn-outline mt-2 min-h-[46px]">Học tiếp</Link>
             </>
           ) : (

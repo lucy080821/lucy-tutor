@@ -908,9 +908,11 @@ export const SPEAKING_STEPS: SpeakingStep[] = [
 
 export const castOf = (l: SpeakingLesson): Cast => l.cast ?? { model: "a", a: "a", b: "b", real: ["b", "b", "b"], missions: ["b", "b", "b"] };
 
-/** Tên file mp3 của 1 câu. */
-export const audioSrc = (text: string, voice: Voice = "a") =>
-  `/audio/speaking/${voice}/${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3`;
+/** Tên file mp3 của 1 câu. Đoạn dài thì cắt tên: hệ thống file chỉ cho 255 ký tự. */
+export const audioSrc = (text: string, voice: Voice = "a") => {
+  const name = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `/audio/speaking/${voice}/${name.length > 235 ? `${name.slice(0, 200)}-${name.length}` : name}.mp3`;
+};
 
 /** Mọi câu cần giọng đọc của các buổi (script tạo mp3 và script kiểm tra dùng chung). */
 export function speakingAudioTexts(lessons = SPEAKING_LESSONS, rescue = RESCUE_PHRASES): { text: string; voice: Voice }[] {

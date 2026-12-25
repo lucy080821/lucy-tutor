@@ -1,6 +1,6 @@
 import { SPEAKING_LEVELS, SPEAKING_LESSONS, SPEAKING_PATH } from "./speaking/lessons";
 import { WORK_LEVELS, WORK_LESSONS, WORK_PATH } from "./speaking/work";
-import { IELTS, IELTS_PATH } from "./speaking/ielts";
+import { IELTS, IELTS_MORE, IELTS_PATH } from "./speaking/ielts";
 import { FREE_TOOLS } from "./freeTools";
 
 // Danh mục khóa học: nguồn chung cho trang chủ, /khoa-hoc và /khoa-hoc/[slug].
@@ -82,10 +82,10 @@ export const IELTS_COURSES: Course[] = [
     ],
   },
   {
-    slug: "ielts-speaking", href: IELTS_PATH, name: "IELTS Speaking", short: "IELTS Speaking", open: true, unit: "chủ đề",
-    desc: "Đã có Part 1: câu mẫu band 6 và 7+, giám khảo AI hỏi, ước tính band và sửa từng câu.",
+    slug: "ielts-speaking", href: IELTS_PATH, name: "IELTS Speaking", short: "IELTS Speaking", open: true, unit: "bài",
+    desc: "Đủ Part 1, 2, 3 với giám khảo AI, câu mẫu, ước tính band và sửa từng câu.",
     thumb: photo("luyen-phat-am-cung-ai"), alt: "Micro thu âm dùng để luyện IELTS Speaking",
-    modules: fromSpeaking(IELTS.levels.map((lv) => ({ id: lv.id, name: lv.name, grades: lv.desc })), IELTS.lessons),
+    modules: [...fromSpeaking(IELTS.levels.map((lv) => ({ id: lv.id, name: lv.name, grades: lv.desc })), IELTS.lessons), ...IELTS_MORE.map((x) => m(x.name, x.desc, x.lessons.map((l) => l.title), `Part ${x.part}`))],
   },
 ];
 

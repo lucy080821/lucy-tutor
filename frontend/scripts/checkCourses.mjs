@@ -52,9 +52,15 @@ for (const l of COURSE_LESSONS) {
       assert.ok(`${b.prompt}${b.facts ?? ""}`.length < 1200 && b.min >= 50 && words >= b.min && words <= 350, `${id}: đề hoặc bài mẫu sai độ dài (${words} từ)`);
     }
   }
-  assert.ok(blocks.some((b) => ["test", "essay"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
+  assert.ok(blocks.some((b) => ["test", "essay", "speak"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
 }
 for (const e of COURSE_EXAMS.filter((x) => x.parts.some((p) => p.groups))) assert.equal(examItems(e).length, 40, `${e.course} ${e.mode}: phải đủ 40 câu`);
+const { IELTS_MORE } = await import("../src/lib/speaking/ielts.ts");
+assert.deepEqual(COURSE_LESSONS.filter((l) => l.course === "ielts-speaking").map(({ slug, title }) => ({ slug, title })), IELTS_MORE.flatMap((m) => m.lessons), "IELTS_MORE trong ielts.ts không khớp bài học");
+for (const b of COURSE_LESSONS.flatMap((l) => l.steps.flatMap((s) => s.blocks)).filter((b) => b.t === "speak")) for (const i of b.items) {
+  const n = i.sample.split(/\s+/).length;
+  assert.ok(b.part === 2 ? i.points.length === 4 && n >= 190 && n <= 330 : n >= 45 && n <= 95, `${i.q}: ${n} từ`);
+}
 const { WRITING_EXAMS, writingPrompt } = await import("../src/lib/courseExams/writing.ts");
 const count = (t) => t.match(/[A-Za-z0-9'’-]+/g).length;
 for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample) >= t.min && count(t.sample) <= 350 && `${writingPrompt(t)}${t.facts ?? ""}`.length < 1200, `Writing ${e.mode} ${t.task}: ${count(t.sample)} từ`);

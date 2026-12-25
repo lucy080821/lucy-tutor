@@ -4,6 +4,7 @@ import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, us
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import SpeakBlock, { SpeakReview } from "./SpeakBlock";
 import { FigureView } from "./Figures";
 import { Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
@@ -56,13 +57,15 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         {lesson.steps.flatMap((st) => st.blocks.map((x, k) => {
           const stepHref = `#${st.id}`, key = `${st.id}${k}`;
           return x.t === "test" ? <Review key={key} test={x} storeKey={storeKey} stepHref={stepHref} />
-            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} /> : null;
+            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} />
+            : x.t === "speak" ? <SpeakReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} /> : null;
         }))}
       </div>
     );
     case "model": return <Model b={b} />;
     case "compose": return <Compose b={b} storeKey={storeKey} />;
     case "chart": case "process": case "map": return <FigureView b={b} />;
+    case "speak": return <SpeakBlock b={b} storeKey={storeKey} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
     case "words": return (
       <div>
