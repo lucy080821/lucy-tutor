@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { SpeakingLesson } from "@/lib/speaking/lessons";
+import { castOf, type SpeakingLesson } from "@/lib/speaking/lessons";
 import { MicButton, PlayButton, PracticeLine, SPEAKING_API, playLine, stopLine, useCourse, useRecorder } from "./kit";
 
 type Msg = { role: "user" | "assistant"; content: string; vi?: string; better?: string; tip?: string };
 
 export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) {
   const { chat, slug } = lesson;
+  const voice = castOf(lesson)[chat.voice];
   const { rescue, maxChars, privacy } = useCourse();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [goals, setGoals] = useState<number[]>([]);
@@ -22,7 +23,7 @@ export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; sho
   const start = () => {
     setMsgs([{ role: "assistant", content: chat.opener, vi: chat.openerVi }]);
     setGoals([]); setFinished(false); setError(""); setText("");
-    playLine(chat.opener, chat.voice);
+    playLine(chat.opener, voice);
   };
 
   const send = async (raw: string) => {
@@ -43,7 +44,7 @@ export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; sho
       setMsgs([...next, { role: "assistant", content: d.reply, vi: d.replyVi }]);
       setGoals((g) => [...new Set([...g, ...d.goalsDone])]);
       setFinished(d.finished);
-      playLine(d.reply, chat.voice, { recorded: false });
+      playLine(d.reply, voice, { recorded: false });
     } catch (e) {
       if (!alive.current) return;
       // Trả câu về ô chữ để gửi lại, không mất chữ
@@ -76,7 +77,7 @@ export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; sho
               <div key={i} className="max-w-[90%] rounded-2xl bg-white border border-line px-4 py-3">
                 <p className="text-lg font-bold text-foreground">{m.content}</p>
                 {showVi && m.vi && <p className="text-sm text-muted">{m.vi}</p>}
-                <div className="mt-2"><PlayButton text={m.content} voice={chat.voice} recorded={i === 0} label="Nghe lại" /></div>
+                <div className="mt-2"><PlayButton text={m.content} voice={voice} recorded={i === 0} label="Nghe lại" /></div>
               </div>
             ) : (
               <div key={i} className="ml-auto w-fit max-w-[90%]">

@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { SpeakingLesson } from "@/lib/speaking/lessons";
-import { MicButton, PlayButton, PronunciationResult, playLine, stopLine, useRecorder } from "./kit";
+import { castOf, type SpeakingLesson } from "@/lib/speaking/lessons";
+import { AccentTag, MicButton, PlayButton, PronunciationResult, playLine, stopLine, useRecorder } from "./kit";
 import { matchSpoken } from "@/lib/textGrading";
 
 type Role = "A" | "B";
 
 /** Đóng vai: máy đọc vai kia, tới lượt người học thì dừng lại chờ. */
-export default function Roleplay({ dialogue, showVi }: { dialogue: SpeakingLesson["dialogue"]; showVi: boolean }) {
-  const { lines, a, b, scene } = dialogue;
+export default function Roleplay({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) {
+  const { lines, a, b, scene } = lesson.dialogue;
+  const cast = castOf(lesson);
   const [role, setRole] = useState<Role>("A");
   const [hideMine, setHideMine] = useState(false);
   const [mode, setMode] = useState<"idle" | "listen" | "play" | "done">("idle");
@@ -29,7 +30,7 @@ export default function Roleplay({ dialogue, showVi }: { dialogue: SpeakingLesso
     for (let i = from; i < lines.length; i++) {
       setAt(i);
       if (m === "play" && lines[i].s === mine) return;
-      await playLine(lines[i].en, lines[i].s === "A" ? "a" : "b");
+      await playLine(lines[i].en, lines[i].s === "A" ? cast.a : cast.b);
       if (my !== run.current) return;
       await new Promise((r) => setTimeout(r, 350));
       if (my !== run.current) return;
@@ -51,6 +52,7 @@ export default function Roleplay({ dialogue, showVi }: { dialogue: SpeakingLesso
   return (
     <div>
       <p className="text-muted">{scene}</p>
+      {lesson.cast && <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">{a} <AccentTag voice={cast.a} /> {b} <AccentTag voice={cast.b} /></p>}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="text-sm font-bold text-foreground">Chọn vai:</span>
         {(["A", "B"] as const).map((r) => (
@@ -91,7 +93,7 @@ export default function Roleplay({ dialogue, showVi }: { dialogue: SpeakingLesso
                     <p className="text-lg font-bold text-foreground">{hidden ? "• • • • • •" : l.en}</p>
                     {(showVi || hidden) && <p className="text-sm text-muted">{l.vi}</p>}
                   </div>
-                  {mode === "idle" && <PlayButton text={l.en} voice={l.s === "A" ? "a" : "b"} label="Nghe" />}
+                  {mode === "idle" && <PlayButton text={l.en} voice={l.s === "A" ? cast.a : cast.b} label="Nghe" />}
                 </div>
                 {mode === "done" && said[i] !== undefined && scores[i] < 1 && <PronunciationResult target={l.en} heard={said[i]} />}
                 {at === i && myTurn && (

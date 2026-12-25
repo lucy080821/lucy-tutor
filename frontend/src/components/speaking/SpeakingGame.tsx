@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { SpeakingLesson } from "@/lib/speaking/lessons";
+import { castOf, type SpeakingLesson } from "@/lib/speaking/lessons";
 import { ProgressBar, starsFromRatio } from "@/components/games/GameKit";
 import { shuffle } from "@/lib/games/grade3";
 import { PlayButton, playLine } from "./kit";
@@ -35,24 +35,25 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
   const [picked, setPicked] = useState<string | null>(null); // null = chưa trả lời; "" = hết giờ
   const [tiles, setTiles] = useState<number[]>([]);
   const [left, setLeft] = useState(SECONDS);
+  const { model } = castOf(lesson);
   const r = rounds[i];
   const over = rounds.length > 0 && !r;
 
   const start = () => {
     const rs = buildRounds(lesson);
     setRounds(rs); setI(0); setScore(0); setPicked(null); setTiles([]); setLeft(SECONDS);
-    playLine(rs[0].say);
+    playLine(rs[0].say, model);
   };
   const answer = (value: string) => {
     if (!r || picked !== null) return;
     setPicked(value);
     if (value === r.answer) setScore((s) => s + 1);
-    if (r.kind !== "listen") playLine(r.answer, "a", { recorded: r.kind === "order" });
+    if (r.kind !== "listen") playLine(r.answer, model, { recorded: r.kind === "order" });
   };
   const next = () => {
     const n = i + 1;
     setI(n); setPicked(null); setTiles([]); setLeft(SECONDS);
-    if (rounds[n] && rounds[n].kind !== "order") playLine(rounds[n].say);
+    if (rounds[n] && rounds[n].kind !== "order") playLine(rounds[n].say, model);
     if (!rounds[n]) onDone(score / rounds.length);
   };
   // Xếp câu cần nhiều thao tác hơn nên không tính giờ
@@ -94,8 +95,8 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
         {ticking && <span className={`ui-badge tabular-nums ${left <= 5 ? "!bg-amber-50 !text-amber-800" : ""}`}>{left} giây</span>}
       </div>
 
-      {r.kind === "listen" && <div className="mt-4"><PlayButton text={r.say} label="Nghe lại" /></div>}
-      {r.kind === "reply" && <div className="mt-4 flex flex-wrap items-center gap-3"><p className="text-xl font-extrabold text-primary">{r.say}</p><PlayButton text={r.say} /></div>}
+      {r.kind === "listen" && <div className="mt-4"><PlayButton text={r.say} voice={model} label="Nghe lại" /></div>}
+      {r.kind === "reply" && <div className="mt-4 flex flex-wrap items-center gap-3"><p className="text-xl font-extrabold text-primary">{r.say}</p><PlayButton text={r.say} voice={model} /></div>}
       {r.kind === "order" && (
         <div className="mt-4">
           <p className="text-muted">{r.vi}</p>

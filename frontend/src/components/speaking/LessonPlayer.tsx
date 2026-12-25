@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
-import { LESSON_MINUTES, SELF_MINUTES, SPEAKING_STEPS, type SpeakingLesson, type SpeakingStep } from "@/lib/speaking/lessons";
+import { LESSON_MINUTES, SELF_MINUTES, SPEAKING_STEPS, castOf, type SpeakingLesson, type SpeakingStep } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
 import { starsFromRatio } from "@/components/games/GameKit";
-import { CourseContext, MicButton, PlayButton, PracticeLine, playLine, stopLine, useCourse, useRecorder, useSpeakingProgress, useStepProgress, useStudyMode, useTeacherMode, type StudyMode } from "./kit";
+import { AccentTag, CourseContext, MicButton, PlayButton, PracticeLine, playLine, stopLine, useCourse, useRecorder, useSpeakingProgress, useStepProgress, useStudyMode, useTeacherMode, type StudyMode } from "./kit";
 import Roleplay from "./Roleplay";
 import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
@@ -104,7 +104,7 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
     "khoi-dong": <Warmup lesson={lesson} showVi={showVi} />,
     "tu-vung": <Vocab lesson={lesson} showVi={showVi} />,
     "mau-cau": <Patterns lesson={lesson} showVi={showVi} />,
-    "dong-vai": <Roleplay dialogue={lesson.dialogue} showVi={showVi} />,
+    "dong-vai": <Roleplay lesson={lesson} showVi={showVi} />,
     "giai-lao": <Break lesson={lesson} mode={mode} />,
     "nhiem-vu": <Missions lesson={lesson} showVi={showVi} mode={mode} />,
     "noi-voi-ai": <AiChat lesson={lesson} showVi={showVi} />,
@@ -249,12 +249,12 @@ function Vocab({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) 
         <p className="mt-3 text-3xl font-extrabold text-primary">{v.en}</p>
         <p className="text-muted">{v.ipa}</p>
         <p className="text-lg text-foreground min-h-7">{showVi ? v.vi : ""}</p>
-        <div className="mt-4 [&_.flex]:justify-center"><PracticeLine key={v.en} text={v.en} /></div>
+        <div className="mt-4 [&_.flex]:justify-center"><PracticeLine key={v.en} text={v.en} voice={castOf(lesson).model} /></div>
       </div>
       <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {lesson.vocab.map((x, i) => (
           <li key={x.en}>
-            <button type="button" onClick={() => { setAt(i); playLine(x.en); }} aria-pressed={i === at}
+            <button type="button" onClick={() => { setAt(i); playLine(x.en, castOf(lesson).model); }} aria-pressed={i === at}
               className={`w-full h-full rounded-2xl border-2 bg-white p-3 text-center cursor-pointer transition-colors ${i === at ? "border-primary" : "border-line hover:border-line-strong"}`}>
               {x.pic && <span className="block text-4xl" aria-hidden="true">{x.pic}</span>}
               <span className="block mt-1 font-bold text-foreground break-words">{x.en}</span>
@@ -275,26 +275,26 @@ function Patterns({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean 
           <li key={p.en} className="rounded-2xl border border-line p-4">
             <p className="text-xl font-extrabold text-primary">{p.en}</p>
             {showVi && <p className="text-muted">{p.vi}</p>}
-            <div className="mt-3"><PracticeLine text={p.en} /></div>
+            <div className="mt-3"><PracticeLine text={p.en} voice={castOf(lesson).model} /></div>
           </li>
         ))}
       </ul>
       <h3 className="mt-8 font-bold text-lg text-foreground">Người nước ngoài hay nói thế này</h3>
       <p className="text-sm text-muted">Câu thật ngoài đời, nói nhanh và tự nhiên. Nghe rồi thử đáp lại.</p>
       <ul className="mt-3 space-y-3">
-        {lesson.real.map((r) => (
+        {lesson.real.map((r, i) => (
           <li key={r.en} className="rounded-2xl bg-primary-soft p-4">
             <div className="flex flex-wrap items-center gap-3 justify-between">
               <div className="min-w-0">
                 <p className="text-xl font-extrabold text-primary">{r.en}</p>
                 {showVi && <p className="text-muted">{r.vi}</p>}
               </div>
-              <PlayButton text={r.en} voice="b" />
+              <div className="flex items-center gap-2">{lesson.cast && <AccentTag voice={lesson.cast.real[i]} />}<PlayButton text={r.en} voice={castOf(lesson).real[i]} /></div>
             </div>
             <div className="mt-3 rounded-xl bg-white p-4">
               <p className="text-xs font-bold text-muted">Có thể đáp</p>
               <p className="text-lg font-bold text-foreground mb-3">{r.reply}</p>
-              <PracticeLine text={r.reply} />
+              <PracticeLine text={r.reply} voice={castOf(lesson).model} />
             </div>
           </li>
         ))}
@@ -346,7 +346,7 @@ function Missions({ lesson, showVi, mode }: { lesson: SpeakingLesson; showVi: bo
                 <p className="text-xl font-extrabold text-primary">{m.says}</p>
                 {showVi && <p className="text-muted">{m.saysVi}</p>}
               </div>
-              <PlayButton text={m.says} voice="b" />
+              <div className="flex items-center gap-2">{lesson.cast && <AccentTag voice={lesson.cast.missions[i]} />}<PlayButton text={m.says} voice={castOf(lesson).missions[i]} /></div>
             </div>
             <p className="mt-3 text-sm font-bold text-muted">Cần làm</p>
             <ul className="list-disc pl-5 text-foreground">{m.todo.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -405,12 +405,12 @@ function Homework({ lesson, next, stars, teacher }: { lesson: SpeakingLesson; ne
       <div>
         <p className="font-bold text-foreground">Ôn lại câu chính</p>
         <ul className="mt-2 flex flex-wrap gap-2">
-          {lesson.patterns.map((p) => <li key={p.en}><button type="button" onClick={() => playLine(p.en)} className="ui-chip min-h-10 text-left cursor-pointer" aria-label={`Nghe: ${p.en}`}>{p.en}</button></li>)}
+          {lesson.patterns.map((p) => <li key={p.en}><button type="button" onClick={() => playLine(p.en, castOf(lesson).model)} className="ui-chip min-h-10 text-left cursor-pointer" aria-label={`Nghe: ${p.en}`}>{p.en}</button></li>)}
         </ul>
       </div>
       <div className="flex flex-wrap gap-3 pt-2">
         {teacher && <button type="button" onClick={copy} className="btn-highlight px-5 py-2.5 cursor-pointer">{copied ? "Đã sao chép, dán vào Zalo nhé" : "Sao chép tin nhắn bài về nhà"}</button>}
-        {next && <Link href={`${path}/${next.slug}`} className="btn-primary px-5 py-2.5">Buổi tiếp theo: {next.title}</Link>}
+        {next && <Link href={`${path}/${next.slug}`} className="btn-primary px-5 py-2.5">Tiếp theo: {next.title}</Link>}
         <Link href={path} className="btn-outline bg-white px-5 py-2.5">Về lộ trình</Link>
       </div>
     </div>

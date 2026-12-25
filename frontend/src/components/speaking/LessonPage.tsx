@@ -27,7 +27,8 @@ export default function LessonPage({ course: id, slug }: { course: CourseId; slu
   const i = lessons.findIndex((l) => l.slug === slug);
   const l = lessons[i];
   if (!l) notFound();
-  const next = lessons[i + 1];
+  // Buổi cuối module → bài kiểm tra nói của module
+  const next = lessons[i + 1]?.level === l.level ? lessons[i + 1] : { slug: `kiem-tra-noi/${l.level}`, title: `Kiểm tra nói Module ${l.level}` };
   const path = `${course.path}/${l.slug}`;
 
   return (
@@ -44,7 +45,7 @@ export default function LessonPage({ course: id, slug }: { course: CourseId; slu
       </header>
 
       <div className="max-w-7xl mx-auto px-4 py-6">
-        <LessonPlayer key={l.slug} course={id} lesson={l} next={next ? { slug: next.slug, title: next.title } : null} />
+        <LessonPlayer key={l.slug} course={id} lesson={l} next={{ slug: next.slug, title: next.title }} />
 
         {/* Nội dung buổi học render sẵn trong HTML: đọc được khi không bật JS và để Google hiểu trang */}
         <details className="mt-12 lg:ml-[19.5rem] ui-card px-5 py-1">

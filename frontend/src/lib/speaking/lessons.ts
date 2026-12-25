@@ -3,6 +3,11 @@
 // chưa có file mp3 thì trang tự đọc bằng giọng trình duyệt. Thêm bài mới phải thêm tình huống AI cùng slug ở
 // backend/src/data/speakingScenes.json. Kiểm tra: node scripts/checkSpeaking.mjs
 
+import type { Voice } from "./voices";
+
+/** Giọng đọc của 1 buổi. model: từ vựng, mẫu câu, câu đáp */
+export type Cast = { model: Voice; a: Voice; b: Voice; real: Voice[]; missions: Voice[] };
+
 export type SpeakingLesson = {
   slug: string;
   level: 1 | 2 | 3 | 4;
@@ -22,6 +27,8 @@ export type SpeakingLesson = {
   /** Tình huống bất ngờ, không có kịch bản: giáo viên (hoặc bạn học) đóng người nước ngoài */
   missions: { where: string; says: string; saysVi: string; todo: [string, string]; help: string }[];
   homework: { task: string; parent?: string };
+  /** Bỏ trống = 2 giọng Anh a (nữ), b (nam) */
+  cast?: Cast;
   plan: {
     warmup: { ask: string; vi: string };
     mistakes: { wrong: string; right: string; why: string }[];
@@ -899,23 +906,26 @@ export const SPEAKING_STEPS: SpeakingStep[] = [
     self: { minutes: 1, tip: "Làm nhiệm vụ về nhà cùng bố mẹ và nghe lại các câu chính." } },
 ];
 
-/** Tên file mp3 của 1 câu. Giọng "a" nữ, "b" nam (vai B trong hội thoại). */
-export const audioSrc = (text: string, voice: "a" | "b" = "a") =>
+export const castOf = (l: SpeakingLesson): Cast => l.cast ?? { model: "a", a: "a", b: "b", real: ["b", "b", "b"], missions: ["b", "b", "b"] };
+
+/** Tên file mp3 của 1 câu. */
+export const audioSrc = (text: string, voice: Voice = "a") =>
   `/audio/speaking/${voice}/${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3`;
 
 /** Mọi câu cần giọng đọc của các buổi (script tạo mp3 và script kiểm tra dùng chung). */
-export function speakingAudioTexts(lessons = SPEAKING_LESSONS, rescue = RESCUE_PHRASES): { text: string; voice: "a" | "b" }[] {
-  const seen = new Map<string, { text: string; voice: "a" | "b" }>();
-  const add = (text: string, voice: "a" | "b" = "a") => seen.set(audioSrc(text, voice), { text, voice });
+export function speakingAudioTexts(lessons = SPEAKING_LESSONS, rescue = RESCUE_PHRASES): { text: string; voice: Voice }[] {
+  const seen = new Map<string, { text: string; voice: Voice }>();
+  const add = (text: string, voice: Voice = "a") => seen.set(audioSrc(text, voice), { text, voice });
   rescue.forEach((r) => add(r.en));
   for (const l of lessons) {
-    l.real.forEach((r) => { add(r.en, "b"); add(r.reply); });
-    l.vocab.forEach((v) => add(v.en));
-    l.patterns.forEach((p) => add(p.en));
-    l.dialogue.lines.forEach((d) => add(d.en, d.s === "A" ? "a" : "b"));
-    l.quiz.forEach((q) => add(q.q));
-    l.missions.forEach((m) => add(m.says, "b"));
-    add(l.chat.opener, l.chat.voice);
+    const c = castOf(l);
+    l.real.forEach((r, i) => { add(r.en, c.real[i]); add(r.reply, c.model); });
+    l.vocab.forEach((v) => add(v.en, c.model));
+    l.patterns.forEach((p) => add(p.en, c.model));
+    l.dialogue.lines.forEach((d) => add(d.en, d.s === "A" ? c.a : c.b));
+    l.quiz.forEach((q) => add(q.q, c.model));
+    l.missions.forEach((m, i) => add(m.says, c.missions[i]));
+    add(l.chat.opener, c[l.chat.voice]);
   }
   return [...seen.values()];
 }

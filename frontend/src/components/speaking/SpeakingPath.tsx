@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { LESSON_MINUTES, SELF_MINUTES } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
-import { useSpeakingProgress, useStepProgress, useStudyMode } from "./kit";
+import { useSpeakingProgress, useStepProgress, useStudyMode, useTestResults } from "./kit";
 
 /** Lộ trình theo module: mở module → thấy các buổi, mở buổi → thấy 9 bước. Buổi nào cũng vào được, nút "Học tiếp" gợi ý thứ tự. */
 export default function SpeakingPath({ course }: { course: CourseId }) {
@@ -10,6 +10,7 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
   const [done] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
   const [mode] = useStudyMode();
+  const [tests] = useTestResults();
   const nextUp = lessons.find((l) => !done[l.slug]);
   const count = lessons.filter((l) => done[l.slug]).length;
   const started = lessons.some((l) => steps.some((s) => stepDone(l.slug, s.id)));
@@ -26,13 +27,13 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
         {levels.map((lv) => {
           const own = lessons.filter((l) => l.level === lv.id);
           const ticks = own.reduce((t, l) => t + steps.filter((s) => stepDone(l.slug, s.id)).length, 0);
-          const percent = Math.floor((ticks / (own.length * steps.length)) * 100);
+          const percent = Math.floor(((ticks + (tests[`${course}-${lv.id}`]?.pass ? 1 : 0)) / (own.length * steps.length + 1)) * 100);
           return (
             <li key={lv.id}>
               <details className="group ui-card" open={lv.id === (nextUp?.level ?? 1)}>
                 <summary className="p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-4">
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-muted">Module {lv.id} · {own.length} buổi × {mode === "self" ? SELF_MINUTES : LESSON_MINUTES} phút</span>
+                    <span className="block text-sm font-bold text-muted">Module {lv.id} · {own.length} buổi × {mode === "self" ? SELF_MINUTES : LESSON_MINUTES} phút + kiểm tra nói</span>
                     <h3 className="text-xl font-extrabold text-primary mt-1">{lv.name} <span className="ui-badge align-middle ml-1">{lv.grades}</span></h3>
                     <span className="block text-muted mt-1">{lv.desc}</span>
                     {percent > 0 && (
@@ -74,6 +75,14 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
                       </li>
                     );
                   })}
+                  <li className="py-4 flex flex-wrap sm:flex-nowrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-muted">Cuối module<TestScore result={tests[`${course}-${lv.id}`]} /></p>
+                      <Link href={`${path}/kiem-tra-noi/${lv.id}`} className="text-lg font-extrabold text-primary hover:underline">Kiểm tra nói Module {lv.id}</Link>
+                      <p className="text-sm text-muted mt-1">Đọc 4 câu khó, trả lời, xử lý tình huống và tự nói một chủ đề. Khoảng 10 phút.</p>
+                    </div>
+                    <Link href={`${path}/kiem-tra-noi/${lv.id}`} aria-label={`Vào kiểm tra nói Module ${lv.id}`} className="btn-outline bg-white shrink-0 px-5 py-2 min-h-10 text-sm">{tests[`${course}-${lv.id}`] ? "Thi lại" : "Làm bài"}</Link>
+                  </li>
                 </ul>
               </details>
             </li>
@@ -82,6 +91,11 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
       </ol>
     </div>
   );
+}
+
+function TestScore({ result }: { result?: { score: number; pass: boolean } }) {
+  if (!result) return null;
+  return <span className={result.pass ? "text-emerald-700" : "text-amber-700"}> · {result.pass ? "✓ Đạt" : "Chưa đạt"}, cao nhất {result.score}/100</span>;
 }
 
 export function StepTick({ on }: { on: boolean }) {
@@ -98,6 +112,7 @@ export function CourseOutline({ course, slug, step, onStep }: { course: CourseId
   const [done] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
   const [mode] = useStudyMode();
+  const [tests] = useTestResults();
   const level = lessons.find((l) => l.slug === slug)?.level;
   return (
     <nav aria-label="Nội dung khóa học" className="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto ui-card p-3 text-sm">
@@ -126,6 +141,11 @@ export function CourseOutline({ course, slug, step, onStep }: { course: CourseId
                 )}
               </li>
             ))}
+            <li>
+              <Link href={`${path}/kiem-tra-noi/${lv.id}`} className="flex items-start gap-2 rounded-lg px-2 py-2 hover:bg-primary-soft text-foreground">
+                <StepTick on={!!tests[`${course}-${lv.id}`]?.pass} /><span>Kiểm tra nói</span>
+              </Link>
+            </li>
           </ul>
         </details>
       ))}

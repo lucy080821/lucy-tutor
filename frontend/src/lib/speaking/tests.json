@@ -1,0 +1,474 @@
+{
+ "work-1": {
+  "level": "A2",
+  "read": [
+   "My colleague lives on the third floor, three doors from the lift.",
+   "Could you please change the price on page thirteen?",
+   "She works with six clients and checks their contracts each month.",
+   "Thanks for the list. I'll leave it on your desk before lunch."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "lam-quen-dong-nghiep",
+    "voice": "us-f2",
+    "say": "Tell me about your job. What do you do on a normal day?",
+    "vi": "Kể về công việc của bạn. Một ngày bình thường bạn làm gì?",
+    "seconds": 40
+   },
+   {
+    "type": "answer",
+    "lesson": "don-tiep-khach-nuoc-ngoai",
+    "voice": "au-m2",
+    "say": "I'm visiting your city for one day. What should I see, and why?",
+    "vi": "Tôi ghé thành phố của bạn một ngày. Tôi nên xem gì, vì sao?",
+    "seconds": 40
+   },
+   {
+    "type": "act",
+    "lesson": "nghe-va-goi-dien-thoai",
+    "voice": "uk-m4",
+    "where": "Khách gọi tìm sếp của bạn, nhưng sếp đang đi công tác tới thứ Năm.",
+    "say": "Hello, I need to speak to your manager today. It's about our order.",
+    "vi": "Xin chào, tôi cần nói chuyện với quản lý của bạn hôm nay. Về đơn hàng của chúng tôi.",
+    "points": [
+     "Nói sếp vắng tới khi nào",
+     "Đề nghị giúp hoặc nhận lời nhắn",
+     "Hỏi tên và số điện thoại"
+    ],
+    "seconds": 45
+   },
+   {
+    "type": "act",
+    "lesson": "hen-lich-va-doi-lich",
+    "voice": "us-m1",
+    "where": "Bạn có hẹn họp chiều nay nhưng xe hỏng giữa đường.",
+    "say": "Hi! Are we still meeting at two o'clock?",
+    "vi": "Chào! Mình vẫn họp lúc hai giờ chứ?",
+    "points": [
+     "Xin lỗi và nói lý do",
+     "Đề nghị giờ khác cụ thể",
+     "Hỏi giờ đó có tiện không"
+    ],
+    "seconds": 45
+   },
+   {
+    "type": "talk",
+    "lesson": "lam-quen-dong-nghiep",
+    "voice": "au-f1",
+    "say": "Introduce yourself to a new international team.",
+    "vi": "Giới thiệu bản thân với một nhóm quốc tế mới.",
+    "points": [
+     "Bạn là ai, làm ở đâu, bao lâu rồi",
+     "Bạn làm tốt việc gì, kèm một ví dụ",
+     "Điều bạn mong đợi khi làm cùng nhóm"
+    ],
+    "seconds": 60
+   }
+  ]
+ },
+ "work-2": {
+  "level": "B1",
+  "read": [
+   "The sheets were washed, but the bathroom light still doesn't work.",
+   "We've fixed three of the four faults and tested the rest twice.",
+   "I'd rather not rush this, because the risks are quite high.",
+   "The parcel was packed badly, so both glasses arrived cracked."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "hop-bao-cao-tien-do",
+    "voice": "us-m3",
+    "say": "Tell me about a project you're working on. What's done, and what's still difficult?",
+    "vi": "Kể về một dự án bạn đang làm. Việc gì đã xong, việc gì còn khó?",
+    "seconds": 45
+   },
+   {
+    "type": "answer",
+    "lesson": "nho-giup-va-tu-choi-kheo",
+    "voice": "uk-f2",
+    "say": "When was the last time you said no at work? What happened?",
+    "vi": "Lần gần nhất bạn từ chối ở chỗ làm là khi nào? Chuyện diễn ra thế nào?",
+    "seconds": 45
+   },
+   {
+    "type": "act",
+    "lesson": "di-cong-tac-khach-san",
+    "voice": "au-f3",
+    "where": "Nửa đêm ở khách sạn, điều hoà hỏng và nước chảy xuống sàn.",
+    "say": "Front desk, how can I help?",
+    "vi": "Lễ tân nghe, tôi giúp gì được ạ?",
+    "points": [
+     "Nói số phòng và mô tả sự cố",
+     "Nói rõ bạn muốn họ làm gì",
+     "Hỏi mất bao lâu"
+    ],
+    "seconds": 50
+   },
+   {
+    "type": "act",
+    "lesson": "xu-ly-khach-phan-nan",
+    "voice": "us-f3",
+    "where": "Khách gọi, đơn hàng trễ sáu ngày và quà sinh nhật không tới kịp.",
+    "say": "My daughter's birthday was yesterday, and the present still isn't here!",
+    "vi": "Sinh nhật con gái tôi hôm qua mà quà vẫn chưa tới!",
+    "points": [
+     "Xin lỗi và cho thấy bạn hiểu",
+     "Nói bạn sẽ làm gì, khi nào",
+     "Đề nghị bù đắp"
+    ],
+    "seconds": 50
+   },
+   {
+    "type": "talk",
+    "lesson": "hop-bao-cao-tien-do",
+    "voice": "uk-m3",
+    "say": "Tell us about a problem you solved at work.",
+    "vi": "Kể về một vấn đề bạn đã giải quyết ở chỗ làm.",
+    "points": [
+     "Chuyện gì xảy ra và vì sao nghiêm trọng",
+     "Bạn đã làm từng bước thế nào",
+     "Kết quả và bài học"
+    ],
+    "seconds": 75
+   }
+  ]
+ },
+ "work-3": {
+  "level": "B2",
+  "read": [
+   "Our growth slowed last month, although our costs dropped sharply.",
+   "I strongly believe this approach saves both time and money.",
+   "Let's focus on the strengths of the whole team, not just one person.",
+   "If you accept the revised terms, we'll ship the first batch on Thursday."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "phong-van-xin-viec",
+    "voice": "us-f4",
+    "say": "What's your biggest weakness, and what have you done about it?",
+    "vi": "Điểm yếu lớn nhất của bạn là gì, bạn đã làm gì để khắc phục?",
+    "seconds": 60
+   },
+   {
+    "type": "answer",
+    "lesson": "gop-y-va-bat-dong",
+    "voice": "au-m3",
+    "say": "Should people work from home or in the office? Give me your honest view.",
+    "vi": "Nên làm ở nhà hay ở văn phòng? Cho tôi ý kiến thật của bạn.",
+    "seconds": 60
+   },
+   {
+    "type": "act",
+    "lesson": "dam-phan-gia",
+    "voice": "uk-f4",
+    "where": "Bạn bán hàng. Khách lớn nhất muốn giảm 25%, bạn chỉ giảm được tối đa 8%.",
+    "say": "I like your product, but at this price I'll have to go with someone else.",
+    "vi": "Tôi thích sản phẩm, nhưng giá này thì tôi phải chọn bên khác.",
+    "points": [
+     "Bảo vệ giá bằng một lý do",
+     "Đưa đề nghị có điều kiện",
+     "Chốt bước tiếp theo"
+    ],
+    "seconds": 60
+   },
+   {
+    "type": "act",
+    "lesson": "gop-y-va-bat-dong",
+    "voice": "us-m4",
+    "where": "Sếp muốn cắt phần kiểm thử để kịp ngày ra mắt. Bạn thấy quá rủi ro.",
+    "say": "We don't have time for testing. Let's just launch it on Friday.",
+    "vi": "Mình không có thời gian kiểm thử. Cứ ra mắt thứ Sáu đi.",
+    "points": [
+     "Ghi nhận áp lực của sếp",
+     "Nói rõ rủi ro bằng ví dụ",
+     "Đề xuất cách khác"
+    ],
+    "seconds": 60
+   },
+   {
+    "type": "talk",
+    "lesson": "thuyet-trinh-ngan",
+    "voice": "au-f4",
+    "say": "Convince your boss to change one thing at your company.",
+    "vi": "Thuyết phục sếp thay đổi một điều ở công ty bạn.",
+    "points": [
+     "Vấn đề hiện tại, có số liệu hoặc ví dụ",
+     "Đề xuất của bạn và lợi ích",
+     "Trả lời trước một phản đối, rồi kêu gọi hành động"
+    ],
+    "seconds": 90
+   }
+  ]
+ },
+ "kids-1": {
+  "level": "A1, primary school child",
+  "read": [
+   "My brother is thirteen and my sister is three.",
+   "I like rice, fish and green beans.",
+   "This is my mother. She has long black hair.",
+   "Thank you, I'm fine. What's your name?"
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "chao-hoi-va-gioi-thieu",
+    "voice": "a",
+    "say": "Hello! How old are you, and what do you like?",
+    "vi": "Xin chào! Em mấy tuổi và em thích gì?",
+    "seconds": 20
+   },
+   {
+    "type": "answer",
+    "lesson": "gia-dinh-cua-em",
+    "voice": "b",
+    "say": "Who do you live with? Tell me about one person.",
+    "vi": "Em sống với ai? Kể về một người nhé.",
+    "seconds": 20
+   },
+   {
+    "type": "act",
+    "lesson": "chao-hoi-va-gioi-thieu",
+    "voice": "b",
+    "where": "Ở công viên, một bạn nước ngoài chạy tới.",
+    "say": "Hi! Do you want to play with me?",
+    "vi": "Chào! Bạn muốn chơi với mình không?",
+    "points": [
+     "Chào và nói tên gọi của em",
+     "Trả lời và hỏi lại bạn một câu"
+    ],
+    "seconds": 20
+   },
+   {
+    "type": "act",
+    "lesson": "mon-an-em-thich",
+    "voice": "a",
+    "where": "Em ăn tối ở nhà một bạn người Anh.",
+    "say": "Dinner is ready! Would you like some fish or some chicken?",
+    "vi": "Bữa tối xong rồi! Em muốn ăn cá hay gà?",
+    "points": [
+     "Chọn một món thật lịch sự",
+     "Nói món em không ăn được hoặc xin thêm đồ uống"
+    ],
+    "seconds": 20
+   },
+   {
+    "type": "talk",
+    "lesson": "mon-an-em-thich",
+    "voice": "a",
+    "say": "Tell me about your family's favourite dinner.",
+    "vi": "Kể về bữa tối cả nhà em thích.",
+    "points": [
+     "Cả nhà ăn món gì",
+     "Ai nấu",
+     "Em thích món nào nhất, vì sao"
+    ],
+    "seconds": 40
+   }
+  ]
+ },
+ "kids-2": {
+  "level": "A1-A2, age 10-12",
+  "read": [
+   "I brush my teeth and wash my face at six.",
+   "How much are these three shirts?",
+   "Go past the bridge and turn right at the lights.",
+   "The shop next to the church closes at five."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "mot-ngay-cua-em",
+    "voice": "a",
+    "say": "What do you do after school?",
+    "vi": "Sau giờ học em làm gì?",
+    "seconds": 25
+   },
+   {
+    "type": "answer",
+    "lesson": "mua-sam",
+    "voice": "b",
+    "say": "What was the last thing you bought? Do you like it?",
+    "vi": "Món gần nhất em mua là gì? Em có thích không?",
+    "seconds": 25
+   },
+   {
+    "type": "act",
+    "lesson": "mua-sam",
+    "voice": "a",
+    "where": "Em thấy một cái áo đẹp nhưng hơi chật.",
+    "say": "Hello! Can I help you?",
+    "vi": "Chào em! Cô giúp gì được không?",
+    "points": [
+     "Nói cái áo có vấn đề gì",
+     "Xin cỡ khác hoặc màu khác",
+     "Hỏi giá"
+    ],
+    "seconds": 30
+   },
+   {
+    "type": "act",
+    "lesson": "hoi-duong",
+    "voice": "b",
+    "where": "Một du khách đứng trước cổng nhà em và cầm bản đồ.",
+    "say": "Excuse me, I'm lost. Is there a shop near here?",
+    "vi": "Xin lỗi, chú bị lạc. Gần đây có cửa hàng nào không?",
+    "points": [
+     "Nói có hay không",
+     "Chỉ đường bằng ít nhất hai bước"
+    ],
+    "seconds": 30
+   },
+   {
+    "type": "talk",
+    "lesson": "mot-ngay-cua-em",
+    "voice": "a",
+    "say": "Tell me about your perfect Sunday.",
+    "vi": "Kể về ngày Chủ nhật tuyệt vời của em.",
+    "points": [
+     "Buổi sáng em làm gì, lúc mấy giờ",
+     "Buổi chiều em đi đâu, với ai",
+     "Vì sao ngày đó vui"
+    ],
+    "seconds": 45
+   }
+  ]
+ },
+ "kids-3": {
+  "level": "A2, age 12-13",
+  "read": [
+   "My throat hurts and I've got a bad cough.",
+   "Would you like to watch a film this Thursday?",
+   "We climbed a hill and walked along the beach.",
+   "I felt tired, so I slept for three hours."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "ke-chuyen-di-choi",
+    "voice": "b",
+    "say": "Tell me about a place you visited. What did you do there?",
+    "vi": "Kể về một nơi em đã tới. Em đã làm gì ở đó?",
+    "seconds": 30
+   },
+   {
+    "type": "answer",
+    "lesson": "di-kham-benh",
+    "voice": "a",
+    "say": "What do you do when you have a cold?",
+    "vi": "Khi bị cảm em làm gì?",
+    "seconds": 30
+   },
+   {
+    "type": "act",
+    "lesson": "di-kham-benh",
+    "voice": "a",
+    "where": "Đang giờ thể dục, em bị đau chân.",
+    "say": "You don't look well. What's the matter?",
+    "vi": "Trông em không ổn. Em bị sao vậy?",
+    "points": [
+     "Nói đau ở đâu",
+     "Kể chuyện gì đã xảy ra",
+     "Xin nghỉ hoặc xin giúp"
+    ],
+    "seconds": 30
+   },
+   {
+    "type": "act",
+    "lesson": "ru-ban-di-choi",
+    "voice": "b",
+    "where": "Bạn rủ em đi bơi, nhưng hôm đó em bận.",
+    "say": "Hey, we're going swimming on Saturday. Are you coming?",
+    "vi": "Này, thứ Bảy tụi mình đi bơi. Bạn đi không?",
+    "points": [
+     "Từ chối lịch sự và nói lý do",
+     "Rủ lại vào ngày khác"
+    ],
+    "seconds": 30
+   },
+   {
+    "type": "talk",
+    "lesson": "ke-chuyen-di-choi",
+    "voice": "a",
+    "say": "Tell me about the best day of your last holiday.",
+    "vi": "Kể về ngày vui nhất trong kỳ nghỉ vừa rồi.",
+    "points": [
+     "Em đi đâu, với ai",
+     "Hai việc đã xảy ra theo thứ tự",
+     "Em thấy thế nào"
+    ],
+    "seconds": 50
+   }
+  ]
+ },
+ "kids-4": {
+  "level": "A2-B1, age 13-15",
+  "read": [
+   "I think students should choose their own clubs.",
+   "If I were you, I'd ask the teacher for help.",
+   "She wants to be a scientist because she loves the earth.",
+   "Both ideas are good, but the first one costs less."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "neu-y-kien",
+    "voice": "b",
+    "say": "Should students use phones at school? Why or why not?",
+    "vi": "Học sinh có nên dùng điện thoại ở trường không? Vì sao?",
+    "seconds": 40
+   },
+   {
+    "type": "answer",
+    "lesson": "uoc-mo-tuong-lai",
+    "voice": "a",
+    "say": "What job would you like to have one day, and why?",
+    "vi": "Sau này em muốn làm nghề gì, vì sao?",
+    "seconds": 40
+   },
+   {
+    "type": "act",
+    "lesson": "cho-loi-khuyen",
+    "voice": "b",
+    "where": "Bạn thân của em buồn vì điểm kém.",
+    "say": "I failed my maths test again. I just want to give up.",
+    "vi": "Mình lại trượt bài toán rồi. Mình chỉ muốn bỏ cuộc.",
+    "points": [
+     "An ủi bạn",
+     "Cho hai lời khuyên cụ thể",
+     "Đề nghị giúp bạn"
+    ],
+    "seconds": 40
+   },
+   {
+    "type": "act",
+    "lesson": "neu-y-kien",
+    "voice": "a",
+    "where": "Lớp đang chọn chuyến đi. Bạn em muốn đi trung tâm mua sắm, em nghĩ khác.",
+    "say": "Let's go to the shopping centre. Museums are boring!",
+    "vi": "Đi trung tâm mua sắm đi. Bảo tàng chán lắm!",
+    "points": [
+     "Không đồng ý một cách lịch sự",
+     "Nêu ý của em kèm lý do",
+     "Hỏi ý bạn"
+    ],
+    "seconds": 40
+   },
+   {
+    "type": "talk",
+    "lesson": "uoc-mo-tuong-lai",
+    "voice": "a",
+    "say": "Talk about something you want to change in the world.",
+    "vi": "Nói về một điều em muốn thay đổi trên thế giới.",
+    "points": [
+     "Vấn đề là gì, em thấy ở đâu",
+     "Em và các bạn có thể làm gì",
+     "Tương lai sẽ tốt hơn thế nào"
+    ],
+    "seconds": 60
+   }
+  ]
+ }
+}

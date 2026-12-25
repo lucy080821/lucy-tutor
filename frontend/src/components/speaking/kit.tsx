@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { audioSrc } from "@/lib/speaking/lessons";
 import { COURSES, type SpeakingCourse } from "@/lib/speaking/courses";
+import { ACCENTS, VOICES, type Voice } from "@/lib/speaking/voices";
 import { matchSpoken } from "@/lib/textGrading";
 
 export const SPEAKING_API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/speaking-kids`;
@@ -24,8 +25,8 @@ export function stopLine() {
   finish = null;
 }
 
-/** Đọc 1 câu, xong thì resolve. `recorded: false` = câu không có sẵn mp3 (AI vừa trả lời) → giọng Anh của trình duyệt. */
-export function playLine(text: string, voice: "a" | "b" = "a", { rate = 1, recorded = true } = {}): Promise<void> {
+/** Đọc 1 câu, xong thì resolve. `recorded: false` = câu không có sẵn mp3 (AI vừa trả lời) → giọng trình duyệt đúng vùng (Anh/Mỹ/Úc) nếu máy có. */
+export function playLine(text: string, voice: Voice = "a", { rate = 1, recorded = true } = {}): Promise<void> {
   stopLine();
   const my = token;
   return new Promise((resolve) => {
@@ -35,8 +36,9 @@ export function playLine(text: string, voice: "a" | "b" = "a", { rate = 1, recor
       if (my !== token) return;
       if (!window.speechSynthesis) return done();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-GB";
-      const en = window.speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-").startsWith("en-GB"));
+      const lang = ACCENTS[VOICES[voice].accent].lang;
+      u.lang = lang;
+      const en = window.speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-").startsWith(lang));
       if (en.length) u.voice = en.find((v) => /natural|online|google/i.test(v.name)) ?? en[0];
       u.rate = 0.9 * rate;
       u.onend = done;
@@ -56,8 +58,9 @@ export function playLine(text: string, voice: "a" | "b" = "a", { rate = 1, recor
 
 // ───────────── Ghi âm ─────────────
 /** Bấm để nói, bấm lần nữa (hoặc hết giờ của khóa) để gửi máy nghe ra chữ. File ghi âm không được lưu. */
-export function useRecorder(onText: (text: string) => void) {
-  const { maxSeconds } = useCourse();
+export function useRecorder(onText: (text: string, second: string) => void, { seconds, strict = false }: { seconds?: number; strict?: boolean } = {}) {
+  const course = useCourse();
+  const maxSeconds = seconds ?? course.maxSeconds;
   const [state, setState] = useState<"idle" | "recording" | "busy">("idle");
   const [error, setError] = useState("");
   const rec = useRef<MediaRecorder | null>(null);
@@ -94,12 +97,13 @@ export function useRecorder(onText: (text: string) => void) {
       try {
         const fd = new FormData();
         fd.append("audio", new Blob(chunks, { type: r.mimeType || "audio/webm" }), "speech");
+        if (strict) fd.append("strict", "1"); // 2 máy nghe, trả thêm `second`
         const res = await fetch(`${SPEAKING_API}/transcribe`, { method: "POST", body: fd });
         const data = await res.json().catch(() => ({}));
         if (!alive.current) return;
         if (!res.ok) setError(data.error || "Chưa nghe được đoạn này. Thử lại nhé!");
         else if (!data.transcript) setError("Máy chưa nghe thấy gì. Nói to hơn một chút nhé!");
-        else onText(data.transcript);
+        else onText(data.transcript, data.second ?? "");
       } catch {
         if (alive.current) setError("Mạng đang chập chờn. Thử lại nhé!");
       }
@@ -127,9 +131,9 @@ export function MicButton({ state, onClick, label = "Đọc cho AI chấm" }: { 
 type CoachItem = { word: string; ipa: string; heardAs: string; tip: string };
 
 /** Kết quả chấm phát âm 1 lượt đọc: điểm /100, từ chưa rõ, máy nghe thành gì + cách sửa từng từ (AI). */
-export function PronunciationResult({ target, heard }: { target: string; heard: string }) {
+export function PronunciationResult({ target, heard, strict = false }: { target: string; heard: string; strict?: boolean }) {
   const { id: course } = useCourse();
-  const { words, ratio } = matchSpoken(target, heard);
+  const { words, ratio } = matchSpoken(target, heard, strict);
   const missed = words.filter((w) => !w.ok).map((w) => w.text).slice(0, 3);
   const missedKey = missed.join(" ");
   const [items, setItems] = useState<CoachItem[] | null>(null);
@@ -189,14 +193,14 @@ export function PronunciationResult({ target, heard }: { target: string; heard: 
 }
 
 /** Nghe mẫu + nghe chậm + đọc cho AI chấm phát âm. */
-export function PracticeLine({ text, recorded = true }: { text: string; recorded?: boolean }) {
+export function PracticeLine({ text, voice, recorded = true }: { text: string; voice?: Voice; recorded?: boolean }) {
   const [result, setResult] = useState<{ heard: string; n: number } | null>(null);
   const { state, error, toggle } = useRecorder((heard) => setResult((r) => ({ heard, n: (r?.n ?? 0) + 1 })));
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        <PlayButton text={text} recorded={recorded} />
-        <PlayButton text={text} recorded={recorded} slow />
+        <PlayButton text={text} voice={voice} recorded={recorded} />
+        <PlayButton text={text} voice={voice} recorded={recorded} slow />
         <MicButton state={state} onClick={toggle} />
       </div>
       <div aria-live="polite">
@@ -207,7 +211,12 @@ export function PracticeLine({ text, recorded = true }: { text: string; recorded
   );
 }
 
-export function PlayButton({ text, voice = "a", slow = false, recorded = true, label }: { text: string; voice?: "a" | "b"; slow?: boolean; recorded?: boolean; label?: string }) {
+/** Nhãn vùng giọng, chỉ hiện ở khóa có nhiều giọng */
+export function AccentTag({ voice }: { voice: Voice }) {
+  return <span className="ui-badge">{ACCENTS[VOICES[voice].accent].name}</span>;
+}
+
+export function PlayButton({ text, voice = "a", slow = false, recorded = true, label }: { text: string; voice?: Voice; slow?: boolean; recorded?: boolean; label?: string }) {
   const name = label ?? (slow ? "Chậm" : "Nghe");
   return (
     <button type="button" onClick={() => playLine(text, voice, { rate: slow ? 0.7 : 1, recorded })} aria-label={`${name}: ${text}`}
@@ -230,7 +239,7 @@ const subscribe = (cb: () => void) => {
   return () => { window.removeEventListener(CHANGE, cb); window.removeEventListener("storage", cb); };
 };
 const read = (key: string) => { try { return localStorage.getItem(key) ?? ""; } catch { return ""; } };
-function useStored(key: string): [string, (v: string) => void] {
+export function useStored(key: string): [string, (v: string) => void] {
   const value = useSyncExternalStore(subscribe, () => read(key), () => "");
   const set = useCallback((v: string) => {
     try { localStorage.setItem(key, v); } catch { /* chế độ riêng tư: bỏ qua, chỉ không nhớ được */ }
@@ -268,4 +277,12 @@ export function useStepProgress(): [(slug: string, step: string) => boolean, (sl
   try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") steps = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
   const has = (slug: string, step: string) => !!done[slug] || !!steps[slug]?.includes?.(step);
   return [has, (slug, step) => { if (!has(slug, step)) set(JSON.stringify({ ...steps, [slug]: [...(steps[slug] ?? []), step] })); }];
+}
+
+/** Điểm cao nhất (/100) của bài kiểm tra nói cuối module, `pass` = từng đạt. Khóa: "work-1", "kids-2"... */
+export function useTestResults(): [Record<string, { score: number; pass: boolean }>, (id: string, score: number, pass: boolean) => void] {
+  const [raw, set] = useStored("lucy_speaking_tests");
+  let all: Record<string, { score: number; pass: boolean }> = {};
+  try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") all = p; } catch { /* dữ liệu hỏng → coi như chưa thi */ }
+  return [all, (id, score, pass) => set(JSON.stringify({ ...all, [id]: { score: Math.max(score, all[id]?.score ?? 0), pass: pass || !!all[id]?.pass } }))];
 }

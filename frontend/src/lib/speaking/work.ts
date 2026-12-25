@@ -1,5 +1,6 @@
 // Nội dung khóa "Tiếng Anh giao tiếp cho người đi làm" (12 buổi). Cùng khuôn với lessons.ts, xem ghi chú ở đầu file đó.
 // Tình huống AI cùng slug ở backend/src/data/speakingScenes.json (có "adult": true). Kiểm tra: node scripts/checkSpeaking.mjs
+import type { Voice } from "./voices";
 import type { SpeakingLesson, SpeakingStep } from "./lessons";
 
 export const WORK_PATH = "/tieng-anh-giao-tiep-cho-nguoi-di-lam";
@@ -40,7 +41,23 @@ export const WORK_STEPS: SpeakingStep[] = [
     self: { minutes: 1, tip: "Chọn một câu để dùng thật ở chỗ làm trong tuần này." } },
 ];
 
-export const WORK_LESSONS: SpeakingLesson[] = [
+/** Ai đọc câu nào ở từng buổi: [mẫu (Anh–Anh, khớp phiên âm), vai A nữ, vai B nam, 3 câu "hay nói thế này", 3 nhiệm vụ]. Mỗi buổi 2 nhân vật riêng. */
+const CASTS: Record<string, [Voice, Voice, Voice, [Voice, Voice, Voice], [Voice, Voice, Voice]]> = {
+  "lam-quen-dong-nghiep": ["a", "us-f1", "b", ["us-m2", "au-f1", "uk-f2"], ["au-m1", "us-f3", "uk-m4"]],
+  "nghe-va-goi-dien-thoai": ["b", "uk-f2", "us-m1", ["au-m2", "us-f2", "uk-f4"], ["au-m3", "us-f4", "uk-m3"]],
+  "hen-lich-va-doi-lich": ["uk-f3", "au-f1", "uk-m2", ["us-m3", "uk-f4", "au-m4"], ["au-f3", "uk-m3", "us-m4"]],
+  "don-tiep-khach-nuoc-ngoai": ["uk-m3", "us-f4", "au-m2", ["uk-f3", "au-f2", "us-m2"], ["uk-m4", "au-f4", "us-f1"]],
+  "di-cong-tac-khach-san": ["uk-f4", "au-f3", "us-m2", ["us-f3", "uk-m2", "au-m1"], ["us-f2", "au-m4", "uk-f2"]],
+  "hop-bao-cao-tien-do": ["uk-m2", "uk-f3", "au-m1", ["au-f4", "us-m4", "uk-f2"], ["us-f1", "uk-m4", "au-m3"]],
+  "nho-giup-va-tu-choi-kheo": ["uk-f2", "au-f2", "au-m4", ["uk-m3", "us-f2", "us-m1"], ["us-m3", "uk-f4", "au-f1"]],
+  "xu-ly-khach-phan-nan": ["a", "au-f4", "uk-m4", ["us-m1", "uk-f3", "au-m2"], ["us-m4", "au-f2", "uk-m2"]],
+  "phong-van-xin-viec": ["uk-f4", "us-f2", "uk-m3", ["au-m3", "uk-f2", "us-m3"], ["au-f3", "uk-m2", "us-f4"]],
+  "thuyet-trinh-ngan": ["b", "uk-f4", "us-m3", ["au-f1", "uk-m4", "us-f3"], ["us-m2", "au-m2", "uk-f3"]],
+  "dam-phan-gia": ["uk-m4", "us-f3", "au-m3", ["uk-m2", "au-f3", "us-m4"], ["uk-f2", "us-m1", "au-f4"]],
+  "gop-y-va-bat-dong": ["uk-f3", "a", "us-m4", ["au-m1", "us-f1", "uk-m3"], ["au-m4", "uk-f4", "us-m3"]],
+};
+
+const LESSONS: SpeakingLesson[] = [
   // ───────────── CẤP 1 ─────────────
   {
     slug: "lam-quen-dong-nghiep", level: 1, title: "Làm quen đồng nghiệp mới", en: "I work in sales",
@@ -813,3 +830,8 @@ export const WORK_LESSONS: SpeakingLesson[] = [
     },
   },
 ];
+
+export const WORK_LESSONS: SpeakingLesson[] = LESSONS.map((l) => {
+  const [model, a, b, real, missions] = CASTS[l.slug];
+  return { ...l, cast: { model, a, b, real, missions } };
+});

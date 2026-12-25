@@ -4,6 +4,8 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import { LESSON_MINUTES, RESCUE_PHRASES, SELF_MINUTES, SPEAKING_LESSONS, SPEAKING_LEVELS, SPEAKING_STEPS, audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
 import { WORK_LESSONS, WORK_LEVELS, WORK_RESCUE, WORK_STEPS } from "../src/lib/speaking/work.ts";
+import { VOICES } from "../src/lib/speaking/voices.ts";
+import { TESTS, pronunciationScore, testAudioTexts, totalScore } from "../src/lib/speaking/tests.ts";
 import { matchSpoken } from "../src/lib/textGrading.ts";
 
 const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
@@ -40,7 +42,33 @@ assert.equal(ratio("At half past five.", "At 5:30."), 1);
 assert.equal(ratio("Hello!", ""), 0);
 assert.deepEqual(matchSpoken("I like red apples.", "I like apples").words.map((w) => w.ok), [true, true, false, true]);
 
-const texts = speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]);
+// Bài kiểm tra nói cuối module
+const require = createRequire(import.meta.url);
+assert.deepEqual(require("../../backend/src/data/speakingTests.json"), TESTS, "tests.json ở frontend và backend phải giống nhau");
+assert.deepEqual(Object.keys(TESTS).sort(), [...SPEAKING_LEVELS.map((l) => `kids-${l.id}`), ...WORK_LEVELS.map((l) => `work-${l.id}`)].sort());
+for (const [id, t] of Object.entries(TESTS)) {
+  assert.equal(t.read.length, 4, id);
+  assert.deepEqual(t.tasks.map((k) => k.type), ["answer", "answer", "act", "act", "talk"], id);
+  for (const k of t.tasks) assert.equal(ALL.find((l) => l.slug === k.lesson)?.level, Number(id.split("-")[1]), `${id}: ${k.lesson} không thuộc module`);
+}
+const { speakingScore } = require("../../backend/src/utils/speakingScore.js");
+const seven = { clarity: 7, vocabulary: 7, grammar: 7 };
+assert.equal(speakingScore([7, 7, 7, 7, 7], seven), 70);
+assert.equal(speakingScore([10, null, null, null, null], { clarity: 10, vocabulary: 10, grammar: 10 }), 20); // chỉ nói 1/5 câu
+assert.equal(speakingScore([99, "x", 0, 0, 0], { clarity: -3, vocabulary: NaN, grammar: 0 }), 8);
+assert.equal(pronunciationScore([1, 1, 1, 1], [1, 1, 1, 1, 1]), 100);
+assert.equal(pronunciationScore([0.5, 0.5, 0.5, 0.5], [1, 1, 1, 1, 0]), 59);
+assert.equal(totalScore(80, 70), 74);
+const strict = (a, b) => matchSpoken(a, b, true).ratio;
+assert.equal(ratio("Change the price.", "Change the prize"), 1);
+assert.ok(strict("Change the price.", "Change the prize") < 1 && strict("She works here.", "She work here") < 1);
+assert.equal(strict("On the third floor, page thirteen.", "on the 3rd floor page 13"), 1);
+// Khóa người đi làm: mỗi vùng đủ 4 nữ 4 nam và giọng nào cũng có câu đọc
+const spoken = new Set(speakingAudioTexts(WORK_LESSONS, WORK_RESCUE).map((t) => t.voice));
+assert.deepEqual([...spoken].sort(), Object.keys(VOICES).sort());
+assert.equal(new Set(WORK_LESSONS.flatMap((l) => [l.cast.a, l.cast.b])).size, 24);
+
+const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts()];
 const missing = texts.filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
 console.log(`Nội dung OK. Thiếu ${missing.length}/${texts.length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
 if (process.argv.includes("--list")) missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));

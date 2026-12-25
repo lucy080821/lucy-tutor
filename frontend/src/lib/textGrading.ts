@@ -31,7 +31,7 @@ export function getHintMask(word: string): string {
 const SPOKEN: Record<string, string> = {
   "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
   "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "20": "twenty", "30": "thirty",
-  mom: "mum", okay: "ok",
+  "1st": "first", "2nd": "second", "3rd": "third", "6th": "sixth", mom: "mum", okay: "ok",
 };
 const spokenWords = (s: string): string[] =>
   s.toLowerCase()
@@ -47,20 +47,22 @@ const spokenWords = (s: string): string[] =>
 const sameWord = (a: string, b: string) => a === b || (Math.min(a.length, b.length) >= 4 && levenshteinDistance(a, b) <= 1);
 
 /** Từ nào trong câu mẫu được nghe thấy (đúng thứ tự, bỏ qua từ thừa), kèm tỉ lệ khớp 0–1.
- *  Là ước lượng theo máy nghe ra chữ gì, không phải chấm âm vị. */
-export function matchSpoken(target: string, heard: string): { words: { text: string; ok: boolean }[]; ratio: number } {
+ *  Là ước lượng theo máy nghe ra chữ gì, không phải chấm âm vị.
+ *  strict: phải đúng từng chữ ("price" ≠ "prize", "works" ≠ "work"), dùng cho bài kiểm tra. */
+export function matchSpoken(target: string, heard: string, strict = false): { words: { text: string; ok: boolean }[]; ratio: number } {
+  const same = strict ? (a: string, b: string) => a === b : sameWord;
   const words = target.split(/\s+/).filter(Boolean);
   const T = words.flatMap((w, i) => spokenWords(w).map((k) => ({ k, i })));
   const H = spokenWords(heard);
   // Dãy con chung dài nhất
   const L = Array.from({ length: T.length + 1 }, () => new Array<number>(H.length + 1).fill(0));
   for (let i = T.length - 1; i >= 0; i--) for (let j = H.length - 1; j >= 0; j--) {
-    L[i][j] = sameWord(T[i].k, H[j]) ? 1 + L[i + 1][j + 1] : Math.max(L[i + 1][j], L[i][j + 1]);
+    L[i][j] = same(T[i].k, H[j]) ? 1 + L[i + 1][j + 1] : Math.max(L[i + 1][j], L[i][j + 1]);
   }
   const missed = new Set<number>();
   for (let i = 0, j = 0; i < T.length; i++) {
-    while (j < H.length && !sameWord(T[i].k, H[j]) && L[i][j + 1] === L[i][j]) j++;
-    if (j < H.length && sameWord(T[i].k, H[j]) && L[i][j] === 1 + L[i + 1][j + 1]) j++;
+    while (j < H.length && !same(T[i].k, H[j]) && L[i][j + 1] === L[i][j]) j++;
+    if (j < H.length && same(T[i].k, H[j]) && L[i][j] === 1 + L[i + 1][j + 1]) j++;
     else missed.add(T[i].i);
   }
   return { words: words.map((text, i) => ({ text, ok: !missed.has(i) })), ratio: T.length ? L[0][0] / T.length : 0 };
