@@ -2,7 +2,7 @@
 import { getSessionUserId } from "@/lib/session";
 
 export const STORE_CHANGE = "lucy:speaking-store";
-const KEYS = { done: "lucy_speaking_done", steps: "lucy_speaking_steps", tests: "lucy_speaking_tests" } as const;
+const KEYS = { done: "lucy_speaking_done", steps: "lucy_speaking_steps", tests: "lucy_speaking_tests", courses: "lucy_courses" } as const;
 const OWNER = "lucy_speaking_owner"; // tài khoản sở hữu tiến độ đang nằm trên máy
 type Name = keyof typeof KEYS;
 const names = Object.keys(KEYS) as Name[];
@@ -10,6 +10,8 @@ const names = Object.keys(KEYS) as Name[];
 let last = ""; // bản đã đồng bộ gần nhất, kèm userId
 let timer: ReturnType<typeof setTimeout> | undefined;
 let sending = false;
+let syncedFor = ""; // tài khoản đã hỏi máy chủ xong ít nhất 1 lần
+export const isSynced = () => !!syncedFor && syncedFor === getSessionUserId();
 let listening = false;
 
 const snapshot = () => JSON.stringify(names.map((n) => localStorage.getItem(KEYS[n]) ?? ""));
@@ -17,8 +19,8 @@ const parse = (raw: string | null) => { try { return JSON.parse(raw || "{}"); } 
 
 async function run() {
   if (sending) return;
+  const userId = getSessionUserId();
   try {
-    const userId = getSessionUserId();
     if (!userId) return;
     // Máy dùng chung: tiến độ của người trước không được gộp vào tài khoản này
     const owner = localStorage.getItem(OWNER);
@@ -38,10 +40,13 @@ async function run() {
     if (getSessionUserId() !== userId) return;
     // Có thay đổi trong lúc chờ → đừng đè, gửi lại
     if (snapshot() !== before) { schedule(); return; }
-    names.forEach((n) => localStorage.setItem(KEYS[n], JSON.stringify(merged[n])));
+    names.forEach((n) => localStorage.setItem(KEYS[n], JSON.stringify(merged[n] ?? parse(localStorage.getItem(KEYS[n])))));
     last = userId + snapshot();
     window.dispatchEvent(new Event(STORE_CHANGE));
-  } catch { /* mất mạng hoặc storage bị chặn: bản trên máy vẫn còn, lần sau gửi lại */ } finally { sending = false; }
+  } catch { /* mất mạng hoặc storage bị chặn: bản trên máy vẫn còn, lần sau gửi lại */ } finally {
+    sending = false;
+    if (userId && syncedFor !== userId) { syncedFor = userId; window.dispatchEvent(new Event(STORE_CHANGE)); }
+  }
 }
 function schedule() { clearTimeout(timer); timer = setTimeout(run, 1000); }
 

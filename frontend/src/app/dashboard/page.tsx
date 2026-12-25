@@ -6,13 +6,13 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import StudyOverview from './_components/StudyOverview';
 import InstallPWAButton from "@/components/InstallPWAButton";
 import { useIeltsProgress } from "@/components/ielts/IeltsProgress";
 import { useNotesInsights } from "@/components/notes/useNotesInsights";
 import Swal from 'sweetalert2';
 
 // Kéo theo dữ liệu bài học của 2 khóa giao tiếp nên tải riêng, không gộp vào bundle của dashboard.
+const StudyOverview = dynamic(() => import("./_components/StudyOverview"), { loading: () => <div className="skeleton h-96 rounded-2xl" /> });
 const MyCourses = dynamic(() => import("@/components/courses/MyCourses"), {
   loading: () => <div className="ui-card p-10 mb-10 text-center text-muted">Đang tải khóa học...</div>,
 });
@@ -31,7 +31,7 @@ const fireConfetti = (opts: any) => {
 import { usePagination } from "@/lib/usePagination";
 import Pagination from "@/components/Pagination";
 import { compressImageToBase64 } from "@/lib/imageCompress";
-import { CLASSES_ENABLED } from "@/lib/features";
+import { CLASSES_ENABLED, SHOWN_TOOLS } from "@/lib/features";
 import LatestBlogPosts from "@/components/blog/LatestBlogPosts";
 import SidebarNav, { SidebarUserCard, type NavItem, type NavSection } from "@/components/nav/SidebarNav";
 import type { NavIconName } from "@/components/nav/NavIcon";
@@ -74,7 +74,6 @@ export default function StudentDashboard() {
     document.addEventListener('visibilitychange', onVis);
     return () => { stop = true; clearInterval(t); document.removeEventListener('visibilitychange', onVis); };
   }, [user?.id]);
-  const farmAlerts = (farmSum?.ready || 0) + (farmSum?.tripReady ? 1 : 0);
   const [loading, setLoading] = useState(true);
   const [joinCode, setJoinCode] = useState("");
   const [history, setHistory] = useState<any[]>([]);
@@ -402,9 +401,8 @@ export default function StudentDashboard() {
   // Sidebar: gom theo mục tiêu học (Lớp của tôi / 4 kỹ năng / Luyện thi / Nền tảng / Tiến độ). Mục là trang
   // riêng (href) bị ẩn nếu lớp học tắt tính năng đó (featureKey ∉ enabledFeatures). Học viên chưa vào lớp nào:
   // nhóm "Lớp Của Tôi" xuống cuối vì chưa có nội dung giáo viên giao.
-  // Luyện Nghe và IELTS chỉ có nội dung do giáo viên đưa lên → ẩn cùng khu giáo viên
   const canPractice = (item: { href: string; featureKey?: string }) =>
-    (!item.featureKey || enabledFeatures.has(item.featureKey)) && (CLASSES_ENABLED || !['/listening', '/ielts'].includes(item.href));
+    (!item.featureKey || enabledFeatures.has(item.featureKey)) && (CLASSES_ENABLED || SHOWN_TOOLS.includes(item.href));
   const tabItem = (id: string, label: string, icon: NavIconName): NavItem =>
     ({ id, label, icon, active: activeTab === id, onClick: () => setActiveTab(id) });
   const linkItems = (list: [string, string, NavIconName, string, string?][]): NavItem[] =>
@@ -420,12 +418,12 @@ export default function StudentDashboard() {
     ]
   };
   const practiceSections: NavSection[] = [
-    { id: "PROGRESS", label: "Tiến Độ", items: [
+    ...(!CLASSES_ENABLED ? [] : [{ id: "PROGRESS", label: "Tiến Độ", items: [
       ...linkItems([["STUDY_PLAN_LINK", "Lộ Trình Học", "route", "/study-plan", "study_plan"]]),
       tabItem("NOTEBOOK", "Sổ Tay Lỗi Sai", "notebook"),
       tabItem("LEADERBOARD", "Bảng Xếp Hạng", "trophy"),
-    ] },
-    { id: "TOOLS", label: "Công Cụ Luyện Thêm", items: linkItems([
+    ] }]),
+    { id: "TOOLS", label: "Công Cụ", items: linkItems([
       ["LISTENING_LINK", "Luyện Nghe", "headphones", "/listening", "listening"],
       ["CONVERSATION_LINK", "Luyện Nói", "message", "/conversation", "speaking_conversation"],
       ["READING_LINK", "Luyện Đọc", "bookOpen", "/reading", "reading"],
@@ -442,7 +440,7 @@ export default function StudentDashboard() {
     ]) },
   ];
   const navSections: NavSection[] = [
-    { id: "MAIN", items: [tabItem("OVERVIEW", "Khóa Của Tôi", "dashboard"), { id: "COURSES_LINK", label: "Tất Cả Khóa Học", icon: "book", href: "/khoa-hoc" }, { id: "FARM_LINK", label: "Nông Trại Qilin", icon: "sprout", href: "/farm", badge: farmAlerts > 0 ? farmAlerts : undefined }, { id: "NOTES_LINK", label: "Ghi Chú", icon: "stickyNote", href: "/notes" }] },
+    { id: "MAIN", items: [tabItem("OVERVIEW", "Khóa Của Tôi", "dashboard")] },
     ...(!CLASSES_ENABLED ? practiceSections : isClassless ? [...practiceSections, classSection] : [classSection, ...practiceSections]),
   ];
 
@@ -579,7 +577,7 @@ export default function StudentDashboard() {
 
     if (totalExams === 0 && (CLASSES_ENABLED || !Object.values(skillProgress).some((k) => k.hasData))) {
       items.push(!CLASSES_ENABLED
-        ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Học thử 1 buổi giao tiếp, hoặc luyện nói, đọc, viết cùng AI để hệ thống bắt đầu đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Khóa Giao Tiếp', href: '/tieng-anh-giao-tiep-cho-nguoi-di-lam' } }
+        ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Học buổi đầu tiên của khóa bạn đã chọn để hệ thống bắt đầu đưa ra gợi ý phù hợp.' }
         : !user?.classroomsJoined?.length
         ? { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn đang học tự do nên chưa có Bài Tập/Đề Thi từ giáo viên. Hãy thử Vocab Gym, Grammar Gym hoặc Huấn Luyện 4 Kỹ Năng cùng AI để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Vào Vocab Gym', href: '/gym' } }
         : { level: 'info', icon: '🚀', title: 'Bắt đầu hành trình học tập', message: 'Bạn chưa hoàn thành bài kiểm tra nào. Hãy làm thử một bài trong mục Bài Tập/Đề Thi để hệ thống bắt đầu phân tích và đưa ra gợi ý phù hợp với bạn.', cta: { label: 'Xem Bài Tập', tab: 'PRACTICE' } });
@@ -617,7 +615,7 @@ export default function StudentDashboard() {
     const skillsWithData = skillList.filter(s => s.hasData);
     if (skillsWithData.length > 0) {
       const weakest = [...skillsWithData].sort((a, b) => a.score - b.score)[0];
-      if (weakest.score < 6) {
+      if (weakest.score < 6 && canPractice({ href: skillHref[weakest.key] })) {
         items.push({ level: 'warning', icon: '🧩', title: `Kỹ năng ${weakest.label} cần cải thiện`, message: `Kỹ năng ${weakest.label} hiện chỉ đạt ${weakest.score.toFixed(1)}/10 — thấp nhất trong 4 kỹ năng của bạn. Dành thêm thời gian luyện tập tại mục Huấn Luyện 4 Kỹ Năng để cải thiện.`, cta: { label: `Luyện ${weakest.label} Ngay`, href: skillHref[weakest.key] } });
       }
     }
@@ -962,7 +960,7 @@ export default function StudentDashboard() {
             )}
 
             {/* Practice grid (IOT-style) — built only from the self-practice links already in the sidebar, same featureKey gating */}
-            {(() => {
+            {CLASSES_ENABLED && (() => {
               const practiceLinks = [...fourSkillsGroup.subItems, ...trainingCenterGroup.subItems, ...gamesGroup.subItems]
                 .filter(canPractice);
               if (practiceLinks.length === 0) return null;

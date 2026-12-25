@@ -2,9 +2,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { COURSES } from "@/lib/speaking/courses";
-import { IELTS } from "@/lib/speaking/ielts";
-import { useSpeakingProgress, useTestResults } from "@/components/speaking/kit";
+import { useCourseRows } from "@/components/courses/useCourseRows";
+import { useTestResults } from "@/components/speaking/kit";
 
 export type Attempt = { id: string; skill: string; source: string; score: number; createdAt: string };
 type SkillScores = Record<string, { score: number; hasData: boolean }>;
@@ -98,7 +97,7 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
   const [range, setRange] = useState(30);
   const [data, setData] = useState<{ attempts: Attempt[]; at: number } | null>(null);
   const [tab, setTab] = useState<"feed" | "tips">("feed");
-  const [done] = useSpeakingProgress();
+  const { mine } = useCourseRows();
   const [tests] = useTestResults();
 
   // `skills` được trang cha làm mới mỗi 30 giây → lấy lại danh sách lượt luyện cùng nhịp
@@ -116,11 +115,10 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
   const best = (xs: Attempt[]) => (xs.length ? one(Math.max(...xs.map((a) => a.score))) : "--");
   const days = byDay(inRange);
 
-  // Khóa đang học = khóa có nhiều buổi đã xong hơn, chưa học gì thì khóa người đi làm
-  const [course, lessonsDone] = [
-    { ...COURSES.work, title: "Khóa giao tiếp đi làm", unit: "buổi" }, { ...COURSES.kids, title: "Khóa giao tiếp học sinh", unit: "buổi" }, { ...IELTS, id: "ielts", title: "IELTS Speaking Part 1", unit: "chủ đề" },
-  ].map((c) => [c, c.lessons.filter((l) => done[l.slug]).length] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
-  const passed = course.levels.filter((lv) => tests[`${course.id}-${lv.id}`]?.pass).length;
+  // Khóa đang học = khóa đã chọn có nhiều buổi đã xong nhất
+  const course = mine.length ? mine.reduce((a, b) => (b.count > a.count ? b : a)) : null;
+  const modules = course?.info.modules.length ?? 0;
+  const passed = Array.from({ length: modules }, (_, i) => tests[`${course?.testId}-${i + 1}`]?.pass).filter(Boolean).length;
 
   const level = Math.floor((1 + Math.sqrt(1 + (4 * xp) / 50)) / 2);
   const from = 50 * level * (level - 1), need = 50 * (level + 1) * level - from;
@@ -147,11 +145,15 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
           <Big unit="ngày">{streak}</Big>
           <p className="mt-auto text-sm text-muted">{range ? `Trong ${range} ngày qua` : "Từ trước tới nay"} có <b className="text-foreground">{days.length}</b> ngày làm bài luyện có chấm điểm.</p>
         </Tile>
-        <Tile title={course.title} href={course.path} className="max-sm:col-span-2">
-          <Big unit={`/${course.lessons.length} ${course.unit}`}>{lessonsDone}</Big>
-          <p className="text-sm text-muted mt-2">{course.id === "ielts" ? "Thi thử: xong" : "Kiểm tra nói: đạt"} {passed}/{course.levels.length} module</p>
-          <Split left={<><b className="text-foreground">{lessonsDone}</b> đã xong</>} right={<><b className="text-foreground">{course.lessons.length - lessonsDone}</b> còn lại</>} share={lessonsDone / course.lessons.length} />
-        </Tile>
+        {course ? (
+          <Tile title={course.info.name} href={course.info.href} className="max-sm:col-span-2">
+            <Big unit={`/${course.lessons.length} ${course.info.unit ?? "buổi"}`}>{course.count}</Big>
+            {course.testId && <p className="text-sm text-muted mt-2">{course.testId === "ielts" ? "Thi thử: xong" : "Kiểm tra nói: đạt"} {passed}/{modules} module</p>}
+            <Split left={<><b className="text-foreground">{course.count}</b> đã xong</>} right={<><b className="text-foreground">{course.lessons.length - course.count}</b> còn lại</>} share={course.count / course.lessons.length} />
+          </Tile>
+        ) : (
+          <Tile title="Khóa học" className="max-sm:col-span-2"><p className="mt-auto text-muted">Bạn chưa chọn khóa nào.</p></Tile>
+        )}
         <Tile title="Cấp độ" onClick={onLevel}>
           <Big>{level}</Big>
           <p className="text-sm text-muted mt-2">Tổng {xp} XP</p>

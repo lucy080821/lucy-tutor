@@ -23,7 +23,7 @@ export default function ModuleTestPage({ course: id, module }: { course: CourseI
     <CourseFrame course={id} level={lv.id} current="Kiểm tra nói">
       <h1 className="learn-title">Kiểm tra nói Module {lv.id}: {lv.name}</h1>
       <p className="text-muted mt-2 mb-6">Không có kịch bản. Bạn tự nói bằng câu của mình, khoảng 10 phút.</p>
-      <LoginGate what="bài kiểm tra"><ModuleTest course={id} level={lv.id} /></LoginGate>
+      <LoginGate course={id === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh"} what="bài kiểm tra"><ModuleTest course={id} level={lv.id} /></LoginGate>
     </CourseFrame>
   );
 }

@@ -10,7 +10,7 @@ export default function IeltsMock({ level, pool }: { level: number; pool: Record
   const [, saveBand] = useTestResults();
   return (
     <CourseContext.Provider value={COURSES.work}>
-      <LoginGate what="bài thi thử">
+      <LoginGate course="ielts-speaking" what="bài thi thử">
       <IeltsLive level={level} pool={pool} onGraded={(band) => saveBand(`ielts-${level}`, band, true)}
         after={<Link href={IELTS.path} className="btn-primary px-6 py-2.5">Về lộ trình</Link>} />
       </LoginGate>
