@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { RESCUE_PHRASES, type SpeakingLesson } from "@/lib/speaking/lessons";
-import { MicButton, PlayButton, SPEAKING_API, playLine, stopLine, useRecorder } from "./kit";
+import { MicButton, PlayButton, PracticeLine, SPEAKING_API, playLine, stopLine, useRecorder } from "./kit";
 
 type Msg = { role: "user" | "assistant"; content: string; vi?: string; better?: string; tip?: string };
 
@@ -53,10 +53,11 @@ export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; sho
     }
   };
   const mic = useRecorder(send);
+  const fixes = [...new Set(msgs.map((m) => m.better).filter((b): b is string => !!b))].slice(-3);
 
   return (
     <div>
-      <p className="text-muted">Em nói chuyện với <b className="text-foreground">{chat.role}</b>. Trả lời ngắn cũng được, sai cũng không sao.</p>
+      <p className="text-muted">Em nói chuyện với <b className="text-foreground">{chat.role}</b>. Em nói, bạn ấy trả lời, rồi lại tới lượt em. Trả lời ngắn cũng được, sai cũng không sao.</p>
       <ul className="mt-4 grid sm:grid-cols-3 gap-2">
         {chat.goals.map((g, i) => (
           <li key={g} className={`rounded-xl border px-3 py-2 text-sm ${goals.includes(i) ? "bg-emerald-50 border-emerald-200 text-emerald-800 font-bold" : "border-line text-muted"}`}>
@@ -94,6 +95,14 @@ export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; sho
             <div className="mt-4 rounded-2xl bg-emerald-50 text-emerald-800 p-4 flex flex-wrap gap-3 items-center justify-between">
               <p className="font-bold">Em vừa nói chuyện trọn một cuộc hội thoại! Đạt {goals.length}/3 mục tiêu.</p>
               <button type="button" onClick={start} className="btn-primary px-5 py-2 min-h-10 cursor-pointer">Nói lại lần nữa</button>
+              {fixes.length > 0 && (
+                <div className="basis-full text-foreground">
+                  <p className="font-bold">Đọc lại câu đã sửa để AI chấm phát âm</p>
+                  <ul className="mt-2 space-y-3">
+                    {fixes.map((f) => <li key={f} className="rounded-xl bg-white p-4"><p className="text-lg font-bold text-primary mb-3">{f}</p><PracticeLine text={f} recorded={false} /></li>)}
+                  </ul>
+                </div>
+              )}
             </div>
           ) : (
             <>

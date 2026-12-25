@@ -8,7 +8,7 @@ import { PHOTOS } from "@/lib/photos";
 // Từ khoá phụ: tiếng anh giao tiếp cho trẻ em, luyện nói tiếng anh cho học sinh tiểu học / THCS, giáo án dạy nói tiếng anh
 // (giả thuyết, chưa có số lượt tìm; đo lại bằng tab SEO Performance sau 4–8 tuần)
 const title = "Tiếng Anh Giao Tiếp Cho Học Sinh Lớp 3–9";
-const description = `${SPEAKING_LESSONS.length} bài luyện nói tiếng Anh miễn phí cho học sinh lớp 3–9: nghe giọng Anh, đóng vai, nói với AI. Có giáo án 90 phút và phiếu bài tập PDF.`;
+const description = `${SPEAKING_LESSONS.length} bài luyện nói tiếng Anh miễn phí cho học sinh lớp 3–9: trò chuyện với AI, chấm phát âm. Có giáo án 90 phút và phiếu bài tập PDF.`;
 export const metadata = pageMetadata({
   title, description, path: SPEAKING_PATH, image: PHOTOS.pronunciation,
   keywords: ["tiếng anh giao tiếp cho học sinh", "tiếng anh giao tiếp cho trẻ em", "luyện nói tiếng anh cho học sinh tiểu học", "tiếng anh giao tiếp thcs", "giáo án dạy nói tiếng anh", "nói chuyện với người nước ngoài"],
@@ -19,7 +19,7 @@ const faqs: Faq[] = [
   { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Không. Mở link là học được ngay. Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
   { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ Cấp 1, bài Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi cấp chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Cấp 1." },
   { q: "Giáo viên dùng trang này để dạy thế nào?", a: "Mở một bài, tích \"Tôi là giáo viên\" để hiện giáo án theo từng bước, rồi bấm Trình chiếu khi dạy qua Zoom hoặc máy chiếu. Mỗi bài dạy trọn buổi 90 phút, có giáo án PDF, phiếu bài tập kèm đáp án và tin nhắn bài về nhà soạn sẵn để gửi phụ huynh." },
-  { q: "Máy chấm nói có chính xác không?", a: "Máy nghe câu con nói, chuyển thành chữ và so với câu mẫu. Đó là cách biết người khác có nghe ra câu của con hay không, chưa phải chấm từng âm như giáo viên phát âm." },
+  { q: "AI chấm phát âm có chính xác không?", a: "AI nghe câu con đọc, cho điểm trên 100, chỉ ra từ nào nghe chưa rõ, nghe thành từ gì và cách đặt miệng, lưỡi để sửa. Điểm dựa trên việc máy có nghe ra đúng từ hay không, nên là ước lượng tốt để tự luyện, chưa thay được tai của giáo viên." },
   { q: "Ghi âm của con có bị lưu lại không?", a: "Không. Đoạn ghi âm chỉ gửi đi để chuyển thành chữ rồi bỏ. Phần nói với AI có bộ lọc từ ngữ không phù hợp, và AI không được hỏi địa chỉ, trường học hay số điện thoại. Phụ huynh vẫn nên ngồi cùng các em nhỏ." },
 ];
 

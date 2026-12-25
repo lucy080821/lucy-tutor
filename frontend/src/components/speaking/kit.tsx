@@ -108,7 +108,7 @@ export function useRecorder(onText: (text: string) => void) {
   return { state, error, toggle };
 }
 
-export function MicButton({ state, onClick, label = "Em đọc thử" }: { state: "idle" | "recording" | "busy"; onClick: () => void; label?: string }) {
+export function MicButton({ state, onClick, label = "Đọc cho AI chấm" }: { state: "idle" | "recording" | "busy"; onClick: () => void; label?: string }) {
   return (
     <button type="button" onClick={onClick} disabled={state === "busy"}
       className={`${state === "recording" ? "btn-highlight animate-pulse motion-reduce:animate-none" : "btn-primary"} inline-flex items-center justify-center gap-2 px-4 py-2 min-h-10 text-sm cursor-pointer disabled:opacity-60`}>
@@ -120,10 +120,73 @@ export function MicButton({ state, onClick, label = "Em đọc thử" }: { state
   );
 }
 
-/** Nghe mẫu + nghe chậm + đọc thử có chấm từng từ. */
+type CoachItem = { word: string; ipa: string; heardAs: string; tip: string };
+
+/** Kết quả chấm phát âm 1 lượt đọc: điểm /100, từ chưa rõ, máy nghe thành gì + cách sửa từng từ (AI). */
+export function PronunciationResult({ target, heard }: { target: string; heard: string }) {
+  const { words, ratio } = matchSpoken(target, heard);
+  const missed = words.filter((w) => !w.ok).map((w) => w.text).slice(0, 3);
+  const missedKey = missed.join(" ");
+  const [items, setItems] = useState<CoachItem[] | null>(null);
+  const [failed, setFailed] = useState("");
+  useEffect(() => {
+    if (!missedKey) return;
+    const ctrl = new AbortController();
+    fetch(`${SPEAKING_API}/pronunciation`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+      body: JSON.stringify({ target, heard: heard.slice(0, 300), words: missedKey.split(" ") }),
+    }).then(async (r) => {
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) setItems(d.items); else setFailed(d.error || "AI chưa góp ý được lúc này.");
+    }).catch(() => { if (!ctrl.signal.aborted) setFailed("AI chưa góp ý được lúc này. Em bấm Chậm để nghe lại nhé!"); });
+    return () => ctrl.abort();
+  }, [target, heard, missedKey]);
+  const score = Math.round(ratio * 100);
+  return (
+    <div className="mt-3 rounded-xl bg-background px-4 py-3 text-left">
+      <div className="flex items-start gap-4">
+        <p className={`shrink-0 text-center font-extrabold ${score >= 80 ? "text-emerald-700" : "text-amber-700"}`}>
+          <span className="block text-3xl leading-none tabular-nums">{score}</span><span className="text-xs">/100</span>
+        </p>
+        <div className="min-w-0">
+          <p className="text-lg font-bold leading-relaxed">
+            {words.map((w, i) => (
+              <span key={i} className={w.ok ? "text-emerald-700" : "text-amber-700 underline decoration-dotted underline-offset-4"}>{w.text} </span>
+            ))}
+          </p>
+          <p className="text-sm text-muted">
+            {score >= 95 ? "Rất rõ! Người nước ngoài nghe là hiểu ngay."
+              : score >= 60 ? "Khá tốt! Đọc rõ hơn các từ gạch chân nhé."
+                : "Bấm Chậm để nghe từng từ, rồi thử lại nhé."}
+          </p>
+        </div>
+      </div>
+      {missed.length > 0 && (
+        <div className="mt-3 border-t border-line pt-3">
+          <p className="text-sm text-muted">AI nghe thành: <span className="font-bold text-foreground" lang="en">{heard}</span></p>
+          {!items && !failed && <p className="mt-1 text-sm text-muted">AI đang xem cách sửa cho em...</p>}
+          {failed && <p className="mt-1 text-sm text-amber-800">{failed}</p>}
+          <ul className="mt-2 space-y-2">
+            {items?.map((c) => (
+              <li key={c.word} className="rounded-lg bg-white border border-line px-3 py-2 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p><b className="text-base text-primary">{c.word}</b> <span className="text-muted">{c.ipa}</span>{c.heardAs && <span className="text-amber-800"> · nghe giống “{c.heardAs}”</span>}</p>
+                  <PlayButton text={c.word} recorded={false} slow label="Nghe từ này" />
+                </div>
+                <p className="mt-1 text-foreground">{c.tip}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Nghe mẫu + nghe chậm + đọc cho AI chấm phát âm. */
 export function PracticeLine({ text, recorded = true }: { text: string; recorded?: boolean }) {
-  const [result, setResult] = useState<ReturnType<typeof matchSpoken> | null>(null);
-  const { state, error, toggle } = useRecorder((heard) => setResult(matchSpoken(text, heard)));
+  const [result, setResult] = useState<{ heard: string; n: number } | null>(null);
+  const { state, error, toggle } = useRecorder((heard) => setResult((r) => ({ heard, n: (r?.n ?? 0) + 1 })));
   return (
     <div>
       <div className="flex flex-wrap gap-2">
@@ -133,20 +196,7 @@ export function PracticeLine({ text, recorded = true }: { text: string; recorded
       </div>
       <div aria-live="polite">
         {error && <p className="mt-2 text-sm text-amber-800">{error}</p>}
-        {result && !error && (
-          <div className="mt-3 rounded-xl bg-background px-4 py-3">
-            <p className="text-lg font-bold leading-relaxed">
-              {result.words.map((w, i) => (
-                <span key={i} className={w.ok ? "text-emerald-700" : "text-amber-700 underline decoration-dotted underline-offset-4"}>{w.text} </span>
-              ))}
-            </p>
-            <p className="text-sm text-muted mt-1">
-              {result.ratio >= 0.95 ? "Rất rõ! Người nước ngoài nghe là hiểu ngay."
-                : result.ratio >= 0.6 ? "Khá tốt! Nghe lại rồi nói rõ hơn các từ gạch chân nhé."
-                  : "Bấm Chậm để nghe từng từ, rồi thử lại nhé."}
-            </p>
-          </div>
-        )}
+        {result && !error && <PronunciationResult key={result.n} target={text} heard={result.heard} />}
       </div>
     </div>
   );
