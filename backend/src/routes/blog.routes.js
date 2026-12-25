@@ -91,7 +91,8 @@ const estimateReadingMinutes = (html) => {
 // Bài hiển thị công khai: đã đăng và đến giờ đăng (publishedAt ở tương lai = hẹn giờ).
 const publicWhere = () => ({ status: 'PUBLISHED', publishedAt: { lte: new Date() } });
 
-const AUTHOR_SELECT = { id: true, name: true, authorSlug: true };
+// KHÔNG trả id tác giả: userId là chìa khoá phiên của cả app, ai có id là quản lý được blog dưới tên người đó
+const AUTHOR_SELECT = { name: true, authorSlug: true };
 const LIST_SELECT = {
   id: true, title: true, slug: true, excerpt: true, coverImage: true, publishedAt: true,
   readingMinutes: true, featured: true, tags: true, views: true, clicks: true,
@@ -391,7 +392,7 @@ router.get('/authors/:slug', async (req, res) => {
   try {
     const author = await prisma.user.findFirst({
       where: { authorSlug: req.params.slug, role: 'TEACHER' },
-      select: { id: true, name: true, authorSlug: true, authorTitle: true, authorBio: true, avatar: true },
+      select: { name: true, authorSlug: true, authorTitle: true, authorBio: true, avatar: true },
     });
     if (!author) return res.status(404).json({ error: 'Không tìm thấy tác giả' });
     const { avatar, ...rest } = author;

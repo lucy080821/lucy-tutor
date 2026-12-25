@@ -529,6 +529,7 @@ export default function Home() {
                 <li><Link href="/grammar-gym" className="hover:text-primary transition-colors">Luyện ngữ pháp</Link></li>
                 <li><Link href="/gym" className="hover:text-primary transition-colors">Phòng Gym Từ Vựng</Link></li>
                 <li><Link href="/ghi-chu-ai" className="hover:text-primary transition-colors">Ghi chú AI</Link></li>
+                <li><Link href="/blog" className="hover:text-primary transition-colors">Blog chia sẻ</Link></li>
               </ul>
             </nav>
             <div>

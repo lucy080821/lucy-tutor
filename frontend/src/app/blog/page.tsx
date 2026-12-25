@@ -35,7 +35,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
       <BlogBanner
         crumbs={[{ label: "Blog" }]}
         title={tag ? `#${tag}` : "Blog Lucy Tutor"}
-        subtitle="Kinh nghiệm luyện thi, phương pháp học Tiếng Anh và chia sẻ từ giáo viên Lucy Tutor."
+        subtitle="Kinh nghiệm luyện thi, phương pháp học Tiếng Anh và chia sẻ từ Lucy Tutor."
         searchAction="/blog"
         defaultQuery={q}
         intro={!tag && !q ? <BlogIntro /> : undefined}
@@ -58,7 +58,7 @@ function BlogIntro() {
     <div className="mt-5 max-w-2xl">
       <p className="border-l-4 border-primary pl-4 text-sm md:text-base text-foreground leading-relaxed">
         Học Tiếng Anh hiệu quả không nằm ở số giờ ngồi học mà ở <strong className="text-primary">cách học đúng</strong>.
-        Đây là nơi giáo viên Lucy Tutor ghi lại những gì đúc kết từ quá trình đứng lớp: mẹo làm bài, lỗi sai hay gặp
+        Đây là nơi Lucy Tutor chia sẻ mẹo làm bài, lỗi sai hay gặp
         và cách khắc phục, viết ngắn gọn, có ví dụ để bạn áp dụng ngay.
       </p>
 
