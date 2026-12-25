@@ -35,14 +35,13 @@ export default async function Page({ params }: Props) {
     <div className="bg-background">
       <BreadcrumbJsonLd items={[{ name: "Khóa học", href: "/khoa-hoc" }, { name: c.name, href: c.href }]} />
       <CourseHero course={c}>
-        <span className="rounded-full bg-highlight text-foreground font-bold px-4 py-1.5">Sắp mở</span>
-        {trial && <Link href={lessonHref(trial)} className="btn-outline min-h-[46px]">Học thử một buổi</Link>}
+        {trial ? <Link href={lessonHref(trial)} className="btn-outline min-h-[46px]">Học buổi 1</Link> : <span className="rounded-full bg-highlight text-foreground font-bold px-4 py-1.5">Sắp mở</span>}
         {c.meanwhile && <Link href={c.meanwhile.href} className="min-h-11 inline-flex items-center font-bold underline underline-offset-4">{c.meanwhile.label}</Link>}
       </CourseHero>
       <div className="max-w-[1240px] mx-auto px-5 py-10 lg:py-12 grid lg:grid-cols-[1.9fr_1fr] gap-10 lg:gap-14 items-start">
         <section aria-labelledby="de-cuong" className="min-w-0">
           <h2 id="de-cuong" className="ui-serif text-3xl md:text-4xl">{c.modules.length} module, {lessonCount(c)} buổi</h2>
-          <p className="mt-2 text-muted">Khóa đang được soạn. Khi mở, module 1 học ngay không cần tài khoản, từ module 2 bạn đăng nhập bằng email.</p>
+          <p className="mt-2 text-muted">{c.ready ? `${c.ready} buổi đầu học được ngay, không cần tài khoản. Các buổi còn lại đang được soạn.` : "Khóa đang được soạn."}</p>
           {c.modules.map((m, i) => (
             <details key={m.name} open={i === 0} className="group mt-3.5 rounded-2xl bg-white">
               <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -57,7 +56,7 @@ export default async function Page({ params }: Props) {
                   const ready = findLesson(c.slug, l);
                   return (
                     <li key={l} className="flex items-center gap-4 py-1 min-h-12"><span className="w-6 shrink-0 text-muted">{starts[i] + k}</span>
-                      {ready ? <Link href={lessonHref(ready)} className="flex-1 py-2 flex justify-between gap-4 font-bold text-primary hover:underline underline-offset-4">{l}<span>Học thử</span></Link> : l}</li>
+                      {ready ? <Link href={lessonHref(ready)} className="flex-1 py-2 flex justify-between gap-4 font-bold text-primary hover:underline underline-offset-4">{l}<span>Học</span></Link> : l}</li>
                   );
                 })}
               </ol>

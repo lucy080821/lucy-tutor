@@ -3,7 +3,7 @@ import { WORK_LEVELS, WORK_LESSONS, WORK_PATH } from "./speaking/work";
 import { FREE_TOOLS } from "./freeTools";
 
 // Danh mục khóa học: nguồn chung cho trang chủ, /khoa-hoc và /khoa-hoc/[slug].
-// `open: false` = mới có đề cương, chưa có bài học → giao diện ghi "Sắp mở", trang chi tiết noindex.
+// `open: false` = chưa đủ bài → trang chi tiết noindex; `ready` = số buổi đầu đã học được.
 // Soạn xong khóa nào thì đổi `open` và cho các buổi link tới bài học.
 export type CourseModule = { name: string; note: string; lessons: string[] };
 export type Course = {
@@ -16,6 +16,8 @@ export type Course = {
   thumb: string;
   alt: string;
   open: boolean;
+  /** Số buổi đầu khóa đã soạn xong (khóa chưa mở hẳn). checkCourses.mjs so với courseLessons. */
+  ready?: number;
   modules: CourseModule[];
   /** Công cụ dùng được ngay trong lúc chờ khóa mở */
   meanwhile?: { href: string; label: string };
@@ -30,7 +32,7 @@ const fromSpeaking = (levels: readonly { id: number; name: string; grades: strin
 
 export const IELTS_COURSES: Course[] = [
   {
-    slug: "ielts-listening", href: "/khoa-hoc/ielts-listening", name: "IELTS Listening", short: "IELTS Listening", open: false,
+    slug: "ielts-listening", href: "/khoa-hoc/ielts-listening", name: "IELTS Listening", short: "IELTS Listening", open: false, ready: 4,
     desc: "Nghe đúng từ khóa, không sập bẫy đổi ý, quen giọng Anh, Úc và Mỹ.",
     thumb: photo("luyen-nghe-tieng-anh"), alt: "Học viên đeo tai nghe luyện nghe IELTS",
     meanwhile: { href: "/ielts-band-calculator", label: "Tính band Listening từ số câu đúng" },
@@ -41,7 +43,7 @@ export const IELTS_COURSES: Course[] = [
     ]),
   },
   {
-    slug: "ielts-reading", href: "/khoa-hoc/ielts-reading", name: "IELTS Reading", short: "IELTS Reading", open: false,
+    slug: "ielts-reading", href: "/khoa-hoc/ielts-reading", name: "IELTS Reading", short: "IELTS Reading", open: false, ready: 4,
     desc: "Tìm đáp án theo từng dạng câu hỏi và kịp giờ với 3 bài đọc.",
     thumb: photo("luyen-doc-hieu-tieng-anh"), alt: "Học viên đeo kính đọc sách luyện IELTS Reading",
     meanwhile: { href: "/ielts-band-calculator", label: "Tính band Reading từ số câu đúng" },
@@ -52,7 +54,7 @@ export const IELTS_COURSES: Course[] = [
     ]),
   },
   {
-    slug: "ielts-writing", href: "/khoa-hoc/ielts-writing", name: "IELTS Writing", short: "IELTS Writing", open: false,
+    slug: "ielts-writing", href: "/khoa-hoc/ielts-writing", name: "IELTS Writing", short: "IELTS Writing", open: false, ready: 4,
     desc: "Viết Task 1 và Task 2, AI chấm theo 4 tiêu chí và chỉ ra câu cần sửa.",
     thumb: photo("luyen-viet-tieng-anh"), alt: "Bàn tay viết bài luận tiếng Anh vào sổ",
     meanwhile: { href: "/cham-writing-mien-phi", label: "Chấm thử một bài Writing miễn phí" },
@@ -63,7 +65,7 @@ export const IELTS_COURSES: Course[] = [
     ]),
   },
   {
-    slug: "ielts-speaking", href: "/khoa-hoc/ielts-speaking", name: "IELTS Speaking", short: "IELTS Speaking", open: false,
+    slug: "ielts-speaking", href: "/khoa-hoc/ielts-speaking", name: "IELTS Speaking", short: "IELTS Speaking", open: false, ready: 4,
     desc: "Nói đủ 3 part, ghi âm từng câu trả lời và nhận góp ý ngay.",
     thumb: photo("luyen-phat-am-cung-ai"), alt: "Micro thu âm dùng để luyện IELTS Speaking",
     meanwhile: { href: WORK_PATH, label: "Luyện nói với AI ở khóa Giao tiếp" },
@@ -77,7 +79,7 @@ export const IELTS_COURSES: Course[] = [
 
 export const OTHER_COURSES: Course[] = [
   {
-    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: false,
+    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: false, ready: 4,
     desc: "Từ những âm người Việt hay nhầm tới nối âm và ngữ điệu, có ghi âm chấm điểm.",
     thumb: photo("luyen-phat-am-duoi-ed-s"), alt: "Học viên nói vào ống lon nối dây, luyện phát âm tiếng Anh",
     meanwhile: { href: "/phonetics", label: "Nghe bảng 44 âm IPA" },
@@ -103,6 +105,6 @@ export const OTHER_COURSES: Course[] = [
 
 export const ALL_COURSES: Course[] = [...IELTS_COURSES, ...OTHER_COURSES];
 export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.lessons.length, 0);
-export const courseStatus = (c: Course) => (c.open ? `${lessonCount(c)} buổi, học ngay` : "Sắp mở");
+export const courseStatus = (c: Course) => (c.open ? `${lessonCount(c)} buổi, học ngay` : c.ready ? `${c.ready} buổi đầu học ngay` : "Sắp mở");
 /** Công cụ miễn phí không tính 2 khóa giao tiếp (đã đứng ở danh mục khóa học) */
 export const TOOLS_ONLY = FREE_TOOLS.filter((t) => t.href !== WORK_PATH && t.href !== SPEAKING_PATH);
