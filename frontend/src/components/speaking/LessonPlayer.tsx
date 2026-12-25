@@ -11,6 +11,7 @@ import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
 import LessonPdf from "./LessonPdf";
 import { CourseFrame } from "./SpeakingPath";
+import LoginGate from "./LoginGate";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
@@ -122,6 +123,7 @@ export default function LessonPlayer({ course: courseId, lesson, next, children 
       <Pick label="Nghĩa tiếng Việt" value={showVi ? "1" : ""} onChange={(v) => setShowVi(!!v)} options={[["1", "Hiện nghĩa tiếng Việt"], ["", "Ẩn nghĩa tiếng Việt"]]} />
       {mode === "class" && <>và <Pick label="Bạn là" value={isTeacher ? "1" : ""} onChange={(v) => setTeacher(!!v)} options={[["", "Tôi là học viên"], ["1", "Tôi là giáo viên"]]} /></>}
     </div>
+    <LoginGate what="buổi học">
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
       {!present && (
         <aside aria-label="Hướng dẫn bước này" className="ui-card mb-4 px-5 py-4 sm:px-7 sm:py-5 md:flex items-center justify-between gap-6">
@@ -167,6 +169,7 @@ export default function LessonPlayer({ course: courseId, lesson, next, children 
 
       {printing && <div aria-hidden="true" style={{ position: "fixed", left: -10000, top: 0 }}><div ref={printRef}><LessonPdf lesson={lesson} kind={printing} /></div></div>}
     </div>
+    </LoginGate>
     {children}
     </CourseFrame>
     </CourseContext.Provider>

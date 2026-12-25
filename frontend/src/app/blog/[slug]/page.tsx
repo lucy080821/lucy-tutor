@@ -198,7 +198,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-muted">Miễn phí, không cần đăng nhập.</p>
+              <p className="mt-3 text-xs text-muted">Miễn phí. Riêng khóa học cần đăng nhập bằng email.</p>
             </aside>
           )}
 

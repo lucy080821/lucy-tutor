@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { COURSES } from "@/lib/speaking/courses";
+import { IELTS } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useTestResults } from "@/components/speaking/kit";
 
 export type Attempt = { id: string; skill: string; source: string; score: number; createdAt: string };
@@ -116,9 +117,9 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
   const days = byDay(inRange);
 
   // Khóa đang học = khóa có nhiều buổi đã xong hơn, chưa học gì thì khóa người đi làm
-  const count = (id: "work" | "kids") => COURSES[id].lessons.filter((l) => done[l.slug]).length;
-  const course = COURSES[count("kids") > count("work") ? "kids" : "work"];
-  const lessonsDone = count(course.id);
+  const [course, lessonsDone] = [
+    { ...COURSES.work, title: "Khóa giao tiếp đi làm", unit: "buổi" }, { ...COURSES.kids, title: "Khóa giao tiếp học sinh", unit: "buổi" }, { ...IELTS, id: "ielts", title: "IELTS Speaking Part 1", unit: "chủ đề" },
+  ].map((c) => [c, c.lessons.filter((l) => done[l.slug]).length] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
   const passed = course.levels.filter((lv) => tests[`${course.id}-${lv.id}`]?.pass).length;
 
   const level = Math.floor((1 + Math.sqrt(1 + (4 * xp) / 50)) / 2);
@@ -146,9 +147,9 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
           <Big unit="ngày">{streak}</Big>
           <p className="mt-auto text-sm text-muted">{range ? `Trong ${range} ngày qua` : "Từ trước tới nay"} có <b className="text-foreground">{days.length}</b> ngày làm bài luyện có chấm điểm.</p>
         </Tile>
-        <Tile title={course.id === "work" ? "Khóa giao tiếp đi làm" : "Khóa giao tiếp học sinh"} href={course.path} className="max-sm:col-span-2">
-          <Big unit={`/${course.lessons.length} buổi`}>{lessonsDone}</Big>
-          <p className="text-sm text-muted mt-2">Kiểm tra nói: đạt {passed}/{course.levels.length} module</p>
+        <Tile title={course.title} href={course.path} className="max-sm:col-span-2">
+          <Big unit={`/${course.lessons.length} ${course.unit}`}>{lessonsDone}</Big>
+          <p className="text-sm text-muted mt-2">{course.id === "ielts" ? "Thi thử: xong" : "Kiểm tra nói: đạt"} {passed}/{course.levels.length} module</p>
           <Split left={<><b className="text-foreground">{lessonsDone}</b> đã xong</>} right={<><b className="text-foreground">{course.lessons.length - lessonsDone}</b> còn lại</>} share={lessonsDone / course.lessons.length} />
         </Tile>
         <Tile title="Cấp độ" onClick={onLevel}>

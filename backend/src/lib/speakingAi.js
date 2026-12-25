@@ -3,7 +3,7 @@ const { default: Anthropic } = require('@anthropic-ai/sdk');
 const { GROQ_TEXT_MODEL } = require('./aiModel');
 
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-haiku-5-5';
-const claude = process.env.ANTHROPIC_API_KEY ? new Anthropic({ timeout: 25_000, maxRetries: 0 }) : null;
+const claude = process.env.ANTHROPIC_API_KEY ? new Anthropic({ maxRetries: 0 }) : null;
 
 async function askClaude([system, ...turns], maxTokens) {
   const r = await claude.messages.create({
@@ -13,7 +13,7 @@ async function askClaude([system, ...turns], maxTokens) {
     system: system.content,
     // Claude bắt buộc lượt đầu là user, còn hội thoại của bài mở đầu bằng câu của AI
     messages: turns[0].role === 'assistant' ? [{ role: 'user', content: '(The conversation starts.)' }, ...turns] : turns,
-  });
+  }, { timeout: maxTokens > 2000 ? 40_000 : 25_000 }); // chấm cả bài thi trả lời dài hơn 1 lượt trò chuyện
   if (r.stop_reason !== 'end_turn') throw new Error(`Claude dừng: ${r.stop_reason}`);
   const text = r.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
   return text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1); // bỏ ```json nếu có

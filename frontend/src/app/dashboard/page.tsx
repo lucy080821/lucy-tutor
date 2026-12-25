@@ -426,6 +426,7 @@ export default function StudentDashboard() {
       ["WRITING_LINK", "Luyện Viết", "penLine", "/writing", "writing"],
     ]) },
     { id: "EXAM_PREP", label: "Luyện Thi", items: linkItems([
+      ["IELTS_SPEAKING_LINK", "IELTS Speaking", "mic", "/ielts-speaking"],
       ["MOCK_TEST_LINK", "Đề Thi Thử THPT", "flag", "/mock-test", "mock_test"],
       ["IELTS_LINK", "IELTS Cambridge", "award", "/ielts", "ielts"],
     ]) },

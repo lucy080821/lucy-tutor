@@ -1,4 +1,4 @@
-// Danh sách công cụ miễn phí, không cần đăng nhập — dùng chung cho khối "Công cụ miễn phí" ở trang chủ,
+// Danh sách công cụ và khóa học miễn phí (khóa học: xem thoải mái, vào học mới cần đăng nhập) — dùng chung cho khối "Công cụ miễn phí" ở trang chủ,
 // mục "Công cụ khác" cuối mỗi trang công cụ, footer và sitemap. Thêm công cụ mới: thêm 1 dòng ở đây.
 export type FreeTool = {
   href: string;
@@ -17,6 +17,14 @@ export const FREE_TOOLS: FreeTool[] = [
     thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-nguoi-di-lam.webp",
     alt: "Buổi học tiếng Anh giao tiếp cho người đi làm: chọn tự học hoặc học với giáo viên, 9 bước mỗi buổi",
     tag: "Khóa 12 buổi",
+  },
+  {
+    href: "/ielts-speaking",
+    title: "IELTS Speaking Part 1",
+    desc: "42 chủ đề hay gặp, câu mẫu band 6 và 7+. Giám khảo AI hỏi, ước tính band và sửa từng câu bạn nói.",
+    thumb: "/images/photos/home/ielts-speaking-part-1.webp",
+    alt: "Trang luyện IELTS Speaking Part 1: câu hỏi của giám khảo và câu trả lời mẫu band 7+",
+    tag: "42 chủ đề",
   },
   {
     href: "/tieng-anh-giao-tiep-cho-hoc-sinh",

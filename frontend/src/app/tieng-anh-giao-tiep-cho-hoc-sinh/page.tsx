@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 
 const crumbs = [{ name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
 const faqs: Faq[] = [
-  { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Không. Mở link là học được ngay. Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
+  { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Khóa học miễn phí. Xem lộ trình và nội dung từng buổi thì không cần tài khoản, bấm vào học mới cần đăng nhập bằng email (có thể dùng email của phụ huynh). Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
   { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi module chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Module 1." },
   { q: "Giáo viên dùng trang này để dạy thế nào?", a: "Mở một buổi, chọn \"Học với giáo viên\" rồi tích \"Tôi là giáo viên\" để hiện giáo án theo từng bước, rồi bấm Trình chiếu khi dạy qua Zoom hoặc máy chiếu. Mỗi buổi 90 phút, có giáo án PDF, phiếu bài tập kèm đáp án và tin nhắn bài về nhà soạn sẵn để gửi phụ huynh." },
   { q: "AI chấm phát âm có chính xác không?", a: "AI nghe câu con đọc, cho điểm trên 100, chỉ ra từ nào nghe chưa rõ, nghe thành từ gì và cách đặt miệng, lưỡi để sửa. Điểm dựa trên việc máy có nghe ra đúng từ hay không, nên là ước lượng tốt để tự luyện, chưa thay được tai của giáo viên." },
@@ -28,7 +28,7 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-background">
       <ToolJsonLd name={title} path={SPEAKING_PATH} description={description} crumbs={crumbs} faqs={faqs} image={PHOTOS.pronunciation} />
-      <ToolBanner crumbs={crumbs} title={title}
+      <ToolBanner badges={["Miễn phí", "Xem trước thoải mái"]} crumbs={crumbs} title={title}
         subtitle="Học đúng những câu dùng được khi gặp người nước ngoài: chào hỏi, chỉ đường, mua đồ, rủ bạn đi chơi. Nghe giọng Anh, nói theo, đóng vai rồi trò chuyện với AI."
         photo={PHOTOS.pronunciation} highlights={["12 buổi, từ dễ đến khó", "Có giáo án cho giáo viên"]} cta="Xem lộ trình" />
 

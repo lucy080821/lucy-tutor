@@ -168,7 +168,7 @@ export default function Home() {
             </div>
             {/* Link nội bộ tới các công cụ miễn phí ngay trong hero (anchor text = từ khoá của từng trang) */}
             <nav aria-label="Công cụ học tiếng Anh miễn phí" className="lp-enter" style={d(350)}>
-              <p className="text-sm font-semibold text-foreground mb-2">Dùng ngay miễn phí, không cần đăng nhập:</p>
+              <p className="text-sm font-semibold text-foreground mb-2">Học và luyện miễn phí:</p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-xl mx-auto lg:mx-0">
                 {FREE_TOOLS.map((t) => (
                   <li key={t.href}>
@@ -224,9 +224,9 @@ export default function Home() {
       <section id="cong-cu-mien-phi" className="bg-background px-4 sm:px-6 pt-14 pb-4 scroll-mt-16" aria-labelledby="tools-title">
         <div className="max-w-7xl mx-auto">
           <div data-reveal className="text-center mb-10 space-y-3">
-            <span className="ui-badge">Miễn phí · Không cần đăng nhập</span>
+            <span className="ui-badge">Miễn phí</span>
             <h2 id="tools-title" className="ui-section-title text-center text-2xl md:text-3xl font-extrabold">Công cụ học Tiếng Anh miễn phí</h2>
-            <p className="text-muted max-w-2xl mx-auto">Kiểm tra trình độ, chấm Writing bằng AI, tính điểm IELTS, flashcard theo sách giáo khoa — dùng ngay, không cần tạo tài khoản.</p>
+            <p className="text-muted max-w-2xl mx-auto">Kiểm tra trình độ, chấm Writing bằng AI, tính điểm IELTS, flashcard theo sách giáo khoa. Công cụ dùng ngay không cần tài khoản, khóa học thì đăng nhập khi vào học.</p>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {FREE_TOOLS.map((t, i) => (

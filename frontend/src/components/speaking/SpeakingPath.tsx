@@ -4,6 +4,7 @@ import Link from "next/link";
 import NavIcon from "@/components/nav/NavIcon";
 import { LESSON_MINUTES, SELF_MINUTES } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
+import { IELTS } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useStepProgress, useStudyMode, useTestResults } from "./kit";
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
@@ -143,11 +144,21 @@ export function StepTick({ on }: { on: boolean }) {
   );
 }
 
+/** Mục lục của mọi khóa dùng khung này; unit/test là cách gọi 1 bài và bài cuối module */
+type CourseNav = {
+  path: string; name: string; unit: string; test: string;
+  lessons: readonly { slug: string; level: number; title: string; en: string }[];
+  levels: readonly { id: number; name: string }[];
+  steps: readonly { id: string; name: string; minutes: number; self?: { minutes: number } }[];
+};
+const TALK = { unit: "buổi", test: "Kiểm tra nói" };
+const NAV: Record<CourseId | "ielts", CourseNav> = { kids: { ...COURSES.kids, ...TALK }, work: { ...COURSES.work, ...TALK }, ielts: { ...IELTS, unit: "chủ đề", test: "Thi thử" } };
+
 /** Khung trang học: mục lục khóa bên trái (chỉ máy tính; điện thoại dùng hàng bước cuộn ngang), nội dung bên phải. */
 export function CourseFrame({ course, level, slug, step, onStep, current, children }: {
-  course: CourseId; level: number; slug?: string; step?: number; onStep?: (i: number) => void; current: string; children: ReactNode;
+  course: CourseId | "ielts"; level: number; slug?: string; step?: number; onStep?: (i: number) => void; current: string; children: ReactNode;
 }) {
-  const { lessons, levels, path, name, steps } = COURSES[course];
+  const { lessons, levels, path, name, steps, unit, test } = NAV[course];
   const [done] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
   const [mode] = useStudyMode();
@@ -160,9 +171,9 @@ export function CourseFrame({ course, level, slug, step, onStep, current, childr
       <nav aria-label="Nội dung khóa học" className="hidden lg:block sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto p-4 text-[15px]">
         <Link href={path} className="flex items-center gap-3">
           <span className="w-10 h-10 shrink-0 rounded-lg bg-primary text-white flex items-center justify-center"><NavIcon name="message" className="w-5 h-5" /></span>
-          <span className="min-w-0"><span className="block font-bold leading-tight text-foreground">{name}</span><span className="text-sm text-muted">Đã xong {count}/{lessons.length} buổi</span></span>
+          <span className="min-w-0"><span className="block font-bold leading-tight text-foreground">{name}</span><span className="text-sm text-muted">Đã xong {count}/{lessons.length} {unit}</span></span>
         </Link>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm buổi học" aria-label="Tìm buổi học" className="ui-input mt-4 h-10" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Tìm ${unit}`} aria-label={`Tìm ${unit}`} className="ui-input mt-4 h-10" />
         <div className="my-4 border-t border-dashed border-line-strong" />
         {levels.map((lv) => {
           const own = lessons.filter((l) => l.level === lv.id && plain(`${l.title} ${l.en}`).includes(needle));
@@ -181,7 +192,7 @@ export function CourseFrame({ course, level, slug, step, onStep, current, childr
                         {steps.map((s, k) => (
                           <li key={s.id}>
                             <button type="button" onClick={() => onStep(k)} aria-current={k === step ? "step" : undefined} className="learn-leaf text-sm">
-                              <span className="flex-1">{s.name}</span>{stepDone(l.slug, s.id) ? <StepTick on /> : <span className="text-xs">{mode === "self" ? s.self.minutes : s.minutes} phút</span>}
+                              <span className="flex-1">{s.name}</span>{stepDone(l.slug, s.id) ? <StepTick on /> : <span className="text-xs">{mode === "self" ? s.self?.minutes ?? s.minutes : s.minutes} phút</span>}
                             </button>
                           </li>
                         ))}
@@ -192,7 +203,7 @@ export function CourseFrame({ course, level, slug, step, onStep, current, childr
                 {!needle && (
                   <li>
                     <Link href={`${path}/kiem-tra-noi/${lv.id}`} aria-current={!slug && lv.id === level ? "page" : undefined} className="learn-leaf">
-                      <span className="flex-1">Kiểm tra nói</span>{tests[`${course}-${lv.id}`]?.pass && <StepTick on />}
+                      <span className="flex-1">{test}</span>{tests[`${course}-${lv.id}`]?.pass && <StepTick on />}
                     </Link>
                   </li>
                 )}

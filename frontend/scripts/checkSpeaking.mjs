@@ -6,6 +6,8 @@ import { LESSON_MINUTES, RESCUE_PHRASES, SELF_MINUTES, SPEAKING_LESSONS, SPEAKIN
 import { WORK_LESSONS, WORK_LEVELS, WORK_RESCUE, WORK_STEPS } from "../src/lib/speaking/work.ts";
 import { VOICES } from "../src/lib/speaking/voices.ts";
 import { TESTS, pronunciationScore, testAudioTexts, totalScore } from "../src/lib/speaking/tests.ts";
+import { IELTS, OPENERS, buildExam, examinerOf } from "../src/lib/speaking/ielts.ts";
+import { IELTS_PART1, ieltsAudioTexts } from "../src/lib/speaking/ieltsPart1.ts";
 import { matchSpoken } from "../src/lib/textGrading.ts";
 
 const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
@@ -68,7 +70,27 @@ const spoken = new Set(speakingAudioTexts(WORK_LESSONS, WORK_RESCUE).map((t) => 
 assert.deepEqual([...spoken].sort(), Object.keys(VOICES).sort());
 assert.equal(new Set(WORK_LESSONS.flatMap((l) => [l.cast.a, l.cast.b])).size, 24);
 
-const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts()];
+// IELTS Speaking Part 1
+assert.deepEqual(IELTS.lessons.map((l) => l.slug), Object.keys(IELTS_PART1), "chủ đề ở ielts.ts và ieltsPart1.ts phải khớp cả thứ tự");
+assert.equal(IELTS.lessons.length, 42);
+assert.ok(!IELTS.lessons.some((l) => scenes[l.slug]), "slug không trùng khóa giao tiếp (chung chỗ lưu tiến độ)");
+for (const [slug, c] of Object.entries(IELTS_PART1)) {
+  assert.equal(c.questions.length, 5, slug);
+  assert.equal(c.vocab.length, 6, slug);
+  for (const v of c.vocab) assert.ok(c.questions.some((q) => q.b7.toLowerCase().includes(v.en.toLowerCase())), `${slug}: "${v.en}" không có trong câu mẫu band 7+`);
+  const qs = [...c.questions, ...c.more].map((q) => q.q);
+  assert.equal(new Set(qs).size, qs.length, slug);
+  assert.ok(qs.every((q) => q.length <= 200) && c.questions.every((q) => q.b7.length <= 600), slug); // giới hạn của backend
+}
+const pools = (lv) => Object.fromEntries(IELTS.lessons.filter((l) => l.level === lv || OPENERS.includes(l.slug)).map((l) => [l.slug, IELTS_PART1[l.slug].questions]));
+for (const lv of IELTS.levels) {
+  const exam = buildExam(pools(lv.id)), topics = [...new Set(exam.map((x) => x.topic))];
+  assert.equal(new Set(exam.map((x) => x.q)).size, 12);
+  assert.ok(topics.length === 3 && OPENERS.includes(topics[0]) && topics.slice(1).every((t) => IELTS.lessons.find((l) => l.slug === t).level === lv.id));
+}
+assert.equal(buildExam({ "part-1/home": IELTS_PART1["part-1/home"].questions }).length, 5);
+
+const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf)];
 const missing = texts.filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
 console.log(`Nội dung OK. Thiếu ${missing.length}/${texts.length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
 if (process.argv.includes("--list")) missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));

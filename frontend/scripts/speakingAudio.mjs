@@ -9,10 +9,12 @@ import { RESCUE_PHRASES, SPEAKING_LESSONS, audioSrc, speakingAudioTexts } from "
 import { WORK_LESSONS, WORK_RESCUE } from "../src/lib/speaking/work.ts";
 import { VOICES } from "../src/lib/speaking/voices.ts";
 import { testAudioTexts } from "../src/lib/speaking/tests.ts";
+import { examinerOf } from "../src/lib/speaking/ielts.ts";
+import { ieltsAudioTexts } from "../src/lib/speaking/ieltsPart1.ts";
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
-const missing = [...speakingAudioTexts([...SPEAKING_LESSONS, ...WORK_LESSONS], [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts()].filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
+const missing = [...speakingAudioTexts([...SPEAKING_LESSONS, ...WORK_LESSONS], [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf)].filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
 console.log(`Thiếu ${missing.length} file, ${missing.reduce((s, t) => s + t.text.length, 0)} ký tự`);
 if (process.argv.includes("--list")) {
   missing.forEach((t) => console.log(t.voice, t.text));
