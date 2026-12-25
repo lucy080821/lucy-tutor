@@ -1,20 +1,25 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ALL_COURSES, type Course } from "@/lib/courses";
+import { ALL_COURSES, OUTLINED, type Course } from "@/lib/courses";
+import { STEPS } from "@/lib/courseLessons/build";
 import { COURSES } from "@/lib/speaking/courses";
 import { IELTS } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-type Open = { path: string; lessons: { slug: string; title: string; level: number }[]; steps: { id: string; name: string }[] };
-const OPEN: Open[] = [...Object.values(COURSES), IELTS];
+type Open = { path: string; /** Gốc của đường dẫn bài, mặc định là path */ base?: string; lessons: { slug: string; title: string; level: number }[]; steps: { id: string; name: string }[] };
+// Khóa theo buổi: tiến độ ghi theo "<khóa>/<buổi>", đường dẫn trang cũng vậy nên gốc là /khoa-hoc
+const OUTLINE: Open[] = OUTLINED.map((c) => {
+  const titles = c.modules.flatMap((m, level) => m.lessons.map((title) => ({ title, level })));
+  return { path: c.href, base: "/khoa-hoc", lessons: (c.slugs ?? []).map((s, i) => ({ slug: `${c.slug}/${s}`, ...titles[i] })), steps: STEPS.map(([id, name]) => ({ id, name })) };
+});
+const OPEN: Open[] = [...OUTLINE, ...Object.values(COURSES), IELTS];
 const byHref = (href: string): Course => ALL_COURSES.find((c) => c.href === href)!;
 
-/** Đầu dashboard: học tiếp buổi đang dở, tiến độ các khóa đang mở, việc hôm nay.
- *  shortcut: chưa có 4 khóa đang soạn dở (Listening, Reading, Writing, Phát âm); thêm khi các khóa đó mở đủ buổi. */
+/** Đầu dashboard: học tiếp buổi đang dở, tiến độ các khóa, việc hôm nay. */
 export default function MyCourses({ userId }: { userId: string }) {
-  const [done] = useSpeakingProgress();
+  const [doneMap] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
   const [due, setDue] = useState<number | null>(null);
 
@@ -28,13 +33,14 @@ export default function MyCourses({ userId }: { userId: string }) {
   }, [userId]);
 
   const rows = OPEN.map((c) => {
-    const next = c.lessons.find((l) => !done[l.slug]);
+    const done = (slug: string) => !!doneMap[slug] || c.steps.every((s) => stepDone(slug, s.id));
+    const next = c.lessons.find((l) => !done(l.slug));
     const step = next && c.steps.find((s) => !stepDone(next.slug, s.id));
     return {
-      path: c.path, info: byHref(c.path), lessons: c.lessons, next, step,
-      count: c.lessons.filter((l) => done[l.slug]).length,
+      path: c.path, info: byHref(c.path), lessons: c.lessons, next, step, done,
+      count: c.lessons.filter((l) => done(l.slug)).length,
       started: c.lessons.some((l) => c.steps.some((s) => stepDone(l.slug, s.id))),
-      nextHref: next ? `${c.path}/${next.slug}${step ? `#${step.id}` : ""}` : c.path,
+      nextHref: next ? `${c.base ?? c.path}/${next.slug}${step ? `#${step.id}` : ""}` : c.path,
     };
   });
   const mine = rows.filter((r) => r.started);
@@ -54,7 +60,7 @@ export default function MyCourses({ userId }: { userId: string }) {
           ) : (
             <>
               <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{mine.length ? "Bạn đã xong khóa đang học" : "Chọn khóa đầu tiên của bạn"}</h1>
-              <p className="text-white/85">{mine.length ? "Chọn một khóa khác để học tiếp." : "Hai khóa giao tiếp và IELTS Speaking Part 1 đã mở, học miễn phí."}</p>
+              <p className="text-white/85">{mine.length ? "Chọn một khóa khác để học tiếp." : "IELTS từng kỹ năng, phát âm và giao tiếp, đều học miễn phí."}</p>
               <Link href="/khoa-hoc" className="btn-outline mt-2 min-h-[46px]">Xem khóa học</Link>
             </>
           )}
@@ -75,7 +81,7 @@ export default function MyCourses({ userId }: { userId: string }) {
                   </span>
                   <span aria-hidden="true" className="mt-2.5 flex gap-1">
                     {r.lessons.map((l, i) => (
-                      <span key={l.slug} className={`h-2 flex-1 rounded-full ${i > 0 && r.lessons[i - 1].level !== l.level ? "ml-2" : ""} ${done[l.slug] ? "bg-primary" : r.started && l === r.next ? "bg-highlight" : "bg-line-strong"}`} />
+                      <span key={l.slug} className={`h-2 flex-1 rounded-full ${i > 0 && r.lessons[i - 1].level !== l.level ? "ml-2" : ""} ${r.done(l.slug) ? "bg-primary" : r.started && l === r.next ? "bg-highlight" : "bg-line-strong"}`} />
                     ))}
                   </span>
                 </Link>

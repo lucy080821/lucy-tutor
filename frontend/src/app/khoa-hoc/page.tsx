@@ -57,14 +57,14 @@ export default function CoursesPage() {
       <BreadcrumbJsonLd items={[{ name: "Khóa học", href: "/khoa-hoc" }]} />
       <header className={`${WRAP} pt-9 md:pt-12 pb-9 grid lg:grid-cols-[1.5fr_1fr] gap-x-14 gap-y-4 items-end`}>
         <h1 className="ui-serif text-[2.2rem] sm:text-5xl lg:text-[3.5rem]">Khóa học tiếng Anh, học từng buổi là nói được</h1>
-        <p className="text-lg text-muted">Hai khóa giao tiếp và IELTS Speaking Part 1 đã mở, đăng nhập bằng email là học. Phát âm, Listening, Reading và Writing học thử được 4 buổi đầu, không cần tài khoản.</p>
+        <p className="text-lg text-muted">Bốn buổi đầu của Listening, Reading, Writing và Phát âm học được ngay, không cần tài khoản. Các buổi sau, khóa giao tiếp và Speaking chỉ cần đăng nhập bằng email.</p>
       </header>
 
       <section aria-labelledby="ielts" className="bg-primary text-white">
         <div className={`${WRAP} grid lg:grid-cols-[1fr_1.55fr] gap-x-14`}>
           <div className="pt-10 lg:pt-13 flex flex-col items-start gap-4">
             <h2 id="ielts" className={H2}>IELTS, tách riêng từng kỹ năng</h2>
-            <p className="text-white/85">Yếu kỹ năng nào học kỹ năng đó. Mỗi khóa đi từ nền tảng tới band 6.5, chia 3 module để bạn vào đúng chỗ vừa sức.</p>
+            <p className="text-white/85">Yếu kỹ năng nào học kỹ năng đó. Mỗi khóa có phần nền tảng, rồi luyện từng dạng bài, cuối khóa là đề thi thử và thi thật.</p>
             <Link href={LEVEL_TEST} className="btn-outline min-h-[46px]">Kiểm tra đầu vào</Link>
             <img src={PHOTOS.ielts.src} alt={PHOTOS.ielts.alt} width={PHOTOS.ielts.width} height={PHOTOS.ielts.height} className="hidden lg:block mt-auto w-[360px] h-auto" />
           </div>

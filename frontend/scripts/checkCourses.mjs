@@ -3,18 +3,29 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { COURSE_LESSONS, audioNeeded, isRight } from "./courseData.mjs";
 
-const { IELTS_COURSES, OTHER_COURSES } = await import("../src/lib/courses.ts");
+const { OUTLINED } = await import("../src/lib/courses.ts");
+const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
+const { examItems, itemRight } = await import("../src/lib/courseExams/types.ts");
 
 // Chấm câu điền
 const q = { accept: ["4.50"] };
 assert.ok(isRight(q, "4:50") && isRight(q, " 4.50 ") && !isRight(q, "450") && !isRight(q, "") && !isRight(q, undefined));
 assert.ok(isRight({ accept: ["g.miller@fastpost.com"] }, "G.Miller@fastpost.com") && isRight({ accept: ["café"] }, "Cafe") && !isRight({ accept: ["towels"] }, "towel"));
 
-for (const c of [...IELTS_COURSES, ...OTHER_COURSES].filter((x) => !x.open)) {
+for (const c of OUTLINED) {
   const names = c.modules.flatMap((m) => m.lessons);
-  const have = COURSE_LESSONS.filter((l) => l.course === c.slug).map((l) => l.title);
+  const own = COURSE_LESSONS.filter((l) => l.course === c.slug);
+  const have = own.map((l) => l.title);
   assert.deepEqual(have, names.slice(0, have.length), `${c.slug}: tên hoặc thứ tự buổi không khớp đề cương`);
-  assert.equal(have.length, c.ready ?? 0, `${c.slug}: sửa "ready" trong courses.ts`);
+  assert.deepEqual(own.map((l) => l.slug), c.slugs ?? [], `${c.slug}: sửa "slugs" trong courses.ts`);
+  if (c.open) assert.equal(have.length, names.length, `${c.slug}: chưa đủ buổi mà đã mở`);
+  for (const e of COURSE_EXAMS.filter((x) => x.course === c.slug)) for (const i of examItems(e)) {
+    const at = `${c.slug} ${e.mode} câu ${i.n}`;
+    assert.ok(c.modules.some((m) => m.name === i.group.module), `${at}: không có module ${i.group.module}`);
+    assert.ok(itemRight(i, Array.isArray(i.answer) ? i.answer[0] : i.answer) && (Array.isArray(i.answer) ? !i.group.options : i.group.options[i.answer]), at);
+    const p = e.parts[i.part];
+    assert.ok([...(p.paras ?? []), ...(p.clip?.turns.map((t) => t.text) ?? [])].some((t) => t.includes(i.evidence)), `${at}: câu trích không có trong bài`);
+  }
 }
 assert.equal(new Set(COURSE_LESSONS.map((l) => `${l.course}/${l.slug}`)).size, COURSE_LESSONS.length);
 
@@ -43,6 +54,7 @@ for (const l of COURSE_LESSONS) {
   }
   assert.ok(blocks.some((b) => ["test", "essay"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
 }
+for (const e of COURSE_EXAMS.filter((x) => x.parts.some((p) => p.groups))) assert.equal(examItems(e).length, 40, `${e.course} ${e.mode}: phải đủ 40 câu`);
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);
-console.log(`${COURSE_LESSONS.length} buổi học OK, đủ giọng đọc.`);
+console.log(`${COURSE_LESSONS.length} buổi học, ${COURSE_EXAMS.length} đề thi OK, đủ giọng đọc.`);

@@ -70,7 +70,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
           {b.items.map((w) => (
             <li key={w.en} className="flex items-center justify-between gap-4 border-b border-line-strong py-3">
               <div><p><b lang="en" className="text-lg">{w.en}</b> <span className="text-muted">{w.ipa}</span></p><p>{w.vi}</p><p lang="en" className="text-muted">{w.ex}</p></div>
-              <PlayButton text={w.en} />
+              <PlayButton text={w.en} recorded={!b.tts} />
             </li>
           ))}
         </ul>
@@ -320,12 +320,12 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
           {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">Nghe tối đa 2 lần. Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
           {headings.length > 0 && (
             <div className="rounded-2xl bg-white p-5">
-              <p className="font-bold">Câu 1–{headings.length}. Chọn tiêu đề cho từng đoạn</p>
+              <p className="font-bold">Câu {number(headings[0])}–{number(headings[headings.length - 1])}. {b.match ?? "Chọn tiêu đề cho từng đoạn"}</p>
               <ul lang="en" className="mt-2 leading-relaxed text-muted">{headings[0].options.map((o) => <li key={o}>{o}</li>)}</ul>
               {headings.map((q) => (
-                <label key={q.id} className="mt-3 grid grid-cols-[4.5em_1fr] items-center gap-3"><b>{q.q}</b>
+                <label key={q.id} className={`mt-3 grid items-center gap-x-3 gap-y-1.5 ${q.q.length > 12 ? "" : "grid-cols-[6.5em_1fr]"}`}><span lang="en"><b>{number(q)}.</b> {q.q}</span>
                   <select lang="en" value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, Number(e.target.value))} className="ui-input min-h-11 w-full min-w-0">
-                    <option value="" disabled>Chọn tiêu đề</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
+                    <option value="" disabled>Chọn</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
                   </select>
                 </label>
               ))}

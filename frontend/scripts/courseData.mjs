@@ -15,7 +15,7 @@ export function audioNeeded() {
     if (b.clip) all.set(clipSrc(b.clip), { src: clipSrc(b.clip), turns: b.clip.turns });
     if (b.t === "sounds") b.items.forEach((s) => s.examples.forEach((e) => line(e)));
     if (b.t === "pairs") b.items.flat().forEach((w) => line(w.en));
-    if (b.t === "words") b.items.forEach((w) => line(w.en));
+    if (b.t === "words" && !b.tts) b.items.forEach((w) => line(w.en));
     if (b.t === "model" && b.voice) b.parts.forEach((p) => line(p.text, b.voice));
     for (const r of [...(b.read ?? []), ...(b.t === "lines" ? b.items : [])]) line(plain(r.en));
   }

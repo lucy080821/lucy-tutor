@@ -1,7 +1,7 @@
 // Hàm rút gọn khi soạn buổi học: 6 bước cố định, câu chọn và câu điền.
-import type { Block, CourseLesson, Question } from "./types";
+import type { Block, CourseLesson, Passage, Question } from "./types";
 
-const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
+export const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
 type Six = [Block[], Block[], Block[], Block[], Block[], Block[]];
 export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six): CourseLesson =>
   ({ course, slug, title, goal, steps: STEPS.map(([id, name, minutes], i) => ({ id, name, minutes, blocks: blocks[i] })) });
@@ -9,3 +9,13 @@ export const lesson = (course: string, slug: string, title: string, goal: string
 type Extra = Pick<Question, "evidence" | "say">;
 export const mc = (id: string, q: string, options: string[], answer: number, why: string, x: Extra = {}): Question => ({ id, q, options, answer, why, ...x });
 export const fill = (id: string, q: string, accept: string[], why: string, x: Extra = {}): Question => ({ id, q, options: [], answer: -1, accept, why, ...x });
+
+export const TF = ["True", "False", "Not Given"];
+export const YN = ["Yes", "No", "Not Given"];
+/** "từ | phiên âm | nghĩa | ví dụ", đọc bằng giọng trình duyệt */
+export const words = (title: string, rows: string[]): Block => ({ t: "words", tts: true, title, items: rows.map((r) => { const [en, ipa, vi, ex] = r.split(" | "); return { en, ipa, vi, ex }; }) });
+/** Bài đọc: mỗi chuỗi 1 đoạn, tự gắn nhãn A, B, C */
+export const passage = (title: string, ...texts: string[]): Passage => ({ title, paras: texts.map((text, i) => ({ label: String.fromCharCode(65 + i), text })) });
+export const todo = (title: string, ...items: string[]): Block[] => [{ t: "todo", title, items }];
+/** "tên | giải thích" */
+export const rules = (title: string, ...rows: string[]): Block => ({ t: "rules", title, items: rows.map((r) => { const [name, desc] = r.split(" | "); return { name, desc }; }) });

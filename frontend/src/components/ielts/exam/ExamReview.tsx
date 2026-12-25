@@ -6,7 +6,7 @@ import { isTextQuestion, type ExamQuestion } from "./ExamQuestions";
 // Xem lại sau khi nộp: mỗi câu hiện "Bạn trả lời" cạnh "Đáp án đúng", lọc câu sai,
 // mở lại bài đọc ngay trong từng Part để đối chiếu.
 
-type ReviewRow = { questionNumber: number; userAnswer: any; correct: boolean; correctIndex: number | null; correctAnswer: string | null; options: string[] | null };
+type ReviewRow = { questionNumber: number; userAnswer: any; correct: boolean; correctIndex: number | null; correctAnswer: string | null; options: string[] | null; /** Lời chữa và câu trích (đề của khóa học) */ why?: string; evidence?: string };
 export type ReviewPart = { key: string; label: string; questions: ExamQuestion[]; sourceHtml?: string; sourceLabel?: string };
 
 function optionLabel(options: string[] | null, i: any) {
@@ -15,6 +15,7 @@ function optionLabel(options: string[] | null, i: any) {
   return options && Number.isInteger(idx) && options[idx] !== undefined ? options[idx] : String(i);
 }
 
+export type { ReviewRow };
 export function ExamReview({ parts, review }: { parts: ReviewPart[]; review: ReviewRow[] }) {
   const [filter, setFilter] = useState<"ALL" | "WRONG" | "RIGHT">("ALL");
   const byNumber = new Map(review.map((r) => [r.questionNumber, r]));
@@ -71,6 +72,8 @@ export function ExamReview({ parts, review }: { parts: ReviewPart[]; review: Rev
                         </p>
                         {!r?.correct && right && <p><span className="text-muted">Đáp án đúng: </span><b className="text-emerald-700">{right}</b></p>}
                       </div>
+                      {r?.evidence && <blockquote lang="en" className="border-l-4 border-highlight pl-3">{r.evidence}</blockquote>}
+                      {r?.why && <p className="text-foreground/80">{r.why}</p>}
                     </div>
                   </div>
                 );

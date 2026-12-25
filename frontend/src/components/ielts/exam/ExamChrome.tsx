@@ -18,7 +18,7 @@ export function ExamFrame({ children, fontSize }: { children: ReactNode; fontSiz
   );
 }
 
-export function ExamTopBar({ title, parts, activePart, onPart, timeLeft, font, onSubmit, submitting, submitLabel = "Nộp bài" }: {
+export function ExamTopBar({ title, parts, activePart, onPart, timeLeft, font, onSubmit, submitting, submitLabel = "Nộp bài", extra }: {
   title: string;
   parts?: PartTab[];
   activePart?: string;
@@ -28,6 +28,8 @@ export function ExamTopBar({ title, parts, activePart, onPart, timeLeft, font, o
   onSubmit: () => void;
   submitting?: boolean;
   submitLabel?: string;
+  /** Nút thêm cạnh đồng hồ (vd Tạm dừng) */
+  extra?: ReactNode;
 }) {
   const [timerHidden, setTimerHidden] = useState(false);
   const urgent = timeLeft <= 300;
@@ -63,6 +65,7 @@ export function ExamTopBar({ title, parts, activePart, onPart, timeLeft, font, o
               <button onClick={font.inc} disabled={!font.canInc} aria-label="Tăng cỡ chữ" className="w-9 h-9 text-base font-bold text-foreground hover:bg-primary-soft disabled:opacity-30 cursor-pointer">A+</button>
             </div>
           )}
+          {extra}
           <button
             onClick={() => setTimerHidden((v) => !v)}
             title={timerHidden ? "Hiện đồng hồ" : "Ẩn đồng hồ"}
@@ -96,7 +99,7 @@ export function ExamTopBar({ title, parts, activePart, onPart, timeLeft, font, o
 }
 
 // Màn hình trước khi bắt đầu — đồng hồ chỉ chạy khi học viên bấm bắt đầu; có bản nháp thì cho làm tiếp
-export function ExamIntro({ title, durationMin, facts, tips, draft, onStart, onResume, children }: {
+export function ExamIntro({ title, durationMin, facts, tips, draft, onStart, onResume, children, back = { href: "/ielts", label: "trang IELTS" }, source = "IELTS Cambridge" }: {
   title: string;
   durationMin: number;
   facts: string[];
@@ -105,15 +108,17 @@ export function ExamIntro({ title, durationMin, facts, tips, draft, onStart, onR
   onStart: () => void;
   onResume?: () => void;
   children?: ReactNode;
+  back?: { href: string; label: string };
+  source?: string;
 }) {
   const expired = draft && draft.timeLeft <= 0;
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12">
-        <Link href="/ielts" className="text-sm font-semibold text-primary hover:underline">← Về trang IELTS</Link>
+        <Link href={back.href} className="text-sm font-semibold text-primary hover:underline">← Về {back.label}</Link>
         <div className="ui-card p-6 sm:p-8 mt-4 space-y-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-muted">IELTS Cambridge</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted">{source}</p>
             <h1 className="ui-page-title mt-1">{title}</h1>
             <div className="flex flex-wrap gap-2 mt-3">
               <span className="ui-badge">{durationMin} phút</span>

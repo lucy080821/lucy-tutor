@@ -47,7 +47,7 @@ export type Block =
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
   | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }
   /** Bài có chấm: 1 trong 2 phần có thể trống. Kết quả lưu lại cho bước Chữa bài. */
-  | { t: "test"; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
+  | { t: "test"; /** Tên nhóm câu nối (hơn 4 lựa chọn), mặc định là chọn tiêu đề */ match?: string; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
   /** Bài mẫu tách thành phần có nhãn; `voice`: nghe được từng phần */
   | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
   /** Tự viết từng câu rồi so với câu mẫu, không chấm */
@@ -57,7 +57,7 @@ export type Block =
   | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
   /** Chữa mọi bài có chấm của buổi (test, essay) */
   | { t: "review" }
-  | { t: "words"; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
+  | { t: "words"; /** Chưa có mp3, dùng giọng trình duyệt */ tts?: boolean; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
   | { t: "todo"; title: string; items: string[] };
 

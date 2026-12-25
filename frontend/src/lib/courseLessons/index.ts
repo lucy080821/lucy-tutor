@@ -4,9 +4,12 @@ import { PRONUNCIATION } from "./pronunciation";
 import { PRONUNCIATION_01 } from "./pronunciation-01";
 import { READING } from "./reading";
 import { READING_01 } from "./reading-01";
+import { READING_2 } from "./reading-2";
+import { READING_3 } from "./reading-3";
+import { READING_4 } from "./reading-4";
 import { WRITING } from "./writing";
 
 /** Các buổi đã soạn, xếp theo khóa. Buổi nào có ở đây thì trang đề cương tự gắn link. */
-export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, READING_01, ...READING, ...WRITING, PRONUNCIATION_01, ...PRONUNCIATION];
+export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, READING_01, ...READING, ...READING_2, ...READING_3, ...READING_4, ...WRITING, PRONUNCIATION_01, ...PRONUNCIATION];
 export const lessonHref = (l: CourseLesson) => `/khoa-hoc/${l.course}/${l.slug}`;
 export const findLesson = (course: string, title: string) => COURSE_LESSONS.find((l) => l.course === course && l.title === title);
