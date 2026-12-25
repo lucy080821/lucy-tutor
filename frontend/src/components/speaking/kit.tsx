@@ -259,3 +259,13 @@ export function useSpeakingProgress(): [Record<string, number>, (slug: string, s
   try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") done = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
   return [done, (slug, stars) => set(JSON.stringify({ ...done, [slug]: Math.max(stars, done[slug] ?? 0) }))];
 }
+
+/** Bước nào của buổi nào đã học. Qua trò chơi cuối buổi (useSpeakingProgress) = xong cả buổi. */
+export function useStepProgress(): [(slug: string, step: string) => boolean, (slug: string, step: string) => void] {
+  const [raw, set] = useStored("lucy_speaking_steps");
+  const [done] = useSpeakingProgress();
+  let steps: Record<string, string[]> = {};
+  try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") steps = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
+  const has = (slug: string, step: string) => !!done[slug] || !!steps[slug]?.includes?.(step);
+  return [has, (slug, step) => { if (!has(slug, step)) set(JSON.stringify({ ...steps, [slug]: [...(steps[slug] ?? []), step] })); }];
+}

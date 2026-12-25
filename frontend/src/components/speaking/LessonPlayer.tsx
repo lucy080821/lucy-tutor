@@ -5,11 +5,12 @@ import Swal from "sweetalert2";
 import { LESSON_MINUTES, SELF_MINUTES, SPEAKING_STEPS, type SpeakingLesson, type SpeakingStep } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
 import { starsFromRatio } from "@/components/games/GameKit";
-import { CourseContext, MicButton, PlayButton, PracticeLine, playLine, stopLine, useCourse, useRecorder, useSpeakingProgress, useStudyMode, useTeacherMode, type StudyMode } from "./kit";
+import { CourseContext, MicButton, PlayButton, PracticeLine, playLine, stopLine, useCourse, useRecorder, useSpeakingProgress, useStepProgress, useStudyMode, useTeacherMode, type StudyMode } from "./kit";
 import Roleplay from "./Roleplay";
 import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
 import LessonPdf from "./LessonPdf";
+import { CourseOutline } from "./SpeakingPath";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
@@ -23,6 +24,7 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
   const [isTeacher, setTeacher] = useTeacherMode();
   const teacher = mode === "class" && isTeacher;
   const [done, saveDone] = useSpeakingProgress();
+  const [, markStep] = useStepProgress();
   const [present, setPresent] = useState(false);
   const [showVi, setShowVi] = useState(true);
   const [printing, setPrinting] = useState<"gv" | "hs" | null>(null);
@@ -46,6 +48,12 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
     window.location.replace(`#${s.id}`);
     root.current?.scrollIntoView({ block: "start" });
     if (present) root.current?.scrollTo({ top: 0 });
+  };
+
+  // Bấm "Tiếp" = xong bước này; riêng trò chơi phải đạt mới tính, giáo viên bấm qua để dạy thì không tính
+  const goNext = () => {
+    if (!teacher && current.id !== "tro-choi") markStep(lesson.slug, current.id);
+    goTo(step + 1);
   };
 
   // ── Trình chiếu ──
@@ -106,6 +114,8 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
 
   return (
     <CourseContext.Provider value={course}>
+    <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-6 lg:items-start">
+    <CourseOutline course={courseId} slug={lesson.slug} step={step} onStep={goTo} />
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
       {!present && (
         <div role="group" aria-label="Cách học" className="mb-4 grid sm:grid-cols-2 gap-3">
@@ -135,7 +145,7 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
 
       <div className={present ? "max-w-6xl mx-auto px-4 py-4 min-h-full flex flex-col" : ""}>
         <div className="flex flex-wrap items-center gap-2">
-          <nav ref={navRef} aria-label="Các bước của buổi học" className="relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1">
+          <nav ref={navRef} aria-label="Các bước của buổi học" className={`relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1 ${present ? "" : "lg:hidden"}`}>
             {steps.map((s, i) => (
               <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
                 className={`ui-chip shrink-0 min-h-10 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>
@@ -163,11 +173,12 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
 
         <div className="mt-4 flex justify-between gap-3">
           <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className="btn-outline bg-white px-5 py-2.5 cursor-pointer disabled:opacity-40">Bước trước</button>
-          {step < steps.length - 1 && <button type="button" onClick={() => goTo(step + 1)} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {steps[step + 1].name}</button>}
+          {step < steps.length - 1 && <button type="button" onClick={goNext} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {steps[step + 1].name}</button>}
         </div>
       </div>
 
       {printing && <div aria-hidden="true" style={{ position: "fixed", left: -10000, top: 0 }}><div ref={printRef}><LessonPdf lesson={lesson} kind={printing} /></div></div>}
+    </div>
     </div>
     </CourseContext.Provider>
   );

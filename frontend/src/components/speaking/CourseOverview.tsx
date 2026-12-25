@@ -3,11 +3,11 @@ import { COURSES, type CourseId } from "@/lib/speaking/courses";
 
 /** Tóm tắt khóa: số buổi, thời lượng và mỗi bước khác nhau ra sao giữa tự học và học với giáo viên. */
 export default function CourseOverview({ course }: { course: CourseId }) {
-  const { lessons, steps } = COURSES[course];
+  const { lessons, levels, steps } = COURSES[course];
   const n = lessons.length;
   return (
     <section aria-labelledby="cach-hoc" className="mb-12">
-      <h2 id="cach-hoc" className="ui-section-title text-2xl mb-6">{n} buổi, hai cách học</h2>
+      <h2 id="cach-hoc" className="ui-section-title text-2xl mb-6">{levels.length} module, {n} buổi, hai cách học</h2>
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="ui-card p-5">
           <h3 className="text-lg font-extrabold text-primary">Tự học</h3>

@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 const crumbs = [{ name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
 const faqs: Faq[] = [
   { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Không. Mở link là học được ngay. Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
-  { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi cấp chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Cấp 1." },
+  { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi module chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Module 1." },
   { q: "Giáo viên dùng trang này để dạy thế nào?", a: "Mở một buổi, chọn \"Học với giáo viên\" rồi tích \"Tôi là giáo viên\" để hiện giáo án theo từng bước, rồi bấm Trình chiếu khi dạy qua Zoom hoặc máy chiếu. Mỗi buổi 90 phút, có giáo án PDF, phiếu bài tập kèm đáp án và tin nhắn bài về nhà soạn sẵn để gửi phụ huynh." },
   { q: "AI chấm phát âm có chính xác không?", a: "AI nghe câu con đọc, cho điểm trên 100, chỉ ra từ nào nghe chưa rõ, nghe thành từ gì và cách đặt miệng, lưỡi để sửa. Điểm dựa trên việc máy có nghe ra đúng từ hay không, nên là ước lượng tốt để tự luyện, chưa thay được tai của giáo viên." },
   { q: "Ghi âm của con có bị lưu lại không?", a: "Không. Đoạn ghi âm chỉ gửi đi để chuyển thành chữ rồi bỏ. Phần nói với AI có bộ lọc từ ngữ không phù hợp, và AI không được hỏi địa chỉ, trường học hay số điện thoại. Phụ huynh vẫn nên ngồi cùng các em nhỏ." },
@@ -35,7 +35,7 @@ export default function Page() {
       <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="kids" />
         <section aria-labelledby="lo-trinh">
-          <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Lộ trình 4 cấp</h2>
+          <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 4 module</h2>
           <SpeakingPath course="kids" />
         </section>
 

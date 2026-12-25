@@ -13,7 +13,7 @@ function Page({ lesson, kind, page, pages, children }: { lesson: SpeakingLesson;
     <div data-pdf-page style={{ width: 800, height: 1131, padding: "34px 42px", boxSizing: "border-box", overflow: "hidden", background: "#fff", color: "#0f172a", fontFamily: "Calibri, Arial, sans-serif", fontSize: 14, lineHeight: 1.4 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderBottom: `2px solid ${NAVY}`, paddingBottom: 8, marginBottom: 12 }}>
         <div>
-          <div style={{ fontSize: 13, color: "#64748b" }}>{kind} · Buổi {lessons.findIndex((l) => l.slug === lesson.slug) + 1}/{lessons.length} · Cấp {lesson.level} {levels[lesson.level - 1].name}</div>
+          <div style={{ fontSize: 13, color: "#64748b" }}>{kind} · Buổi {lessons.findIndex((l) => l.slug === lesson.slug) + 1}/{lessons.length} · Module {lesson.level}: {levels[lesson.level - 1].name}</div>
           <div style={{ fontSize: 22, fontWeight: 800, color: NAVY }}>{lesson.title} – {lesson.en}</div>
         </div>
         <div style={{ fontSize: 12, color: "#64748b", textAlign: "right", whiteSpace: "nowrap" }}>lucytutor.online<br />Trang {page}/{pages}</div>

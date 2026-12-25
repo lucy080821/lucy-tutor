@@ -1,65 +1,134 @@
 "use client";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Swal from "sweetalert2";
+import { LESSON_MINUTES, SELF_MINUTES } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
-import { useSpeakingProgress } from "./kit";
+import { useSpeakingProgress, useStepProgress, useStudyMode } from "./kit";
 
-/** Danh sách buổi học theo cấp. "Khoá" chỉ là gợi ý thứ tự trên trình duyệt: bài đầu mỗi cấp luôn mở, giáo viên mở được mọi bài. */
+/** Lộ trình theo module: mở module → thấy các buổi, mở buổi → thấy 9 bước. Buổi nào cũng vào được, nút "Học tiếp" gợi ý thứ tự. */
 export default function SpeakingPath({ course }: { course: CourseId }) {
-  const { lessons, levels, path } = COURSES[course];
-  const router = useRouter();
+  const { lessons, levels, path, steps } = COURSES[course];
   const [done] = useSpeakingProgress();
-  const isOpen = (i: number) => {
-    const l = lessons[i], prev = lessons[i - 1];
-    return !prev || prev.level !== l.level || !!done[prev.slug] || !!done[l.slug];
-  };
-  const count = lessons.filter((l) => done[l.slug]).length;
+  const [stepDone] = useStepProgress();
+  const [mode] = useStudyMode();
   const nextUp = lessons.find((l) => !done[l.slug]);
-
-  const askOpen = async (i: number) => {
-    const prev = lessons[i - 1];
-    const r = await Swal.fire({
-      title: "Học buổi trước đã nhé?", text: `Buổi này nối tiếp buổi "${prev.title}". Giáo viên hoặc bạn đã biết rồi thì cứ mở luôn.`,
-      showCancelButton: true, confirmButtonText: "Vẫn mở buổi này", cancelButtonText: "Để sau",
-    });
-    if (r.isConfirmed) router.push(`${path}/${lessons[i].slug}`);
-  };
+  const count = lessons.filter((l) => done[l.slug]).length;
+  const started = lessons.some((l) => steps.some((s) => stepDone(l.slug, s.id)));
 
   return (
     <div>
-      {count > 0 && nextUp && (
+      {started && nextUp && (
         <div className="ui-card p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="font-bold text-foreground">Đã xong {count}/{lessons.length} buổi.</p>
           <Link href={`${path}/${nextUp.slug}`} className="btn-primary px-5 py-2.5">Học tiếp: {nextUp.title}</Link>
         </div>
       )}
-      <ol className="space-y-8">
-        {levels.map((lv) => (
-          <li key={lv.id} className="relative pl-6 sm:pl-10 border-l-4 border-primary/15">
-            <span aria-hidden="true" className="absolute -left-[22px] top-0 w-10 h-10 rounded-full bg-primary text-white font-extrabold flex items-center justify-center border-4 border-background">{lv.id}</span>
-            <h3 className="text-xl font-extrabold text-primary pl-1">Cấp {lv.id}: {lv.name} <span className="ui-badge align-middle ml-1">{lv.grades}</span></h3>
-            <p className="text-muted pl-1">{lv.desc}</p>
-            <ul className={`mt-4 grid sm:grid-cols-2 gap-4 ${lessons.length / levels.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-              {lessons.map((l, i) => l.level === lv.id && (
-                <li key={l.slug}>
-                  <Link href={`${path}/${l.slug}`} onClick={(e) => { if (!isOpen(i)) { e.preventDefault(); askOpen(i); } }}
-                    className={`ui-card ui-card-hover p-5 h-full flex flex-col ${isOpen(i) ? "" : "opacity-65"}`}>
-                    <span className="ui-badge self-start">Buổi {i + 1}</span>
-                    {l.vocab[0].pic && <span className="mt-3 text-3xl tracking-widest" aria-hidden="true">{l.vocab.slice(0, 3).map((v) => v.pic).join("")}</span>}
-                    <span className="block mt-3 text-lg font-extrabold text-primary">{l.title}</span>
-                    <span className="block text-sm font-bold text-foreground" lang="en">{l.en}</span>
-                    <span className="block text-sm text-muted mt-1 flex-1">{l.goal}</span>
-                    <span className={`mt-3 text-sm font-bold ${done[l.slug] ? "text-emerald-700" : "text-muted"}`}>
-                      {done[l.slug] ? `✓ Đã xong · ${done[l.slug]}/3 sao` : isOpen(i) ? "Bắt đầu học" : "Mở sau khi xong buổi trước"}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+      <ol className="space-y-4">
+        {levels.map((lv) => {
+          const own = lessons.filter((l) => l.level === lv.id);
+          const ticks = own.reduce((t, l) => t + steps.filter((s) => stepDone(l.slug, s.id)).length, 0);
+          const percent = Math.floor((ticks / (own.length * steps.length)) * 100);
+          return (
+            <li key={lv.id}>
+              <details className="group ui-card" open={lv.id === (nextUp?.level ?? 1)}>
+                <summary className="p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-4">
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-muted">Module {lv.id} · {own.length} buổi × {mode === "self" ? SELF_MINUTES : LESSON_MINUTES} phút</span>
+                    <h3 className="text-xl font-extrabold text-primary mt-1">{lv.name} <span className="ui-badge align-middle ml-1">{lv.grades}</span></h3>
+                    <span className="block text-muted mt-1">{lv.desc}</span>
+                    {percent > 0 && (
+                      <span className="mt-3 flex items-center gap-3 text-sm font-bold text-foreground">
+                        <span aria-hidden="true" className="block h-2 w-40 rounded-full bg-primary-soft overflow-hidden"><span className="block h-full bg-primary" style={{ width: `${percent}%` }} /></span>
+                        Đã học {percent}%
+                      </span>
+                    )}
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <ul className="border-t border-line divide-y divide-line px-5">
+                  {own.map((l) => {
+                    const n = steps.filter((s) => stepDone(l.slug, s.id)).length;
+                    return (
+                      <li key={l.slug} className="py-4">
+                        <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-muted">Buổi {lessons.indexOf(l) + 1}{done[l.slug] ? <span className="text-emerald-700"> · ✓ Đã xong, {done[l.slug]}/3 sao</span> : n > 0 && ` · ${n}/${steps.length} bước`}</p>
+                            <Link href={`${path}/${l.slug}`} className="text-lg font-extrabold text-primary hover:underline">{l.title}</Link>
+                            <p className="text-sm font-bold text-foreground" lang="en">{l.en}</p>
+                            <p className="text-sm text-muted mt-1">{l.goal}</p>
+                          </div>
+                          <Link href={`${path}/${l.slug}`} aria-label={`Vào buổi ${l.title}`} className={`${l === nextUp ? "btn-primary" : "btn-outline bg-white"} shrink-0 px-5 py-2 min-h-10 text-sm`}>{done[l.slug] ? "Học lại" : n > 0 ? "Học tiếp" : "Bắt đầu"}</Link>
+                        </div>
+                        <details className="mt-1">
+                          <summary className="py-2 text-sm font-bold text-primary cursor-pointer">Xem {steps.length} bước</summary>
+                          <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
+                            {steps.map((s) => (
+                              <li key={s.id}>
+                                <Link href={`${path}/${l.slug}#${s.id}`} className="flex items-center gap-2 min-h-10 text-sm hover:text-primary">
+                                  <StepTick on={stepDone(l.slug, s.id)} />{s.name}
+                                  <span className="ml-auto text-muted">{mode === "self" ? s.self.minutes : s.minutes} phút</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ol>
+                        </details>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            </li>
+          );
+        })}
       </ol>
     </div>
+  );
+}
+
+export function StepTick({ on }: { on: boolean }) {
+  return (
+    <span className={`w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center text-xs font-bold ${on ? "bg-emerald-600 border-emerald-600 text-white" : "border-line-strong"}`}>
+      {on && <><span aria-hidden="true">✓</span><span className="sr-only">Đã xong</span></>}
+    </span>
+  );
+}
+
+/** Mục lục khóa cạnh buổi học (chỉ máy tính; điện thoại dùng hàng bước cuộn ngang). */
+export function CourseOutline({ course, slug, step, onStep }: { course: CourseId; slug: string; step: number; onStep: (i: number) => void }) {
+  const { lessons, levels, path, steps } = COURSES[course];
+  const [done] = useSpeakingProgress();
+  const [stepDone] = useStepProgress();
+  const [mode] = useStudyMode();
+  const level = lessons.find((l) => l.slug === slug)?.level;
+  return (
+    <nav aria-label="Nội dung khóa học" className="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto ui-card p-3 text-sm">
+      {levels.map((lv) => (
+        <details key={lv.id} open={lv.id === level}>
+          <summary className="px-2 py-2.5 cursor-pointer font-extrabold text-primary">Module {lv.id}: {lv.name}</summary>
+          <ul className="pb-2">
+            {lessons.map((l, i) => l.level === lv.id && (
+              <li key={l.slug}>
+                <Link href={`${path}/${l.slug}`} aria-current={l.slug === slug ? "page" : undefined}
+                  className={`flex items-start gap-2 rounded-lg px-2 py-2 hover:bg-primary-soft ${l.slug === slug ? "font-bold text-primary" : "text-foreground"}`}>
+                  <StepTick on={!!done[l.slug]} /><span>{i + 1}. {l.title}</span>
+                </Link>
+                {l.slug === slug && (
+                  <ol className="ml-4 border-l border-line pl-2">
+                    {steps.map((s, k) => (
+                      <li key={s.id}>
+                        <button type="button" onClick={() => onStep(k)} aria-current={k === step ? "step" : undefined}
+                          className={`w-full flex items-center gap-2 rounded-lg px-2 py-2 text-left cursor-pointer ${k === step ? "bg-primary-soft font-bold text-primary" : "hover:bg-primary-soft"}`}>
+                          <StepTick on={stepDone(slug, s.id)} />{s.name}
+                          <span className="ml-auto shrink-0 text-xs text-muted">{mode === "self" ? s.self.minutes : s.minutes} phút</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </nav>
   );
 }

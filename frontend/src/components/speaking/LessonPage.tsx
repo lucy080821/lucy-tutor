@@ -34,20 +34,20 @@ export default function LessonPage({ course: id, slug }: { course: CourseId; slu
     <div className="min-h-screen bg-background">
       <BreadcrumbJsonLd items={[{ name: course.name, href: course.path }, { name: l.title, href: path }]} />
       <header className="bg-primary-soft border-b border-line">
-        <div className="max-w-5xl mx-auto px-4 py-6">
+        <div className="max-w-7xl mx-auto px-4 py-6">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="hover:text-primary">Trang chủ</Link> / <Link href={course.path} className="hover:text-primary">{course.name}</Link> / <span aria-current="page" className="text-foreground">{l.title}</span>
           </nav>
           <h1 className="ui-page-title mt-2">{l.title} <span className="font-bold text-foreground" lang="en">– {l.en}</span></h1>
-          <p className="ui-page-subtitle mt-1">Cấp {l.level}: {levels[l.level - 1].name} · Buổi {i + 1}/{lessons.length} · Tự học {SELF_MINUTES} phút hoặc học với giáo viên {LESSON_MINUTES} phút</p>
+          <p className="ui-page-subtitle mt-1">Module {l.level}: {levels[l.level - 1].name} · Buổi {i + 1}/{lessons.length} · Tự học {SELF_MINUTES} phút hoặc học với giáo viên {LESSON_MINUTES} phút</p>
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-4 py-6">
+      <div className="max-w-7xl mx-auto px-4 py-6">
         <LessonPlayer key={l.slug} course={id} lesson={l} next={next ? { slug: next.slug, title: next.title } : null} />
 
         {/* Nội dung buổi học render sẵn trong HTML: đọc được khi không bật JS và để Google hiểu trang */}
-        <details className="mt-12 ui-card px-5 py-1">
+        <details className="mt-12 lg:ml-[19.5rem] ui-card px-5 py-1">
           <summary className="py-4 cursor-pointer"><h2 className="inline font-bold text-primary text-lg">Xem nhanh toàn bộ nội dung buổi học</h2></summary>
           <div className="pb-5 space-y-6">
             <div className="overflow-x-auto">
