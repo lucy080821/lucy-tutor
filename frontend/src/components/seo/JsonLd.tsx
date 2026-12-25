@@ -13,7 +13,7 @@ export default function JsonLd() {
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         description: SITE_DESCRIPTION,
-        // Liên hệ thật (giống khối #lien-he trên trang chủ)
+        // Liên hệ thật (giống khối #lien-he trên trang /khoa-hoc)
         email: "admin@lucytutor.online",
         telephone: "+84869603164",
         contactPoint: {

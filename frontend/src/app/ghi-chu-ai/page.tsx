@@ -200,7 +200,7 @@ export default function Page() {
           <p className="text-muted mt-3 max-w-xl mx-auto">Mở là dùng, không cần đăng nhập. Ghi chú luôn là của bạn — xuất ra Markdown, PDF, ảnh bất cứ lúc nào.</p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href={APP} className="btn-primary px-7 py-3.5 text-base">Mở Ghi chú ngay — miễn phí</Link>
-            <Link href="/#cong-cu-mien-phi" className="btn-outline px-7 py-3.5 text-base">Xem công cụ học miễn phí</Link>
+            <Link href="/khoa-hoc#cong-cu-mien-phi" className="btn-outline px-7 py-3.5 text-base">Xem công cụ học miễn phí</Link>
           </div>
         </section>
       </div>

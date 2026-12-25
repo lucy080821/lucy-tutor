@@ -12,6 +12,7 @@ import { COURSES } from "@/lib/speaking/courses";
 // (dashboard, teacher, trang theo id) còn bị chặn thêm ở robots.ts.
 const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/khoa-hoc", priority: 0.9, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/auth", priority: 0.5, changeFrequency: "monthly" },
   // Trang giới thiệu công khai của game cần tài khoản (/farm bản thân noindex vì phải đăng nhập)
@@ -26,7 +27,8 @@ const TOOL_ROUTES = [
 
 // Ảnh chụp thật trên từng trang (sitemap ảnh giúp Google Images lập chỉ mục)
 const PAGE_IMAGES: Record<string, string[]> = {
-  "": [PHOTOS.homeCta.src, PHOTOS.homeFaq.src, "/images/photos/home/hoc-tieng-anh-online-cung-ai.webp", "/images/photos/home/giao-vien-day-hoc-bang-tuong-tac.webp"],
+  "": [PHOTOS.pronunciation.src, PHOTOS.placement.src],
+  "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.homeFaq.src],
   "/kiem-tra-trinh-do-tieng-anh": [PHOTOS.placement.src],
   "/cham-writing-mien-phi": [PHOTOS.writing.src],
   "/ielts-band-calculator": [PHOTOS.ielts.src],

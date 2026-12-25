@@ -1,9 +1,11 @@
 import { pageMetadata } from "@/lib/seo";
-import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
+import { ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
 import SpeakingPath from "@/components/speaking/SpeakingPath";
 import CourseOverview from "@/components/speaking/CourseOverview";
 import { RESCUE_PHRASES, SPEAKING_LESSONS, SPEAKING_PATH } from "@/lib/speaking/lessons";
 import { PHOTOS } from "@/lib/photos";
+import CourseHero from "@/components/courses/CourseHero";
+import { ALL_COURSES } from "@/lib/courses";
 
 // Từ khoá chính: "tiếng anh giao tiếp cho học sinh"
 // Từ khoá phụ: tiếng anh giao tiếp cho trẻ em, luyện nói tiếng anh cho học sinh tiểu học / THCS, giáo án dạy nói tiếng anh
@@ -15,7 +17,8 @@ export const metadata = pageMetadata({
   keywords: ["tiếng anh giao tiếp cho học sinh", "tiếng anh giao tiếp cho trẻ em", "luyện nói tiếng anh cho học sinh tiểu học", "tiếng anh giao tiếp thcs", "giáo án dạy nói tiếng anh", "nói chuyện với người nước ngoài"],
 });
 
-const crumbs = [{ name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
+const course = ALL_COURSES.find((c) => c.slug === "giao-tiep-hoc-sinh")!;
+const crumbs = [{ name: "Khóa học", href: "/khoa-hoc" }, { name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
 const faqs: Faq[] = [
   { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Không. Mở link là học được ngay. Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
   { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi module chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Module 1." },
@@ -28,9 +31,10 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-background">
       <ToolJsonLd name={title} path={SPEAKING_PATH} description={description} crumbs={crumbs} faqs={faqs} image={PHOTOS.pronunciation} />
-      <ToolBanner crumbs={crumbs} title={title}
-        subtitle="Học đúng những câu dùng được khi gặp người nước ngoài: chào hỏi, chỉ đường, mua đồ, rủ bạn đi chơi. Nghe giọng Anh, nói theo, đóng vai rồi trò chuyện với AI."
-        photo={PHOTOS.pronunciation} highlights={["12 buổi, từ dễ đến khó", "Có giáo án cho giáo viên"]} cta="Xem lộ trình" />
+      <CourseHero course={course} title={title}
+        subtitle="Học đúng những câu dùng được khi gặp người nước ngoài: chào hỏi, chỉ đường, mua đồ, rủ bạn đi chơi. Nghe giọng Anh, nói theo, đóng vai rồi trò chuyện với AI.">
+        <a href="#bat-dau" className="btn-outline min-h-[46px]">Xem lộ trình</a>
+      </CourseHero>
 
       <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="kids" />

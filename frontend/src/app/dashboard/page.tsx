@@ -11,6 +11,11 @@ import { useIeltsProgress } from "@/components/ielts/IeltsProgress";
 import { useNotesInsights } from "@/components/notes/useNotesInsights";
 import Swal from 'sweetalert2';
 
+// Kéo theo dữ liệu bài học của 2 khóa giao tiếp nên tải riêng, không gộp vào bundle của dashboard.
+const MyCourses = dynamic(() => import("@/components/courses/MyCourses"), {
+  loading: () => <div className="ui-card p-10 mb-10 text-center text-muted">Đang tải khóa học...</div>,
+});
+
 // FullCalendar (+ its plugins) is only needed on the CALENDAR tab — load it on demand instead of
 // shipping/compiling it with every dashboard visit.
 const CalendarComponent = dynamic(() => import("@/components/calendar/CalendarComponent"), {
@@ -414,21 +419,18 @@ export default function StudentDashboard() {
     ]
   };
   const practiceSections: NavSection[] = [
-    { id: "SPEAKING_COURSES", label: "Khóa Giao Tiếp", items: linkItems([
-      ["COURSE_WORK_LINK", "Người Đi Làm", "message", "/tieng-anh-giao-tiep-cho-nguoi-di-lam"],
-      ["COURSE_KIDS_LINK", "Học Sinh Lớp 3–9", "message", "/tieng-anh-giao-tiep-cho-hoc-sinh"],
-    ]) },
-    { id: "SKILLS", label: CLASSES_ENABLED ? "Luyện 4 Kỹ Năng" : "Luyện Kỹ Năng", items: linkItems([
+    { id: "PROGRESS", label: "Tiến Độ", items: [
+      ...linkItems([["STUDY_PLAN_LINK", "Lộ Trình Học", "route", "/study-plan", "study_plan"]]),
+      tabItem("NOTEBOOK", "Sổ Tay Lỗi Sai", "notebook"),
+      tabItem("LEADERBOARD", "Bảng Xếp Hạng", "trophy"),
+    ] },
+    { id: "TOOLS", label: "Công Cụ Luyện Thêm", items: linkItems([
       ["LISTENING_LINK", "Luyện Nghe", "headphones", "/listening", "listening"],
       ["CONVERSATION_LINK", "Luyện Nói", "message", "/conversation", "speaking_conversation"],
       ["READING_LINK", "Luyện Đọc", "bookOpen", "/reading", "reading"],
       ["WRITING_LINK", "Luyện Viết", "penLine", "/writing", "writing"],
-    ]) },
-    { id: "EXAM_PREP", label: "Luyện Thi", items: linkItems([
       ["MOCK_TEST_LINK", "Đề Thi Thử THPT", "flag", "/mock-test", "mock_test"],
       ["IELTS_LINK", "IELTS Cambridge", "award", "/ielts", "ielts"],
-    ]) },
-    { id: "FOUNDATION", label: "Phòng Gym & Phát Âm", items: linkItems([
       ["GYM_LINK", "Phòng Gym Từ Vựng", "letters", "/gym", "gym"],
       ["GRAMMAR_GYM_LINK", "Phòng Gym Ngữ Pháp", "layers", "/grammar-gym", "grammar_gym"],
       ["PRONUNCIATION_LINK", "Luyện Phát Âm", "mic", "/pronunciation", "pronunciation"],
@@ -436,14 +438,9 @@ export default function StudentDashboard() {
       ["GAMES_QILIN_LINK", "Game Qilin Run", "gamepad", "/game-hoc-tieng-anh"],
       ["GAMES_G3_LINK", "Trò Chơi Lớp 3", "gamepad", "/games/lop-3"],
     ]) },
-    { id: "PROGRESS", label: "Tiến Độ", items: [
-      ...linkItems([["STUDY_PLAN_LINK", "Lộ Trình Học", "route", "/study-plan", "study_plan"]]),
-      tabItem("NOTEBOOK", "Sổ Tay Lỗi Sai", "notebook"),
-      tabItem("LEADERBOARD", "Bảng Xếp Hạng", "trophy"),
-    ] },
   ];
   const navSections: NavSection[] = [
-    { id: "MAIN", items: [tabItem("OVERVIEW", "Tổng Quan", "dashboard"), { id: "FARM_LINK", label: "Nông Trại Qilin", icon: "sprout", href: "/farm", badge: farmAlerts > 0 ? farmAlerts : undefined }, { id: "NOTES_LINK", label: "Ghi Chú", icon: "stickyNote", href: "/notes" }] },
+    { id: "MAIN", items: [tabItem("OVERVIEW", "Khóa Của Tôi", "dashboard"), { id: "COURSES_LINK", label: "Tất Cả Khóa Học", icon: "book", href: "/khoa-hoc" }, { id: "FARM_LINK", label: "Nông Trại Qilin", icon: "sprout", href: "/farm", badge: farmAlerts > 0 ? farmAlerts : undefined }, { id: "NOTES_LINK", label: "Ghi Chú", icon: "stickyNote", href: "/notes" }] },
     ...(!CLASSES_ENABLED ? practiceSections : isClassless ? [...practiceSections, classSection] : [classSection, ...practiceSections]),
   ];
 
@@ -809,6 +806,8 @@ export default function StudentDashboard() {
           </div>
         )}
 
+        {user && activeTab === "OVERVIEW" && <MyCourses userId={user.id} />}
+
         {/* Dashboard Header - User Info Sync */}
         {user && (
           <div className="ui-hero mb-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 px-5 sm:px-6 py-5 shadow-card">
@@ -909,7 +908,7 @@ export default function StudentDashboard() {
         {/* VIEW: OVERVIEW */}
         {activeTab === "OVERVIEW" && (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-10">
-            <h1 className="ui-page-title">Tổng Quan Học Tập</h1>
+            <h2 className="ui-serif text-3xl pt-4">Luyện thêm</h2>
 
             {/* Nông Trại Qilin — trò chơi nổi bật: luôn có lối vào rõ ràng + nhắc việc đang chờ */}
             <div className="ui-card overflow-hidden border-l-4 border-l-highlight">

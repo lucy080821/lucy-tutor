@@ -1,9 +1,11 @@
 import { pageMetadata } from "@/lib/seo";
-import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
+import { ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
 import SpeakingPath from "@/components/speaking/SpeakingPath";
 import CourseOverview from "@/components/speaking/CourseOverview";
 import { WORK_PATH } from "@/lib/speaking/work";
 import { PHOTOS } from "@/lib/photos";
+import CourseHero from "@/components/courses/CourseHero";
+import { ALL_COURSES } from "@/lib/courses";
 
 // Từ khoá chính: "tiếng anh giao tiếp cho người đi làm"
 // Từ khoá phụ: khóa học tiếng anh cho người đi làm, tiếng anh công sở, phỏng vấn tiếng anh, thuyết trình tiếng anh
@@ -16,10 +18,11 @@ export const metadata = pageMetadata({
   keywords: ["tiếng anh giao tiếp cho người đi làm", "khóa học tiếng anh cho người đi làm", "tiếng anh công sở", "phỏng vấn tiếng anh", "thuyết trình tiếng anh", "đàm phán tiếng anh"],
 });
 
-const crumbs = [{ name: "Tiếng Anh giao tiếp cho người đi làm", href: WORK_PATH }];
+const course = ALL_COURSES.find((c) => c.slug === "giao-tiep-nguoi-di-lam")!;
+const crumbs = [{ name: "Khóa học", href: "/khoa-hoc" }, { name: "Tiếng Anh giao tiếp cho người đi làm", href: WORK_PATH }];
 const faqs: Faq[] = [
   { q: "Tự học và học với giáo viên khác nhau thế nào?", a: "Nội dung và 9 bước giống nhau. Khi tự học (khoảng 45 phút), AI đóng vai người đối thoại, chấm phát âm và sửa câu. Khi học với giáo viên (90 phút), giáo viên dẫn từng bước, đóng vai trực tiếp, hỏi vặn ngoài kịch bản và góp ý tại chỗ. Bạn đổi qua lại lúc nào cũng được." },
-  { q: "Trang này có giáo viên dạy kèm không?", a: "Trang cung cấp giáo án, màn hình trình chiếu và phiếu bài tập để giáo viên của bạn dạy. Muốn hỏi về lớp học có giáo viên, hãy liên hệ Lucy Tutor ở cuối trang chủ." },
+  { q: "Trang này có giáo viên dạy kèm không?", a: "Trang cung cấp giáo án, màn hình trình chiếu và phiếu bài tập để giáo viên của bạn dạy. Muốn hỏi về lớp học có giáo viên, hãy liên hệ Lucy Tutor ở cuối trang Khóa học." },
   { q: "Tôi nên bắt đầu từ buổi nào?", a: "Nếu còn ngại mở lời, bắt đầu từ buổi 1. Nếu đã nói được những chuyện thường ngày thì vào Module 2 (B1). Module 3 (B2) dành cho người cần phỏng vấn, thuyết trình và đàm phán. Buổi nào cũng mở sẵn, bạn vào thẳng buổi mình cần cũng được." },
   { q: "AI có nói giống người thật không?", a: "AI có tính cách riêng, phản ứng theo câu bạn nói và đưa ra chuyện bất ngờ giữa chừng, ví dụ khách đòi giảm thêm hay hạn chót bị dời. Càng về module sau, AI càng khó tính. Hiện AI nói theo lượt: bạn nói xong thì AI mới trả lời." },
   { q: "Có mất phí hay cần đăng nhập không?", a: "Không. Tiến độ được lưu trên trình duyệt bạn đang dùng, nên đổi máy thì sẽ bắt đầu lại. Ghi âm chỉ dùng để nghe ra chữ, không lưu lại." },
@@ -29,9 +32,10 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-background">
       <ToolJsonLd name={title} path={WORK_PATH} description={description} crumbs={crumbs} faqs={faqs} image={photo} />
-      <ToolBanner crumbs={crumbs} title={title}
-        subtitle="Mỗi buổi là một tình huống thật ở chỗ làm, có mục tiêu phải đạt và chuyện bất ngờ phải xử lý. Nói thử, được sửa, rồi nói lại tốt hơn."
-        photo={photo} highlights={["12 buổi, từ A2 đến B2", "Tự học hoặc có giáo viên"]} cta="Xem 12 buổi học" />
+      <CourseHero course={course} title={title}
+        subtitle="Mỗi buổi là một tình huống thật ở chỗ làm, có mục tiêu phải đạt và chuyện bất ngờ phải xử lý. Nói thử, được sửa, rồi nói lại tốt hơn.">
+        <a href="#bat-dau" className="btn-outline min-h-[46px]">Xem 12 buổi học</a>
+      </CourseHero>
 
       <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="work" />
