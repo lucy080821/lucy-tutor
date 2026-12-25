@@ -44,10 +44,10 @@ export function getSessionRole(): string | null {
 }
 
 // 4 loại tài khoản tách biệt, mỗi loại chỉ vào đúng khu vực của mình:
-// STUDENT -> /dashboard, TEACHER -> /teacher, NOTES (tài khoản chỉ dùng cho Ghi chú) -> /notes,
+// STUDENT -> /dashboard, TEACHER -> /teacher, NOTES (tài khoản chỉ dùng cho Ghi chú) -> /auth để đăng nhập tài khoản học (bấm "Khóa của tôi" mà ra /notes thì khó hiểu),
 // ADMIN -> chỉ /administrator (đăng nhập riêng, không dùng phiên userId này). Role lạ không có chỗ trong luồng userId -> null.
-export function homeForRole(role: string | null | undefined): "/dashboard" | "/teacher" | "/notes" | null {
-  return role === "STUDENT" ? "/dashboard" : role === "TEACHER" ? "/teacher" : role === "NOTES" ? "/notes" : null;
+export function homeForRole(role: string | null | undefined): "/dashboard" | "/teacher" | "/auth" | null {
+  return role === "STUDENT" ? "/dashboard" : role === "TEACHER" ? "/teacher" : role === "NOTES" ? "/auth" : null;
 }
 
 // Gọi khi trang phát hiện tài khoản không thuộc khu vực này: chuyển về đúng khu vực của tài khoản,
