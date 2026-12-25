@@ -19,17 +19,17 @@ export const IELTS = {
   name: "IELTS Speaking",
   lessons: Object.entries(M).flatMap(([level, list]): IeltsTopic[] => list.map(([slug, title, en]) => ({ slug: `part-1/${slug}`, level: Number(level), title, en }))),
   levels: [
-    { id: 1, name: "Bản thân và nơi sống", desc: "Nhóm hay gặp nhất, gồm các câu mở đầu về học tập, công việc, quê hương, nơi ở." },
-    { id: 2, name: "Con người quanh bạn", desc: "Bạn bè, thầy cô, làm việc nhóm và mạng xã hội." },
-    { id: 3, name: "Thói quen hằng ngày", desc: "Ngủ nghỉ, đúng giờ, cuối tuần. Luyện thì hiện tại đơn và trạng từ chỉ tần suất." },
-    { id: 4, name: "Giải trí và sở thích", desc: "Phim, nhạc, sách, thể thao. Luyện nói vì sao thích và không thích." },
-    { id: 5, name: "Ăn uống, thiên nhiên, đi lại", desc: "Luyện miêu tả và so sánh." },
-    { id: 6, name: "Học hỏi và liên lạc", desc: "Toán, lịch sử, thư từ, tin tức. Luyện so sánh xưa và nay." },
+    { id: 1, name: "You and where you live", desc: "Nhóm hay gặp nhất, gồm các câu mở đầu về học tập, công việc, quê hương, nơi ở." },
+    { id: 2, name: "People around you", desc: "Bạn bè, thầy cô, làm việc nhóm và mạng xã hội." },
+    { id: 3, name: "Daily habits", desc: "Ngủ nghỉ, đúng giờ, cuối tuần. Luyện thì hiện tại đơn và trạng từ chỉ tần suất." },
+    { id: 4, name: "Entertainment and hobbies", desc: "Phim, nhạc, sách, thể thao. Luyện nói vì sao thích và không thích." },
+    { id: 5, name: "Food, nature and travel", desc: "Luyện miêu tả và so sánh." },
+    { id: 6, name: "Learning and communication", desc: "Toán, lịch sử, thư từ, tin tức. Luyện so sánh xưa và nay." },
   ],
   steps: [
-    { id: "tu-vung", name: "Từ vựng", minutes: 4 },
-    { id: "cau-mau", name: "Câu hỏi và câu mẫu", minutes: 8 },
-    { id: "giam-khao", name: "Nói với giám khảo", minutes: 6 },
+    { id: "tu-vung", name: "Vocabulary", minutes: 4 },
+    { id: "cau-mau", name: "Questions and sample answers", minutes: 8 },
+    { id: "giam-khao", name: "Talk to the examiner", minutes: 6 },
   ],
 };
 export const TOPIC_MINUTES = IELTS.steps.reduce((t, s) => t + s.minutes, 0);
