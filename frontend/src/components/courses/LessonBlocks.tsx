@@ -245,7 +245,7 @@ type Pair = Of<"pairs">["items"][number][number];
 function PairWord({ word, other }: { word: Pair; other: Pair }) {
   const [heard, setHeard] = useState("");
   const { state, error, toggle } = useRecorder(setHeard, { seconds: 4 });
-  const said = heard.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const said = heard.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const is = (w: Pair) => [w.en, ...(w.also ?? [])].some((x) => said.includes(x));
   return (
     <div className="p-4 min-w-0">

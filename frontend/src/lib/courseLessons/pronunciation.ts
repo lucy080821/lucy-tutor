@@ -44,7 +44,7 @@ export const PRONUNCIATION: CourseLesson[] = [
           [{ en: "pen", ipa: "/pen/", vi: "bút" }, { en: "pan", ipa: "/pæn/", vi: "chảo" }],
           [{ en: "said", ipa: "/sed/", vi: "đã nói" }, { en: "sad", ipa: "/sæd/", vi: "buồn" }],
           [{ en: "send", ipa: "/send/", vi: "gửi" }, { en: "sand", ipa: "/sænd/", vi: "cát" }],
-          [{ en: "bet", ipa: "/bet/", vi: "cá cược" }, { en: "bat", ipa: "/bæt/", vi: "con dơi; gậy" }],
+          [{ en: "beg", ipa: "/beɡ/", vi: "cầu xin" }, { en: "bag", ipa: "/bæɡ/", vi: "túi" }],
         ],
       },
       {
@@ -88,7 +88,7 @@ export const PRONUNCIATION: CourseLesson[] = [
         hear("k1", "three", ["three", "tree"], 0, "Có hơi thổi qua lưỡi: three là số ba.", "a"),
         hear("k2", "sink", ["think", "sink"], 1, "Tiếng xì sắc hơn: sink là bồn rửa, chìm.", "a"),
         hear("k3", "they", ["day", "they"], 1, "Âm mềm, lưỡi giữa răng: they là họ.", "a"),
-        hear("k4", "tin", ["thin", "tin"], 1, "Âm bật dứt khoát: tin là hộp thiếc.", "a"),
+        hear("k4", "tank", ["thank", "tank"], 1, "Âm bật dứt khoát: tank là bể chứa.", "a"),
       ],
     }],
     [
@@ -110,7 +110,7 @@ export const PRONUNCIATION: CourseLesson[] = [
         t: "pairs", title: "Nghe từng cặp rồi đọc", intro: PAIRS, items: [
           [{ en: "three", ipa: "/θriː/", vi: "số ba", also: ["3"] }, { en: "tree", ipa: "/triː/", vi: "cái cây" }],
           [{ en: "think", ipa: "/θɪŋk/", vi: "nghĩ" }, { en: "sink", ipa: "/sɪŋk/", vi: "bồn rửa; chìm", also: ["sync"] }],
-          [{ en: "thin", ipa: "/θɪn/", vi: "mỏng, gầy" }, { en: "tin", ipa: "/tɪn/", vi: "hộp thiếc" }],
+          [{ en: "thank", ipa: "/θæŋk/", vi: "cảm ơn" }, { en: "tank", ipa: "/tæŋk/", vi: "bể chứa; xe tăng" }],
           [{ en: "mouth", ipa: "/maʊθ/", vi: "miệng" }, { en: "mouse", ipa: "/maʊs/", vi: "con chuột" }],
           [{ en: "they", ipa: "/ðeɪ/", vi: "họ" }, { en: "day", ipa: "/deɪ/", vi: "ngày" }],
           [{ en: "then", ipa: "/ðen/", vi: "sau đó" }, { en: "den", ipa: "/den/", vi: "hang thú" }],

@@ -64,7 +64,7 @@ export function ChartBlock({ b }: { b: Of<"chart"> }) {
   return (
     <figure className="max-w-[46em] rounded-2xl bg-white p-5">
       <figcaption><span lang="en" className="font-bold">{b.title}</span><span className="block text-muted">Số liệu minh họa, soạn riêng cho bài học.</span></figcaption>
-      <svg viewBox="0 0 520 262" role="img" aria-label={`${b.title}. Số liệu đầy đủ ở bảng bên dưới.`} className="mt-3 w-full h-auto text-[13px]">
+      <svg viewBox="0 0 520 262" role="img" aria-label={`${b.title}. Số liệu đầy đủ ở bảng bên dưới.`} className="mt-3 w-full h-auto text-[13px] max-sm:text-[19px]">
         {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1="44" x2="424" y1={Y(v)} y2={Y(v)} stroke="#dfe3ec" /><text x="36" y={Y(v) + 4} textAnchor="end" fill="#4b5568">{v}{b.unit}</text></g>)}
         {b.x.map((x, i) => <text key={x} x={X(i)} y="252" textAnchor="middle" fill="#4b5568">{x}</text>)}
         {b.series.map((s, k) => (
