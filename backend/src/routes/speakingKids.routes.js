@@ -203,7 +203,9 @@ router.post('/test', async (req, res) => {
   if (badAt >= 0) return res.status(400).json({ error: `Câu tự nói ${badAt + 1}: ${check(said[badAt])}`, at: badAt });
   const refund = take('chat', req);
   if (!refund) return res.status(429).json({ error: 'Hôm nay đã hết lượt chấm bài. Câu trả lời vẫn được giữ trên máy này, mai chấm tiếp nhé!' });
-  const numbered = test.tasks.map((t, i) => ({ n: i + 1, kind: t.type, prompt: t.say, situation: t.where, shouldCover: t.points, transcript: said[i] })).filter((t) => t.transcript);
+  // Đánh số liên tục các câu đã nói: để số nhảy cóc (câu 2 bỏ trống) thì AI tự đánh số lại và không khớp
+  const spoken = test.tasks.map((_, i) => i).filter((i) => said[i]);
+  const numbered = spoken.map((at, k) => { const t = test.tasks[at]; return { n: k + 1, kind: t.type, prompt: t.say, situation: t.where, shouldCover: t.points, transcript: said[at] }; });
   const you = adult ? 'bạn' : 'em';
   try {
     const out = await askJson(groq, [
@@ -222,7 +224,7 @@ Reply ONLY with JSON: {"items":[{"n":1,"task":0,"note":"","better":""}],"clarity
       && [p.clarity, p.vocabulary, p.grammar].every((x) => Number.isFinite(Number(x)) && x !== null)
       && ![p.strength, p.focus, ...p.items.flatMap((i) => [i?.note, i?.better])].some((t) => check(String(t || ''))), 4000);
     const items = test.tasks.map((_, i) => {
-      const it = said[i] && out.items.find((x) => Number(x?.n) === i + 1);
+      const it = said[i] && out.items.find((x) => Number(x?.n) === spoken.indexOf(i) + 1);
       return it ? { task: clamp(it.task), note: str(it.note), better: cleanText(it.better).slice(0, 2500) } : null;
     });
     res.json({
