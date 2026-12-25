@@ -84,6 +84,7 @@ model User {
   ieltsWritingAttempts   IeltsWritingAttempt[]
   ieltsSpeakingAttempts  IeltsSpeakingAttempt[]
   ieltsStudySessions     IeltsStudySession[]
+  learnProgress          LearnProgress?
   ieltsReadingAnnotations IeltsReadingAnnotation[]
 
   blogPosts         BlogPost[]         @relation("BlogPostAuthor")
@@ -121,6 +122,14 @@ model LoginCode {
   sentAt    DateTime
   sends     Int      @default(1)
   windowAt  DateTime
+}
+
+// Tiến độ các khóa nói: { done, steps, tests } — xem utils/learnProgress.js
+model LearnProgress {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data      Json
+  updatedAt DateTime @default(now()) @updatedAt
 }
 
 model PasswordResetRequest {

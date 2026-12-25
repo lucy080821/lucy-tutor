@@ -4,6 +4,7 @@ import { audioSrc } from "@/lib/speaking/lessons";
 import { COURSES, type SpeakingCourse } from "@/lib/speaking/courses";
 import { ACCENTS, VOICES, type Voice } from "@/lib/speaking/voices";
 import { matchSpoken } from "@/lib/textGrading";
+import { STORE_CHANGE, syncProgress } from "@/lib/speaking/progressSync";
 
 export const SPEAKING_API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/speaking-kids`;
 
@@ -231,19 +232,18 @@ export function PlayButton({ text, voice = "a", slow = false, recorded = true, l
   );
 }
 
-// ───────────── Tiến độ + tuỳ chọn, lưu trên trình duyệt ─────────────
-const CHANGE = "lucy:speaking-store";
+// ───────────── Tiến độ + tuỳ chọn, lưu trên trình duyệt (tiến độ còn đồng bộ vào tài khoản, xem progressSync.ts) ─────────────
 const subscribe = (cb: () => void) => {
-  window.addEventListener(CHANGE, cb);
+  window.addEventListener(STORE_CHANGE, cb);
   window.addEventListener("storage", cb);
-  return () => { window.removeEventListener(CHANGE, cb); window.removeEventListener("storage", cb); };
+  return () => { window.removeEventListener(STORE_CHANGE, cb); window.removeEventListener("storage", cb); };
 };
 const read = (key: string) => { try { return localStorage.getItem(key) ?? ""; } catch { return ""; } };
 export function useStored(key: string): [string, (v: string) => void] {
   const value = useSyncExternalStore(subscribe, () => read(key), () => "");
   const set = useCallback((v: string) => {
     try { localStorage.setItem(key, v); } catch { /* chế độ riêng tư: bỏ qua, chỉ không nhớ được */ }
-    window.dispatchEvent(new Event(CHANGE));
+    window.dispatchEvent(new Event(STORE_CHANGE));
   }, [key]);
   return [value, set];
 }
@@ -264,6 +264,7 @@ export function useStudyMode(): [StudyMode, (m: StudyMode) => void] {
 /** slug → số sao cao nhất (1–3). Có mặt trong đây = đã hoàn thành bài. */
 export function useSpeakingProgress(): [Record<string, number>, (slug: string, stars: number) => void] {
   const [raw, set] = useStored("lucy_speaking_done");
+  useEffect(syncProgress, []); // trang nào hiện tiến độ cũng gọi hook này
   let done: Record<string, number> = {};
   try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") done = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
   return [done, (slug, stars) => set(JSON.stringify({ ...done, [slug]: Math.max(stars, done[slug] ?? 0) }))];

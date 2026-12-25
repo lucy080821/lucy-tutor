@@ -26,7 +26,7 @@ const faqs: Faq[] = [
   { q: "Nên trả lời mỗi câu dài bao nhiêu?", a: "Khoảng 2 đến 4 câu. Trả lời thẳng câu hỏi, thêm một lý do, rồi thêm một chi tiết hoặc ví dụ của chính bạn. Trả lời một từ thì không đủ để giám khảo đánh giá, còn nói quá dài thì giám khảo sẽ ngắt." },
   { q: "Có nên học thuộc câu mẫu không?", a: "Không. Hãy mượn cách mở rộng ý và cụm từ, rồi thay bằng chuyện của bạn. Câu trả lời học thuộc nghe đều giọng, lệch câu hỏi và dễ bị giám khảo nhận ra." },
   { q: "Band AI đưa ra có đúng với thi thật không?", a: "Đó là ước tính dựa trên bản chữ của bài nói, theo ba tiêu chí: trôi chảy và mạch lạc, vốn từ, ngữ pháp. AI không chấm phát âm, là tiêu chí thứ tư khi thi thật. Dùng band này để so các lần luyện với nhau." },
-  { q: "Có mất phí hay cần đăng nhập không?", a: "Khóa học miễn phí. Xem lộ trình và câu mẫu thì không cần tài khoản, bấm vào học mới cần đăng nhập bằng email. Tiến độ và band được lưu trên trình duyệt bạn đang dùng, nên đổi máy thì sẽ bắt đầu lại. Ghi âm chỉ dùng để nghe ra chữ, không lưu lại." },
+  { q: "Có mất phí hay cần đăng nhập không?", a: "Khóa học miễn phí. Xem lộ trình và câu mẫu thì không cần tài khoản, bấm vào học mới cần đăng nhập bằng email. Tiến độ và band được lưu vào tài khoản, đổi máy vẫn học tiếp được. Ghi âm chỉ dùng để nghe ra chữ, không lưu lại." },
 ];
 
 export default function Page() {
