@@ -7,7 +7,7 @@ import type { Block } from "@/lib/courseLessons/types";
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
 const H3 = "ui-serif text-2xl md:text-[1.7rem]";
-const countWords = (t: string) => (t.match(/[A-Za-z0-9'’-]+/g) || []).length;
+export const countWords = (t: string) => (t.match(/[A-Za-z0-9'’-]+/g) || []).length;
 /** Dữ liệu JSON lưu trên trình duyệt, hỏng thì coi như chưa có */
 function useJson<T>(key: string, empty: T): [T, (v: T) => void] {
   const [raw, set] = useStored(key);
@@ -55,32 +55,6 @@ function ComposeItem({ it, storeKey }: { it: Of<"compose">["items"][number]; sto
   );
 }
 
-const LINE = [{ color: "#3459c9", dash: undefined }, { color: "#c2621a", dash: "7 5" }];
-/** Biểu đồ đường kiểu đề Task 1: tối đa 2 đường, thang 0–80, nhãn tên nằm ở đầu phải; bảng số nằm dưới */
-export function ChartBlock({ b }: { b: Of<"chart"> }) {
-  const X = (i: number) => 44 + (i * 380) / (b.x.length - 1), Y = (v: number) => 230 - v * 2.6;
-  return (
-    <figure className="max-w-[46em] rounded-2xl bg-white p-5">
-      <figcaption><span lang="en" className="font-bold">{b.title}</span><span className="block text-muted">Số liệu minh họa, soạn riêng cho bài học.</span></figcaption>
-      <svg viewBox="0 0 520 262" role="img" aria-label={`${b.title}. Số liệu đầy đủ ở bảng bên dưới.`} className="mt-3 w-full h-auto text-[13px] max-sm:text-[19px]">
-        {[0, 20, 40, 60, 80].map((v) => <g key={v}><line x1="44" x2="424" y1={Y(v)} y2={Y(v)} stroke="var(--line)" /><text x="36" y={Y(v) + 4} textAnchor="end" fill="var(--muted)">{v}{b.unit}</text></g>)}
-        {b.x.map((x, i) => <text key={x} x={X(i)} y="252" textAnchor="middle" fill="var(--muted)">{x}</text>)}
-        {b.series.map((s, k) => (
-          <g key={s.name}>
-            <polyline points={s.values.map((v, i) => `${X(i)},${Y(v)}`).join(" ")} fill="none" stroke={LINE[k].color} strokeDasharray={LINE[k].dash} strokeWidth="2.5" strokeLinejoin="round" />
-            {s.values.map((v, i) => <circle key={i} cx={X(i)} cy={Y(v)} r="4.5" fill={LINE[k].color} stroke="var(--surface)" strokeWidth="2"><title>{`${s.name}, ${b.x[i]}: ${v}${b.unit}`}</title></circle>)}
-            <text x="434" y={Y(s.values[s.values.length - 1]) + 4} fill="var(--foreground)" fontWeight="700">{s.name}</text>
-          </g>
-        ))}
-      </svg>
-      <details className="mt-2"><summary className="cursor-pointer min-h-10 flex items-center font-bold text-primary">Xem bảng số liệu</summary>
-        <table className="ui-table w-full"><thead><tr><th>Year</th>{b.series.map((s) => <th key={s.name}>{s.name}</th>)}</tr></thead>
-          <tbody>{b.x.map((x, i) => <tr key={x}><td>{x}</td>{b.series.map((s) => <td key={s.name}>{s.values[i]}{b.unit}</td>)}</tr>)}</tbody></table>
-      </details>
-    </figure>
-  );
-}
-
 // ───────────── Bài viết AI chấm ─────────────
 const NO_ESSAY: EssayResult | null = null;
 export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
@@ -92,7 +66,7 @@ export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
   const submit = async () => {
     setBusy(true); setError("");
     try {
-      const res = await fetch(`${API}/api/free-tools/writing-check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskType: b.task, prompt: b.prompt, essay: text }) });
+      const res = await fetch(`${API}/api/free-tools/writing-check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskType: b.task, prompt: b.facts ? `${b.prompt}\n${b.facts}` : b.prompt, essay: text }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) setError(`${data.error || "Chưa chấm được lúc này."} Bài viết vẫn được giữ trên máy này. Bạn cứ bấm Tiếp để tự đối chiếu với bài mẫu.`);
       else setResult(data);

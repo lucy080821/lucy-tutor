@@ -2,7 +2,7 @@
 // Hiện có: chấm Writing bằng AI (trang /cham-writing-mien-phi), từ vựng flashcard theo lớp/Unit (trang /flashcard-tieng-anh).
 //
 // Vì ai cũng gọi được, route này phải tự bảo vệ hạn mức Groq của học viên trả phí:
-//  - Giới hạn lượt theo IP mỗi ngày (FREE_WRITING_PER_IP, mặc định 3) — ngày tính theo giờ VN
+//  - Giới hạn lượt theo IP mỗi ngày (FREE_WRITING_PER_IP, mặc định 6: một đề Writing đủ 2 task tốn 2 lượt) — ngày tính theo giờ VN
 //  - Trần tổng toàn hệ thống mỗi ngày (FREE_WRITING_DAILY_CAP, mặc định 200) — chặn bot đổi IP
 //  - Giới hạn độ dài bài (MIN_WORDS–MAX_WORDS từ, MAX_CHARS ký tự) và đề (MAX_PROMPT_CHARS)
 //  - Ô honeypot "website" ẩn trên form: bot điền vào → trả lỗi chung
@@ -15,12 +15,12 @@ const { getFlashcardSnapshotReady } = require('../utils/flashcardCatalog');
 const router = express.Router();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || 'fake_key_for_now' });
 
-const PER_IP = Number(process.env.FREE_WRITING_PER_IP) || 3;
+const PER_IP = Number(process.env.FREE_WRITING_PER_IP) || 6;
 const DAILY_CAP = Number(process.env.FREE_WRITING_DAILY_CAP) || 200;
 const MIN_WORDS = 50;
 const MAX_WORDS = 350;
 const MAX_CHARS = 2500;
-const MAX_PROMPT_CHARS = 600;
+const MAX_PROMPT_CHARS = 1200; // đề Task 1 của khóa Writing kèm số liệu biểu đồ
 const TASK_TYPES = ['IELTS_TASK2', 'IELTS_TASK1', 'GENERAL'];
 
 let usageDay = '';
@@ -66,7 +66,7 @@ const TASK_INFO = {
     criteria: [
       ['TR', 'Nội dung & đáp ứng đề'], ['CC', 'Mạch lạc & liên kết'], ['LR', 'Từ vựng'], ['GRA', 'Ngữ pháp'],
     ],
-    note: 'Không có yêu cầu số từ cố định.',
+    note: 'Không có yêu cầu số từ cố định: đề có thể chỉ yêu cầu viết một phần bài (mở bài, một đoạn). Chấm đúng phần được yêu cầu, KHÔNG trừ điểm vì bài ngắn hoặc thiếu các phần khác.',
   },
 };
 

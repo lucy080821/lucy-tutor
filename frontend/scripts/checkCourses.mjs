@@ -49,12 +49,15 @@ for (const l of COURSE_LESSONS) {
     if (b.t === "pick") for (const it of b.items) assert.ok(it.sentences[it.answer], id);
     if (b.t === "essay") {
       const words = b.sample.match(/[A-Za-z0-9'’-]+/g).length;
-      assert.ok(b.prompt.length <= 600 && b.min >= 50 && words >= b.min && words <= 350, `${id}: đề hoặc bài mẫu sai độ dài (${words} từ)`);
+      assert.ok(`${b.prompt}${b.facts ?? ""}`.length < 1200 && b.min >= 50 && words >= b.min && words <= 350, `${id}: đề hoặc bài mẫu sai độ dài (${words} từ)`);
     }
   }
   assert.ok(blocks.some((b) => ["test", "essay"].includes(b.t)) && blocks.some((b) => b.t === "review"), id);
 }
 for (const e of COURSE_EXAMS.filter((x) => x.parts.some((p) => p.groups))) assert.equal(examItems(e).length, 40, `${e.course} ${e.mode}: phải đủ 40 câu`);
+const { WRITING_EXAMS, writingPrompt } = await import("../src/lib/courseExams/writing.ts");
+const count = (t) => t.match(/[A-Za-z0-9'’-]+/g).length;
+for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample) >= t.min && count(t.sample) <= 350 && `${writingPrompt(t)}${t.facts ?? ""}`.length < 1200, `Writing ${e.mode} ${t.task}: ${count(t.sample)} từ`);
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);
 console.log(`${COURSE_LESSONS.length} buổi học, ${COURSE_EXAMS.length} đề thi OK, đủ giọng đọc.`);

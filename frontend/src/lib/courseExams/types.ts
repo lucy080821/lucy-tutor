@@ -1,7 +1,10 @@
 // Đề đủ cuối khóa: mỗi khóa 2 đề (thi-thu: tạm dừng, gợi ý, chữa từng câu; thi-that: đúng giờ, nộp xong mới biết).
 import type { Clip } from "../courseLessons/types";
-export type Mode = "thi-thu" | "thi-that";
-export const MODE_NAME: Record<Mode, string> = { "thi-thu": "Thi thử", "thi-that": "Thi thật" };
+/** task-1, task-2: bài kiểm tra cuối mỗi phần của khóa Writing */
+export type Mode = "thi-thu" | "thi-that" | "task-1" | "task-2";
+export const MODE_NAME: Record<Mode, string> = { "thi-thu": "Thi thử", "thi-that": "Thi thật", "task-1": "Kiểm tra Task 1", "task-2": "Kiểm tra Task 2" };
+/** Tên viết giữa câu: chỉ hạ chữ đầu, giữ hoa Task */
+export const modeText = (m: Mode) => MODE_NAME[m].charAt(0).toLowerCase() + MODE_NAME[m].slice(1);
 
 /** [câu hỏi, đáp án (vị trí lựa chọn hoặc các cách viết được nhận), vì sao, câu trích nguyên văn] */
 export type Row = [q: string, answer: number | string[], why: string, evidence: string];

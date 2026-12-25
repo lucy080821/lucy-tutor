@@ -4,7 +4,8 @@ import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, us
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
-import { ChartBlock, Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
+import { FigureView } from "./Figures";
+import { Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
 const H3 = "ui-serif text-2xl md:text-[1.7rem]";
@@ -61,7 +62,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     );
     case "model": return <Model b={b} />;
     case "compose": return <Compose b={b} storeKey={storeKey} />;
-    case "chart": return <ChartBlock b={b} />;
+    case "chart": case "process": case "map": return <FigureView b={b} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
     case "words": return (
       <div>

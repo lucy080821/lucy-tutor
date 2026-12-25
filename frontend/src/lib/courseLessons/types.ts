@@ -32,6 +32,7 @@ export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.
 
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
 export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round";
+export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
 export type Block =
   | { t: "text"; title?: string; body: string[] }
   | { t: "rules"; title: string; items: { name: string; desc: string }[] }
@@ -52,9 +53,14 @@ export type Block =
   | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
   /** Tự viết từng câu rồi so với câu mẫu, không chấm */
   | { t: "compose"; title: string; intro: string; items: { cue: string; sample: string; note?: string }[] }
-  | { t: "chart"; title: string; unit: string; x: string[]; series: { name: string; values: number[] }[] }
+  /** line (mặc định), bar, pie (mỗi x 1 hình tròn), table. `max`: trần của trục dọc */
+  | { t: "chart"; kind?: "line" | "bar" | "pie" | "table"; title: string; unit: string; max?: number; x: string[]; series: { name: string; values: number[] }[] }
+  /** Sơ đồ quy trình; `cycle`: bước cuối quay lại bước đầu */
+  | { t: "process"; title: string; steps: string[]; cycle?: boolean }
+  /** Bản đồ nhiều mốc năm, tọa độ trên lưới 100 × 70, phía trên là hướng bắc */
+  | { t: "map"; title: string; panels: { name: string; items: MapItem[] }[] }
   /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
-  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
+  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; /** Số liệu của hình, chỉ gửi cho AI vì AI không nhìn được hình */ facts?: string; min: number; sample: string; checklist: string[] }
   /** Chữa mọi bài có chấm của buổi (test, essay) */
   | { t: "review" }
   | { t: "words"; /** Chưa có mp3, dùng giọng trình duyệt */ tts?: boolean; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }

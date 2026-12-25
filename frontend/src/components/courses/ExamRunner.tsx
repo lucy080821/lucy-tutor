@@ -8,7 +8,7 @@ import { ExamReview } from "@/components/ielts/exam/ExamReview";
 import SectionAudio from "@/components/ielts/exam/SectionAudio";
 import { confirmSubmit, isAnswered, useCountdown, useExamDraft, useFontScale } from "@/components/ielts/exam/examHooks";
 import { useStored, useTestResults } from "@/components/speaking/kit";
-import { MODE_NAME, examItems, itemAnswer, itemRight, type CourseExam, type ExamPart, type Item } from "@/lib/courseExams/types";
+import { modeText, examItems, itemAnswer, itemRight, type CourseExam, type ExamPart, type Item } from "@/lib/courseExams/types";
 import { clipSrc } from "@/lib/courseLessons/types";
 import { LISTENING_BAND_TABLE, READING_BAND_TABLE_ACADEMIC, fmtBand, rawScoreToBand } from "@/lib/tools/ieltsBand";
 
@@ -31,7 +31,7 @@ export default function ExamRunner({ exam: e, course, links }: { exam: CourseExa
   const key = `${e.course}-${e.mode}`;
   const items = useMemo(() => examItems(e), [e]);
   const parts = useMemo(() => e.parts.map((p, i) => ({ ...p, key: String(i), label: `${listening ? "Section" : "Passage"} ${i + 1}`, html: html(p), qs: items.filter((x) => x.part === i).map(toQuestion) })), [e, items, listening]);
-  const title = `${course.name}, ${MODE_NAME[e.mode].toLowerCase()}`;
+  const title = `${course.name}, ${modeText(e.mode)}`;
 
   const draft = useExamDraft<Answers>(`lucy_course_exam_${key}`, NONE, e.minutes * 60);
   const [stored, store] = useStored(`lucy_course_exam_result_${key}`);

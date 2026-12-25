@@ -64,8 +64,8 @@ export const IELTS_COURSES: Course[] = [
     ],
   },
   {
-    slug: "ielts-writing", href: "/khoa-hoc/ielts-writing", name: "IELTS Writing", short: "IELTS Writing", open: false, slugs: ["cau-don-ghep-phuc", "doan-van-cau-chu-de", "task-1-xu-huong", "task-2-doc-de-lap-dan-y"],
-    desc: "Viết Task 1 và Task 2, AI chấm theo 4 tiêu chí và chỉ ra câu cần sửa.",
+    slug: "ielts-writing", href: "/khoa-hoc/ielts-writing", name: "IELTS Writing", short: "IELTS Writing", open: true, slugs: ["cau-don-ghep-phuc", "doan-van-cau-chu-de", "task-1-xu-huong", "task-2-doc-de-lap-dan-y", "t1-mo-bai-tong-quan", "t1-gom-nhom-so-lieu", "t1-duong-150-tu", "t1-cau-so-sanh", "t1-bang-chon-so", "t1-hai-bieu-do", "t1-bi-dong-trinh-tu", "t1-gom-buoc", "t1-quy-trinh-150-tu", "t1-vi-tri-thay-doi", "t1-truoc-va-sau", "t1-ban-do-150-tu", "t2-opinion-tra-loi-thang", "t2-opinion-ly-do-vi-du", "t2-opinion-250-tu", "t2-discussion-y-nguoi-khac", "t2-discussion-y-minh", "t2-discussion-250-tu", "t2-nguyen-nhan-giai-phap", "t2-giai-phap-cu-the", "t2-problem-250-tu", "t2-hai-kieu-loi-hai", "t2-ben-nao-nang-hon", "t2-loi-hai-250-tu", "t2-hai-cau-hoi", "t2-lien-ket-y", "t2-two-part-250-tu"],
+    desc: "Từng dạng Task 1, Task 2, AI chấm theo 4 tiêu chí và chỉ ra câu cần sửa.",
     thumb: photo("luyen-viet-tieng-anh"), alt: "Bàn tay viết bài luận tiếng Anh vào sổ",
     meanwhile: { href: "/cham-writing-mien-phi", label: "Chấm thử một bài Writing miễn phí" },
     modules: [

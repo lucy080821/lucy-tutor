@@ -26,7 +26,7 @@ export const metadata = pageMetadata({
 const CRUMBS = [{ name: "Chấm Writing miễn phí", href: PATH }];
 
 const FAQS: Faq[] = [
-  { q: "Chấm Writing miễn phí có giới hạn gì không?", a: "Mỗi người được chấm 3 bài mỗi ngày, mỗi bài từ 50 đến 350 từ (tối đa 2.500 ký tự). Lượt bị lỗi do hệ thống sẽ không bị tính. Học viên Lucy Tutor được luyện viết và chấm không giới hạn lượt." },
+  { q: "Chấm Writing miễn phí có giới hạn gì không?", a: "Mỗi người được chấm 6 bài mỗi ngày, mỗi bài từ 50 đến 350 từ (tối đa 2.500 ký tự). Lượt bị lỗi do hệ thống sẽ không bị tính. Học viên Lucy Tutor được luyện viết và chấm không giới hạn lượt." },
   { q: "AI chấm IELTS Writing theo tiêu chí nào?", a: "Bài IELTS được chấm theo 4 tiêu chí công khai của IELTS: Task Achievement (Task 1) hoặc Task Response (Task 2), Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy. Band bài viết là trung bình 4 tiêu chí, làm tròn xuống về mức .0 hoặc .5." },
   { q: "Điểm AI chấm có chính xác như giám khảo thật không?", a: "Không hoàn toàn. AI ước tính dựa trên tiêu chí chấm công khai và có thể lệch so với giám khảo thật, nhất là ở band cao. Hãy dùng kết quả để biết lỗi cần sửa và xu hướng tiến bộ, không xem là điểm thi chính thức." },
   { q: "Task 1 có biểu đồ thì AI chấm thế nào?", a: "AI không xem được hình ảnh. Bạn nên dán đề và mô tả ngắn số liệu chính của biểu đồ vào ô Đề bài; AI sẽ chấm cách bạn mô tả, so sánh và tổ chức bài dựa trên thông tin đó." },

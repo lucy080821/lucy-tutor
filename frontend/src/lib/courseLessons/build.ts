@@ -4,8 +4,9 @@ import type { Block, Clip, CourseLesson, Passage, Question } from "./types";
 
 export const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
 type Six = [Block[], Block[], Block[], Block[], Block[], Block[]];
-export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six): CourseLesson =>
-  ({ course, slug, title, goal, steps: STEPS.map(([id, name, minutes], i) => ({ id, name, minutes, blocks: blocks[i] })) });
+/** `minutes`: đổi số phút 6 bước khi cần, tổng vẫn 40 */
+export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six, minutes?: number[]): CourseLesson =>
+  ({ course, slug, title, goal, steps: STEPS.map(([id, name, m], i) => ({ id, name, minutes: minutes?.[i] ?? m, blocks: blocks[i] })) });
 
 type Extra = Pick<Question, "evidence" | "say">;
 export const mc = (id: string, q: string, options: string[], answer: number, why: string, x: Extra = {}): Question => ({ id, q, options, answer, why, ...x });
@@ -22,3 +23,7 @@ export const todo = (title: string, ...items: string[]): Block[] => [{ t: "todo"
 export const rules = (title: string, ...rows: string[]): Block => ({ t: "rules", title, items: rows.map((r) => { const [name, desc] = r.split(" | "); return { name, desc }; }) });
 /** Bài nghe, mỗi dòng: [ai nói, lời] */
 export const talk = (id: string, voices: Record<string, Voice>, lines: [string, string][]): Clip => ({ id, turns: lines.map(([who, text]) => ({ who, text, voice: voices[who] })) });
+/** "gợi ý | câu mẫu | ghi chú" */
+export const compose = (title: string, intro: string, ...rows: string[]): Block => ({ t: "compose", title, intro, items: rows.map((r) => { const [cue, sample, note] = r.split(" | "); return { cue, sample, note }; }) });
+/** "nhãn | đoạn mẫu" */
+export const model = (title: string, note: string | undefined, ...rows: string[]): Block => ({ t: "model", title, note, parts: rows.map((r) => { const [label, text] = r.split(" | "); return { label, text }; }) });

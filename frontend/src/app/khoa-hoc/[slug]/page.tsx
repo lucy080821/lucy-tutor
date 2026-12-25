@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import CourseHero from "@/components/courses/CourseHero";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { OUTLINED, lessonCount } from "@/lib/courses";
-import { COURSE_EXAMS, examHref } from "@/lib/courseExams";
+import { ALL_EXAMS, examHref } from "@/lib/courseExams";
 import { MODE_NAME } from "@/lib/courseExams/types";
 import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { STEPS } from "@/lib/courseLessons/build";
@@ -32,7 +32,10 @@ export default async function Page({ params }: Props) {
   const c = OUTLINED.find((x) => x.slug === slug);
   if (!c) notFound();
   const trial = COURSE_LESSONS.find((l) => l.course === c.slug);
-  const exams = COURSE_EXAMS.filter((e) => e.course === c.slug);
+  const own = ALL_EXAMS.filter((e) => e.course === c.slug);
+  const exams = own.filter((e) => e.mode.startsWith("thi-"));
+  // Bài kiểm tra cuối phần: "Task 1" ↔ task-1
+  const partTest = (part?: string) => own.find((e) => part && e.mode === part.toLowerCase().replace(" ", "-"));
   const have = c.slugs?.length ?? 0;
   const starts = c.modules.map((_, i) => c.modules.slice(0, i).reduce((n, m) => n + m.lessons.length, 1));
   return (
@@ -67,6 +70,11 @@ export default async function Page({ params }: Props) {
                 })}
               </ol>
             </details>
+            {m.part !== c.modules[i + 1]?.part && partTest(m.part) && (
+              <Link href={examHref(partTest(m.part)!)} className="mt-3.5 min-h-14 rounded-2xl border border-primary px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-5 text-primary hover:bg-primary-soft">
+                <b>{MODE_NAME[partTest(m.part)!.mode]}</b><span>{partTest(m.part)!.minutes} phút, AI chấm</span>
+              </Link>
+            )}
             </Fragment>
           ))}
           {exams.length > 0 && (
@@ -76,7 +84,7 @@ export default async function Page({ params }: Props) {
                 {exams.map((e) => (
                   <li key={e.mode} className="rounded-2xl bg-white p-5 sm:p-6 flex flex-col items-start">
                     <h4 className="ui-serif text-[1.4rem]">{MODE_NAME[e.mode]}</h4>
-                    <p className="mt-1 mb-4 text-muted">{e.minutes} phút. {e.mode === "thi-thu" ? "Tạm dừng được, có gợi ý và chữa từng câu." : "Đúng giờ, không gợi ý, nộp xong mới có band."}</p>
+                    <p className="mt-1 mb-4 text-muted">{e.minutes} phút. {e.mode === "thi-thu" ? "Tạm dừng được, có gợi ý." : "Đúng giờ, không gợi ý, nộp xong mới có band."}</p>
                     <Link href={examHref(e)} className={`${e.mode === "thi-thu" ? "btn-outline" : "btn-primary"} mt-auto min-h-11`}>Vào {MODE_NAME[e.mode].toLowerCase()}</Link>
                   </li>
                 ))}
