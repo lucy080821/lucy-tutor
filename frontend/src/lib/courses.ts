@@ -36,8 +36,8 @@ const fromSpeaking = (levels: readonly { id: number; name: string; grades: strin
 
 export const IELTS_COURSES: Course[] = [
   {
-    slug: "ielts-listening", href: "/khoa-hoc/ielts-listening", name: "IELTS Listening", short: "IELTS Listening", open: false, slugs: ["nghe-so-ngay-thang", "nghe-ten-rieng-danh-van", "part-1-dien-form", "tu-khoa-va-tu-dong-nghia"],
-    desc: "Nghe đúng từ khóa, không sập bẫy đổi ý, quen giọng Anh, Úc và Mỹ.",
+    slug: "ielts-listening", href: "/khoa-hoc/ielts-listening", name: "IELTS Listening", short: "IELTS Listening", open: true, slugs: ["nghe-so-ngay-thang", "nghe-ten-rieng-danh-van", "part-1-dien-form", "tu-khoa-va-tu-dong-nghia", "s1-doan-loai-tu", "s1-bay-sua-lai", "s1-du-10-cau", "s2-ban-do", "s2-noi-thong-tin", "s2-du-10-cau", "s3-ai-dong-y", "s3-trac-nghiem", "s3-du-10-cau", "s4-bo-cuc", "s4-dien-ghi-chu", "s4-du-10-cau"],
+    desc: "Mỗi module một section, giọng Anh, Úc và Mỹ, rồi thi thử và thi thật đủ 40 câu.",
     thumb: photo("luyen-nghe-tieng-anh"), alt: "Học viên đeo tai nghe luyện nghe IELTS",
     meanwhile: { href: "/ielts-band-calculator", label: "Tính band Listening từ số câu đúng" },
     modules: [

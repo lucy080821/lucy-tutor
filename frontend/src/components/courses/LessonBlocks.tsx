@@ -305,9 +305,13 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   if (!s.endAt) return <div className="max-w-[42em]"><p className="text-lg">{b.intro}</p><button type="button" onClick={() => save({ ...EMPTY, endAt: Date.now() + b.minutes * 60000 })} className="btn-primary mt-5 min-h-[46px] cursor-pointer">Bắt đầu làm bài</button></div>;
 
   const pickOption = (q: Question, i: number | string) => save({ ...s, a: { ...s.a, [q.id]: i } });
-  const fills = b.qs.filter((q) => q.accept);
   const number = (q: Question) => b.qs.indexOf(q) + 1;
-  const headings = b.qs.filter((q) => q.options.length > 4);
+  // Câu liền nhau cùng cách trả lời thì chung 1 khung, giữ đúng thứ tự câu
+  const runs: { kind: string; qs: Question[] }[] = [];
+  for (const q of b.qs) {
+    const kind = q.accept ? "fill" : q.options.length > 4 ? "match" : "pick";
+    if (runs[runs.length - 1]?.kind === kind) runs[runs.length - 1].qs.push(q); else runs.push({ kind, qs: [q] });
+  }
   return (
     <div>
       <div className="sticky top-14 md:top-16 z-10 -mx-5 px-5 py-2 bg-background flex items-center justify-between gap-4 border-b border-line-strong">
@@ -317,12 +321,14 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
       <div className={b.passage ? "mt-5 grid xl:grid-cols-[1.15fr_1fr] gap-6 items-start" : "mt-5"}>
         {b.passage && <div className="xl:sticky xl:top-32 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto rounded-2xl" tabIndex={0} role="region" aria-label="Bài đọc"><PassageView p={b.passage} /></div>}
         <div className="space-y-4 min-w-0">
-          {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">Nghe tối đa 2 lần. Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
-          {headings.length > 0 && (
-            <div className="rounded-2xl bg-white p-5">
-              <p className="font-bold">Câu {number(headings[0])}–{number(headings[headings.length - 1])}. {b.match ?? "Chọn tiêu đề cho từng đoạn"}</p>
-              <ul lang="en" className="mt-2 leading-relaxed text-muted">{headings[0].options.map((o) => <li key={o}>{o}</li>)}</ul>
-              {headings.map((q) => (
+          {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">{b.once ? "Nghe đúng 1 lần, không tạm dừng, như thi thật." : "Nghe tối đa 2 lần."} Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
+          {b.image && <img src={b.image.src} alt={b.image.alt} width={640} height={560} className="w-full max-w-[40em] h-auto rounded-2xl bg-white" />}
+          {runs.map(({ kind, qs }) => {
+          if (kind === "match") return (
+            <div key={qs[0].id} className="rounded-2xl bg-white p-5">
+              <p className="font-bold">Câu {number(qs[0])}–{number(qs[qs.length - 1])}. {b.match ?? "Chọn tiêu đề cho từng đoạn"}</p>
+              {qs[0].options[0].length > 1 && <ul lang="en" className="mt-2 leading-relaxed text-muted">{qs[0].options.map((o) => <li key={o}>{o}</li>)}</ul>}
+              {qs.map((q) => (
                 <label key={q.id} className={`mt-3 grid items-center gap-x-3 gap-y-1.5 ${q.q.length > 12 ? "" : "grid-cols-[6.5em_1fr]"}`}><span lang="en"><b>{number(q)}.</b> {q.q}</span>
                   <select lang="en" value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, Number(e.target.value))} className="ui-input min-h-11 w-full min-w-0">
                     <option value="" disabled>Chọn</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
@@ -330,12 +336,12 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
                 </label>
               ))}
             </div>
-          )}
-          {fills.length > 0 && (
-            <div className="rounded-2xl bg-white p-5 max-w-[46em]">
-              <p className="font-bold">Câu {number(fills[0])}–{number(fills[fills.length - 1])}. Điền vào chỗ trống</p>
+          );
+          if (kind === "fill") return (
+            <div key={qs[0].id} className="rounded-2xl bg-white p-5 max-w-[46em]">
+              <p className="font-bold">Câu {number(qs[0])}–{number(qs[qs.length - 1])}. Điền vào chỗ trống</p>
               <ul lang="en" className="mt-2 divide-y divide-line">
-                {fills.map((q) => {
+                {qs.map((q) => {
                   const [before, after] = q.q.split("___");
                   return (
                     <li key={q.id} className="py-2.5 text-lg leading-[2.6]"><b>{number(q)}.</b> {before}
@@ -345,11 +351,11 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
                 })}
               </ul>
             </div>
-          )}
-          {b.qs.map((q, n) => q.accept || q.options.length > 4 ? null : (
+          );
+          return qs.map((q) => (
             <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[46em]">
-              <legend className="sr-only">Câu {n + 1}</legend>
-              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{n + 1}.</b> <span lang={q.say ? undefined : "en"}>{q.q}</span></p>
+              <legend className="sr-only">Câu {number(q)}</legend>
+              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{number(q)}.</b> <span lang={q.say ? undefined : "en"}>{q.q}</span></p>
                 {q.say && <Say q={q} />}</div>
               <div className={`mt-3 flex gap-2.5 ${q.say ? "flex-wrap" : "flex-col"}`}>
                 {q.options.map((o, i) => (
@@ -359,7 +365,8 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
                 ))}
               </div>
             </fieldset>
-          ))}
+          ));
+          })}
           {b.read && <h3 className={`${H3} pt-4`}>Đọc to {b.read.length} câu</h3>}
           {b.read?.map((r) => <ReadLine key={r.en} line={r} onHeard={(heard) => save({ ...s, heard: { ...s.heard, [r.en]: heard } })} />)}
           <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>

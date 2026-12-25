@@ -2,6 +2,7 @@
 import { registerHooks } from "node:module";
 registerHooks({ resolve(s, ctx, next) { try { return next(s, ctx); } catch (e) { if (s.startsWith(".")) return next(`${s}.ts`, ctx); throw e; } } });
 export const { COURSE_LESSONS } = await import("../src/lib/courseLessons/index.ts");
+export const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
 export const { plain, clipSrc, isRight } = await import("../src/lib/courseLessons/types.ts");
 export const { audioSrc } = await import("../src/lib/speaking/lessons.ts");
 export const { VOICES } = await import("../src/lib/speaking/voices.ts");
@@ -19,5 +20,6 @@ export function audioNeeded() {
     if (b.t === "model" && b.voice) b.parts.forEach((p) => line(p.text, b.voice));
     for (const r of [...(b.read ?? []), ...(b.t === "lines" ? b.items : [])]) line(plain(r.en));
   }
+  for (const { clip } of COURSE_EXAMS.flatMap((e) => e.parts)) if (clip) all.set(clipSrc(clip), { src: clipSrc(clip), turns: clip.turns });
   return [...all.values()];
 }

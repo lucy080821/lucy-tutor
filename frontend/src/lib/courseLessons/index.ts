@@ -1,4 +1,6 @@
 import type { CourseLesson } from "./types";
+import { LISTENING_2 } from "./listening-2";
+import { LISTENING_3 } from "./listening-3";
 import { LISTENING } from "./listening";
 import { PRONUNCIATION } from "./pronunciation";
 import { PRONUNCIATION_01 } from "./pronunciation-01";
@@ -10,6 +12,6 @@ import { READING_4 } from "./reading-4";
 import { WRITING } from "./writing";
 
 /** Các buổi đã soạn, xếp theo khóa. Buổi nào có ở đây thì trang đề cương tự gắn link. */
-export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, READING_01, ...READING, ...READING_2, ...READING_3, ...READING_4, ...WRITING, PRONUNCIATION_01, ...PRONUNCIATION];
+export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, ...LISTENING_2, ...LISTENING_3, READING_01, ...READING, ...READING_2, ...READING_3, ...READING_4, ...WRITING, PRONUNCIATION_01, ...PRONUNCIATION];
 export const lessonHref = (l: CourseLesson) => `/khoa-hoc/${l.course}/${l.slug}`;
 export const findLesson = (course: string, title: string) => COURSE_LESSONS.find((l) => l.course === course && l.title === title);

@@ -1,5 +1,6 @@
 // Hàm rút gọn khi soạn buổi học: 6 bước cố định, câu chọn và câu điền.
-import type { Block, CourseLesson, Passage, Question } from "./types";
+import type { Voice } from "../speaking/voices";
+import type { Block, Clip, CourseLesson, Passage, Question } from "./types";
 
 export const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
 type Six = [Block[], Block[], Block[], Block[], Block[], Block[]];
@@ -19,3 +20,5 @@ export const passage = (title: string, ...texts: string[]): Passage => ({ title,
 export const todo = (title: string, ...items: string[]): Block[] => [{ t: "todo", title, items }];
 /** "tên | giải thích" */
 export const rules = (title: string, ...rows: string[]): Block => ({ t: "rules", title, items: rows.map((r) => { const [name, desc] = r.split(" | "); return { name, desc }; }) });
+/** Bài nghe, mỗi dòng: [ai nói, lời] */
+export const talk = (id: string, voices: Record<string, Voice>, lines: [string, string][]): Clip => ({ id, turns: lines.map(([who, text]) => ({ who, text, voice: voices[who] })) });
