@@ -38,13 +38,17 @@ export default function CourseLesson({ lesson, course, place, next }: { lesson: 
           <nav aria-label="Breadcrumb"><Link href={course.href} className="min-h-11 inline-flex items-center font-bold text-primary hover:underline underline-offset-4">{course.name}</Link></nav>
           <p className="text-muted">{place}</p>
           <h1 className="ui-serif mt-1 text-2xl lg:text-[1.75rem]">{lesson.title}</h1>
-          <ol ref={rail} aria-label="Các bước của buổi học" className="relative mt-4 flex lg:flex-col gap-1 overflow-x-auto max-lg:-mx-5 max-lg:px-5 max-lg:pb-2 [scrollbar-width:none]">
+          <div aria-hidden="true" className="mt-4 flex gap-1">{lesson.steps.map((s, i) => <span key={s.id} className={`h-1.5 flex-1 rounded-full ${isDone(key, s.id) ? "bg-primary" : i === at ? "bg-highlight" : "bg-line-strong"}`} />)}</div>
+          <p className="mt-2 text-muted">Đã xong {lesson.steps.filter((s) => isDone(key, s.id)).length}/{lesson.steps.length} bước</p>
+          <ol ref={rail} aria-label="Các bước của buổi học" className="relative mt-3 flex lg:flex-col max-lg:gap-1 overflow-x-auto max-lg:-mx-5 max-lg:px-5 max-lg:pb-2 [scrollbar-width:none]">
             {lesson.steps.map((s, i) => (
-              <li key={s.id} className="shrink-0">
+              <li key={s.id} className="relative shrink-0">
+                {i > 0 && <span aria-hidden="true" className={`max-lg:hidden absolute left-[25px] -top-2.5 h-5 w-0.5 ${isDone(key, lesson.steps[i - 1].id) ? "bg-primary" : "bg-line-strong"}`} />}
                 <button type="button" onClick={() => go(i)} aria-current={i === at ? "step" : undefined}
-                  className={`w-full min-h-11 px-3.5 rounded-xl flex items-center gap-2.5 text-left whitespace-nowrap cursor-pointer ${i === at ? "bg-primary text-white font-bold" : "hover:bg-primary-soft"}`}>
+                  className={`w-full min-h-[52px] px-3 rounded-2xl flex items-center gap-3 text-left whitespace-nowrap cursor-pointer ${i === at ? "bg-surface shadow-card font-bold" : "hover:bg-primary-soft"}`}>
+                  <span aria-hidden="true" className={`relative w-7 h-7 shrink-0 rounded-full grid place-items-center text-sm font-bold ${isDone(key, s.id) ? "bg-primary text-white" : i === at ? "bg-surface ring-2 ring-primary text-primary" : "bg-surface ring-1 ring-line-strong text-muted"}`}>{isDone(key, s.id) ? "✓" : i + 1}</span>
                   <span className="lg:flex-1">{s.name}</span>
-                  <span className={i === at ? "text-white/85" : "text-muted"}>{isDone(key, s.id) ? <><span aria-hidden="true">✓</span><span className="sr-only">đã xong</span></> : `${s.minutes}′`}</span>
+                  <span className="font-normal text-muted">{s.minutes}′{isDone(key, s.id) && <span className="sr-only">, đã xong</span>}</span>
                 </button>
               </li>
             ))}

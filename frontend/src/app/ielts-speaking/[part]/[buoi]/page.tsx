@@ -26,7 +26,7 @@ export default async function Page(props: Props) {
   const after = OWN[i + 1];
   const samePart = after?.slug.split("/")[0] === `part-${mod.part}`;
   return (
-    <LoginGate what={`buổi “${lesson.title}”`} page>
+    <LoginGate course="ielts-speaking" what={`buổi “${lesson.title}”`} page>
       <CourseLessonPlayer lesson={lesson} course={{ name: IELTS.name, href: IELTS.path }}
         place={`Part ${mod.part}: ${mod.name}, buổi ${mod.lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${mod.lessons.length}`}
         next={samePart ? { title: after.title, href: lessonHref(after) } : { title: `Kiểm tra Part ${mod.part}`, href: `${IELTS.path}/kiem-tra-noi/part-${mod.part}` }} />

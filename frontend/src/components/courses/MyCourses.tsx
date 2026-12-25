@@ -1,28 +1,67 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ALL_COURSES, OUTLINED, type Course } from "@/lib/courses";
-import { STEPS } from "@/lib/courseLessons/build";
-import { COURSES } from "@/lib/speaking/courses";
-import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
-import { useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
+import { useChosenCourses, useSynced } from "@/components/speaking/kit";
+import CoursePicker from "./CoursePicker";
+import { useCourseRows, type CourseRow } from "./useCourseRows";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-type Open = { path: string; /** Gốc của đường dẫn bài, mặc định là path */ base?: string; lessons: { slug: string; title: string; level: number; /** Bước riêng của bài, mặc định theo khóa */ steps?: Step[] }[]; steps: Step[] };
-type Step = { id: string; name: string };
-const SIX: Step[] = STEPS.map(([id, name]) => ({ id, name }));
-// Khóa theo buổi: tiến độ ghi theo "<khóa>/<buổi>", đường dẫn trang cũng vậy nên gốc là /khoa-hoc
-const OUTLINE: Open[] = OUTLINED.map((c) => {
-  const titles = c.modules.flatMap((m, level) => m.lessons.map((title) => ({ title, level })));
-  return { path: c.href, base: "/khoa-hoc", lessons: (c.slugs ?? []).map((s, i) => ({ slug: `${c.slug}/${s}`, ...titles[i] })), steps: SIX };
-});
-const OPEN: Open[] = [...OUTLINE, ...Object.values(COURSES), { ...IELTS, lessons: [...IELTS.lessons, ...IELTS_MORE.flatMap((m, i) => m.lessons.map((l) => ({ ...l, level: 7 + i, steps: SIX })))] }];
-const byHref = (href: string): Course => ALL_COURSES.find((c) => c.href === href)!;
+const unit = (r: CourseRow) => r.info.unit ?? "buổi";
+const place = (r: CourseRow) => (r.next ? `${unit(r)} ${r.lessons.indexOf(r.next) + 1}` : "Đã xong");
 
-/** Đầu dashboard: học tiếp buổi đang dở, tiến độ các khóa, việc hôm nay. */
+/** Mỗi vạch là 1 buổi */
+function Bars({ row, on, off }: { row: CourseRow; on: string; off: string }) {
+  return (
+    <span aria-hidden="true" className="flex gap-[3px]">
+      {row.lessons.map((l, i) => <span key={l.key} className={`h-1.5 flex-1 rounded-full ${i > 0 && row.lessons[i - 1].level !== l.level ? "ml-1.5" : ""} ${row.isDone(l) ? on : l === row.next ? "bg-highlight" : off}`} />)}
+    </span>
+  );
+}
+
+/** Khóa đang học: ảnh lớn, đúng bước đang dở, một nút duy nhất */
+function NowCard({ row }: { row: CourseRow }) {
+  return (
+    <section aria-labelledby="dang-hoc" className="relative isolate overflow-hidden rounded-[28px] text-white min-h-[380px] md:min-h-[420px] flex flex-col justify-between p-6 md:p-8">
+      <img src={row.info.thumb} alt="" width={960} height={540} className="absolute inset-0 -z-20 w-full h-full object-cover" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/60 to-black/45" />
+      <p className="text-lg">{row.info.name}</p>
+      <div className="mt-24">
+        <h1 id="dang-hoc" className="ui-serif text-[2rem] leading-tight md:text-5xl max-w-[18em]">{row.next ? row.next.title : "Bạn đã xong khóa này"}</h1>
+        <div className="mt-6 max-w-2xl"><Bars row={row} on="bg-white" off="bg-white/30" /></div>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <dl className="flex flex-wrap gap-x-9 gap-y-3">
+            {[[`${row.count}/${row.lessons.length}`, `${unit(row)} đã xong`], [place(row), "đang ở"], ...(row.step ? [[row.step.name, "bước tiếp theo"]] : [])].map(([v, k]) => (
+              <div key={k} className="flex flex-col-reverse"><dt className="text-white/85">{k}</dt><dd className="text-xl font-bold first-letter:uppercase">{v}</dd></div>
+            ))}
+          </dl>
+          <Link href={row.nextHref} className="btn-highlight min-h-[50px] px-8 text-base max-sm:w-full">{row.next ? (row.started ? "Học tiếp" : "Bắt đầu học") : "Xem lại khóa"}</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CourseCard({ row }: { row: CourseRow }) {
+  return (
+    <li className="ui-card rounded-[26px] p-2.5 flex flex-col">
+      <img src={row.info.thumb} alt="" width={960} height={540} loading="lazy" className="w-full aspect-[2/1] object-cover rounded-[18px]" />
+      <div className="px-2.5 pt-4 pb-1 flex-1 flex flex-col">
+        <h3 className="ui-serif text-2xl leading-snug"><Link href={row.info.href} className="hover:underline decoration-1 underline-offset-4">{row.info.name}</Link></h3>
+        <p className="mt-1 mb-4 text-muted">{row.next ? <><span className="inline-block first-letter:uppercase">{place(row)}</span>: {row.next.title}</> : "Bạn đã xong khóa này"}</p>
+        <div className="mt-auto"><Bars row={row} on="bg-primary" off="bg-line-strong" /></div>
+        <p className="mt-2 text-muted"><b className="text-foreground">{row.count}/{row.lessons.length}</b> {unit(row)} đã xong</p>
+      </div>
+      <Link href={row.nextHref} aria-label={`${row.started ? "Học tiếp" : "Bắt đầu học"}: ${row.info.name}`} className="btn-primary mt-3 min-h-[46px]">{row.next ? (row.started ? "Học tiếp" : "Bắt đầu học") : "Xem lại khóa"}</Link>
+    </li>
+  );
+}
+
+/** Đầu dashboard: chỉ các khóa học viên đã chọn, chưa chọn khóa nào thì mời chọn. */
 export default function MyCourses({ userId }: { userId: string }) {
-  const [doneMap] = useSpeakingProgress();
-  const [stepDone] = useStepProgress();
+  const { mine, others } = useCourseRows();
+  const [, choose] = useChosenCourses();
+  const synced = useSynced();
+  const [adding, setAdding] = useState(false);
   const [due, setDue] = useState<number | null>(null);
 
   useEffect(() => {
@@ -34,75 +73,36 @@ export default function MyCourses({ userId }: { userId: string }) {
     return () => ctrl.abort();
   }, [userId]);
 
-  const rows = OPEN.map((c) => {
-    const stepsOf = (slug: string) => c.lessons.find((l) => l.slug === slug)?.steps ?? c.steps;
-    const done = (slug: string) => !!doneMap[slug] || stepsOf(slug).every((s) => stepDone(slug, s.id));
-    const next = c.lessons.find((l) => !done(l.slug));
-    const step = next && stepsOf(next.slug).find((s) => !stepDone(next.slug, s.id));
-    return {
-      path: c.path, info: byHref(c.path), lessons: c.lessons, next, step, done,
-      count: c.lessons.filter((l) => done(l.slug)).length,
-      started: c.lessons.some((l) => stepsOf(l.slug).some((s) => stepDone(l.slug, s.id))),
-      nextHref: next ? `${c.base ?? c.path}/${next.slug}${step ? `#${step.id}` : ""}` : c.path,
-    };
-  });
-  const mine = rows.filter((r) => r.started);
-  const now = mine.find((r) => r.next);
+  // Máy mới: chờ lấy khóa từ tài khoản về rồi mới dám nói "chưa chọn"
+  if (!mine.length && !synced) return <div className="skeleton h-[420px] rounded-[28px] mb-10" aria-busy="true" />;
+  if (!mine.length) return (
+    <section aria-labelledby="chon-khoa" className="mb-10">
+      <h1 id="chon-khoa" className="ui-serif text-4xl md:text-5xl">Bạn chưa chọn khóa nào</h1>
+      <p className="mt-3 mb-7 text-lg text-muted max-w-[38em]">Chọn khóa bạn muốn học. Trang này chỉ hiện những khóa bạn đã chọn, sau này thêm khóa khác lúc nào cũng được.</p>
+      <CoursePicker courses={others} onPick={(s) => choose(...s)} />
+      <p className="mt-6 text-muted">Chưa biết nên học khóa nào? <Link href="/kiem-tra-trinh-do-tieng-anh" className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">Kiểm tra đầu vào, khoảng 15 phút</Link></p>
+    </section>
+  );
 
+  const now = mine.find((r) => r.started && r.next) ?? mine.find((r) => r.next) ?? mine[0];
+  const rest = mine.filter((r) => r !== now);
   return (
     <div className="mb-10">
-      <section className="bg-primary text-white rounded-[22px] overflow-hidden grid md:grid-cols-[1.3fr_1fr]">
-        <div className="p-6 md:p-9 flex flex-col items-start gap-3">
-          {now ? (
-            <>
-              <p className="text-white/85">Học tiếp: {now.info.name}</p>
-              <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{now.next!.title}</h1>
-              <p className="text-white/85">{now.info.unit === "bài" ? "Bài" : "Buổi"} {now.lessons.indexOf(now.next!) + 1}{now.step && `, bước ${now.step.name}`}</p>
-              <Link href={now.nextHref} className="btn-outline mt-2 min-h-[46px]">Học tiếp</Link>
-            </>
-          ) : (
-            <>
-              <h1 className="ui-serif text-3xl lg:text-[2.6rem]">{mine.length ? "Bạn đã xong khóa đang học" : "Chọn khóa đầu tiên của bạn"}</h1>
-              <p className="text-white/85">{mine.length ? "Chọn một khóa khác để học tiếp." : "IELTS từng kỹ năng, phát âm và giao tiếp, đều học miễn phí."}</p>
-              <Link href="/khoa-hoc" className="btn-outline mt-2 min-h-[46px]">Xem khóa học</Link>
-            </>
-          )}
-        </div>
-        <img src={(now?.info ?? rows[rows.length - 1].info).thumb} alt="" width={960} height={540} className="w-full h-[170px] md:h-full md:max-h-[330px] object-cover max-md:-order-1" />
-      </section>
-
-      <div className="mt-9 grid xl:grid-cols-[1.9fr_1fr] gap-x-14 gap-y-9">
-        <section aria-labelledby="khoa-cua-toi" className="min-w-0">
-          <h2 id="khoa-cua-toi" className="ui-serif text-3xl">Khóa của tôi</h2>
-          <ul>
-            {(mine.length ? mine : rows).map((r) => (
-              <li key={r.path} className="border-b border-line-strong">
-                <Link href={r.path} className="group block py-4">
-                  <span className="flex flex-wrap justify-between gap-x-4">
-                    <h3 className="ui-serif text-[1.4rem] group-hover:underline decoration-1 underline-offset-4">{r.info.name}</h3>
-                    <span className="text-muted">{r.started ? `${r.count}/${r.lessons.length} ${r.info.unit ?? "buổi"}` : "Chưa bắt đầu"}</span>
-                  </span>
-                  <span aria-hidden="true" className="mt-2.5 flex gap-1">
-                    {r.lessons.map((l, i) => (
-                      <span key={l.slug} className={`h-2 flex-1 rounded-full ${i > 0 && r.lessons[i - 1].level !== l.level ? "ml-2" : ""} ${r.done(l.slug) ? "bg-primary" : r.started && l === r.next ? "bg-highlight" : "bg-line-strong"}`} />
-                    ))}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/khoa-hoc" className="mt-1 min-h-11 inline-flex items-center font-bold text-primary underline underline-offset-4">Tất cả khóa học</Link>
+      <NowCard row={now} />
+      {due !== null && due > 0 && (
+        <Link href="/gym" className="ui-card ui-card-hover mt-4 px-6 py-4 flex flex-wrap items-center justify-between gap-x-6"><b>Hôm nay có {due} từ cần ôn</b><span className="font-bold text-primary">Mở Phòng Gym Từ Vựng</span></Link>
+      )}
+      {(rest.length > 0 || others.length > 0) && (
+        <section aria-labelledby="khoa-khac" className="mt-9">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 id="khoa-khac" className="ui-serif text-3xl">{adding ? "Thêm khóa" : rest.length ? "Khóa khác của bạn" : "Muốn học thêm?"}</h2>
+            {others.length > 0 && <button type="button" onClick={() => setAdding(!adding)} aria-expanded={adding} className="btn-outline min-h-11 cursor-pointer">{adding ? "Đóng" : "Thêm khóa"}</button>}
+          </div>
+          {adding
+            ? <CoursePicker courses={others} onPick={(s) => { choose(...s); setAdding(false); }} />
+            : rest.length > 0 && <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">{rest.map((r) => <CourseCard key={r.info.slug} row={r} />)}</ul>}
         </section>
-        <section aria-labelledby="hom-nay">
-          <h2 id="hom-nay" className="ui-serif text-3xl">Hôm nay</h2>
-          <ul>
-            {due !== null && (
-              <li className="border-b border-line-strong"><Link href="/gym" className="group block py-4"><b className="group-hover:underline">{due > 0 ? `Ôn ${due} từ đến hạn` : "Không có từ đến hạn"}</b><span className="block text-muted">{due > 0 ? "Phòng Gym Từ Vựng" : "Thêm từ mới ở Phòng Gym Từ Vựng"}</span></Link></li>
-            )}
-            <li className="border-b border-line-strong"><Link href="/kiem-tra-trinh-do-tieng-anh" className="group block py-4"><b className="group-hover:underline">Kiểm tra đầu vào</b><span className="block text-muted">30 câu, khoảng 15 phút, biết trình độ A1–C1</span></Link></li>
-          </ul>
-        </section>
-      </div>
+      )}
     </div>
   );
 }

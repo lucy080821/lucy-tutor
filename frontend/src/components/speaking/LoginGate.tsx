@@ -1,14 +1,19 @@
 "use client";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { getSessionUserId } from "@/lib/session";
+import { useChosenCourses } from "./kit";
 
 const subscribe = (cb: () => void) => { window.addEventListener("storage", cb); return () => window.removeEventListener("storage", cb); };
 
-/** Trang khóa học ai cũng xem được; vào học thì mới cần đăng nhập, xong quay lại đúng bài. */
-export default function LoginGate({ what, page, children }: { what: string; /** Đứng một mình cả trang nên tự chừa lề */ page?: boolean; children: ReactNode }) {
+/** Trang khóa học ai cũng xem được; vào học thì mới cần đăng nhập, xong quay lại đúng bài.
+ *  Đăng nhập rồi vào học = đã chọn khóa đó (`course` là slug trong lib/courses.ts). */
+export default function LoginGate({ course, what, page, children }: { course: string; what: string; /** Đứng một mình cả trang nên tự chừa lề */ page?: boolean; children: ReactNode }) {
   const router = useRouter();
   const signedIn = useSyncExternalStore(subscribe, () => !!getSessionUserId(), () => null);
+  const [chosen, choose] = useChosenCourses();
+  const isNew = !!signedIn && !chosen[course];
+  useEffect(() => { if (isNew) choose(course); });
   if (signedIn) return children;
   const box = page ? "ui-card mx-auto my-10 w-[min(42rem,calc(100%-2.5rem))]" : "ui-card";
   if (signedIn === null) return <div className={`${box} min-h-60`} aria-busy="true" />; // HTML từ máy chủ: chưa biết đã đăng nhập hay chưa

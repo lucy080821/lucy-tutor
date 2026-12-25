@@ -31,7 +31,7 @@ export default async function Page(props: Props) {
   // Dạng câu nào sai thì dẫn về buổi đầu của module luyện dạng đó
   const links = Object.fromEntries(x.course.modules.flatMap((m) => { const l = findLesson(x.course.slug, m.lessons[0]); return l ? [[m.name, lessonHref(l)]] : []; }));
   return (
-    <LoginGate what={`bài ${modeText(x.exam.mode)} ${x.course.name}`} page>
+    <LoginGate course={x.course.slug} what={`bài ${modeText(x.exam.mode)} ${x.course.name}`} page>
       {"tasks" in x.exam
         ? <WritingExamRunner exam={x.exam} course={{ name: x.course.name, href: x.course.href }} />
         : <ExamRunner exam={x.exam} course={{ name: x.course.name, href: x.course.href }} links={links} />}

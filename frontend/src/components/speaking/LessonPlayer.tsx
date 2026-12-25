@@ -123,7 +123,7 @@ export default function LessonPlayer({ course: courseId, lesson, next, children 
       <Pick label="Nghĩa tiếng Việt" value={showVi ? "1" : ""} onChange={(v) => setShowVi(!!v)} options={[["1", "Hiện nghĩa tiếng Việt"], ["", "Ẩn nghĩa tiếng Việt"]]} />
       {mode === "class" && <>và <Pick label="Bạn là" value={isTeacher ? "1" : ""} onChange={(v) => setTeacher(!!v)} options={[["", "Tôi là học viên"], ["1", "Tôi là giáo viên"]]} /></>}
     </div>
-    <LoginGate what="buổi học">
+    <LoginGate course={courseId === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh"} what="buổi học">
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
       {!present && (
         <aside aria-label="Hướng dẫn bước này" className="ui-card mb-4 px-5 py-4 sm:px-7 sm:py-5 md:flex items-center justify-between gap-6">

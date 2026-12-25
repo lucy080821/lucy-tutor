@@ -4,7 +4,7 @@ import { audioSrc } from "@/lib/speaking/lessons";
 import { COURSES, type SpeakingCourse } from "@/lib/speaking/courses";
 import { ACCENTS, VOICES, type Voice } from "@/lib/speaking/voices";
 import { matchSpoken } from "@/lib/textGrading";
-import { STORE_CHANGE, syncProgress } from "@/lib/speaking/progressSync";
+import { STORE_CHANGE, isSynced, syncProgress } from "@/lib/speaking/progressSync";
 
 export const SPEAKING_API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/speaking-kids`;
 
@@ -284,6 +284,17 @@ export function useStepProgress(): [(slug: string, step: string) => boolean, (sl
   const has = (slug: string, step: string) => !!done[slug] || !!steps[slug]?.includes?.(step);
   return [has, (slug, step) => { if (!has(slug, step)) set(JSON.stringify({ ...steps, [slug]: [...(steps[slug] ?? []), step] })); }];
 }
+
+/** Khóa học viên đã chọn (slug trong lib/courses.ts). Chỉ để biết hiện khóa nào, chưa phải quyền đã đóng học phí. */
+export function useChosenCourses(): [Record<string, 1>, (...slugs: string[]) => void] {
+  const [raw, set] = useStored("lucy_courses");
+  let all: Record<string, 1> = {};
+  try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") all = p; } catch { /* dữ liệu hỏng → coi như chưa chọn */ }
+  return [all, (...slugs) => set(JSON.stringify({ ...all, ...Object.fromEntries(slugs.map((s) => [s, 1])) }))];
+}
+
+/** Đã lấy xong tiến độ và khóa đã chọn từ tài khoản (mất mạng thì tính là xong, dùng bản trên máy). */
+export const useSynced = () => useSyncExternalStore(subscribe, isSynced, () => false);
 
 /** Điểm cao nhất (/100) của bài kiểm tra nói cuối module, `pass` = từng đạt. Khóa: "work-1", "kids-2"... */
 export function useTestResults(): [Record<string, { score: number; pass: boolean }>, (id: string, score: number, pass: boolean) => void] {

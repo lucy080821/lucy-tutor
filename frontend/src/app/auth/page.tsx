@@ -5,12 +5,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 const FEATURE_BULLETS = [
-  { text: "AI phân tích điểm yếu tức thì" },
-  { text: "Theo dõi tiến độ các kỹ năng" },
-  { text: "Luyện phát âm cùng AI, có góp ý sửa lỗi" },
-  { text: "Đề thi thử THPT Quốc Gia do AI tự sinh" },
-  { text: "SRS — tự thêm từ vựng, nhớ lâu hơn" },
-  { text: "Gamification & bảng xếp hạng" },
+  { text: "7 khóa riêng: giao tiếp, phát âm, IELTS từng kỹ năng" },
+  { text: "Nói với AI, xem từ nào máy nghe chưa rõ" },
+  { text: "Bài nói và bài viết được AI sửa từng câu" },
+  { text: "Tiến độ lưu theo tài khoản, đổi máy vẫn còn" },
 ];
 
 function AuthForm() {
@@ -97,13 +95,13 @@ function AuthForm() {
       <div className="hidden lg:flex flex-col justify-between bg-primary-soft p-10 xl:p-12">
         <div>
           <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-primary/70 mb-3">
-            Nền tảng luyện thi Tiếng Anh thông minh
+            Khóa học tiếng Anh online
           </p>
           <p className="text-[1.9rem] xl:text-[2.2rem] font-extrabold text-primary leading-[1.2] mb-3 tracking-tight">
-            Chinh phục Tiếng Anh bằng AI thế hệ mới
+            Học từng buổi, nói được từng tình huống
           </p>
           <p className="text-muted text-[15px] leading-relaxed">
-            Lộ trình cá nhân hóa, luyện 4 kỹ năng IELTS/TOEIC và phân tích điểm yếu ngay sau mỗi bài.
+            Chọn khóa bạn cần, mỗi buổi 30–45 phút, học tiếp đúng bước đang dở.
           </p>
         </div>
 
@@ -178,12 +176,20 @@ function AuthForm() {
             {step === 'code' && (
               <div>
                 <label htmlFor="auth-code" className="ui-label">Mã 6 số</label>
+                {/* 1 ô nhập thật (dán mã, tự điền từ hộp thư vẫn chạy) nằm trong suốt trên 2 nhóm 3 số */}
+                <div className="group relative grid grid-cols-2 gap-3">
+                {[0, 3].map((from) => (
+                  <span key={from} aria-hidden="true" className={`h-[72px] rounded-2xl border-2 bg-background flex items-center justify-center gap-3 text-4xl font-bold tabular-nums ${(from ? code.length > 2 : code.length < 3) ? 'border-line-strong group-focus-within:border-primary' : 'border-transparent'}`}>
+                    {[0, 1, 2].map((i) => <span key={i} className={code[from + i] ? 'text-foreground' : 'text-line-strong'}>{code[from + i] ?? '0'}</span>)}
+                  </span>
+                ))}
                 <input
                   key="code" id="auth-code" type="text" inputMode="numeric" autoComplete="one-time-code" autoFocus required
                   pattern="[0-9]{6}" title="Mã gồm 6 chữ số"
                   value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  className="ui-input text-center text-2xl font-bold tracking-[0.4em]"
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-text"
                 />
+                </div>
               </div>
             )}
             {step === 'name' && (

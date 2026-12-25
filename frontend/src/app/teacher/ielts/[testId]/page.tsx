@@ -65,7 +65,7 @@ export default function IeltsTestEditorPage() {
 
   useEffect(() => {
     const uid = getSessionUserId();
-    if (!uid) { router.push("/"); return; }
+    if (!uid) { router.push("/auth"); return; }
     // Trang soạn đề chỉ dành cho giáo viên
     fetch(`${API}/api/auth/me?userId=${uid}`).then((r) => r.json()).then((u) => { if (u?.id && u.role !== "TEACHER") redirectToOwnArea(u.role, router); }).catch(() => {});
     fetch(`${API}/api/classroom/teacher/${uid}`).then((r) => r.json()).then((d) => setClassrooms(Array.isArray(d) ? d : [])).catch(() => {});

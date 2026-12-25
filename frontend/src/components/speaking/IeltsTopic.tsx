@@ -38,7 +38,7 @@ export default function IeltsTopic({ topic, content, next, children }: { topic: 
       <CourseFrame course="ielts" level={topic.level} slug={topic.slug} step={step} onStep={goTo} current={topic.title}>
         <h1 className="learn-title">IELTS Speaking Part 1: <span lang="en">{topic.en}</span></h1>
         <p className="mt-2 mb-5 text-muted">{topic.title} · khoảng {TOPIC_MINUTES} phút{best ? <b className="text-emerald-700"> · band ước tính cao nhất {best.toFixed(1)}</b> : null}</p>
-        <LoginGate what="bài học">
+        <LoginGate course="ielts-speaking" what="bài học">
         <div ref={root} className="scroll-mt-20">
           <nav aria-label="Các bước" className="lg:hidden flex flex-wrap gap-2 mb-4">
             {steps.map((s, i) => <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined} className={`ui-chip shrink-0 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>)}

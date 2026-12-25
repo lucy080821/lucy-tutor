@@ -32,7 +32,7 @@ export default function IeltsLandingPage() {
 
   useEffect(() => {
     const uid = getSessionUserId();
-    if (!uid) { router.push("/"); return; }
+    if (!uid) { router.push("/auth"); return; }
     setUserId(uid);
     Promise.all([
       fetch(`${API}/api/ielts-attempts/available/${uid}`).then((r) => r.json()),

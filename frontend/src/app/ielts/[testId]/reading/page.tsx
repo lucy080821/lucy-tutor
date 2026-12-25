@@ -86,7 +86,7 @@ export default function IeltsReadingTakingPage() {
 
   useEffect(() => {
     const uid = getSessionUserId();
-    if (!uid) { router.push("/"); return; }
+    if (!uid) { router.push("/auth"); return; }
     setUserId(uid);
     fetch(`${API}/api/auth/me?userId=${uid}`).then((r) => r.json()).then((u) => setUserName(u.name || "Học viên")).catch(() => {});
     fetch(`${API}/api/ielts-attempts/tests/${testId}/reading?userId=${uid}`)

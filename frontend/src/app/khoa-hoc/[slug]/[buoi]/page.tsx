@@ -36,5 +36,5 @@ export default async function Page(props: Props) {
       place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} next={next && { title: next.title, href: lessonHref(next) }} />
   );
   // Module đầu ai cũng học được, từ module 2 cần tài khoản miễn phí
-  return at === 0 ? player : <LoginGate what={`buổi “${lesson.title}”`} page>{player}</LoginGate>;
+  return at === 0 ? player : <LoginGate course={course.slug} what={`buổi “${lesson.title}”`} page>{player}</LoginGate>;
 }

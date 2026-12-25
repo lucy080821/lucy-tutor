@@ -27,7 +27,7 @@ export default function IeltsMock({ level = 1, pool = {}, test }: { level?: numb
   const fixed = IELTS_TESTS.find((t) => t.id === test);
   return (
     <CourseContext.Provider value={COURSES.work}>
-      <LoginGate what="bài thi nói">
+      <LoginGate course="ielts-speaking" what="bài thi nói">
       <IeltsLive script={() => fixed ?? moduleScript(level, pool)} name={fixed?.name ?? LIVE_EXAMINERS[level].name} onGraded={(band) => saveBand(fixed ? `ielts-test-${fixed.id}` : `ielts-${level}`, band, true)}
         after={<Link href={IELTS.path} className="btn-primary px-6 py-2.5">Về lộ trình</Link>} />
       </LoginGate>

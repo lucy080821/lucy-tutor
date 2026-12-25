@@ -6,15 +6,16 @@ const entries = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? Object
 const num = (x, hi) => (typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(0, x)) : 0);
 
 function mergeProgress(...sources) {
-  const done = new Map(), steps = new Map(), tests = new Map();
+  const done = new Map(), steps = new Map(), tests = new Map(), courses = new Map();
   for (const s of sources) {
     for (const [k, v] of entries(s?.done)) if (num(v, 3) > 0) done.set(k, Math.max(done.get(k) || 0, Math.ceil(num(v, 3))));
+    for (const [k, v] of entries(s?.courses)) if (v === 1) courses.set(k, 1); // khóa đã chọn
     for (const [k, v] of entries(s?.steps)) if (Array.isArray(v)) steps.set(k, [...new Set([...(steps.get(k) || []), ...v.filter((x) => typeof x === 'string' && SLUG.test(x))])].slice(0, 20));
     for (const [k, v] of entries(s?.tests)) {
       const old = tests.get(k);
       tests.set(k, { score: Math.max(num(v?.score, 100), old?.score || 0), pass: v?.pass === true || !!old?.pass });
     }
   }
-  return { done: Object.fromEntries(done), steps: Object.fromEntries(steps), tests: Object.fromEntries(tests) };
+  return { done: Object.fromEntries(done), steps: Object.fromEntries(steps), tests: Object.fromEntries(tests), courses: Object.fromEntries(courses) };
 }
 module.exports = { mergeProgress };
