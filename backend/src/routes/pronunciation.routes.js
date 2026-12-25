@@ -1,6 +1,7 @@
 const express = require('express');
 const multer = require('multer');
 const { Groq, toFile } = require('groq-sdk');
+const { transcribe } = require('../lib/transcribe');
 
 const prisma = require('../lib/prisma');
 const { GROQ_TEXT_MODEL } = require('../lib/aiModel');
@@ -44,9 +45,8 @@ router.post('/transcribe', upload.single('audio'), async (req, res) => {
     if (!req.file) return res.status(400).json({ error: 'Thiếu file ghi âm' });
 
     const file = await toFile(req.file.buffer, 'recording.webm', { type: req.file.mimetype || 'audio/webm' });
-    const transcription = await groq.audio.transcriptions.create({
+    const transcription = await transcribe(groq, {
       file,
-      model: 'whisper-large-v3',
       response_format: 'json'
     });
 

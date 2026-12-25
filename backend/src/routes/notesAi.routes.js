@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const multer = require('multer');
 const sanitizeHtml = require('sanitize-html');
 const { toFile } = require('groq-sdk');
+const { transcribe } = require('../lib/transcribe');
 const {
   prisma, groq, httpError, normalizeSearch, loadNoteUser, loadNoteActor, requireAccount, sanitizeDoc, docBlocks, contentHash,
   aiUsage, consumeAi, askJson, uploadNoteFile, removeNoteFiles, ownPage, aiDisabledForPage, sendError, vnDay,
@@ -414,8 +415,8 @@ router.post('/transcribe', audioUpload.single('audio'), async (req, res) => {
       let segments;
       try {
         const file = await toFile(req.file.buffer, req.file.originalname || 'recording.webm', { type: req.file.mimetype });
-        const tr = await groq.audio.transcriptions.create({
-          file, model: 'whisper-large-v3', response_format: 'verbose_json', timestamp_granularities: ['segment'], ...(language ? { language } : {}),
+        const tr = await transcribe(groq, {
+          file, response_format: 'verbose_json', timestamp_granularities: ['segment'], ...(language ? { language } : {}),
         });
         segments = arr(tr.segments).map((s) => ({ start: Number(s.start) || 0, end: Number(s.end) || 0, text: String(s.text || '').trim() })).filter((s) => s.text);
         if (!segments.length) throw httpError(422, 'Không nghe được nội dung trong bản ghi âm. Hãy thử nói gần micro hơn.');

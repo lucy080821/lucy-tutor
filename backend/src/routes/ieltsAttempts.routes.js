@@ -7,6 +7,7 @@ const multer = require('multer');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { Groq, toFile } = require('groq-sdk');
+const { transcribe } = require('../lib/transcribe');
 
 const prisma = require('../lib/prisma');
 const router = express.Router();
@@ -554,7 +555,7 @@ router.post('/tests/:id/speaking/submit-part', uploadAudio.single('audio'), asyn
     const [{ error: uploadError }, transcription] = await Promise.all([
       supabase.storage.from('documents').upload(fileName, req.file.buffer, { contentType: req.file.mimetype || 'audio/webm', upsert: false }),
       toFile(req.file.buffer, sanitizedName, { type: req.file.mimetype || 'audio/webm' })
-        .then((whisperFile) => groq.audio.transcriptions.create({ file: whisperFile, model: 'whisper-large-v3', response_format: 'json' }))
+        .then((whisperFile) => transcribe(groq, { file: whisperFile, response_format: 'json' }))
     ]);
     if (uploadError) throw uploadError;
     const { data: publicUrlData } = supabase.storage.from('documents').getPublicUrl(fileName);

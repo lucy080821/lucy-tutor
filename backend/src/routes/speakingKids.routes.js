@@ -10,6 +10,7 @@
 const express = require('express');
 const multer = require('multer');
 const { Groq, toFile } = require('groq-sdk');
+const { transcribe, transcribeTwice } = require('../lib/transcribe');
 const { GROQ_TEXT_MODEL } = require('../lib/aiModel');
 const { moderate, moderateAdult } = require('../utils/kidSafety');
 const { speakingScore, clamp } = require('../utils/speakingScore');
@@ -50,16 +51,13 @@ router.post('/transcribe', upload.single('audio'), async (req, res) => {
   if (!refund) return res.status(429).json({ error: 'Hôm nay đã hết lượt chấm giọng nói. Bạn vẫn nghe và đọc theo được nhé!' });
   try {
     const type = String(req.file.mimetype || 'audio/webm').split(';')[0];
-    const hear = async (model) => {
-      const file = await toFile(req.file.buffer, `speech.${EXT[type] || 'webm'}`, { type });
-      const r = await groq.audio.transcriptions.create({ file, model, language: 'en', response_format: 'json' });
-      return String(r.text || '').trim();
-    };
-    const [transcript, second] = await Promise.all([hear('whisper-large-v3'), strict ? hear('whisper-large-v3-turbo') : undefined]);
+    const params = { file: await toFile(req.file.buffer, `speech.${EXT[type] || 'webm'}`, { type }), language: 'en', response_format: 'json' };
+    const [transcript, second] = (strict ? await transcribeTwice(groq, params) : [await transcribe(groq, params)]).map((r) => String(r.text || '').trim());
     res.json({ transcript, second });
   } catch (error) {
     refund();
     console.error('[speaking-kids] transcribe', error?.message || error);
+    if (error?.status === 429) return res.status(429).json({ error: 'Máy chấm giọng nói đang hết lượt, không phải do bạn đọc sai. Bạn cứ nghe và đọc theo, hoặc gõ câu ở phần Nói với AI, lát nữa thử lại nhé!' });
     res.status(502).json({ error: 'Chưa nghe được đoạn ghi âm này. Thử lại nhé!' });
   }
 });

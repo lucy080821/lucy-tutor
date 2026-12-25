@@ -3,6 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 const { Groq } = require('groq-sdk');
+const { transcribe } = require('../lib/transcribe');
 
 const prisma = require('../lib/prisma');
 const { GROQ_TEXT_MODEL } = require('../lib/aiModel');
@@ -155,9 +156,8 @@ async function findAccessibleReadyClips(userId) {
 // Never throws into the caller — failures are recorded on the clip itself.
 async function processAlignment(clipId, audioUrl) {
   try {
-    const transcription = await groq.audio.transcriptions.create({
+    const transcription = await transcribe(groq, {
       url: audioUrl,
-      model: 'whisper-large-v3',
       response_format: 'verbose_json',
       timestamp_granularities: ['word']
     });
