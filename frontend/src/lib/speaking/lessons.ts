@@ -9,7 +9,8 @@ export type SpeakingLesson = {
   title: string;
   en: string;
   goal: string;
-  vocab: { en: string; vi: string; ipa: string; pic: string }[];
+  /** pic: hình cho trẻ em; khóa người lớn bỏ trống, trò chơi dùng nghĩa tiếng Việt thay hình */
+  vocab: { en: string; vi: string; ipa: string; pic?: string }[];
   patterns: { en: string; vi: string }[];
   /** Câu người nước ngoài thật sự hay nói (ngoài sách giáo khoa) + cách đáp gợi ý */
   real: { en: string; vi: string; reply: string }[];
@@ -20,7 +21,7 @@ export type SpeakingLesson = {
   quiz: { q: string; options: [string, string, string] }[];
   /** Tình huống bất ngờ, không có kịch bản: giáo viên (hoặc bạn học) đóng người nước ngoài */
   missions: { where: string; says: string; saysVi: string; todo: [string, string]; help: string }[];
-  homework: { task: string; parent: string };
+  homework: { task: string; parent?: string };
   plan: {
     warmup: { ask: string; vi: string };
     mistakes: { wrong: string; right: string; why: string }[];
@@ -37,6 +38,13 @@ export const SPEAKING_LEVELS = [
   { id: 3, name: "Trò chuyện", grades: "Gợi ý lớp 7", desc: "Nói chuyện qua lại nhiều lượt: sức khoẻ, rủ bạn, kể chuyện đã qua." },
   { id: 4, name: "Nêu ý kiến", grades: "Gợi ý lớp 8–9", desc: "Nêu ý kiến kèm lý do, khuyên bạn và nói về tương lai." },
 ] as const;
+
+/** 1 bước của buổi học: cách dạy khi có giáo viên (minutes/say/tip) và cách tự làm một mình (self) */
+export type SpeakingStep = {
+  id: "khoi-dong" | "tu-vung" | "mau-cau" | "dong-vai" | "giai-lao" | "noi-voi-ai" | "nhiem-vu" | "tro-choi" | "ve-nha";
+  name: string; minutes: number; say: string[]; tip: string;
+  self: { minutes: number; tip: string };
+};
 
 /** Câu cứu nguy: dùng ở mọi bài khi nghe không kịp hoặc bí từ. Bấm trong phần Nói với AI là gửi luôn câu đó. */
 export const RESCUE_PHRASES = [
@@ -868,28 +876,39 @@ export const getSpeakingLesson = (slug: string) => SPEAKING_LESSONS.find((l) => 
 
 /** Mỗi bước = 1 màn hình; `minutes` cộng lại thành buổi học 90 phút. Id cũng là #hash để gửi link thẳng tới 1 bước. */
 export const LESSON_MINUTES = 90;
-export const SPEAKING_STEPS = [
-  { id: "khoi-dong", name: "Khởi động", minutes: 8, say: ["Are you ready?", "Let's warm up!"], tip: "Hỏi câu khởi động, chấp nhận câu trả lời ngắn. Đọc to mục tiêu bài. Ôn 6 câu cứu nguy: giáo viên cố tình nói thật nhanh, học sinh phải dùng một câu cứu nguy để đáp." },
-  { id: "tu-vung", name: "Từ vựng", minutes: 12, say: ["Listen and repeat.", "What's this in English?"], tip: "Lượt 1: nghe 2 lần rồi đọc theo. Lượt 2: tắt nghĩa tiếng Việt, chỉ hình và hỏi. Lượt 3: mỗi em chọn một từ và đặt một câu của mình." },
-  { id: "mau-cau", name: "Mẫu câu", minutes: 14, say: ["Repeat after me.", "Now change one word."], tip: "7 phút đầu: đọc cả lớp → từng nhóm → từng em, rồi thay một từ để thành câu thật của mình. 7 phút sau: phần câu người nước ngoài hay nói, giáo viên nói nhanh tự nhiên, học sinh đáp ngay." },
-  { id: "dong-vai", name: "Đóng vai", minutes: 14, say: ["Work in pairs.", "Now swap roles."], tip: "Lượt 1: nghe cả bài. Lượt 2: đọc theo vai rồi đổi vai. Lượt 3: ẩn câu của em. Lượt 4: đổi tên, tuổi, đồ vật trong bài thành thông tin thật của các em." },
-  { id: "giai-lao", name: "Giải lao", minutes: 6, say: ["Stand up, everyone!", "Act it out!"], tip: "Cho học sinh uống nước, rồi đứng dậy diễn tả từ bằng động tác. Một em lên nhìn màn hình và diễn, cả lớp quay lưng lại rồi đoán bằng tiếng Anh." },
-  { id: "noi-voi-ai", name: "Nói với AI", minutes: 10, say: ["Who wants to try?", "Speak up, please."], tip: "Dạy nhóm: mỗi em lên nói một lượt, các em khác nhắc bài. AI chưa nghe rõ thì gõ câu vào ô chữ. Đọc lại câu \"Nói tự nhiên hơn\" cùng cả lớp." },
-  { id: "nhiem-vu", name: "Nhiệm vụ thực tế", minutes: 12, say: ["Imagine you meet a foreigner.", "What do you say?"], tip: "Giáo viên đóng người nước ngoài, nói câu mở đầu rồi hỏi thêm tuỳ ý, không theo kịch bản. Mỗi tình huống 4 phút. Chỉ mở gợi ý khi các em thật sự bí." },
-  { id: "tro-choi", name: "Trò chơi", minutes: 8, say: ["Hands up if you know!", "Well done!"], tip: "Dạy nhóm: chia hai đội, đội giơ tay trước được trả lời. Chế độ trình chiếu không tính giờ. Còn thời gian thì chơi lại, câu hỏi tự xáo." },
-  { id: "ve-nha", name: "Bài về nhà", minutes: 6, say: ["What did you learn today?", "See you next time!"], tip: "Mỗi em nói một câu nhớ nhất hôm nay. Cho một em làm thử nhiệm vụ trước lớp, sau đó bấm sao chép tin nhắn để gửi phụ huynh." },
-] as const;
+/** Tổng phút của cả buổi khi tự học (cộng các self.minutes) */
+export const SELF_MINUTES = 45;
+export const SPEAKING_STEPS: SpeakingStep[] = [
+  { id: "khoi-dong", name: "Khởi động", minutes: 8, say: ["Are you ready?", "Let's warm up!"], tip: "Hỏi câu khởi động, chấp nhận câu trả lời ngắn. Đọc to mục tiêu bài. Ôn 6 câu cứu nguy: giáo viên cố tình nói thật nhanh, học sinh phải dùng một câu cứu nguy để đáp.",
+    self: { minutes: 4, tip: "Đọc to mục tiêu, trả lời câu hỏi khởi động bằng một câu. Nghe 6 câu cứu nguy và đọc theo." } },
+  { id: "tu-vung", name: "Từ vựng", minutes: 12, say: ["Listen and repeat.", "What's this in English?"], tip: "Lượt 1: nghe 2 lần rồi đọc theo. Lượt 2: tắt nghĩa tiếng Việt, chỉ hình và hỏi. Lượt 3: mỗi em chọn một từ và đặt một câu của mình.",
+    self: { minutes: 6, tip: "Nghe từng từ, đọc theo rồi bấm chấm điểm. Sau đó tắt nghĩa tiếng Việt, nhìn hình và tự nói lại." } },
+  { id: "mau-cau", name: "Mẫu câu", minutes: 14, say: ["Repeat after me.", "Now change one word."], tip: "7 phút đầu: đọc cả lớp → từng nhóm → từng em, rồi thay một từ để thành câu thật của mình. 7 phút sau: phần câu người nước ngoài hay nói, giáo viên nói nhanh tự nhiên, học sinh đáp ngay.",
+    self: { minutes: 8, tip: "Nghe, đọc từng câu tới khi được 80 điểm. Rồi thay một từ để thành câu thật của em." } },
+  { id: "dong-vai", name: "Đóng vai", minutes: 14, say: ["Work in pairs.", "Now swap roles."], tip: "Lượt 1: nghe cả bài. Lượt 2: đọc theo vai rồi đổi vai. Lượt 3: ẩn câu của em. Lượt 4: đổi tên, tuổi, đồ vật trong bài thành thông tin thật của các em.",
+    self: { minutes: 8, tip: "Máy đọc vai kia. Lượt đầu nhìn câu, lượt sau bật Ẩn câu rồi đổi vai." } },
+  { id: "giai-lao", name: "Giải lao", minutes: 6, say: ["Stand up, everyone!", "Act it out!"], tip: "Cho học sinh uống nước, rồi đứng dậy diễn tả từ bằng động tác. Một em lên nhìn màn hình và diễn, cả lớp quay lưng lại rồi đoán bằng tiếng Anh.",
+    self: { minutes: 2, tip: "Đứng dậy vươn vai. Nhìn từ hiện ra và nói to một câu có từ đó." } },
+  { id: "noi-voi-ai", name: "Nói với AI", minutes: 10, say: ["Who wants to try?", "Speak up, please."], tip: "Dạy nhóm: mỗi em lên nói một lượt, các em khác nhắc bài. AI chưa nghe rõ thì gõ câu vào ô chữ. Đọc lại câu \"Nói tự nhiên hơn\" cùng cả lớp.",
+    self: { minutes: 8, tip: "Nói chuyện với AI tới khi đạt đủ 3 mục tiêu, rồi đọc lại các câu đã sửa." } },
+  { id: "nhiem-vu", name: "Nhiệm vụ thực tế", minutes: 12, say: ["Imagine you meet a foreigner.", "What do you say?"], tip: "Giáo viên đóng người nước ngoài, nói câu mở đầu rồi hỏi thêm tuỳ ý, không theo kịch bản. Mỗi tình huống 4 phút. Chỉ mở gợi ý khi các em thật sự bí.",
+    self: { minutes: 5, tip: "Nghe câu mở đầu, bấm micro và đáp ngay. Nói xong mới so với câu gợi ý." } },
+  { id: "tro-choi", name: "Trò chơi", minutes: 8, say: ["Hands up if you know!", "Well done!"], tip: "Dạy nhóm: chia hai đội, đội giơ tay trước được trả lời. Chế độ trình chiếu không tính giờ. Còn thời gian thì chơi lại, câu hỏi tự xáo.",
+    self: { minutes: 3, tip: "Đúng từ 7 trên 9 câu là hoàn thành buổi học." } },
+  { id: "ve-nha", name: "Bài về nhà", minutes: 6, say: ["What did you learn today?", "See you next time!"], tip: "Mỗi em nói một câu nhớ nhất hôm nay. Cho một em làm thử nhiệm vụ trước lớp, sau đó bấm sao chép tin nhắn để gửi phụ huynh.",
+    self: { minutes: 1, tip: "Làm nhiệm vụ về nhà cùng bố mẹ và nghe lại các câu chính." } },
+];
 
 /** Tên file mp3 của 1 câu. Giọng "a" nữ, "b" nam (vai B trong hội thoại). */
 export const audioSrc = (text: string, voice: "a" | "b" = "a") =>
   `/audio/speaking/${voice}/${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.mp3`;
 
-/** Mọi câu cần giọng đọc của các bài (script tạo mp3 và script kiểm tra dùng chung). */
-export function speakingAudioTexts(): { text: string; voice: "a" | "b" }[] {
+/** Mọi câu cần giọng đọc của các buổi (script tạo mp3 và script kiểm tra dùng chung). */
+export function speakingAudioTexts(lessons = SPEAKING_LESSONS, rescue = RESCUE_PHRASES): { text: string; voice: "a" | "b" }[] {
   const seen = new Map<string, { text: string; voice: "a" | "b" }>();
   const add = (text: string, voice: "a" | "b" = "a") => seen.set(audioSrc(text, voice), { text, voice });
-  RESCUE_PHRASES.forEach((r) => add(r.en));
-  for (const l of SPEAKING_LESSONS) {
+  rescue.forEach((r) => add(r.en));
+  for (const l of lessons) {
     l.real.forEach((r) => { add(r.en, "b"); add(r.reply); });
     l.vocab.forEach((v) => add(v.en));
     l.patterns.forEach((p) => add(p.en));

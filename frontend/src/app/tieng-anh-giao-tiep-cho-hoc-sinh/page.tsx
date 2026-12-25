@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
 import SpeakingPath from "@/components/speaking/SpeakingPath";
+import CourseOverview from "@/components/speaking/CourseOverview";
 import { RESCUE_PHRASES, SPEAKING_LESSONS, SPEAKING_PATH } from "@/lib/speaking/lessons";
 import { PHOTOS } from "@/lib/photos";
 
@@ -8,7 +9,7 @@ import { PHOTOS } from "@/lib/photos";
 // Từ khoá phụ: tiếng anh giao tiếp cho trẻ em, luyện nói tiếng anh cho học sinh tiểu học / THCS, giáo án dạy nói tiếng anh
 // (giả thuyết, chưa có số lượt tìm; đo lại bằng tab SEO Performance sau 4–8 tuần)
 const title = "Tiếng Anh Giao Tiếp Cho Học Sinh Lớp 3–9";
-const description = `${SPEAKING_LESSONS.length} bài luyện nói tiếng Anh miễn phí cho học sinh lớp 3–9: trò chuyện với AI, chấm phát âm. Có giáo án 90 phút và phiếu bài tập PDF.`;
+const description = `${SPEAKING_LESSONS.length} buổi luyện nói tiếng Anh miễn phí cho học sinh lớp 3–9: tự học với AI hoặc học cùng giáo viên. Có giáo án 90 phút và phiếu PDF.`;
 export const metadata = pageMetadata({
   title, description, path: SPEAKING_PATH, image: PHOTOS.pronunciation,
   keywords: ["tiếng anh giao tiếp cho học sinh", "tiếng anh giao tiếp cho trẻ em", "luyện nói tiếng anh cho học sinh tiểu học", "tiếng anh giao tiếp thcs", "giáo án dạy nói tiếng anh", "nói chuyện với người nước ngoài"],
@@ -17,8 +18,8 @@ export const metadata = pageMetadata({
 const crumbs = [{ name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
 const faqs: Faq[] = [
   { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Không. Mở link là học được ngay. Tiến độ được lưu trên chính trình duyệt đang dùng, nên đổi máy thì sẽ bắt đầu lại." },
-  { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ Cấp 1, bài Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi cấp chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Cấp 1." },
-  { q: "Giáo viên dùng trang này để dạy thế nào?", a: "Mở một bài, tích \"Tôi là giáo viên\" để hiện giáo án theo từng bước, rồi bấm Trình chiếu khi dạy qua Zoom hoặc máy chiếu. Mỗi bài dạy trọn buổi 90 phút, có giáo án PDF, phiếu bài tập kèm đáp án và tin nhắn bài về nhà soạn sẵn để gửi phụ huynh." },
+  { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi cấp chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Cấp 1." },
+  { q: "Giáo viên dùng trang này để dạy thế nào?", a: "Mở một buổi, chọn \"Học với giáo viên\" rồi tích \"Tôi là giáo viên\" để hiện giáo án theo từng bước, rồi bấm Trình chiếu khi dạy qua Zoom hoặc máy chiếu. Mỗi buổi 90 phút, có giáo án PDF, phiếu bài tập kèm đáp án và tin nhắn bài về nhà soạn sẵn để gửi phụ huynh." },
   { q: "AI chấm phát âm có chính xác không?", a: "AI nghe câu con đọc, cho điểm trên 100, chỉ ra từ nào nghe chưa rõ, nghe thành từ gì và cách đặt miệng, lưỡi để sửa. Điểm dựa trên việc máy có nghe ra đúng từ hay không, nên là ước lượng tốt để tự luyện, chưa thay được tai của giáo viên." },
   { q: "Ghi âm của con có bị lưu lại không?", a: "Không. Đoạn ghi âm chỉ gửi đi để chuyển thành chữ rồi bỏ. Phần nói với AI có bộ lọc từ ngữ không phù hợp, và AI không được hỏi địa chỉ, trường học hay số điện thoại. Phụ huynh vẫn nên ngồi cùng các em nhỏ." },
 ];
@@ -29,12 +30,13 @@ export default function Page() {
       <ToolJsonLd name={title} path={SPEAKING_PATH} description={description} crumbs={crumbs} faqs={faqs} image={PHOTOS.pronunciation} />
       <ToolBanner crumbs={crumbs} title={title}
         subtitle="Học đúng những câu dùng được khi gặp người nước ngoài: chào hỏi, chỉ đường, mua đồ, rủ bạn đi chơi. Nghe giọng Anh, nói theo, đóng vai rồi trò chuyện với AI."
-        photo={PHOTOS.pronunciation} highlights={["12 bài, từ dễ đến khó", "Có giáo án cho giáo viên"]} cta="Xem lộ trình" />
+        photo={PHOTOS.pronunciation} highlights={["12 buổi, từ dễ đến khó", "Có giáo án cho giáo viên"]} cta="Xem lộ trình" />
 
       <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
+        <CourseOverview course="kids" />
         <section aria-labelledby="lo-trinh">
           <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Lộ trình 4 cấp</h2>
-          <SpeakingPath />
+          <SpeakingPath course="kids" />
         </section>
 
         <section aria-labelledby="giao-vien" className="mt-12 ui-card p-5 sm:p-7">

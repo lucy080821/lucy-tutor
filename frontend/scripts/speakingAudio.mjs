@@ -1,15 +1,16 @@
-// Tạo mp3 giọng Anh-Anh (ElevenLabs) cho các câu trong src/lib/speaking/lessons.ts — chỉ câu CHƯA có file.
+// Tạo mp3 giọng Anh-Anh (ElevenLabs) cho các câu trong src/lib/speaking/lessons.ts và work.ts — chỉ câu CHƯA có file.
 //   ELEVENLABS_API_KEY=... node scripts/speakingAudio.mjs          tạo file còn thiếu (tốn credit)
 //   node scripts/speakingAudio.mjs --list                          chỉ liệt kê file còn thiếu
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
+import { RESCUE_PHRASES, SPEAKING_LESSONS, audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
+import { WORK_LESSONS, WORK_RESCUE } from "../src/lib/speaking/work.ts";
 
 const VOICES = { a: "Xb7hH8MSUJpSbSDYk0k2" /* Alice, nữ */, b: "V8As32pFPYIJy7WVR5Li" /* Oliver V, nam */ };
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
-const missing = speakingAudioTexts().filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
+const missing = speakingAudioTexts([...SPEAKING_LESSONS, ...WORK_LESSONS], [...RESCUE_PHRASES, ...WORK_RESCUE]).filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
 console.log(`Thiếu ${missing.length} file, ${missing.reduce((s, t) => s + t.text.length, 0)} ký tự`);
 if (process.argv.includes("--list")) {
   missing.forEach((t) => console.log(t.voice, t.text));

@@ -1,22 +1,35 @@
-// Kiểm tra nội dung trang Tiếng Anh giao tiếp lớp 3–9: cd frontend && node scripts/checkSpeaking.mjs
+// Kiểm tra nội dung 2 khóa Tiếng Anh giao tiếp: cd frontend && node scripts/checkSpeaking.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { LESSON_MINUTES, SPEAKING_LESSONS as L, SPEAKING_LEVELS, SPEAKING_STEPS, audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
+import { createRequire } from "node:module";
+import { LESSON_MINUTES, RESCUE_PHRASES, SELF_MINUTES, SPEAKING_LESSONS, SPEAKING_LEVELS, SPEAKING_STEPS, audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
+import { WORK_LESSONS, WORK_LEVELS, WORK_RESCUE, WORK_STEPS } from "../src/lib/speaking/work.ts";
 import { matchSpoken } from "../src/lib/textGrading.ts";
 
 const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
-assert.deepEqual(L.map((l) => l.slug).sort(), Object.keys(scenes).sort(), "mỗi bài phải có tình huống AI cùng slug ở backend");
-assert.equal(SPEAKING_STEPS.reduce((t, s) => t + s.minutes, 0), LESSON_MINUTES);
-for (const lv of SPEAKING_LEVELS) assert.equal(L.filter((l) => l.level === lv.id).length, 3);
-for (const l of L) {
-  assert.equal(l.vocab.length, 8, l.slug); // phiếu PDF xếp đáp án theo đúng 8 từ
-  assert.equal(new Set(l.vocab.map((v) => v.pic)).size, 8, `${l.slug}: hình trùng nhau làm trò chơi có 2 đáp án`);
-  assert.equal(l.missions.length, 3, l.slug);
-  assert.equal(l.quiz.length, 4, l.slug);
-  assert.ok(l.patterns.filter((p) => p.en.split(" ").length >= 4).length >= 2, l.slug);
-  for (const q of l.quiz) assert.equal(new Set(q.options).size, 3, q.q);
-  assert.equal(l.chat.goals.length, scenes[l.slug].goals.length, l.slug);
+const ALL = [...SPEAKING_LESSONS, ...WORK_LESSONS];
+assert.deepEqual(ALL.map((l) => l.slug).sort(), Object.keys(scenes).sort(), "mỗi buổi phải có tình huống AI cùng slug ở backend (slug không trùng giữa 2 khóa)");
+for (const [L, levels, steps, adult] of [[SPEAKING_LESSONS, SPEAKING_LEVELS, SPEAKING_STEPS, false], [WORK_LESSONS, WORK_LEVELS, WORK_STEPS, true]]) {
+  assert.deepEqual(steps.map((s) => s.id), SPEAKING_STEPS.map((s) => s.id));
+  assert.equal(steps.reduce((t, s) => t + s.minutes, 0), LESSON_MINUTES);
+  assert.equal(steps.reduce((t, s) => t + s.self.minutes, 0), SELF_MINUTES);
+  assert.equal(L.length, 12);
+  for (const lv of levels) assert.equal(L.filter((l) => l.level === lv.id).length, L.length / levels.length);
+  for (const l of L) {
+    assert.equal(!!scenes[l.slug].adult, adult, l.slug);
+    if (adult) assert.ok(scenes[l.slug].twist, l.slug);
+    assert.equal(l.vocab.length, 8, l.slug); // phiếu PDF xếp đáp án theo đúng 8 từ
+    assert.equal(new Set(l.vocab.map((v) => (adult ? v.vi : v.pic))).size, 8, `${l.slug}: hình/nghĩa trùng nhau làm trò chơi có 2 đáp án`);
+    assert.equal(l.missions.length, 3, l.slug);
+    assert.equal(l.quiz.length, 4, l.slug);
+    assert.ok(l.patterns.filter((p) => p.en.split(" ").length >= 4).length >= 2, l.slug);
+    for (const q of l.quiz) assert.equal(new Set(q.options).size, 3, q.q);
+    assert.equal(l.chat.goals.length, scenes[l.slug].goals.length, l.slug);
+  }
 }
+const { moderate, moderateAdult } = createRequire(import.meta.url)("../../backend/src/utils/kidSafety.js");
+assert.equal(moderateAdult("I'll cc my manager and call 0901 234 567."), null);
+assert.ok(moderateAdult("This is shit") && moderate("My number is 0901 234 567"));
 
 const ratio = (a, b) => matchSpoken(a, b).ratio;
 assert.equal(ratio("I'm nine years old.", "I am 9 years old"), 1);
@@ -27,6 +40,7 @@ assert.equal(ratio("At half past five.", "At 5:30."), 1);
 assert.equal(ratio("Hello!", ""), 0);
 assert.deepEqual(matchSpoken("I like red apples.", "I like apples").words.map((w) => w.ok), [true, true, false, true]);
 
-const missing = speakingAudioTexts().filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
-console.log(`Nội dung OK. Thiếu ${missing.length}/${speakingAudioTexts().length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
-missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));
+const texts = speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]);
+const missing = texts.filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
+console.log(`Nội dung OK. Thiếu ${missing.length}/${texts.length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
+if (process.argv.includes("--list")) missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));

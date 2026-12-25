@@ -4,7 +4,7 @@ import { authorHref, blogFetch, categoryHref } from "@/lib/blog";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { getFlashGrades, gradeWordCount } from "@/lib/tools/flashcards";
 import { PHOTOS } from "@/lib/photos";
-import { SPEAKING_LESSONS, SPEAKING_PATH } from "@/lib/speaking/lessons";
+import { COURSES } from "@/lib/speaking/courses";
 
 // Chỉ liệt kê trang có nội dung thật khi chưa đăng nhập. Các trang luyện tập cần đăng nhập
 // (gym, reading, writing, listening, conversation, pronunciation, mock-test, ielts, grammar-gym,
@@ -21,7 +21,7 @@ const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
 // Công cụ miễn phí (không cần đăng nhập) — ưu tiên cao vì là trang đích từ Google; gồm cả /phonetics và /games/lop-3
 const TOOL_ROUTES = [
   ...FREE_TOOLS.map((t) => ({ path: t.href, priority: 0.9, changeFrequency: "monthly" as const })),
-  ...SPEAKING_LESSONS.map((l) => ({ path: `${SPEAKING_PATH}/${l.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
+  ...Object.values(COURSES).flatMap((c) => c.lessons.map((l) => ({ path: `${c.path}/${l.slug}`, priority: 0.7, changeFrequency: "monthly" as const }))),
 ];
 
 // Ảnh chụp thật trên từng trang (sitemap ảnh giúp Google Images lập chỉ mục)
@@ -33,7 +33,8 @@ const PAGE_IMAGES: Record<string, string[]> = {
   "/cach-phat-am-ed-s-es": [PHOTOS.pronunciation.src],
   "/flashcard-tieng-anh": [PHOTOS.flashcard.src],
   "/bang-dong-tu-bat-quy-tac": [PHOTOS.irregularVerbs.src],
-  [SPEAKING_PATH]: [PHOTOS.pronunciation.src],
+  [COURSES.kids.path]: [PHOTOS.pronunciation.src],
+  [COURSES.work.path]: [PHOTOS.homeFaq.src],
   "/blog": [PHOTOS.blog.src],
   "/ghi-chu-ai": ["/images/photos/home/ghi-chu-ai-ghi-am-flashcard.webp"],
   "/game-hoc-tieng-anh": [PHOTOS.qilinRun.src, "/images/photos/home/game-hoc-tieng-anh-qilin-run.webp"],

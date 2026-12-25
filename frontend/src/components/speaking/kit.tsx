@@ -1,9 +1,14 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { audioSrc } from "@/lib/speaking/lessons";
+import { COURSES, type SpeakingCourse } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 
 export const SPEAKING_API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/speaking-kids`;
+
+/** Khóa đang học: component con đọc câu chữ, lộ trình và giới hạn theo khóa từ đây */
+export const CourseContext = createContext<SpeakingCourse>(COURSES.kids);
+export const useCourse = () => useContext(CourseContext);
 
 // ───────────── Giọng đọc ─────────────
 // 1 thẻ <audio> dùng chung: iOS chỉ cho phát tiếp tự động trên thẻ đã được người dùng bấm phát.
@@ -50,10 +55,9 @@ export function playLine(text: string, voice: "a" | "b" = "a", { rate = 1, recor
 }
 
 // ───────────── Ghi âm ─────────────
-const MAX_SECONDS = 15;
-
-/** Bấm để nói, bấm lần nữa (hoặc hết 15 giây) để gửi máy nghe ra chữ. File ghi âm không được lưu. */
+/** Bấm để nói, bấm lần nữa (hoặc hết giờ của khóa) để gửi máy nghe ra chữ. File ghi âm không được lưu. */
 export function useRecorder(onText: (text: string) => void) {
+  const { maxSeconds } = useCourse();
   const [state, setState] = useState<"idle" | "recording" | "busy">("idle");
   const [error, setError] = useState("");
   const rec = useRef<MediaRecorder | null>(null);
@@ -80,7 +84,7 @@ export function useRecorder(onText: (text: string) => void) {
     if (!alive.current) { stream.getTracks().forEach((t) => t.stop()); return; }
     const r = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
     const chunks: Blob[] = [];
-    const timer = setTimeout(() => { if (r.state === "recording") r.stop(); }, MAX_SECONDS * 1000);
+    const timer = setTimeout(() => { if (r.state === "recording") r.stop(); }, maxSeconds * 1000);
     r.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     r.onstop = async () => {
       clearTimeout(timer);
@@ -93,11 +97,11 @@ export function useRecorder(onText: (text: string) => void) {
         const res = await fetch(`${SPEAKING_API}/transcribe`, { method: "POST", body: fd });
         const data = await res.json().catch(() => ({}));
         if (!alive.current) return;
-        if (!res.ok) setError(data.error || "Chưa nghe được đoạn này. Em thử lại nhé!");
-        else if (!data.transcript) setError("Máy chưa nghe thấy gì. Em nói to hơn một chút nhé!");
+        if (!res.ok) setError(data.error || "Chưa nghe được đoạn này. Thử lại nhé!");
+        else if (!data.transcript) setError("Máy chưa nghe thấy gì. Nói to hơn một chút nhé!");
         else onText(data.transcript);
       } catch {
-        if (alive.current) setError("Mạng đang chập chờn. Em thử lại nhé!");
+        if (alive.current) setError("Mạng đang chập chờn. Thử lại nhé!");
       }
       if (alive.current) setState("idle");
     };
@@ -124,6 +128,7 @@ type CoachItem = { word: string; ipa: string; heardAs: string; tip: string };
 
 /** Kết quả chấm phát âm 1 lượt đọc: điểm /100, từ chưa rõ, máy nghe thành gì + cách sửa từng từ (AI). */
 export function PronunciationResult({ target, heard }: { target: string; heard: string }) {
+  const { id: course } = useCourse();
   const { words, ratio } = matchSpoken(target, heard);
   const missed = words.filter((w) => !w.ok).map((w) => w.text).slice(0, 3);
   const missedKey = missed.join(" ");
@@ -134,13 +139,13 @@ export function PronunciationResult({ target, heard }: { target: string; heard: 
     const ctrl = new AbortController();
     fetch(`${SPEAKING_API}/pronunciation`, {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
-      body: JSON.stringify({ target, heard: heard.slice(0, 300), words: missedKey.split(" ") }),
+      body: JSON.stringify({ target, heard: heard.slice(0, 300), words: missedKey.split(" "), course }),
     }).then(async (r) => {
       const d = await r.json().catch(() => ({}));
       if (r.ok) setItems(d.items); else setFailed(d.error || "AI chưa góp ý được lúc này.");
-    }).catch(() => { if (!ctrl.signal.aborted) setFailed("AI chưa góp ý được lúc này. Em bấm Chậm để nghe lại nhé!"); });
+    }).catch(() => { if (!ctrl.signal.aborted) setFailed("AI chưa góp ý được lúc này. Bấm Chậm để nghe lại nhé!"); });
     return () => ctrl.abort();
-  }, [target, heard, missedKey]);
+  }, [target, heard, missedKey, course]);
   const score = Math.round(ratio * 100);
   return (
     <div className="mt-3 rounded-xl bg-background px-4 py-3 text-left">
@@ -164,7 +169,7 @@ export function PronunciationResult({ target, heard }: { target: string; heard: 
       {missed.length > 0 && (
         <div className="mt-3 border-t border-line pt-3">
           <p className="text-sm text-muted">AI nghe thành: <span className="font-bold text-foreground" lang="en">{heard}</span></p>
-          {!items && !failed && <p className="mt-1 text-sm text-muted">AI đang xem cách sửa cho em...</p>}
+          {!items && !failed && <p className="mt-1 text-sm text-muted">AI đang xem cách sửa...</p>}
           {failed && <p className="mt-1 text-sm text-amber-800">{failed}</p>}
           <ul className="mt-2 space-y-2">
             {items?.map((c) => (
@@ -237,6 +242,14 @@ function useStored(key: string): [string, (v: string) => void] {
 export function useTeacherMode(): [boolean, (on: boolean) => void] {
   const [v, set] = useStored("lucy_speaking_teacher");
   return [v === "1", (on) => set(on ? "1" : "")];
+}
+
+/** Tự học hay học với giáo viên. Máy đã bật "Tôi là giáo viên" từ trước thì mặc định là học với giáo viên. */
+export type StudyMode = "self" | "class";
+export function useStudyMode(): [StudyMode, (m: StudyMode) => void] {
+  const [teacher] = useTeacherMode();
+  const [v, set] = useStored("lucy_speaking_mode");
+  return [v === "self" || v === "class" ? v : teacher ? "class" : "self", set];
 }
 
 /** slug → số sao cao nhất (1–3). Có mặt trong đây = đã hoàn thành bài. */

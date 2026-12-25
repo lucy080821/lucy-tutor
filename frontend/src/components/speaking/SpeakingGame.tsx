@@ -66,7 +66,7 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
   if (!rounds.length) {
     return (
       <div>
-        <p className="text-muted">9 câu: nghe rồi chọn hình, đáp lại câu hỏi thật nhanh, và xếp lại câu bị xáo trộn. Đúng từ 7 câu là hoàn thành bài.</p>
+        <p className="text-muted">9 câu: nghe rồi chọn {lesson.vocab[0].pic ? "hình" : "nghĩa"}, đáp lại câu hỏi thật nhanh, và xếp lại câu bị xáo trộn. Đúng từ 7 câu là hoàn thành buổi học.</p>
         <button type="button" onClick={start} className="btn-primary mt-5 px-7 py-3 cursor-pointer">Bắt đầu chơi</button>
       </div>
     );
@@ -76,8 +76,8 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
     return (
       <div className="text-center py-4">
         <p className="text-4xl font-extrabold text-primary">{score}/{rounds.length}</p>
-        <p className="mt-2 text-lg font-bold text-foreground">{ratio >= PASS_RATIO ? "Hoàn thành bài học!" : "Gần được rồi! Xem lại từ vựng và thử lần nữa nhé."}</p>
-        {ratio >= PASS_RATIO && <p className="text-muted">Em nhận được {starsFromRatio(ratio)}/3 sao.</p>}
+        <p className="mt-2 text-lg font-bold text-foreground">{ratio >= PASS_RATIO ? "Hoàn thành buổi học!" : "Gần được rồi! Xem lại từ vựng và thử lần nữa nhé."}</p>
+        {ratio >= PASS_RATIO && <p className="text-muted">Nhận được {starsFromRatio(ratio)}/3 sao.</p>}
         <button type="button" onClick={start} className="btn-outline mt-5 px-6 py-2.5 cursor-pointer">Chơi lại</button>
       </div>
     );
@@ -89,7 +89,7 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
       <ProgressBar value={i / rounds.length} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-bold text-foreground">
-          Câu {i + 1}/{rounds.length}: {r.kind === "listen" ? "Nghe và chọn đúng hình" : r.kind === "reply" ? "Chọn câu đáp lại phù hợp" : "Xếp thành câu đúng"}
+          Câu {i + 1}/{rounds.length}: {r.kind === "listen" ? `Nghe và chọn đúng ${lesson.vocab[0].pic ? "hình" : "nghĩa"}` : r.kind === "reply" ? "Chọn câu đáp lại phù hợp" : "Xếp thành câu đúng"}
         </p>
         {ticking && <span className={`ui-badge tabular-nums ${left <= 5 ? "!bg-amber-50 !text-amber-800" : ""}`}>{left} giây</span>}
       </div>
@@ -125,7 +125,7 @@ export default function SpeakingGame({ lesson, timed, onDone }: { lesson: Speaki
             return (
               <button key={o} type="button" disabled={picked !== null} onClick={() => answer(o)} aria-label={r.kind === "listen" ? pic(o)?.vi : undefined}
                 className={`rounded-2xl border-2 p-4 min-h-14 font-bold text-foreground cursor-pointer transition-colors ${tone}`}>
-                {r.kind === "listen" ? <><span className="block text-5xl">{pic(o)?.pic}</span>{picked !== null && <span className="block mt-2">{o}</span>}</> : o}
+                {r.kind === "listen" ? <>{pic(o)?.pic ? <span className="block text-5xl">{pic(o)?.pic}</span> : <span className="block">{pic(o)?.vi}</span>}{picked !== null && <span className="block mt-2">{o}</span>}</> : o}
               </button>
             );
           })}

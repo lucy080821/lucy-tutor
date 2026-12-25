@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import Swal from "sweetalert2";
-import { RESCUE_PHRASES, SPEAKING_PATH, SPEAKING_STEPS, type SpeakingLesson } from "@/lib/speaking/lessons";
+import { LESSON_MINUTES, SELF_MINUTES, SPEAKING_STEPS, type SpeakingLesson, type SpeakingStep } from "@/lib/speaking/lessons";
+import { COURSES, type CourseId } from "@/lib/speaking/courses";
 import { starsFromRatio } from "@/components/games/GameKit";
-import { PlayButton, PracticeLine, playLine, stopLine, useSpeakingProgress, useTeacherMode } from "./kit";
+import { CourseContext, MicButton, PlayButton, PracticeLine, playLine, stopLine, useCourse, useRecorder, useSpeakingProgress, useStudyMode, useTeacherMode, type StudyMode } from "./kit";
 import Roleplay from "./Roleplay";
 import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
@@ -12,11 +13,15 @@ import LessonPdf from "./LessonPdf";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
-export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson; next: { slug: string; title: string } | null }) {
+export default function LessonPlayer({ course: courseId, lesson, next }: { course: CourseId; lesson: SpeakingLesson; next: { slug: string; title: string } | null }) {
+  const course = COURSES[courseId];
+  const steps = course.steps;
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
-  const step = Math.max(0, SPEAKING_STEPS.findIndex((s) => s.id === hash));
-  const current = SPEAKING_STEPS[step];
-  const [teacher, setTeacher] = useTeacherMode();
+  const step = Math.max(0, steps.findIndex((s) => s.id === hash));
+  const current = steps[step];
+  const [mode, setMode] = useStudyMode();
+  const [isTeacher, setTeacher] = useTeacherMode();
+  const teacher = mode === "class" && isTeacher;
   const [done, saveDone] = useSpeakingProgress();
   const [present, setPresent] = useState(false);
   const [showVi, setShowVi] = useState(true);
@@ -35,7 +40,7 @@ export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson;
   }, [step, present]);
 
   const goTo = (i: number) => {
-    const s = SPEAKING_STEPS[i];
+    const s = steps[i];
     if (!s) return;
     stopLine();
     window.location.replace(`#${s.id}`);
@@ -87,28 +92,41 @@ export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson;
     return () => { cancelled = true; };
   }, [printing, lesson.slug]);
 
-  const body: Record<(typeof SPEAKING_STEPS)[number]["id"], ReactNode> = {
+  const body: Record<SpeakingStep["id"], ReactNode> = {
     "khoi-dong": <Warmup lesson={lesson} showVi={showVi} />,
     "tu-vung": <Vocab lesson={lesson} showVi={showVi} />,
     "mau-cau": <Patterns lesson={lesson} showVi={showVi} />,
     "dong-vai": <Roleplay dialogue={lesson.dialogue} showVi={showVi} />,
-    "giai-lao": <Break lesson={lesson} />,
-    "nhiem-vu": <Missions lesson={lesson} showVi={showVi} />,
+    "giai-lao": <Break lesson={lesson} mode={mode} />,
+    "nhiem-vu": <Missions lesson={lesson} showVi={showVi} mode={mode} />,
     "noi-voi-ai": <AiChat lesson={lesson} showVi={showVi} />,
     "tro-choi": <SpeakingGame lesson={lesson} timed={!present} onDone={(r) => { if (r >= PASS_RATIO) saveDone(lesson.slug, starsFromRatio(r)); }} />,
     "ve-nha": <Homework lesson={lesson} next={next} stars={done[lesson.slug]} teacher={teacher && !present} />,
   };
 
   return (
+    <CourseContext.Provider value={course}>
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
       {!present && (
+        <div role="group" aria-label="Cách học" className="mb-4 grid sm:grid-cols-2 gap-3">
+          {([["self", "Tự học", `Khoảng ${SELF_MINUTES} phút. AI đóng vai người đối thoại, chấm phát âm và sửa câu.`],
+            ["class", "Học với giáo viên", `${LESSON_MINUTES} phút, qua Zoom hoặc tại lớp. Giáo viên dẫn từng bước và đóng vai trực tiếp.`]] as const).map(([id, name, desc]) => (
+            <button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id}
+              className={`text-left rounded-2xl border-2 px-4 py-3 cursor-pointer transition-colors ${mode === id ? "border-primary bg-primary-soft" : "border-line bg-white hover:border-line-strong"}`}>
+              <span className="block font-extrabold text-primary">{mode === id && <span aria-hidden="true">✓ </span>}{name}</span>
+              <span className="block text-sm text-muted">{desc}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {!present && (
         <div className="mb-4 flex flex-wrap items-center gap-2 justify-between">
-          <label className="flex items-center gap-2 min-h-10 font-bold text-sm text-primary cursor-pointer">
-            <input type="checkbox" checked={teacher} onChange={(e) => setTeacher(e.target.checked)} className="w-5 h-5 accent-[#1E3A8A]" />
+          {mode === "class" ? <label className="flex items-center gap-2 min-h-10 font-bold text-sm text-primary cursor-pointer">
+            <input type="checkbox" checked={isTeacher} onChange={(e) => setTeacher(e.target.checked)} className="w-5 h-5 accent-[#1E3A8A]" />
             Tôi là giáo viên (hiện giáo án)
-          </label>
+          </label> : <span />}
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={startPresent} className="btn-primary px-4 py-2 min-h-10 text-sm cursor-pointer">Trình chiếu</button>
+            {mode === "class" && <button type="button" onClick={startPresent} className="btn-primary px-4 py-2 min-h-10 text-sm cursor-pointer">Trình chiếu</button>}
             <button type="button" onClick={() => setPrinting("hs")} disabled={!!printing} className="btn-outline bg-white px-4 py-2 min-h-10 text-sm cursor-pointer disabled:opacity-50">{printing === "hs" ? "Đang tạo..." : "Phiếu bài tập PDF"}</button>
             {teacher && <button type="button" onClick={() => setPrinting("gv")} disabled={!!printing} className="btn-outline bg-white px-4 py-2 min-h-10 text-sm cursor-pointer disabled:opacity-50">{printing === "gv" ? "Đang tạo..." : "Giáo án PDF"}</button>}
           </div>
@@ -117,8 +135,8 @@ export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson;
 
       <div className={present ? "max-w-6xl mx-auto px-4 py-4 min-h-full flex flex-col" : ""}>
         <div className="flex flex-wrap items-center gap-2">
-          <nav ref={navRef} aria-label="Các bước của bài học" className="relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1">
-            {SPEAKING_STEPS.map((s, i) => (
+          <nav ref={navRef} aria-label="Các bước của buổi học" className="relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1">
+            {steps.map((s, i) => (
               <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
                 className={`ui-chip shrink-0 min-h-10 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>
             ))}
@@ -131,6 +149,11 @@ export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson;
         </div>
 
         {teacher && !present && <TeacherNotes lesson={lesson} step={step} />}
+        {mode === "self" && !present && (
+          <aside aria-label="Hướng dẫn tự học" className="my-3 rounded-2xl border border-line bg-white p-4 text-sm sm:text-base">
+            <b className="text-primary">Tự học · khoảng {current.self.minutes} phút.</b> {current.self.tip}
+          </aside>
+        )}
 
         <section aria-labelledby="step-title" className={`ui-card p-4 sm:p-7 mt-2 ${present ? "flex-1 lg:[zoom:1.3]" : ""}`}>
           <h2 id="step-title" className="ui-section-title text-xl mb-5">{current.name}</h2>
@@ -140,19 +163,21 @@ export default function LessonPlayer({ lesson, next }: { lesson: SpeakingLesson;
 
         <div className="mt-4 flex justify-between gap-3">
           <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className="btn-outline bg-white px-5 py-2.5 cursor-pointer disabled:opacity-40">Bước trước</button>
-          {step < SPEAKING_STEPS.length - 1 && <button type="button" onClick={() => goTo(step + 1)} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {SPEAKING_STEPS[step + 1].name}</button>}
+          {step < steps.length - 1 && <button type="button" onClick={() => goTo(step + 1)} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {steps[step + 1].name}</button>}
         </div>
       </div>
 
       {printing && <div aria-hidden="true" style={{ position: "fixed", left: -10000, top: 0 }}><div ref={printRef}><LessonPdf lesson={lesson} kind={printing} /></div></div>}
     </div>
+    </CourseContext.Provider>
   );
 }
 
 function TeacherNotes({ lesson, step }: { lesson: SpeakingLesson; step: number }) {
-  const s = SPEAKING_STEPS[step];
+  const { steps } = useCourse();
+  const s = steps[step];
   const { plan } = lesson;
-  const from = SPEAKING_STEPS.slice(0, step).reduce((t, x) => t + x.minutes, 0);
+  const from = steps.slice(0, step).reduce((t, x) => t + x.minutes, 0);
   return (
     <aside aria-label="Giáo án cho giáo viên" className="my-3 rounded-2xl border border-amber-200 bg-amber-50 text-amber-950 p-4 sm:p-5 text-sm sm:text-base space-y-2">
       <p className="font-bold">Giáo viên · {s.name} · {s.minutes} phút (phút {from}–{from + s.minutes})</p>
@@ -173,10 +198,11 @@ function TeacherNotes({ lesson, step }: { lesson: SpeakingLesson; step: number }
 }
 
 function Warmup({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) {
+  const { rescue } = useCourse();
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-muted">Học xong bài này em sẽ:</p>
+        <p className="text-muted">Mục tiêu của buổi này:</p>
         <p className="text-xl font-extrabold text-primary mt-1">{lesson.goal}</p>
       </div>
       <div className="rounded-2xl bg-primary-soft p-5">
@@ -188,7 +214,7 @@ function Warmup({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean })
         <h3 className="font-bold text-foreground">6 câu cứu nguy khi nói chuyện với người nước ngoài</h3>
         <p className="text-sm text-muted">Nghe không kịp hay bí từ thì dùng ngay, đừng im lặng. Bấm vào câu để nghe.</p>
         <ul className="mt-3 grid sm:grid-cols-2 gap-2">
-          {RESCUE_PHRASES.map((r) => (
+          {rescue.map((r) => (
             <li key={r.en}>
               <button type="button" onClick={() => playLine(r.en)} className="w-full h-full text-left rounded-xl border border-line bg-white hover:border-primary px-4 py-3 cursor-pointer">
                 <span className="block font-bold text-primary">{r.en}</span>
@@ -208,7 +234,7 @@ function Vocab({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) 
   return (
     <div className="grid lg:grid-cols-[1fr_1.4fr] gap-5 items-start">
       <div className="rounded-2xl bg-primary-soft p-5 text-center">
-        <p className="text-7xl" aria-hidden="true">{v.pic}</p>
+        {v.pic && <p className="text-7xl" aria-hidden="true">{v.pic}</p>}
         <p className="mt-3 text-3xl font-extrabold text-primary">{v.en}</p>
         <p className="text-muted">{v.ipa}</p>
         <p className="text-lg text-foreground min-h-7">{showVi ? v.vi : ""}</p>
@@ -219,7 +245,7 @@ function Vocab({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) 
           <li key={x.en}>
             <button type="button" onClick={() => { setAt(i); playLine(x.en); }} aria-pressed={i === at}
               className={`w-full h-full rounded-2xl border-2 bg-white p-3 text-center cursor-pointer transition-colors ${i === at ? "border-primary" : "border-line hover:border-line-strong"}`}>
-              <span className="block text-4xl" aria-hidden="true">{x.pic}</span>
+              {x.pic && <span className="block text-4xl" aria-hidden="true">{x.pic}</span>}
               <span className="block mt-1 font-bold text-foreground break-words">{x.en}</span>
               {showVi && <span className="block text-xs text-muted">{x.vi}</span>}
             </button>
@@ -255,7 +281,7 @@ function Patterns({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean 
               <PlayButton text={r.en} voice="b" />
             </div>
             <div className="mt-3 rounded-xl bg-white p-4">
-              <p className="text-xs font-bold text-muted">Em có thể đáp</p>
+              <p className="text-xs font-bold text-muted">Có thể đáp</p>
               <p className="text-lg font-bold text-foreground mb-3">{r.reply}</p>
               <PracticeLine text={r.reply} />
             </div>
@@ -266,7 +292,8 @@ function Patterns({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean 
   );
 }
 
-function Break({ lesson }: { lesson: SpeakingLesson }) {
+function Break({ lesson, mode }: { lesson: SpeakingLesson; mode: StudyMode }) {
+  const { breakGame } = useCourse();
   const [at, setAt] = useState<number | null>(null);
   const [left, setLeft] = useState(0); // giây còn lại
   useEffect(() => {
@@ -278,14 +305,14 @@ function Break({ lesson }: { lesson: SpeakingLesson }) {
   const nextWord = () => setAt((i) => (i === null ? 0 : (i + 3) % lesson.vocab.length));
   return (
     <div className="text-center">
-      <p className="text-muted">Uống nước, vươn vai một chút. Sau đó một bạn nhìn từ trên màn hình và diễn tả bằng động tác, các bạn khác đoán bằng tiếng Anh.</p>
+      <p className="text-muted">Uống nước, vươn vai một chút. {mode === "self" ? "Sau đó nhìn từ hiện ra và nói to một câu tiếng Anh có từ đó." : breakGame}</p>
       <div className="mt-5 rounded-2xl bg-primary-soft p-6 min-h-52 flex flex-col items-center justify-center">
-        {at === null ? <p className="text-2xl font-extrabold text-primary">Stand up, everyone!</p> : (
-          <><p className="text-7xl" aria-hidden="true">{lesson.vocab[at].pic}</p><p className="mt-3 text-3xl font-extrabold text-primary">{lesson.vocab[at].en}</p></>
+        {at === null ? <p className="text-2xl font-extrabold text-primary">Stand up and stretch!</p> : (
+          <>{lesson.vocab[at].pic && <p className="text-7xl" aria-hidden="true">{lesson.vocab[at].pic}</p>}<p className="mt-3 text-3xl font-extrabold text-primary">{lesson.vocab[at].en}</p></>
         )}
       </div>
       <div className="mt-4 flex flex-wrap justify-center gap-3">
-        <button type="button" onClick={nextWord} className="btn-primary px-6 py-2.5 cursor-pointer">{at === null ? "Bắt đầu diễn từ" : "Từ khác"}</button>
+        <button type="button" onClick={nextWord} className="btn-primary px-6 py-2.5 cursor-pointer">{at === null ? "Bắt đầu" : "Từ khác"}</button>
         <button type="button" onClick={() => setLeft(left ? 0 : 180)} className="btn-outline bg-white px-6 py-2.5 tabular-nums cursor-pointer">
           {left ? `Còn ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} · Dừng` : "Nghỉ 3 phút"}
         </button>
@@ -294,11 +321,11 @@ function Break({ lesson }: { lesson: SpeakingLesson }) {
   );
 }
 
-function Missions({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) {
+function Missions({ lesson, showVi, mode }: { lesson: SpeakingLesson; showVi: boolean; mode: StudyMode }) {
   const [open, setOpen] = useState<number[]>([]);
   return (
     <div>
-      <p className="text-muted">Không có kịch bản. Nghe người nước ngoài nói, rồi tự đáp theo cách của em. Bí lắm mới mở gợi ý.</p>
+      <p className="text-muted">Không có kịch bản. {mode === "self" ? "Nghe người nước ngoài nói, bấm micro và đáp ngay theo cách của mình. Nói xong rồi so với câu gợi ý." : "Giáo viên đóng người nước ngoài và hỏi thêm ngoài kịch bản. Đáp theo cách của mình, bí lắm mới mở gợi ý."}</p>
       <ol className="mt-4 space-y-4">
         {lesson.missions.map((m, i) => (
           <li key={m.says} className="rounded-2xl border border-line p-4 sm:p-5">
@@ -310,8 +337,9 @@ function Missions({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean 
               </div>
               <PlayButton text={m.says} voice="b" />
             </div>
-            <p className="mt-3 text-sm font-bold text-muted">Em cần làm</p>
+            <p className="mt-3 text-sm font-bold text-muted">Cần làm</p>
             <ul className="list-disc pl-5 text-foreground">{m.todo.map((t) => <li key={t}>{t}</li>)}</ul>
+            {mode === "self" && <FreeAnswer onDone={() => setOpen((o) => [...new Set([...o, i])])} />}
             {open.includes(i) ? (
               <div className="mt-3 rounded-xl bg-background p-4">
                 <p className="text-lg font-bold text-foreground mb-3">{m.help}</p>
@@ -327,11 +355,24 @@ function Missions({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean 
   );
 }
 
+/** Tự học: đáp tự do, máy ghi lại thành chữ để so với câu gợi ý (không chấm vì mỗi người đáp một kiểu). */
+function FreeAnswer({ onDone }: { onDone: () => void }) {
+  const [said, setSaid] = useState("");
+  const { state, error, toggle } = useRecorder((t) => { setSaid(t); onDone(); });
+  return (
+    <div className="mt-3" aria-live="polite">
+      <MicButton state={state} onClick={toggle} label={said ? "Đáp lại lần nữa" : "Bấm để đáp"} />
+      {error && <p className="mt-2 text-sm text-amber-800">{error}</p>}
+      {said && !error && <p className="mt-2 text-foreground">Máy nghe được: <b lang="en">{said}</b></p>}
+    </div>
+  );
+}
+
 function Homework({ lesson, next, stars, teacher }: { lesson: SpeakingLesson; next: { slug: string; title: string } | null; stars?: number; teacher: boolean }) {
+  const { path, homeworkMessage } = useCourse();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    const url = `${window.location.origin}${SPEAKING_PATH}/${lesson.slug}#ve-nha`;
-    const msg = `Chào anh/chị, hôm nay con học bài "${lesson.title}" (${lesson.en}).\n\nBài về nhà: ${lesson.homework.task}\n\nAnh/chị giúp con: ${lesson.homework.parent}\n\nLink luyện tập: ${url}`;
+    const msg = homeworkMessage(lesson, `${window.location.origin}${path}/${lesson.slug}#ve-nha`);
     try {
       await navigator.clipboard.writeText(msg);
       setCopied(true);
@@ -341,15 +382,15 @@ function Homework({ lesson, next, stars, teacher }: { lesson: SpeakingLesson; ne
   };
   return (
     <div className="space-y-4">
-      {stars && <p className="rounded-2xl bg-emerald-50 text-emerald-800 p-4 font-bold">Em đã hoàn thành bài này và đạt {stars}/3 sao.</p>}
+      {stars && <p className="rounded-2xl bg-emerald-50 text-emerald-800 p-4 font-bold">Đã hoàn thành buổi này và đạt {stars}/3 sao.</p>}
       <div className="rounded-2xl bg-primary-soft p-5">
-        <p className="text-sm font-bold text-muted">Nhiệm vụ của em</p>
+        <p className="text-sm font-bold text-muted">Nhiệm vụ về nhà</p>
         <p className="text-xl font-extrabold text-primary mt-1">{lesson.homework.task}</p>
       </div>
-      <div className="rounded-2xl border border-line p-5">
+      {lesson.homework.parent && <div className="rounded-2xl border border-line p-5">
         <p className="text-sm font-bold text-muted">Bố mẹ giúp con</p>
         <p className="mt-1 text-foreground">{lesson.homework.parent}</p>
-      </div>
+      </div>}
       <div>
         <p className="font-bold text-foreground">Ôn lại câu chính</p>
         <ul className="mt-2 flex flex-wrap gap-2">
@@ -357,9 +398,9 @@ function Homework({ lesson, next, stars, teacher }: { lesson: SpeakingLesson; ne
         </ul>
       </div>
       <div className="flex flex-wrap gap-3 pt-2">
-        {teacher && <button type="button" onClick={copy} className="btn-highlight px-5 py-2.5 cursor-pointer">{copied ? "Đã sao chép, dán vào Zalo nhé" : "Sao chép tin nhắn gửi phụ huynh"}</button>}
-        {next && <Link href={`${SPEAKING_PATH}/${next.slug}`} className="btn-primary px-5 py-2.5">Bài tiếp theo: {next.title}</Link>}
-        <Link href={SPEAKING_PATH} className="btn-outline bg-white px-5 py-2.5">Về lộ trình</Link>
+        {teacher && <button type="button" onClick={copy} className="btn-highlight px-5 py-2.5 cursor-pointer">{copied ? "Đã sao chép, dán vào Zalo nhé" : "Sao chép tin nhắn bài về nhà"}</button>}
+        {next && <Link href={`${path}/${next.slug}`} className="btn-primary px-5 py-2.5">Buổi tiếp theo: {next.title}</Link>}
+        <Link href={path} className="btn-outline bg-white px-5 py-2.5">Về lộ trình</Link>
       </div>
     </div>
   );

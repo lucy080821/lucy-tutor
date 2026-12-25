@@ -11,9 +11,17 @@ export type FreeTool = {
 
 export const FREE_TOOLS: FreeTool[] = [
   {
+    href: "/tieng-anh-giao-tiep-cho-nguoi-di-lam",
+    title: "Giao Tiếp Cho Người Đi Làm",
+    desc: "Khóa 12 buổi: họp, gọi điện, tiếp khách, phỏng vấn, đàm phán. Tự học với AI hoặc học cùng giáo viên, có giáo án 90 phút.",
+    thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-nguoi-di-lam.webp",
+    alt: "Buổi học tiếng Anh giao tiếp cho người đi làm: chọn tự học hoặc học với giáo viên, 9 bước mỗi buổi",
+    tag: "Khóa 12 buổi",
+  },
+  {
     href: "/tieng-anh-giao-tiep-cho-hoc-sinh",
     title: "Tiếng Anh Giao Tiếp Lớp 3–9",
-    desc: "12 bài luyện nói với người nước ngoài: nghe giọng Anh, đóng vai, nói với AI. Có giáo án 90 phút và phiếu bài tập PDF.",
+    desc: "Khóa 12 buổi nói với người nước ngoài: nghe giọng Anh, đóng vai, nói với AI. Tự học hoặc học cùng giáo viên.",
     thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-hoc-sinh.webp",
     alt: "Bài học tiếng Anh giao tiếp cho học sinh: thẻ từ vựng có hình, nút nghe và nút đọc thử",
     tag: "Luyện nói",

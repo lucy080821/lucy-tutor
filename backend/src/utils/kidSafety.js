@@ -7,5 +7,7 @@ function moderate(text) {
   if (CONTACT.test(text)) return 'Không chia sẻ số điện thoại, email, liên kết hay tài khoản mạng xã hội nhé.';
   return null;
 }
+/** Người lớn luyện nói công việc: chỉ chặn từ tục tiếng Anh. Không dùng moderate() vì nó chặn cả "cc", tên miền, dãy số. */
+const moderateAdult = (text) => (BAD_WORDS.test(text) ? 'Câu này có từ không phù hợp. Hãy nói cách khác nhé.' : null);
 
-module.exports = { moderate };
+module.exports = { moderate, moderateAdult };
