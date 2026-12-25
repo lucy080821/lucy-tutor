@@ -11,7 +11,7 @@ export const generateStaticParams = () => IELTS.levels.map((l) => ({ module: Str
 export const generateMetadata = async ({ params }: { params: Params }) => {
   const { module } = await params;
   return {
-    ...pageMetadata({ title: `Thi thử IELTS Speaking Part 1, Module ${module}`, description: "Thi thử IELTS Speaking Part 1: 3 chủ đề, 12 câu hỏi, AI ước tính band và sửa từng câu.", path: `${IELTS.path}/kiem-tra-noi/${module}`, keywords: ["thi thử ielts speaking part 1"] }),
+    ...pageMetadata({ title: `Thi thử IELTS Speaking Part 1, Module ${module}`, description: "Thi thử IELTS Speaking Part 1: giám khảo hỏi liên tục 5 phút như thi thật, AI ước tính band và sửa từng câu.", path: `${IELTS.path}/kiem-tra-noi/${module}`, keywords: ["thi thử ielts speaking part 1"] }),
     robots: { index: false, follow: true },
   };
 };
@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Params }) {
   return (
     <CourseFrame course="ielts" level={lv.id} current="Thi thử">
       <h1 className="learn-title">Thi thử IELTS Speaking Part 1</h1>
-      <p className="text-muted mt-2 mb-6">Module {lv.id}: {lv.name}. Một chủ đề mở đầu và hai chủ đề của module, khoảng 6 phút.</p>
+      <p className="text-muted mt-2 mb-6">Module {lv.id}: {lv.name}. Giám khảo hỏi liên tục về 3 chủ đề trong 4 đến 5 phút, như khi thi thật.</p>
       <IeltsMock level={lv.id} pool={pool} />
     </CourseFrame>
   );

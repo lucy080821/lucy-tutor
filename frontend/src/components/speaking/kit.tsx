@@ -58,6 +58,20 @@ export function playLine(text: string, voice: Voice = "a", { rate = 1, recorded 
 }
 
 // ───────────── Ghi âm ─────────────
+/** Gửi ghi âm, nhận chữ. `error` = lý do để hiện cho học viên. */
+export async function transcribe(audio: Blob, extra: Record<string, string> = {}): Promise<{ text: string; second: string; clarity: number | null; error: string }> {
+  const fail = (error: string) => ({ text: "", second: "", clarity: null, error });
+  try {
+    const fd = new FormData();
+    fd.append("audio", audio, "speech");
+    for (const [k, v] of Object.entries(extra)) fd.append(k, v);
+    const res = await fetch(`${SPEAKING_API}/transcribe`, { method: "POST", body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return fail(data.error || "Chưa nghe được đoạn này. Thử lại nhé!");
+    return { text: data.transcript ?? "", second: data.second ?? "", clarity: data.clarity ?? null, error: "" };
+  } catch { return fail("Mạng đang chập chờn. Thử lại nhé!"); }
+}
+
 /** Bấm để nói, bấm lần nữa (hoặc hết giờ của khóa) để gửi máy nghe ra chữ. File ghi âm không được lưu. */
 export function useRecorder(onText: (text: string, second: string) => void, { seconds, strict = false }: { seconds?: number; strict?: boolean } = {}) {
   const course = useCourse();
@@ -95,20 +109,11 @@ export function useRecorder(onText: (text: string, second: string) => void, { se
       stream.getTracks().forEach((t) => t.stop());
       if (!alive.current) return;
       setState("busy");
-      try {
-        const fd = new FormData();
-        fd.append("audio", new Blob(chunks, { type: r.mimeType || "audio/webm" }), "speech");
-        if (strict) fd.append("strict", "1"); // 2 máy nghe, trả thêm `second`
-        const res = await fetch(`${SPEAKING_API}/transcribe`, { method: "POST", body: fd });
-        const data = await res.json().catch(() => ({}));
-        if (!alive.current) return;
-        if (!res.ok) setError(data.error || "Chưa nghe được đoạn này. Thử lại nhé!");
-        else if (!data.transcript) setError("Máy chưa nghe thấy gì. Nói to hơn một chút nhé!");
-        else onText(data.transcript, data.second ?? "");
-      } catch {
-        if (alive.current) setError("Mạng đang chập chờn. Thử lại nhé!");
-      }
-      if (alive.current) setState("idle");
+      const heard = await transcribe(new Blob(chunks, { type: r.mimeType || "audio/webm" }), strict ? { strict: "1" } : {}); // strict: 2 máy nghe, trả thêm `second`
+      if (!alive.current) return;
+      if (heard.error || !heard.text) setError(heard.error || "Máy chưa nghe thấy gì. Nói to hơn một chút nhé!");
+      else onText(heard.text, heard.second);
+      setState("idle");
     };
     rec.current = r;
     r.start();
