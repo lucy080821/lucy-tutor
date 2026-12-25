@@ -20,7 +20,7 @@ export default function LessonPage() {
     const uid = getSessionUserId();
     setUserId(uid);
     if (!uid) {
-      router.push('/');
+      router.push('/auth');
       return;
     }
 

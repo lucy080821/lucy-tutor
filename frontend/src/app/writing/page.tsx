@@ -86,7 +86,7 @@ export default function WritingPracticePage() {
   useEffect(() => {
     const uid = getSessionUserId();
     if (!uid) {
-      router.push("/");
+      router.push("/auth");
       return;
     }
     setUserId(uid);

@@ -167,7 +167,7 @@ export default function StudentDashboard() {
     const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     const userId = getSessionUserId();
     if (!userId) {
-      router.replace('/');
+      router.replace('/auth');
       return;
     }
 

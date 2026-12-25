@@ -167,7 +167,7 @@ export default function TeacherDashboard() {
     const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     const userId = getSessionUserId();
     if (!userId) {
-      router.replace('/');
+      router.replace('/auth');
       return;
     }
     fetch(`${API}/api/auth/me?userId=${userId}`)
