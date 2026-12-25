@@ -1,0 +1,373 @@
+"use client";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, useRecorder, useStored } from "@/components/speaking/kit";
+import { COURSES } from "@/lib/speaking/courses";
+import { matchSpoken } from "@/lib/textGrading";
+import { plain, testOf, type Block, type CourseLesson, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+
+type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
+const H3 = "ui-serif text-2xl md:text-[1.7rem]";
+const RIGHT = "border-emerald-600 bg-emerald-50 text-emerald-800";
+const WRONG = "border-red-400 bg-red-50 text-red-800";
+
+export default function BlockView({ block: b, lesson, storeKey }: { block: Block; lesson: CourseLesson; storeKey: string }) {
+  switch (b.t) {
+    case "text": return <div className="max-w-[40em] space-y-3 text-lg leading-relaxed">{b.title && <h3 className={H3}>{b.title}</h3>}{b.body.map((p) => <p key={p}>{p}</p>)}</div>;
+    case "rules": return (
+      <div>
+        <h3 className={H3}>{b.title}</h3>
+        <dl className="mt-3 max-w-[48em] divide-y divide-line-strong border-y border-line-strong">
+          {b.items.map((r) => <div key={r.name} className="py-3.5 grid sm:grid-cols-[15em_1fr] gap-x-6"><dt className="font-bold text-primary">{r.name}</dt><dd>{r.desc}</dd></div>)}
+        </dl>
+      </div>
+    );
+    case "skim": return <Skim b={b} />;
+    case "demo": return <Demo b={b} />;
+    case "pick": return <Pick b={b} />;
+    case "quiz": return (
+      <div>
+        <h3 className={H3}>{b.title}</h3>
+        {b.intro && <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>}
+        <div className="mt-4 space-y-4">{b.qs.map((q) => <QuickQuestion key={q.id} q={q} />)}</div>
+      </div>
+    );
+    case "sounds": return <Sounds b={b} />;
+    case "pairs": return (
+      <div>
+        <h3 className={H3}>{b.title}</h3>
+        <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+        <ul className="mt-4 grid xl:grid-cols-2 gap-4">{b.items.map((pair) => <li key={pair[0].en} className="rounded-2xl bg-white grid grid-cols-2 divide-x divide-line">{pair.map((w, i) => <PairWord key={w.en} word={w} other={pair[1 - i]} />)}</li>)}</ul>
+      </div>
+    );
+    case "lines": return (
+      <div>
+        <h3 className={H3}>{b.title}</h3>
+        <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+        <ul className="mt-4 space-y-4">{b.items.map((l) => <li key={l.en}><ReadLine line={l} /></li>)}</ul>
+      </div>
+    );
+    case "test": return <TestBlock b={b} storeKey={storeKey} />;
+    case "review": return <Review test={testOf(lesson)} storeKey={storeKey} stepHref={`#${lesson.steps.find((s) => s.blocks.some((x) => x.t === "test"))!.id}`} />;
+    case "words": return (
+      <div>
+        <h3 className={H3}>{b.title}</h3>
+        <ul className="mt-3 grid lg:grid-cols-2 gap-x-10">
+          {b.items.map((w) => (
+            <li key={w.en} className="flex items-center justify-between gap-4 border-b border-line-strong py-3">
+              <div><p><b lang="en" className="text-lg">{w.en}</b> <span className="text-muted">{w.ipa}</span></p><p>{w.vi}</p><p lang="en" className="text-muted">{w.ex}</p></div>
+              <PlayButton text={w.en} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+    case "write": return <Write b={b} storeKey={storeKey} />;
+    case "todo": return <div><h3 className={H3}>{b.title}</h3><ul className="mt-3 max-w-[42em] list-disc pl-5 space-y-2 text-lg">{b.items.map((i) => <li key={i}>{i}</li>)}</ul></div>;
+  }
+}
+
+/** {ee} gạch liền (âm 1), <i> gạch chấm (âm 2): phân biệt bằng kiểu gạch, không chỉ bằng màu */
+function Marked({ text }: { text: string }) {
+  return <span lang="en">{text.split(/(\{[^}]*\}|<[^>]*>)/).map((p, i) =>
+    p[0] === "{" ? <span key={i} className="text-primary underline decoration-2 underline-offset-4">{p.slice(1, -1)}</span>
+      : p[0] === "<" ? <span key={i} className="text-[#9a4a00] underline decoration-dotted decoration-2 underline-offset-4">{p.slice(1, -1)}</span> : p)}</span>;
+}
+
+function PassageView({ p }: { p: Passage }) {
+  return (
+    <article lang="en" className="rounded-2xl bg-white p-5 md:p-7">
+      <h4 className="ui-serif text-2xl">{p.title}</h4>
+      {p.paras.map((x) => <p key={x.text} className="mt-3 text-lg leading-[1.75]">{x.label && <b className="text-primary mr-2">{x.label}</b>}{x.text}</p>)}
+    </article>
+  );
+}
+
+/** Đồng hồ đếm ngược, chỉ chạy khi có `endAt` */
+function useLeft(endAt: number | null) {
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    if (!endAt) return;
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0), id = setInterval(tick, 500);
+    return () => { clearTimeout(first); clearInterval(id); };
+  }, [endAt]);
+  return endAt && now ? Math.max(0, Math.ceil((endAt - now) / 1000)) : null;
+}
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+function Skim({ b }: { b: Of<"skim"> }) {
+  const [endAt, setEndAt] = useState<number | null>(null);
+  const [closed, setClosed] = useState(false);
+  const left = useLeft(closed ? null : endAt);
+  if (!endAt) return <button type="button" onClick={() => setEndAt(Date.now() + b.seconds * 1000)} className="btn-primary min-h-[46px] cursor-pointer">Bắt đầu đọc {b.seconds} giây</button>;
+  if (!closed && left !== 0) return (
+    <div className="max-w-[46em]">
+      <PassageView p={b.passage} />
+      <div className="mt-4 flex items-center gap-5"><span role="timer" className="text-2xl font-bold tabular-nums text-primary">{clock(left ?? b.seconds)}</span><button type="button" onClick={() => setClosed(true)} className="btn-outline cursor-pointer min-h-11">Tôi đọc xong rồi</button></div>
+    </div>
+  );
+  return <div className="max-w-[46em] space-y-4"><p>Bài đọc đã được che lại.</p>{b.qs.map((q) => <QuickQuestion key={q.id} q={q} after={<PassageView p={b.passage} />} />)}</div>;
+}
+
+function Demo({ b }: { b: Of<"demo"> }) {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="max-w-[46em]">
+      <h3 className={H3}>{b.title}</h3>
+      <p lang="en" className="mt-3 rounded-2xl bg-white p-5 md:p-7 text-lg leading-[1.9]">
+        {b.sentences.map((s) => <span key={s.text} className={!on ? "" : s.keep ? "bg-[#fde3c4] box-decoration-clone px-1 -mx-1 rounded" : "text-[#767c8f]"}>{s.text} </span>)}
+      </p>
+      <button type="button" aria-pressed={on} onClick={() => setOn(!on)} className="btn-outline mt-4 min-h-11 cursor-pointer">{on ? "Hiện cả đoạn" : "Tô câu cần đọc"}</button>
+      <p aria-live="polite" className="mt-3 text-lg">{on && b.note}</p>
+    </div>
+  );
+}
+
+function Pick({ b }: { b: Of<"pick"> }) {
+  const [picked, setPicked] = useState<Record<string, number>>({});
+  return (
+    <div className="max-w-[46em]">
+      <h3 className={H3}>{b.title}</h3>
+      <div className="mt-4 space-y-5">
+        {b.items.map((it, n) => {
+          const p = picked[it.id], ok = p === it.answer;
+          return (
+            <div key={it.id} role="group" aria-label={`Đoạn ${n + 1}`} className="rounded-2xl bg-white p-4 md:p-6">
+              {it.sentences.map((s, i) => (
+                <button key={s} type="button" lang="en" disabled={ok} aria-pressed={p === i} onClick={() => setPicked({ ...picked, [it.id]: i })}
+                  className={`block w-full text-left text-lg rounded-lg border px-3 py-2 ${ok ? "" : "cursor-pointer hover:bg-primary-soft"} ${p === i ? (ok ? RIGHT : WRONG) : "border-transparent"}`}>{s}</button>
+              ))}
+              <p aria-live="polite" className="px-3 pt-2">{p === undefined ? <span className="text-muted">Chọn 1 câu.</span> : ok ? <><b className="text-emerald-700">Đúng.</b> {it.why}</> : <><b className="text-red-700">Chưa phải.</b> Câu này là chi tiết hoặc ý mở đầu. Thử câu khác.</>}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const Say = ({ q }: { q: Question }) => q.say ? <span className="flex gap-2"><PlayButton text={q.say.text} voice={q.say.voice} /><PlayButton text={q.say.text} voice={q.say.voice} slow /></span> : null;
+
+/** Câu luyện: chọn là biết đúng sai ngay */
+function QuickQuestion({ q, after }: { q: Question; after?: ReactNode }) {
+  const [p, setP] = useState<number | null>(null);
+  const word = q.say && q.q.toLowerCase() === q.say.text; // "nhìn chữ đoán âm": chỉ cho nghe sau khi chọn
+  return (
+    <div className="rounded-2xl bg-white p-5 max-w-[46em]">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className={word ? "ui-serif text-2xl" : "text-lg leading-relaxed"} lang={word ? "en" : undefined}>{q.q}</p>
+        {(!word || p !== null) && <Say q={q} />}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2.5">
+        {q.options.map((o, i) => (
+          <button key={o} type="button" disabled={p !== null} onClick={() => setP(i)}
+            className={`min-h-11 px-4 py-2 rounded-xl border text-left ${p === null ? "border-line-strong hover:border-primary cursor-pointer" : i === q.answer ? RIGHT : i === p ? WRONG : "border-line text-muted"}`}>
+            {p !== null && (i === q.answer ? "✓ " : i === p ? "✗ " : "")}{o}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">{p !== null && <p className="mt-3"><b className={p === q.answer ? "text-emerald-700" : "text-red-700"}>{p === q.answer ? "Đúng." : "Chưa đúng."}</b> {q.why}</p>}</div>
+      {p !== null && after && <div className="mt-4 border-t border-line">{after}</div>}
+    </div>
+  );
+}
+
+/** Miệng nhìn thẳng: môi kéo ngang và thả lỏng */
+function Mouth({ kind }: { kind: "wide" | "relaxed" }) {
+  const w = kind === "wide" ? 52 : 36, h = kind === "wide" ? 9 : 13;
+  return (
+    <svg viewBox="0 0 140 70" className="w-36 h-auto" aria-hidden="true">
+      <ellipse cx="70" cy="35" rx={w + 8} ry={h + 9} fill="#dfa08f" /><ellipse cx="70" cy="35" rx={w} ry={h} fill="#5b2430" />
+      <path d={`M${70 - w + 7} ${35 - h * 0.55} Q70 ${35 - h * 1.05} ${70 + w - 7} ${35 - h * 0.55} L${70 + w - 13} ${35 - h * 0.1} Q70 ${35 + h * 0.05} ${70 - w + 13} ${35 - h * 0.1} Z`} fill="#fff" />
+    </svg>
+  );
+}
+
+function Sounds({ b }: { b: Of<"sounds"> }) {
+  return (
+    <div className="grid md:grid-cols-2 gap-5">
+      {b.items.map((s) => (
+        <div key={s.ipa} className="rounded-2xl bg-white p-6">
+          <div className="flex items-center justify-between gap-3"><h3><span className="ui-serif text-5xl text-primary">{s.ipa}</span><span className="block mt-1 font-bold">{s.name}</span></h3><Mouth kind={s.mouth} /></div>
+          <p className="mt-4 text-lg">{s.how}</p>
+          <p className="mt-3 text-muted">{s.spelling}</p>
+          <div className="mt-4 flex flex-wrap gap-2">{s.examples.map((e) => <PlayButton key={e} text={e} label={e} />)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type Pair = Of<"pairs">["items"][number][number];
+function PairWord({ word, other }: { word: Pair; other: Pair }) {
+  const [heard, setHeard] = useState("");
+  const { state, error, toggle } = useRecorder(setHeard, { seconds: 4 });
+  const said = heard.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  const is = (w: Pair) => [w.en, ...(w.also ?? [])].some((x) => said.includes(x));
+  return (
+    <div className="p-4 min-w-0">
+      <p lang="en" className="ui-serif text-3xl">{word.en}</p>
+      <p className="text-muted">{word.ipa}, {word.vi}</p>
+      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={word.en} /><MicButton state={state} onClick={toggle} label="Đọc" /></div>
+      <p aria-live="polite" className="mt-2 text-[15px]">
+        {error ? <span className="text-amber-800">{error}</span>
+          : !heard ? null
+            : is(word) ? <b className="text-emerald-700">Máy nghe ra “{word.en}”.</b>
+              : is(other) ? <span className="text-red-700">Máy nghe thành <b>“{other.en}”</b>. Nghe lại và để ý môi.</span>
+                : <span className="text-amber-800">Máy nghe thành “{heard}”. Đọc rõ và chậm hơn nhé.</span>}
+      </p>
+    </div>
+  );
+}
+
+/** Nghe mẫu rồi đọc, so đúng từng chữ. onHeard: bài có chấm lưu lại chữ máy nghe ra. */
+function ReadLine({ line, onHeard }: { line: { en: string; vi: string }; onHeard?: (heard: string) => void }) {
+  const text = plain(line.en);
+  const [r, setR] = useState<{ heard: string; n: number } | null>(null);
+  const { state, error, toggle } = useRecorder((heard) => { setR((x) => ({ heard, n: (x?.n ?? 0) + 1 })); onHeard?.(heard); }, { seconds: 15 });
+  return (
+    <div className="rounded-2xl bg-white p-5 max-w-[46em]">
+      <p className="text-xl leading-relaxed"><Marked text={line.en} /></p>
+      <p className="text-muted">{line.vi}</p>
+      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} /><PlayButton text={text} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
+      <div aria-live="polite">
+        {error && <p className="mt-2 text-amber-800">{error}</p>}
+        {r && !error && (onHeard ? <p className="mt-2 text-muted">Đã ghi lại. Nộp bài để xem điểm, hoặc đọc lại nếu chưa ưng.</p>
+          : <CourseContext.Provider value={COURSES.work}><PronunciationResult key={r.n} target={text} heard={r.heard} strict /></CourseContext.Provider>)}
+      </div>
+    </div>
+  );
+}
+
+// ───────────── Bài có chấm, lưu trên trình duyệt để bước Chữa bài đọc lại ─────────────
+type Saved = { a: Record<string, number>; heard: Record<string, string>; endAt: number | null; submitted: boolean };
+const EMPTY: Saved = { a: {}, heard: {}, endAt: null, submitted: false };
+function useTest(storeKey: string): [Saved, (s: Saved) => void] {
+  const [raw, set] = useStored(storeKey);
+  const saved = useMemo<Saved>(() => { try { return { ...EMPTY, ...JSON.parse(raw || "{}") }; } catch { return EMPTY; } }, [raw]);
+  return [saved, (s) => set(JSON.stringify(s))];
+}
+const readRatio = (en: string, heard?: string) => heard ? matchSpoken(plain(en), heard, true).ratio : 0;
+
+function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
+  const [s, save] = useTest(storeKey);
+  const left = useLeft(s.submitted ? null : s.endAt);
+  const total = b.qs.length + (b.read?.length ?? 0);
+  const answered = b.qs.filter((q) => s.a[q.id] !== undefined).length + (b.read?.filter((r) => s.heard[r.en]).length ?? 0);
+  if (s.submitted) return (
+    <div className="space-y-4">
+      <Score test={b} s={s} />
+      <p className="text-lg">Bấm Tiếp để xem chữa từng câu.</p>
+      <button type="button" onClick={() => save(EMPTY)} className="btn-outline min-h-11 cursor-pointer">Làm lại từ đầu</button>
+    </div>
+  );
+  if (!s.endAt) return <div className="max-w-[42em]"><p className="text-lg">{b.intro}</p><button type="button" onClick={() => save({ ...EMPTY, endAt: Date.now() + b.minutes * 60000 })} className="btn-primary mt-5 min-h-[46px] cursor-pointer">Bắt đầu làm bài</button></div>;
+
+  const pickOption = (q: Question, i: number) => save({ ...s, a: { ...s.a, [q.id]: i } });
+  const headings = b.qs.filter((q) => q.options.length > 4);
+  return (
+    <div>
+      <div className="sticky top-14 md:top-16 z-10 -mx-5 px-5 py-2 bg-background flex items-center justify-between gap-4 border-b border-line-strong">
+        <span role="timer" className={`text-xl font-bold tabular-nums ${left !== null && left <= 60 ? "text-red-700" : "text-primary"}`}>{left === 0 ? "Hết giờ, bạn vẫn nộp được" : clock(left ?? b.minutes * 60)}</span>
+        <span>Đã làm {answered}/{total}</span>
+      </div>
+      <div className={b.passage ? "mt-5 grid xl:grid-cols-[1.15fr_1fr] gap-6 items-start" : "mt-5"}>
+        {b.passage && <div className="xl:sticky xl:top-32 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto rounded-2xl" tabIndex={0} role="region" aria-label="Bài đọc"><PassageView p={b.passage} /></div>}
+        <div className="space-y-4 min-w-0">
+          {headings.length > 0 && (
+            <div className="rounded-2xl bg-white p-5">
+              <p className="font-bold">Câu 1–{headings.length}. Chọn tiêu đề cho từng đoạn</p>
+              <ul lang="en" className="mt-2 leading-relaxed text-muted">{headings[0].options.map((o) => <li key={o}>{o}</li>)}</ul>
+              {headings.map((q) => (
+                <label key={q.id} className="mt-3 grid grid-cols-[4.5em_1fr] items-center gap-3"><b>{q.q}</b>
+                  <select lang="en" value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, Number(e.target.value))} className="ui-input min-h-11 w-full min-w-0">
+                    <option value="" disabled>Chọn tiêu đề</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
+                  </select>
+                </label>
+              ))}
+            </div>
+          )}
+          {b.qs.map((q, n) => q.options.length > 4 ? null : (
+            <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[46em]">
+              <legend className="sr-only">Câu {n + 1}</legend>
+              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{n + 1}.</b> <span lang={q.say ? undefined : "en"}>{q.q}</span></p>
+                {q.say && <Say q={q} />}</div>
+              <div className={`mt-3 flex gap-2.5 ${q.say ? "flex-wrap" : "flex-col"}`}>
+                {q.options.map((o, i) => (
+                  <label key={o} className={`min-h-11 px-4 py-2 rounded-xl border flex items-center gap-3 cursor-pointer ${s.a[q.id] === i ? "border-primary bg-primary-soft font-bold" : "border-line-strong"}`}>
+                    <input type="radio" name={q.id} checked={s.a[q.id] === i} onChange={() => pickOption(q, i)} className="accent-[var(--primary)] w-4 h-4 shrink-0" /><span lang="en">{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          {b.read && <h3 className={`${H3} pt-4`}>Đọc to 4 câu</h3>}
+          {b.read?.map((r) => <ReadLine key={r.en} line={r} onHeard={(heard) => save({ ...s, heard: { ...s.heard, [r.en]: heard } })} />)}
+          <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Score({ test, s }: { test: Test; s: Saved }) {
+  const right = test.qs.filter((q) => s.a[q.id] === q.answer).length;
+  const read = test.read ? Math.round((test.read.reduce((n, r) => n + readRatio(r.en, s.heard[r.en]), 0) / test.read.length) * 100) : null;
+  return (
+    <div className="flex flex-wrap gap-x-12 gap-y-3">
+      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>{test.read ? "câu nghe đúng" : "câu đúng"}</p>
+      {read !== null && <p><span className="ui-serif block text-6xl text-primary">{read}/100</span>điểm đọc to</p>}
+    </div>
+  );
+}
+
+function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; stepHref: string }) {
+  const [s] = useTest(storeKey);
+  if (!s.submitted) return <p className="text-lg">Bạn chưa nộp bài. <a href={stepHref} className="font-bold text-primary underline underline-offset-4">Làm bài trước</a> rồi quay lại đây để xem chữa.</p>;
+  return (
+    <div className="space-y-8">
+      <Score test={test} s={s} />
+      <ol className="space-y-4">
+        {test.qs.map((q, n) => {
+          const p = s.a[q.id], ok = p === q.answer;
+          return (
+            <li key={q.id} className="rounded-2xl bg-white p-5 max-w-[50em]">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang="en">{q.say ? q.say.text : q.q}</span></p><Say q={q} />
+              </div>
+              {!ok && <p className="mt-1">Bạn chọn: {p === undefined ? "bỏ trống" : <span lang="en">{q.options[p]}</span>}</p>}
+              <p>Đáp án: <b lang="en">{q.options[q.answer]}</b></p>
+              {q.evidence && <blockquote lang="en" className="mt-2 border-l-4 border-highlight pl-3">{q.evidence}</blockquote>}
+              <p className="mt-2 text-muted">{q.why}</p>
+            </li>
+          );
+        })}
+      </ol>
+      {test.read && (
+        <div>
+          <h3 className={H3}>4 câu đọc to</h3>
+          <p className="mt-2 text-muted max-w-[42em]">Điểm tính theo số từ máy nghe ra đúng. Đây là ước lượng từ máy nhận giọng nói, không phải giám khảo chấm từng âm.</p>
+          <CourseContext.Provider value={COURSES.work}>
+            <ul className="mt-4 space-y-4">{test.read.map((r) => <li key={r.en} className="rounded-2xl bg-white p-5 max-w-[50em]"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><Marked text={r.en} /></p><PlayButton text={plain(r.en)} /></div>
+              {s.heard[r.en] ? <PronunciationResult target={plain(r.en)} heard={s.heard[r.en]} strict /> : <p className="mt-2 text-muted">Bạn chưa đọc câu này.</p>}</li>)}</ul>
+          </CourseContext.Provider>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Write({ b, storeKey }: { b: Of<"write">; storeKey: string }) {
+  const [text, setText] = useStored(`${storeKey}:write`);
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="max-w-[46em]">
+      <h3 className={H3}>{b.title}</h3>
+      <p className="mt-2 mb-4 text-lg">{b.intro}</p>
+      <PassageView p={b.passage} />
+      <label className="mt-4 block font-bold">Ý chính theo bạn<textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={500} className="ui-input mt-1.5 w-full font-normal" /></label>
+      <button type="button" disabled={!text.trim()} onClick={() => setOpen(true)} className="btn-outline mt-3 min-h-11 cursor-pointer disabled:opacity-50">Xem gợi ý</button>
+      <p aria-live="polite" className="mt-3 text-lg">{open && b.sample}</p>
+    </div>
+  );
+}

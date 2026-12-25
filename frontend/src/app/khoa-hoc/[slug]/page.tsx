@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import CourseHero from "@/components/courses/CourseHero";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { ALL_COURSES, lessonCount } from "@/lib/courses";
+import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
 
 // Đề cương các khóa sắp mở. Khóa đang mở có trang riêng (course.href) nên không nằm ở đây.
@@ -28,12 +29,14 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const c = UPCOMING.find((x) => x.slug === slug);
   if (!c) notFound();
+  const trial = COURSE_LESSONS.find((l) => l.course === c.slug);
   const starts = c.modules.map((_, i) => c.modules.slice(0, i).reduce((n, m) => n + m.lessons.length, 1));
   return (
     <div className="bg-background">
       <BreadcrumbJsonLd items={[{ name: "Khóa học", href: "/khoa-hoc" }, { name: c.name, href: c.href }]} />
       <CourseHero course={c}>
         <span className="rounded-full bg-highlight text-foreground font-bold px-4 py-1.5">Sắp mở</span>
+        {trial && <Link href={lessonHref(trial)} className="btn-outline min-h-[46px]">Học thử một buổi</Link>}
         {c.meanwhile && <Link href={c.meanwhile.href} className="min-h-11 inline-flex items-center font-bold underline underline-offset-4">{c.meanwhile.label}</Link>}
       </CourseHero>
       <div className="max-w-[1240px] mx-auto px-5 py-10 lg:py-12 grid lg:grid-cols-[1.9fr_1fr] gap-10 lg:gap-14 items-start">
@@ -50,9 +53,13 @@ export default async function Page({ params }: Props) {
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg>
               </summary>
               <ol start={starts[i]} className="border-t border-line px-5 sm:px-6 py-2 divide-y divide-line">
-                {m.lessons.map((l, k) => (
-                  <li key={l} className="flex gap-4 py-3"><span className="w-6 shrink-0 text-muted">{starts[i] + k}</span>{l}</li>
-                ))}
+                {m.lessons.map((l, k) => {
+                  const ready = findLesson(c.slug, l);
+                  return (
+                    <li key={l} className="flex items-center gap-4 py-1 min-h-12"><span className="w-6 shrink-0 text-muted">{starts[i] + k}</span>
+                      {ready ? <Link href={lessonHref(ready)} className="flex-1 py-2 flex justify-between gap-4 font-bold text-primary hover:underline underline-offset-4">{l}<span>Học thử</span></Link> : l}</li>
+                  );
+                })}
               </ol>
             </details>
           ))}
