@@ -398,7 +398,7 @@ export default function WritingPracticePage() {
               </>
             ) : (
               <div className="space-y-4">
-                <div className="p-4 bg-[#f7f9fc] border border-line rounded-xl text-sm leading-relaxed text-foreground italic whitespace-pre-line">
+                <div className="p-4 bg-background border border-line rounded-xl text-sm leading-relaxed text-foreground italic whitespace-pre-line">
                   {submission}
                 </div>
 
@@ -499,7 +499,7 @@ export default function WritingPracticePage() {
                         <p className="text-sm text-foreground line-clamp-2">{en}</p>
                         <div className="flex gap-1.5 mt-2">
                           <span className="ui-badge text-[11px]">{sp.level}</span>
-                          <span className="ui-badge text-[11px] bg-[#f7f9fc] text-muted">{sp.purpose === "IELTS" ? "IELTS" : "Giao tiếp"}</span>
+                          <span className="ui-badge text-[11px] bg-background text-muted">{sp.purpose === "IELTS" ? "IELTS" : "Giao tiếp"}</span>
                         </div>
                       </div>
                       <div className="flex flex-col gap-1.5 shrink-0">
@@ -556,7 +556,7 @@ export default function WritingPracticePage() {
               <p className="text-xs font-bold text-primary uppercase tracking-wide mb-1">Đề bài</p>
               <p className="text-foreground leading-relaxed">{historyPrompt.promptEn}</p>
             </div>
-            <div className="p-4 bg-[#f7f9fc] border border-line rounded-xl text-sm leading-relaxed text-foreground italic whitespace-pre-line">
+            <div className="p-4 bg-background border border-line rounded-xl text-sm leading-relaxed text-foreground italic whitespace-pre-line">
               {viewingHistoryItem.essay}
             </div>
             <div className="flex items-center justify-between flex-wrap gap-2">

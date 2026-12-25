@@ -10,11 +10,11 @@ import Roleplay from "./Roleplay";
 import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
 import LessonPdf from "./LessonPdf";
-import { CourseOutline } from "./SpeakingPath";
+import { CourseFrame } from "./SpeakingPath";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
-export default function LessonPlayer({ course: courseId, lesson, next }: { course: CourseId; lesson: SpeakingLesson; next: { slug: string; title: string } | null }) {
+export default function LessonPlayer({ course: courseId, lesson, next, children }: { course: CourseId; lesson: SpeakingLesson; next: { slug: string; title: string } | null; children?: ReactNode }) {
   const course = COURSES[courseId];
   const steps = course.steps;
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
@@ -114,33 +114,27 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
 
   return (
     <CourseContext.Provider value={course}>
-    <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-6 lg:items-start">
-    <CourseOutline course={courseId} slug={lesson.slug} step={step} onStep={goTo} />
+    <CourseFrame course={courseId} level={lesson.level} slug={lesson.slug} step={step} onStep={goTo} current={lesson.title}>
+    <h1 className="learn-title">{lesson.title}: <span lang="en">{lesson.en}</span></h1>
+    <div className="mt-3 mb-5 flex flex-wrap items-center gap-2 text-[15px] text-muted">
+      <Pick label="Cách học" value={mode} onChange={(v) => setMode(v as StudyMode)} options={[["self", `Tự học, ${SELF_MINUTES} phút`], ["class", `Học với giáo viên, ${LESSON_MINUTES} phút`]]} />
+      và
+      <Pick label="Nghĩa tiếng Việt" value={showVi ? "1" : ""} onChange={(v) => setShowVi(!!v)} options={[["1", "Hiện nghĩa tiếng Việt"], ["", "Ẩn nghĩa tiếng Việt"]]} />
+      {mode === "class" && <>và <Pick label="Bạn là" value={isTeacher ? "1" : ""} onChange={(v) => setTeacher(!!v)} options={[["", "Tôi là học viên"], ["1", "Tôi là giáo viên"]]} /></>}
+    </div>
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
       {!present && (
-        <div role="group" aria-label="Cách học" className="mb-4 grid sm:grid-cols-2 gap-3">
-          {([["self", "Tự học", `Khoảng ${SELF_MINUTES} phút. AI đóng vai người đối thoại, chấm phát âm và sửa câu.`],
-            ["class", "Học với giáo viên", `${LESSON_MINUTES} phút, qua Zoom hoặc tại lớp. Giáo viên dẫn từng bước và đóng vai trực tiếp.`]] as const).map(([id, name, desc]) => (
-            <button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id}
-              className={`text-left rounded-2xl border-2 px-4 py-3 cursor-pointer transition-colors ${mode === id ? "border-primary bg-primary-soft" : "border-line bg-white hover:border-line-strong"}`}>
-              <span className="block font-extrabold text-primary">{mode === id && <span aria-hidden="true">✓ </span>}{name}</span>
-              <span className="block text-sm text-muted">{desc}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {!present && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 justify-between">
-          {mode === "class" ? <label className="flex items-center gap-2 min-h-10 font-bold text-sm text-primary cursor-pointer">
-            <input type="checkbox" checked={isTeacher} onChange={(e) => setTeacher(e.target.checked)} className="w-5 h-5 accent-[#1E3A8A]" />
-            Tôi là giáo viên (hiện giáo án)
-          </label> : <span />}
-          <div className="flex flex-wrap gap-2">
-            {mode === "class" && <button type="button" onClick={startPresent} className="btn-primary px-4 py-2 min-h-10 text-sm cursor-pointer">Trình chiếu</button>}
-            <button type="button" onClick={() => setPrinting("hs")} disabled={!!printing} className="btn-outline bg-white px-4 py-2 min-h-10 text-sm cursor-pointer disabled:opacity-50">{printing === "hs" ? "Đang tạo..." : "Phiếu bài tập PDF"}</button>
-            {teacher && <button type="button" onClick={() => setPrinting("gv")} disabled={!!printing} className="btn-outline bg-white px-4 py-2 min-h-10 text-sm cursor-pointer disabled:opacity-50">{printing === "gv" ? "Đang tạo..." : "Giáo án PDF"}</button>}
+        <aside aria-label="Hướng dẫn bước này" className="ui-card mb-4 px-5 py-4 sm:px-7 sm:py-5 md:flex items-center justify-between gap-6">
+          <div className="min-w-0">
+            <p className="text-lg font-bold text-foreground">Bước {step + 1}/{steps.length}, khoảng {mode === "self" ? current.self.minutes : current.minutes} phút</p>
+            <p className="text-muted">{mode === "self" ? current.self.tip : "Giáo viên dẫn bước này qua Zoom hoặc tại lớp và góp ý tại chỗ."}</p>
           </div>
-        </div>
+          <div className="mt-3 md:mt-0 flex flex-wrap md:flex-nowrap gap-x-6 gap-y-1 shrink-0">
+            {mode === "class" && <Action icon="play" name="Trình chiếu" hint="Mở toàn màn hình" onClick={startPresent} />}
+            <Action icon="doc" name="Phiếu bài tập" hint={printing === "hs" ? "Đang tạo..." : "Tải PDF"} onClick={() => setPrinting("hs")} disabled={!!printing} />
+            {teacher && <Action icon="doc" name="Giáo án" hint={printing === "gv" ? "Đang tạo..." : "Tải PDF"} onClick={() => setPrinting("gv")} disabled={!!printing} />}
+          </div>
+        </aside>
       )}
 
       <div className={present ? "max-w-6xl mx-auto px-4 py-4 min-h-full flex flex-col" : ""}>
@@ -151,22 +145,16 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
                 className={`ui-chip shrink-0 min-h-10 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>
             ))}
           </nav>
-          <label className="flex items-center gap-2 text-sm min-h-10 pb-2 cursor-pointer shrink-0">
-            <input type="checkbox" checked={showVi} onChange={(e) => setShowVi(e.target.checked)} className="w-4 h-4 accent-[#1E3A8A]" />
-            Hiện nghĩa tiếng Việt
-          </label>
+          {present && <label className="flex items-center gap-2 text-sm min-h-10 pb-2 cursor-pointer shrink-0">
+              <input type="checkbox" checked={showVi} onChange={(e) => setShowVi(e.target.checked)} className="w-4 h-4 accent-[#1E3A8A]" />
+              Hiện nghĩa tiếng Việt
+            </label>}
           {present && <button type="button" onClick={endPresent} className="btn-outline bg-white px-4 py-2 min-h-10 mb-2 text-sm cursor-pointer">Thoát trình chiếu</button>}
         </div>
 
         {teacher && !present && <TeacherNotes lesson={lesson} step={step} />}
-        {mode === "self" && !present && (
-          <aside aria-label="Hướng dẫn tự học" className="my-3 rounded-2xl border border-line bg-white p-4 text-sm sm:text-base">
-            <b className="text-primary">Tự học · khoảng {current.self.minutes} phút.</b> {current.self.tip}
-          </aside>
-        )}
-
-        <section aria-labelledby="step-title" className={`ui-card p-4 sm:p-7 mt-2 ${present ? "flex-1 lg:[zoom:1.3]" : ""}`}>
-          <h2 id="step-title" className="ui-section-title text-xl mb-5">{current.name}</h2>
+        <section aria-labelledby="step-title" className={`ui-card p-4 sm:p-6 mt-2 lg:mt-0 ${present ? "flex-1 lg:[zoom:1.3]" : ""}`}>
+          <h2 id="step-title" className="text-lg font-bold text-foreground -mx-4 sm:-mx-6 px-4 sm:px-6 pb-4 mb-5 border-b border-line">{current.name}</h2>
           {/* key: đổi bước là dừng hẳn ghi âm/hội thoại của bước cũ */}
           <div key={current.id}>{body[current.id]}</div>
         </section>
@@ -179,8 +167,25 @@ export default function LessonPlayer({ course: courseId, lesson, next }: { cours
 
       {printing && <div aria-hidden="true" style={{ position: "fixed", left: -10000, top: 0 }}><div ref={printRef}><LessonPdf lesson={lesson} kind={printing} /></div></div>}
     </div>
-    </div>
+    {children}
+    </CourseFrame>
     </CourseContext.Provider>
+  );
+}
+
+/** Ô chọn dạng chip, đặt ngay trong câu dưới tiêu đề */
+function Pick({ label, value, options, onChange }: { label: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
+  return <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="learn-pick">{options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}</select>;
+}
+
+function Action({ icon, name, hint, ...rest }: { icon: "play" | "doc"; name: string; hint: string; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button type="button" {...rest} className="flex items-center gap-3 py-1 text-left cursor-pointer disabled:opacity-50 group">
+      <svg aria-hidden="true" viewBox="0 0 44 44" className="w-11 h-11 shrink-0 text-line-strong" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+        {icon === "play" ? <><rect x="4" y="8" width="36" height="28" rx="4" /><path d="M4 14h36" /><circle cx="22" cy="25" r="7" className="fill-[#3f66e0] stroke-none" /><path d="m20 22 5 3-5 3z" className="fill-white stroke-none" /></> : <><path d="M10 5h17l8 8v26H10z" /><path d="M27 5v8h8M15 20h15M15 26h15M15 32h9" /></>}
+      </svg>
+      <span><b className="block text-foreground leading-tight">{name}</b><span className="text-sm text-muted group-hover:text-primary">{hint} →</span></span>
+    </button>
   );
 }
 

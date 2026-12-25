@@ -57,4 +57,20 @@ router.get('/:userId', async (req, res) => {
   }
 });
 
+// Từng lượt luyện (mới nhất trước) cho thẻ số liệu + bảng "Hoạt động gần đây" ở trang Tổng quan.
+router.get('/:userId/attempts', async (req, res) => {
+  try {
+    const rows = await prisma.skillPracticeResult.findMany({
+      where: { userId: req.params.userId },
+      orderBy: { createdAt: 'desc' },
+      take: 500, // shortcut: chỉ 500 lượt gần nhất, gom theo ngày ở server khi có học viên vượt mức này
+      select: { id: true, skill: true, band: true, source: true, createdAt: true }
+    });
+    res.json(rows.map(({ band, ...r }) => ({ ...r, score: band })));
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;

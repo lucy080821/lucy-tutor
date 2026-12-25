@@ -33,7 +33,7 @@ export default function Page() {
         subtitle="Mỗi buổi là một tình huống thật ở chỗ làm, có mục tiêu phải đạt và chuyện bất ngờ phải xử lý. Nói thử, được sửa, rồi nói lại tốt hơn."
         photo={photo} highlights={["12 buổi, từ A2 đến B2", "Tự học hoặc có giáo viên"]} cta="Xem 12 buổi học" />
 
-      <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
+      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="work" />
         <section aria-labelledby="lo-trinh">
           <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 3 module, 12 buổi</h2>

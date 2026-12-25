@@ -32,7 +32,7 @@ export default function Page() {
         subtitle="Học đúng những câu dùng được khi gặp người nước ngoài: chào hỏi, chỉ đường, mua đồ, rủ bạn đi chơi. Nghe giọng Anh, nói theo, đóng vai rồi trò chuyện với AI."
         photo={PHOTOS.pronunciation} highlights={["12 buổi, từ dễ đến khó", "Có giáo án cho giáo viên"]} cta="Xem lộ trình" />
 
-      <div id="bat-dau" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
+      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
         <CourseOverview course="kids" />
         <section aria-labelledby="lo-trinh">
           <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 4 module</h2>

@@ -224,7 +224,7 @@ export default function PageList({ view, boot, activeId, onOpen, onNew, refreshK
             {tree.map(({ item: p, depth, hasKids }) => (
               <li key={p.id} draggable={inSection} onDragStart={() => { dragId.current = p.id; }} onDragOver={(e) => { if (inSection) e.preventDefault(); }} onDrop={() => drop(p.id)}
                 onContextMenu={(e) => { if (view.kind === "trash") return; e.preventDefault(); openMenu(p.id, e.clientX, e.clientY); }}>
-                <div className={`group flex items-stretch rounded-xl ${activeId === p.id ? "bg-primary-soft" : "hover:bg-[#f3f6fb]"}`} style={{ paddingLeft: depth * 16 }}>
+                <div className={`group flex items-stretch rounded-xl ${activeId === p.id ? "bg-primary-soft" : "hover:bg-primary-soft"}`} style={{ paddingLeft: depth * 16 }}>
                   {inSection && (
                     <button type="button" aria-label={hasKids ? (collapsed.has(p.id) ? "Mở trang con" : "Thu gọn trang con") : undefined} disabled={!hasKids}
                       onClick={() => { const n = new Set(collapsed); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); setCollapsed(n); }}

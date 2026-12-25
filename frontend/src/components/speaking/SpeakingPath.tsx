@@ -1,8 +1,12 @@
 "use client";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import NavIcon from "@/components/nav/NavIcon";
 import { LESSON_MINUTES, SELF_MINUTES } from "@/lib/speaking/lessons";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
 import { useSpeakingProgress, useStepProgress, useStudyMode, useTestResults } from "./kit";
+
+const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 
 /** Lộ trình theo module: mở module → thấy các buổi, mở buổi → thấy 9 bước. Buổi nào cũng vào được, nút "Học tiếp" gợi ý thứ tự. */
 export default function SpeakingPath({ course }: { course: CourseId }) {
@@ -17,12 +21,17 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
 
   return (
     <div>
-      {started && nextUp && (
-        <div className="ui-card p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-bold text-foreground">Đã xong {count}/{lessons.length} buổi.</p>
-          <Link href={`${path}/${nextUp.slug}`} className="btn-primary px-5 py-2.5">Học tiếp: {nextUp.title}</Link>
+      <section aria-labelledby="bat-dau-tu-dau" className="ui-card mb-4 p-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 id="bat-dau-tu-dau" className="text-xl font-bold text-foreground">{!nextUp ? "Bạn đã xong cả khóa" : started ? `Buổi tiếp theo: ${nextUp.title}` : "Chưa biết bắt đầu từ đâu?"}</h3>
+          <p className="text-muted">{!nextUp ? "Quay lại buổi nào cũng được để nói trôi chảy hơn." : started ? `Đã xong ${count}/${lessons.length} buổi. ${nextUp.goal}` : "Vào buổi 1, hoặc làm bài kiểm tra trình độ để chọn module."}</p>
         </div>
-      )}
+        <div className="flex flex-wrap gap-2">
+          {!started && <Link href="/kiem-tra-trinh-do-tieng-anh" className="btn-outline px-5 py-2.5">Kiểm tra trình độ</Link>}
+          {nextUp && <Link href={`${path}/${nextUp.slug}`} className="btn-primary px-5 py-2.5">{started ? "Học tiếp" : "Vào buổi 1"}</Link>}
+        </div>
+      </section>
+      {started && <ProgressBars items={lessons.map((l, i) => ({ href: `${path}/${l.slug}`, label: `Buổi ${i + 1}`, title: l.title, percent: Math.round((steps.filter((s) => stepDone(l.slug, s.id)).length / steps.length) * 100) }))} />}
       <ol className="space-y-4">
         {levels.map((lv) => {
           const own = lessons.filter((l) => l.level === lv.id);
@@ -93,6 +102,34 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
   );
 }
 
+/** Biểu đồ cột: mỗi cột là 1 buổi, cao = % số bước đã học. Bấm cột để vào buổi đó. */
+function ProgressBars({ items }: { items: { href: string; label: string; title: string; percent: number }[] }) {
+  return (
+    <section aria-labelledby="tien-do" className="ui-card mb-4 p-5 sm:p-6">
+      <h3 id="tien-do" className="font-bold text-foreground text-lg">Tiến độ từng buổi</h3>
+      <div className="mt-6 flex gap-3 text-xs text-muted">
+        <div aria-hidden="true" className="h-44 flex flex-col justify-between text-right -my-2"><span>100%</span><span>50%</span><span>0</span></div>
+        <div className="relative flex-1 min-w-0">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 flex flex-col justify-between">{[0, 1, 2].map((i) => <span key={i} className={`border-t border-line-strong ${i < 2 ? "border-dashed" : ""}`} />)}</div>
+          <ul className="relative flex">
+            {items.map((x, i) => (
+              <li key={x.href} className="flex-1 min-w-0">
+                <Link href={x.href} aria-label={`${x.label}, ${x.title}: đã học ${x.percent}%`} className="group relative block text-center hover:text-foreground">
+                  <span className="h-40 flex items-end justify-center"><span className="w-3 sm:w-5 rounded-t bg-accent group-hover:opacity-80" style={{ height: `${x.percent}%` }} /></span>
+                  <span className="block mt-2">{i + 1}</span>
+                  <span className={`pointer-events-none hidden group-hover:block group-focus-visible:block absolute z-10 bottom-full -mb-8 w-44 rounded-lg border border-line bg-surface shadow-card p-2.5 text-sm text-left ${i > items.length / 2 ? "right-0" : "left-0"}`}>
+                    <b className="block text-foreground">{x.label}: {x.title}</b><span className="text-muted">Đã học {x.percent}%</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function TestScore({ result }: { result?: { score: number; pass: boolean } }) {
   if (!result) return null;
   return <span className={result.pass ? "text-emerald-700" : "text-amber-700"}> · {result.pass ? "✓ Đạt" : "Chưa đạt"}, cao nhất {result.score}/100</span>;
@@ -106,49 +143,70 @@ export function StepTick({ on }: { on: boolean }) {
   );
 }
 
-/** Mục lục khóa cạnh buổi học (chỉ máy tính; điện thoại dùng hàng bước cuộn ngang). */
-export function CourseOutline({ course, slug, step, onStep }: { course: CourseId; slug: string; step: number; onStep: (i: number) => void }) {
-  const { lessons, levels, path, steps } = COURSES[course];
+/** Khung trang học: mục lục khóa bên trái (chỉ máy tính; điện thoại dùng hàng bước cuộn ngang), nội dung bên phải. */
+export function CourseFrame({ course, level, slug, step, onStep, current, children }: {
+  course: CourseId; level: number; slug?: string; step?: number; onStep?: (i: number) => void; current: string; children: ReactNode;
+}) {
+  const { lessons, levels, path, name, steps } = COURSES[course];
   const [done] = useSpeakingProgress();
   const [stepDone] = useStepProgress();
   const [mode] = useStudyMode();
   const [tests] = useTestResults();
-  const level = lessons.find((l) => l.slug === slug)?.level;
+  const [q, setQ] = useState("");
+  const needle = plain(q.trim());
+  const count = lessons.filter((l) => done[l.slug]).length;
   return (
-    <nav aria-label="Nội dung khóa học" className="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto ui-card p-3 text-sm">
-      {levels.map((lv) => (
-        <details key={lv.id} open={lv.id === level}>
-          <summary className="px-2 py-2.5 cursor-pointer font-extrabold text-primary">Module {lv.id}: {lv.name}</summary>
-          <ul className="pb-2">
-            {lessons.map((l, i) => l.level === lv.id && (
-              <li key={l.slug}>
-                <Link href={`${path}/${l.slug}`} aria-current={l.slug === slug ? "page" : undefined}
-                  className={`flex items-start gap-2 rounded-lg px-2 py-2 hover:bg-primary-soft ${l.slug === slug ? "font-bold text-primary" : "text-foreground"}`}>
-                  <StepTick on={!!done[l.slug]} /><span>{i + 1}. {l.title}</span>
-                </Link>
-                {l.slug === slug && (
-                  <ol className="ml-4 border-l border-line pl-2">
-                    {steps.map((s, k) => (
-                      <li key={s.id}>
-                        <button type="button" onClick={() => onStep(k)} aria-current={k === step ? "step" : undefined}
-                          className={`w-full flex items-center gap-2 rounded-lg px-2 py-2 text-left cursor-pointer ${k === step ? "bg-primary-soft font-bold text-primary" : "hover:bg-primary-soft"}`}>
-                          <StepTick on={stepDone(slug, s.id)} />{s.name}
-                          <span className="ml-auto shrink-0 text-xs text-muted">{mode === "self" ? s.self.minutes : s.minutes} phút</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
+    <div className="learn min-h-screen bg-background lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start">
+      <nav aria-label="Nội dung khóa học" className="hidden lg:block sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto p-4 text-[15px]">
+        <Link href={path} className="flex items-center gap-3">
+          <span className="w-10 h-10 shrink-0 rounded-lg bg-primary text-white flex items-center justify-center"><NavIcon name="message" className="w-5 h-5" /></span>
+          <span className="min-w-0"><span className="block font-bold leading-tight text-foreground">{name}</span><span className="text-sm text-muted">Đã xong {count}/{lessons.length} buổi</span></span>
+        </Link>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm buổi học" aria-label="Tìm buổi học" className="ui-input mt-4 h-10" />
+        <div className="my-4 border-t border-dashed border-line-strong" />
+        {levels.map((lv) => {
+          const own = lessons.filter((l) => l.level === lv.id && plain(`${l.title} ${l.en}`).includes(needle));
+          if (needle && !own.length) return null;
+          return (
+            <details key={`${lv.id}${!!needle}`} open={!!needle || lv.id === level} className="group mb-1.5">
+              <summary className="learn-module"><NavIcon name="layers" /><span className="flex-1">Module {lv.id}: {lv.name}</span><NavIcon name="chevron" className="w-4 h-4 transition-transform group-open:rotate-180" /></summary>
+              <ul className="learn-tree">
+                {own.map((l) => (
+                  <li key={l.slug}>
+                    <Link href={`${path}/${l.slug}`} aria-current={l.slug === slug ? "page" : undefined} className="learn-leaf">
+                      <span className="flex-1">{lessons.indexOf(l) + 1}. {l.title}</span>{done[l.slug] && <StepTick on />}
+                    </Link>
+                    {l.slug === slug && onStep && (
+                      <ol className="learn-tree">
+                        {steps.map((s, k) => (
+                          <li key={s.id}>
+                            <button type="button" onClick={() => onStep(k)} aria-current={k === step ? "step" : undefined} className="learn-leaf text-sm">
+                              <span className="flex-1">{s.name}</span>{stepDone(l.slug, s.id) ? <StepTick on /> : <span className="text-xs">{mode === "self" ? s.self.minutes : s.minutes} phút</span>}
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+                {!needle && (
+                  <li>
+                    <Link href={`${path}/kiem-tra-noi/${lv.id}`} aria-current={!slug && lv.id === level ? "page" : undefined} className="learn-leaf">
+                      <span className="flex-1">Kiểm tra nói</span>{tests[`${course}-${lv.id}`]?.pass && <StepTick on />}
+                    </Link>
+                  </li>
                 )}
-              </li>
-            ))}
-            <li>
-              <Link href={`${path}/kiem-tra-noi/${lv.id}`} className="flex items-start gap-2 rounded-lg px-2 py-2 hover:bg-primary-soft text-foreground">
-                <StepTick on={!!tests[`${course}-${lv.id}`]?.pass} /><span>Kiểm tra nói</span>
-              </Link>
-            </li>
-          </ul>
-        </details>
-      ))}
-    </nav>
+              </ul>
+            </details>
+          );
+        })}
+      </nav>
+      <div className="min-w-0 lg:border-l lg:border-line lg:min-h-[calc(100vh-4rem)]">
+        <nav aria-label="Breadcrumb" className="px-4 lg:px-7 py-3.5 lg:py-4 border-b border-line text-[15px] text-muted">
+          <Link href="/" className="text-foreground hover:text-primary">Trang chủ</Link> / <Link href={path} className="text-foreground hover:text-primary">{name}</Link> / <span aria-current="page">{current}</span>
+        </nav>
+        <div className="px-4 lg:px-7 py-6 max-w-6xl">{children}</div>
+      </div>
+    </div>
   );
 }

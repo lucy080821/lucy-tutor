@@ -488,7 +488,7 @@ export default function ConversationPracticePage() {
             <div className="ui-card p-4 sm:p-5 space-y-3 max-h-64 overflow-y-auto">
               {historyMessages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[80%] px-4 py-2 rounded-2xl text-sm leading-relaxed ${m.role === "user" ? "bg-primary text-white rounded-br-md" : "bg-[#f7f9fc] border border-line text-foreground rounded-bl-md"}`}>{m.content}</div>
+                  <div className={`max-w-[80%] px-4 py-2 rounded-2xl text-sm leading-relaxed ${m.role === "user" ? "bg-primary text-white rounded-br-md" : "bg-background border border-line text-foreground rounded-bl-md"}`}>{m.content}</div>
                 </div>
               ))}
             </div>
@@ -550,7 +550,7 @@ export default function ConversationPracticePage() {
 
             {!feedback ? (
               <>
-                <div className="flex-1 px-5 py-5 space-y-3 overflow-y-auto bg-[#fafbfd]" style={{ maxHeight: "50vh" }}>
+                <div className="flex-1 px-5 py-5 space-y-3 overflow-y-auto bg-background" style={{ maxHeight: "50vh" }}>
                   {messages.map((m, i) => (
                     <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                       <div

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import PWARegister from "@/components/PWARegister";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 import AccountAreaGuard from "@/components/AccountAreaGuard";
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#1E3A8A",
-  // App chỉ có giao diện sáng — chặn Chrome/Edge "Auto Dark Mode" tự đảo màu làm vỡ giao diện
+  // Mặc định sáng, giao diện tối do ThemeToggle bật (globals.css đặt lại color-scheme). Chặn "Auto Dark Mode" của Chrome tự đảo màu
   colorScheme: "only light",
 };
 
@@ -89,6 +90,8 @@ export default function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning>
       <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-background">
+        {/* Chạy trước khi vẽ trang để giao diện tối không nháy trắng */}
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("lucy_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}' }} />
         <PWARegister />
         <AnalyticsTracker />
         <AccountAreaGuard />
@@ -124,6 +127,7 @@ export default function RootLayout({
               <p className="hidden lg:block text-sm text-muted font-semibold border-l-[3px] border-primary pl-3 py-0.5">
                 &ldquo;Học tập không ngừng, vươn tới thành công&rdquo;
               </p>
+              <ThemeToggle />
             </div>
           </div>
         </header>

@@ -4,12 +4,20 @@
 const PAGE_WIDTH = 800;
 const PAGE_HEIGHT = 1131; // matches TuitionInvoice's A4-ish page size at 800px width
 
+/** PDF luôn in nền sáng: ảnh chụp lấy màu đang hiển thị nên tạm tắt giao diện tối trong lúc chụp. */
+export async function inLightTheme<T>(work: () => Promise<T>): Promise<T> {
+  const root = document.documentElement;
+  const dark = root.classList.contains("dark");
+  root.classList.remove("dark");
+  try { return await work(); } finally { if (dark) root.classList.add("dark"); }
+}
+
 // Renders a DOM node (typically a hidden report component, ref'd like TuitionInvoice) to a
 // multi-page PDF. Content taller than one page is split across additional pages, since practice
 // reports (essays, transcripts) can run much longer than a single-page invoice.
 export async function exportNodeToPDF(node: HTMLElement, filename: string) {
   const [{ default: jsPDF }, { toPng }] = await Promise.all([import("jspdf"), import("html-to-image")]);
-  const dataUrl = await toPng(node, { pixelRatio: 2, cacheBust: true, backgroundColor: "#ffffff" });
+  const dataUrl = await inLightTheme(() => toPng(node, { pixelRatio: 2, cacheBust: true, backgroundColor: "#ffffff" }));
 
   const img = new Image();
   await new Promise<void>((resolve, reject) => {
@@ -42,10 +50,14 @@ export async function exportPagesToPDF(nodes: HTMLElement[], filename: string) {
   if (!nodes.length) return;
   const [{ default: jsPDF }, { toPng }] = await Promise.all([import("jspdf"), import("html-to-image")]);
   const pdf = new jsPDF({ orientation: "portrait", unit: "px", format: [PAGE_WIDTH, PAGE_HEIGHT] });
-  for (let i = 0; i < nodes.length; i++) {
-    const dataUrl = await toPng(nodes[i], { pixelRatio: 2, cacheBust: true, backgroundColor: "#ffffff" });
+  const images = await inLightTheme(async () => {
+    const out: string[] = [];
+    for (const node of nodes) out.push(await toPng(node, { pixelRatio: 2, cacheBust: true, backgroundColor: "#ffffff" }));
+    return out;
+  });
+  for (let i = 0; i < images.length; i++) {
     if (i > 0) pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-    pdf.addImage(dataUrl, "PNG", 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+    pdf.addImage(images[i], "PNG", 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
   }
   pdf.save(filename);
 }

@@ -463,8 +463,8 @@ export default function PhoneticsPage() {
             disabled={!hasTTS}
             className="flex items-center justify-center gap-3 w-full px-4 py-3 font-bold rounded-full transition-all disabled:opacity-50"
             style={{
-              background: speaking ? "#172e6e" : "#1e3a8a",
-              border: "1px solid #1e3a8a",
+              background: speaking ? "var(--solid-hover)" : "var(--solid)",
+              border: "1px solid var(--primary)",
               color: "#ffffff",
             }}
           >
@@ -484,7 +484,7 @@ export default function PhoneticsPage() {
 
           {/* Info blocks */}
           <div className="space-y-3">
-            <InfoBlock label="CÁCH PHÁT ÂM" value={selected.howTo} color="#1e3a8a" />
+            <InfoBlock label="CÁCH PHÁT ÂM" value={selected.howTo} color="var(--primary)" />
             <InfoBlock label="SO VỚI TIẾNG VIỆT" value={selected.vsVietnamese} color="#10b981" />
           </div>
 
@@ -505,9 +505,9 @@ export default function PhoneticsPage() {
                   onClick={() => speak(ex, true)}
                   className="px-3.5 py-2 text-sm font-bold rounded-full transition-all flex items-center gap-1.5"
                   style={{
-                    background: speakingExample === ex ? "#1e3a8a" : "#ffffff",
-                    border: `1px solid ${speakingExample === ex ? "#1e3a8a" : "#d4dae0"}`,
-                    color: speakingExample === ex ? "#ffffff" : "#1e3a8a",
+                    background: speakingExample === ex ? "var(--solid)" : "var(--surface)",
+                    border: `1px solid ${speakingExample === ex ? "var(--primary)" : "var(--line-strong)"}`,
+                    color: speakingExample === ex ? "#ffffff" : "var(--primary)",
                   }}
                 >
                   {speakingExample === ex && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
@@ -571,11 +571,11 @@ export default function PhoneticsPage() {
             ))}
             <span className="text-xs font-bold uppercase tracking-widest ml-2 text-muted">Phụ âm:</span>
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm" style={{ background: "#f0fdfa", border: "1px solid #14b8a6" }} />
+              <span className="w-3 h-3 rounded-sm" style={{ background: "var(--color-emerald-50)", border: "1px solid var(--color-emerald-300)" }} />
               <span className="text-xs text-muted">Hữu thanh (voiced)</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-sm" style={{ background: "#f7f9fc", border: "1px solid #d4dae0" }} />
+              <span className="w-3 h-3 rounded-sm" style={{ background: "var(--background)", border: "1px solid var(--line-strong)" }} />
               <span className="text-xs text-muted">Vô thanh (unvoiced)</span>
             </div>
           </div>
@@ -638,8 +638,8 @@ function PhonemeGroup({
             const dotColor = DIFF_STYLE[ph.difficultyLevel].dot;
             const voicing = showVoicing
               ? ph.voiced
-                ? { bg: "#f0fdfa", border: "#5eead4", text: "#0f766e" }
-                : { bg: "#f7f9fc", border: "#d4dae0", text: "#475569" }
+                ? { bg: "var(--color-emerald-50)", border: "var(--color-emerald-300)", text: "var(--color-emerald-700)" }
+                : { bg: "var(--background)", border: "var(--line-strong)", text: "var(--foreground)" }
               : null;
             return (
               <button
@@ -647,9 +647,9 @@ function PhonemeGroup({
                 onClick={() => onSelect(ph)}
                 className="flex flex-col items-center justify-center py-4 px-2 rounded-xl transition-all group relative hover:-translate-y-0.5 hover:shadow-card"
                 style={{
-                  background: isActive ? "#eef2fb" : voicing ? voicing.bg : "#ffffff",
-                  border: `1px solid ${isActive ? "#1e3a8a" : voicing ? voicing.border : "#eaecef"}`,
-                  borderLeft: isActive ? "3px solid #1e3a8a" : `1px solid ${voicing ? voicing.border : "#eaecef"}`,
+                  background: isActive ? "var(--primary-soft)" : voicing ? voicing.bg : "var(--surface)",
+                  border: `1px solid ${isActive ? "var(--primary)" : voicing ? voicing.border : "var(--line)"}`,
+                  borderLeft: isActive ? "3px solid var(--primary)" : `1px solid ${voicing ? voicing.border : "var(--line)"}`,
                 }}
               >
                 <span
@@ -658,7 +658,7 @@ function PhonemeGroup({
                 <span
                   className="text-xl font-black mb-1"
                   style={{
-                    color: isActive ? "#1e3a8a" : voicing ? voicing.text : "#1e3a8a",
+                    color: isActive ? "var(--primary)" : voicing ? voicing.text : "var(--primary)",
                     fontFamily: "serif",
                   }}
                 >
@@ -666,7 +666,7 @@ function PhonemeGroup({
                 </span>
                 <span
                   className="text-xs font-medium"
-                  style={{ color: isActive ? "#1e3a8a" : "#5b6b82" }}
+                  style={{ color: isActive ? "var(--primary)" : "var(--muted)" }}
                 >
                   {ph.keyword}
                 </span>
