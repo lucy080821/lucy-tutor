@@ -10,12 +10,13 @@ import Roleplay from "./Roleplay";
 import AiChat from "./AiChat";
 import SpeakingGame, { PASS_RATIO } from "./SpeakingGame";
 import LessonPdf from "./LessonPdf";
-import { CourseFrame } from "./SpeakingPath";
+import LearnFrame, { STEP_PAGE, STEP_TITLE, StepBar } from "@/components/courses/LearnFrame";
+import type { Outline } from "@/lib/courseProgress";
 import LoginGate from "./LoginGate";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
-export default function LessonPlayer({ course: courseId, lesson, next, children }: { course: CourseId; lesson: SpeakingLesson; next: { slug: string; title: string } | null; children?: ReactNode }) {
+export default function LessonPlayer({ course: courseId, outline, lesson, next, children }: { course: CourseId; outline: Outline; lesson: SpeakingLesson; next: { slug: string; title: string } | null; children?: ReactNode }) {
   const course = COURSES[courseId];
   const steps = course.steps;
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
@@ -113,70 +114,68 @@ export default function LessonPlayer({ course: courseId, lesson, next, children 
     "ve-nha": <Homework lesson={lesson} next={next} stars={done[lesson.slug]} teacher={teacher && !present} />,
   };
 
+  const back = <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className="btn-outline bg-white px-5 py-2.5 cursor-pointer disabled:opacity-40">Quay lại</button>;
+  const forward = step < steps.length - 1 && <button type="button" onClick={goNext} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {steps[step + 1].name}</button>;
+
   return (
     <CourseContext.Provider value={course}>
-    <CourseFrame course={courseId} level={lesson.level} slug={lesson.slug} step={step} onStep={goTo} current={lesson.title}>
-    <h1 className="learn-title">{lesson.title}: <span lang="en">{lesson.en}</span></h1>
-    <div className="mt-3 mb-5 flex flex-wrap items-center gap-2 text-[15px] text-muted">
-      <Pick label="Cách học" value={mode} onChange={(v) => setMode(v as StudyMode)} options={[["self", `Tự học, ${SELF_MINUTES} phút`], ["class", `Học với giáo viên, ${LESSON_MINUTES} phút`]]} />
-      và
-      <Pick label="Nghĩa tiếng Việt" value={showVi ? "1" : ""} onChange={(v) => setShowVi(!!v)} options={[["1", "Hiện nghĩa tiếng Việt"], ["", "Ẩn nghĩa tiếng Việt"]]} />
-      {mode === "class" && <>và <Pick label="Bạn là" value={isTeacher ? "1" : ""} onChange={(v) => setTeacher(!!v)} options={[["", "Tôi là học viên"], ["1", "Tôi là giáo viên"]]} /></>}
-    </div>
+    <LearnFrame outline={outline} steps={{ list: steps.map((s) => ({ id: s.id, name: s.name, minutes: mode === "self" ? s.self.minutes : s.minutes })), at: step, go: goTo }}>
     <LoginGate course={courseId === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh"} what="buổi học">
-    <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-background overflow-y-auto" : "scroll-mt-20"}>
+    <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-surface overflow-y-auto" : `scroll-mt-20 ${STEP_PAGE}`}>
       {!present && (
-        <aside aria-label="Hướng dẫn bước này" className="ui-card mb-4 px-5 py-4 sm:px-7 sm:py-5 md:flex items-center justify-between gap-6">
-          <div className="min-w-0">
-            <p className="text-lg font-bold text-foreground">Bước {step + 1}/{steps.length}, khoảng {mode === "self" ? current.self.minutes : current.minutes} phút</p>
-            <p className="text-muted">{mode === "self" ? current.self.tip : "Giáo viên dẫn bước này qua Zoom hoặc tại lớp và góp ý tại chỗ."}</p>
+        <div className="mb-6 max-w-[58rem]">
+          <h2 id="step-title" className={STEP_TITLE}>{current.name}</h2>
+          <p className="mt-2 text-lg text-muted max-w-[40em]">{mode === "self" ? current.self.tip : "Giáo viên dẫn bước này qua Zoom hoặc tại lớp và góp ý tại chỗ."}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Pick label="Cách học" value={mode} onChange={(v) => setMode(v as StudyMode)} options={[["self", `Tự học với AI, ${SELF_MINUTES} phút`], ["class", `Học với giáo viên, ${LESSON_MINUTES} phút`]]} />
+            {mode === "class" && <Pick label="Bạn là" value={isTeacher ? "1" : ""} onChange={(v) => setTeacher(!!v)} options={[["", "Tôi là học viên"], ["1", "Tôi là giáo viên"]]} />}
+            <Pick label="Nghĩa tiếng Việt" value={showVi ? "1" : ""} onChange={(v) => setShowVi(!!v)} options={[["1", "Hiện nghĩa tiếng Việt"], ["", "Ẩn nghĩa tiếng Việt"]]} />
           </div>
-          <div className="mt-3 md:mt-0 flex flex-wrap md:flex-nowrap gap-x-6 gap-y-1 shrink-0">
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
             {mode === "class" && <Action icon="play" name="Trình chiếu" hint="Mở toàn màn hình" onClick={startPresent} />}
             <Action icon="doc" name="Phiếu bài tập" hint={printing === "hs" ? "Đang tạo..." : "Tải PDF"} onClick={() => setPrinting("hs")} disabled={!!printing} />
             {teacher && <Action icon="doc" name="Giáo án" hint={printing === "gv" ? "Đang tạo..." : "Tải PDF"} onClick={() => setPrinting("gv")} disabled={!!printing} />}
           </div>
-        </aside>
+        </div>
       )}
 
-      <div className={present ? "max-w-6xl mx-auto px-4 py-4 min-h-full flex flex-col" : ""}>
-        <div className="flex flex-wrap items-center gap-2">
-          <nav ref={navRef} aria-label="Các bước của buổi học" className={`relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1 ${present ? "" : "lg:hidden"}`}>
-            {steps.map((s, i) => (
-              <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
-                className={`ui-chip shrink-0 min-h-10 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>
-            ))}
-          </nav>
-          {present && <label className="flex items-center gap-2 text-sm min-h-10 pb-2 cursor-pointer shrink-0">
+      <div className={present ? "max-w-6xl mx-auto px-4 py-4 min-h-full flex flex-col" : "flex-1 flex flex-col"}>
+        {present && (
+          <div className="flex flex-wrap items-center gap-2">
+            <nav ref={navRef} aria-label="Các bước của buổi học" className="relative flex gap-2 overflow-x-auto pb-2 min-w-0 basis-full md:basis-0 md:flex-1">
+              {steps.map((s, i) => (
+                <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
+                  className={`ui-chip shrink-0 min-h-10 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>
+              ))}
+            </nav>
+            <label className="flex items-center gap-2 text-sm min-h-10 pb-2 cursor-pointer shrink-0">
               <input type="checkbox" checked={showVi} onChange={(e) => setShowVi(e.target.checked)} className="w-4 h-4 accent-[#1E3A8A]" />
               Hiện nghĩa tiếng Việt
-            </label>}
-          {present && <button type="button" onClick={endPresent} className="btn-outline bg-white px-4 py-2 min-h-10 mb-2 text-sm cursor-pointer">Thoát trình chiếu</button>}
-        </div>
+            </label>
+            <button type="button" onClick={endPresent} className="btn-outline bg-white px-4 py-2 min-h-10 mb-2 text-sm cursor-pointer">Thoát trình chiếu</button>
+          </div>
+        )}
 
         {teacher && !present && <TeacherNotes lesson={lesson} step={step} />}
-        <section aria-labelledby="step-title" className={`ui-card p-4 sm:p-6 mt-2 lg:mt-0 ${present ? "flex-1 lg:[zoom:1.3]" : ""}`}>
-          <h2 id="step-title" className="text-lg font-bold text-foreground -mx-4 sm:-mx-6 px-4 sm:px-6 pb-4 mb-5 border-b border-line">{current.name}</h2>
+        <section aria-labelledby="step-title" className={present ? "flex-1 mt-2 lg:[zoom:1.3]" : "w-full max-w-[58rem] mb-12"}>
+          {present && <h2 id="step-title" className="ui-serif text-2xl mb-4">{current.name}</h2>}
           {/* key: đổi bước là dừng hẳn ghi âm/hội thoại của bước cũ */}
           <div key={current.id}>{body[current.id]}</div>
         </section>
 
-        <div className="mt-4 flex justify-between gap-3">
-          <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className="btn-outline bg-white px-5 py-2.5 cursor-pointer disabled:opacity-40">Bước trước</button>
-          {step < steps.length - 1 && <button type="button" onClick={goNext} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {steps[step + 1].name}</button>}
-        </div>
+        {present ? <div className="mt-4 flex justify-between gap-3">{back}{forward}</div> : <StepBar onBack={step > 0 ? () => goTo(step - 1) : undefined}>{forward}</StepBar>}
       </div>
 
       {printing && <div aria-hidden="true" style={{ position: "fixed", left: -10000, top: 0 }}><div ref={printRef}><LessonPdf lesson={lesson} kind={printing} /></div></div>}
     </div>
     </LoginGate>
     {children}
-    </CourseFrame>
+    </LearnFrame>
     </CourseContext.Provider>
   );
 }
 
-/** Ô chọn dạng chip, đặt ngay trong câu dưới tiêu đề */
+/** Ô chọn dạng chip */
 function Pick({ label, value, options, onChange }: { label: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
   return <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="learn-pick">{options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}</select>;
 }

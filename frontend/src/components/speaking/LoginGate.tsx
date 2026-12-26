@@ -15,7 +15,7 @@ export default function LoginGate({ course, what, page, children }: { course: st
   const isNew = !!signedIn && !chosen[course];
   useEffect(() => { if (isNew) choose(course); });
   if (signedIn) return children;
-  const box = page ? "ui-card mx-auto my-10 w-[min(42rem,calc(100%-2.5rem))]" : "ui-card";
+  const box = page ? "ui-card mx-auto my-10 w-[min(42rem,calc(100%-2.5rem))]" : "ui-card mt-6";
   if (signedIn === null) return <div className={`${box} min-h-60`} aria-busy="true" />; // HTML từ máy chủ: chưa biết đã đăng nhập hay chưa
   return (
     <section aria-labelledby="dang-nhap" className={`${box} p-5 sm:p-8`}>

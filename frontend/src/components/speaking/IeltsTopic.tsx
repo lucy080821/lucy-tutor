@@ -2,18 +2,19 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { COURSES } from "@/lib/speaking/courses";
-import { IELTS, TOPIC_MINUTES, examinerOf, type IeltsTopic as Topic } from "@/lib/speaking/ielts";
+import { IELTS, examinerOf, type IeltsTopic as Topic } from "@/lib/speaking/ielts";
 import type { IeltsTopicContent } from "@/lib/speaking/ieltsPart1";
 import type { Voice } from "@/lib/speaking/voices";
 import { AccentTag, CourseContext, PlayButton, PracticeLine, stopLine, useSpeakingProgress, useStepProgress, useStored, useTestResults } from "./kit";
-import { CourseFrame } from "./SpeakingPath";
+import LearnFrame, { STEP_PAGE, STEP_TITLE, StepBar } from "@/components/courses/LearnFrame";
+import type { Outline } from "@/lib/courseProgress";
 import IeltsExam from "./IeltsExam";
 import LoginGate from "./LoginGate";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 const STARS = (band: number) => (band >= 7 ? 3 : band >= 6 ? 2 : 1);
 
-export default function IeltsTopic({ topic, content, next, children }: { topic: Topic; content: IeltsTopicContent; next: { href: string; title: string }; children: ReactNode }) {
+export default function IeltsTopic({ topic, outline, content, next, children }: { topic: Topic; outline: Outline; content: IeltsTopicContent; next: { href: string; title: string }; children: ReactNode }) {
   const { steps } = IELTS;
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
   const step = Math.max(0, steps.findIndex((s) => s.id === hash));
@@ -35,31 +36,27 @@ export default function IeltsTopic({ topic, content, next, children }: { topic: 
   return (
     // Phần nghe/chấm giọng nói dùng giới hạn và lời góp ý của khóa người lớn
     <CourseContext.Provider value={COURSES.work}>
-      <CourseFrame course="ielts" level={topic.level} slug={topic.slug} step={step} onStep={goTo} current={topic.title}>
-        <h1 className="learn-title">IELTS Speaking Part 1: <span lang="en">{topic.en}</span></h1>
-        <p className="mt-2 mb-5 text-muted">{topic.title} · khoảng {TOPIC_MINUTES} phút{best ? <b className="text-emerald-700"> · band ước tính cao nhất {best.toFixed(1)}</b> : null}</p>
+      <LearnFrame outline={outline} steps={{ list: steps, at: step, go: goTo }}>
+        {best ? <p className="mt-1 font-bold text-emerald-700">Band ước tính cao nhất {best.toFixed(1)}</p> : null}
         <LoginGate course="ielts-speaking" what="bài học">
-        <div ref={root} className="scroll-mt-20">
-          <nav aria-label="Các bước" className="lg:hidden flex flex-wrap gap-2 mb-4">
-            {steps.map((s, i) => <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined} className={`ui-chip shrink-0 cursor-pointer ${i === step ? "ui-chip-active" : ""}`}>{i + 1}. {s.name}</button>)}
-          </nav>
-          {step === 0 && <Vocab content={content} voice={voice} />}
-          {step === 1 && <Samples content={content} voice={voice} />}
+        <div ref={root} className={`scroll-mt-20 ${step < 2 ? STEP_PAGE : ""}`}>
+          <h2 lang="en" className={`${STEP_TITLE} mb-6`}>{steps[step].name}</h2>
+          {step === 0 && <div className="mb-12"><Vocab content={content} voice={voice} /></div>}
+          {step === 1 && <div className="mb-12"><Samples content={content} voice={voice} /></div>}
           {step === 2 && (
             <IeltsExam id={topic.slug} pool={{ [topic.slug]: [...content.questions, ...content.more].map(({ q, vi }) => ({ q, vi })) }}
               onGraded={(band) => { saveBand(`ielts-${topic.slug}`, band, true); saveDone(topic.slug, STARS(band)); }}
               after={<Link href={next.href} className="btn-primary px-6 py-2.5">Tiếp: {next.title}</Link>} />
           )}
           {step < 2 && (
-            <div className="mt-6 flex justify-between gap-3">
-              {step > 0 ? <button type="button" onClick={() => goTo(step - 1)} className="btn-outline bg-white px-5 py-2.5 cursor-pointer">Trước</button> : <span />}
-              <button type="button" onClick={() => { markStep(topic.slug, steps[step].id); goTo(step + 1); }} className="btn-primary px-6 py-2.5 cursor-pointer">Tiếp: {steps[step + 1].name}</button>
-            </div>
+            <StepBar onBack={step > 0 ? () => goTo(step - 1) : undefined}>
+              <button type="button" onClick={() => { markStep(topic.slug, steps[step].id); goTo(step + 1); }} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {steps[step + 1].name}</button>
+            </StepBar>
           )}
         </div>
         </LoginGate>
         {children}
-      </CourseFrame>
+      </LearnFrame>
     </CourseContext.Provider>
   );
 }

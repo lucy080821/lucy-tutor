@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
-import SpeakingPath from "@/components/speaking/SpeakingPath";
-import CourseOverview from "@/components/speaking/CourseOverview";
 import { RESCUE_PHRASES, SPEAKING_LESSONS, SPEAKING_PATH } from "@/lib/speaking/lessons";
+import CourseContent from "@/components/courses/CourseContent";
+import { outlineOf } from "@/lib/courseNav";
 import { PHOTOS } from "@/lib/photos";
 import CourseHero from "@/components/courses/CourseHero";
 import { ALL_COURSES } from "@/lib/courses";
@@ -36,13 +36,8 @@ export default function Page() {
         <a href="#bat-dau" className="btn-outline min-h-[46px]">Xem lộ trình</a>
       </CourseHero>
 
-      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
-        <CourseOverview course="kids" />
-        <section aria-labelledby="lo-trinh">
-          <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 4 module</h2>
-          <SpeakingPath course="kids" />
-        </section>
-
+      <CourseContent outline={outlineOf("giao-tiep-hoc-sinh")} />
+      <div className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <section aria-labelledby="giao-vien" className="mt-12 ui-card p-5 sm:p-7">
           <h2 id="giao-vien" className="ui-section-title text-xl mb-4">Dành cho giáo viên: mở lên là dạy được</h2>
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-foreground">

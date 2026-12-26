@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonPlayer from "@/components/courses/CourseLesson";
-import LoginGate from "@/components/speaking/LoginGate";
 import { ALL_COURSES } from "@/lib/courses";
+import { outlineOf } from "@/lib/courseNav";
 import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
-import { WORK_FINAL, WORK_SLUG, baseHref, basePlace } from "@/lib/speaking/workBase";
+import { WORK_FINAL, WORK_SLUG, baseHref, baseNext } from "@/lib/speaking/workBase";
 import { WORK_LESSONS, WORK_PATH } from "@/lib/speaking/work";
 
 type Props = { params: Promise<{ slug: string; buoi: string }> };
@@ -30,24 +30,14 @@ export default async function Page(props: Props) {
   if (!lesson) notFound();
   const course = ALL_COURSES.find((c) => c.slug === lesson.course)!;
   if (course.slug === WORK_SLUG) {
-    const { place, next } = basePlace(lesson.slug);
+    const next = baseNext(lesson.slug);
     const after = next ? { title: next.title, href: baseHref(next.slug) }
       : lesson.slug === WORK_FINAL.slug ? { title: "Thi cuối khóa, phần 2: nói", href: `${WORK_PATH}/kiem-tra-noi/cuoi-khoa` }
         : { title: WORK_LESSONS[0].title, href: `${WORK_PATH}/${WORK_LESSONS[0].slug}` };
-    return (
-      <LoginGate course={WORK_SLUG} what={`${lesson.steps.length === 2 ? "bài" : "buổi"} “${lesson.title}”`} page>
-        <CourseLessonPlayer key={lesson.slug} lesson={lesson} course={{ name: course.name, href: course.href }} place={place} next={after} />
-      </LoginGate>
-    );
+    return <CourseLessonPlayer key={lesson.slug} lesson={lesson} outline={outlineOf(course.slug)} next={after} />;
   }
-  const at = course.modules.findIndex((m) => m.lessons.includes(lesson.title));
   const titles = course.modules.flatMap((m) => m.lessons);
-  const number = titles.indexOf(lesson.title) + 1;
-  const next = findLesson(course.slug, titles[number]);
-  const player = (
-    <CourseLessonPlayer lesson={lesson} course={{ name: course.name, href: course.href }}
-      place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} next={next && { title: next.title, href: lessonHref(next) }} />
-  );
+  const next = findLesson(course.slug, titles[titles.indexOf(lesson.title) + 1]);
   // Module đầu ai cũng học được, từ module 2 cần tài khoản miễn phí
-  return at === 0 ? player : <LoginGate course={course.slug} what={`buổi “${lesson.title}”`} page>{player}</LoginGate>;
+  return <CourseLessonPlayer key={lesson.slug} lesson={lesson} outline={outlineOf(course.slug)} free={course.modules[0].lessons.includes(lesson.title)} next={next && { title: next.title, href: lessonHref(next) }} />;
 }

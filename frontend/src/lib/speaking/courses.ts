@@ -46,8 +46,3 @@ export const COURSES: Record<CourseId, SpeakingCourse> = {
 /** Số hiện trên màn hình. `level` và slug trong link, điểm thi giữ nguyên để không mất tiến độ cũ. */
 export const moduleNo = (id: CourseId, level: number) => COURSES[id].base.length + level;
 export const lessonNo = (id: CourseId, slug: string) => COURSES[id].base.reduce((n, m) => n + m.lessons.length, 0) + COURSES[id].lessons.findIndex((l) => l.slug === slug) + 1;
-/** Buổi nên học tiếp: buổi chưa xong đầu tiên tính từ buổi đã bắt đầu sớm nhất, nên người học dở phần sau không bị kéo về đầu khóa. */
-export function nextLesson<T>(lessons: T[], isDone: (l: T) => boolean, isStarted: (l: T) => boolean): T | undefined {
-  const from = Math.max(0, lessons.findIndex(isStarted));
-  return lessons.slice(from).find((l) => !isDone(l)) ?? lessons.find((l) => !isDone(l));
-}

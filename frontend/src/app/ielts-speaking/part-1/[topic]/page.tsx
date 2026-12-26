@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import IeltsTopic from "@/components/speaking/IeltsTopic";
+import { outlineOf } from "@/lib/courseNav";
 import { IELTS } from "@/lib/speaking/ielts";
 import { IELTS_PART1 } from "@/lib/speaking/ieltsPart1";
 import { PHOTOS } from "@/lib/photos";
@@ -29,7 +30,7 @@ export default async function Page({ params }: { params: Params }) {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: IELTS.name, href: IELTS.path }, { name: `Part 1: ${l.en}`, href: `${IELTS.path}/${l.slug}` }]} />
-      <IeltsTopic key={l.slug} topic={l} content={c} next={next}>
+      <IeltsTopic key={l.slug} topic={l} outline={outlineOf("ielts-speaking")} content={c} next={next}>
         {/* Có sẵn trong HTML: đọc được khi không bật JS và để Google hiểu trang */}
         <details className="mt-10 ui-card px-5 py-1">
           <summary className="py-4 cursor-pointer"><h2 className="inline font-bold text-primary text-lg">Xem nhanh toàn bộ câu hỏi và câu trả lời mẫu</h2></summary>

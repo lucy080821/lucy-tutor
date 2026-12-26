@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonPlayer from "@/components/courses/CourseLesson";
-import LoginGate from "@/components/speaking/LoginGate";
+import { outlineOf } from "@/lib/courseNav";
 import { COURSE_LESSONS, lessonHref } from "@/lib/courseLessons";
 import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
 import { pageMetadata } from "@/lib/seo";
@@ -26,10 +26,7 @@ export default async function Page(props: Props) {
   const after = OWN[i + 1];
   const samePart = after?.slug.split("/")[0] === `part-${mod.part}`;
   return (
-    <LoginGate course="ielts-speaking" what={`buổi “${lesson.title}”`} page>
-      <CourseLessonPlayer lesson={lesson} course={{ name: IELTS.name, href: IELTS.path }}
-        place={`Part ${mod.part}: ${mod.name}, buổi ${mod.lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${mod.lessons.length}`}
-        next={samePart ? { title: after.title, href: lessonHref(after) } : { title: `Kiểm tra Part ${mod.part}`, href: `${IELTS.path}/kiem-tra-noi/part-${mod.part}` }} />
-    </LoginGate>
+    <CourseLessonPlayer key={lesson.slug} lesson={lesson} outline={outlineOf("ielts-speaking")}
+      next={samePart ? { title: after.title, href: lessonHref(after) } : { title: `Kiểm tra Part ${mod.part}`, href: `${IELTS.path}/kiem-tra-noi/part-${mod.part}` }} />
   );
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LessonPlayer from "@/components/speaking/LessonPlayer";
+import { outlineOf } from "@/lib/courseNav";
 import { COURSES, moduleNo, type CourseId } from "@/lib/speaking/courses";
 import type { Photo } from "@/lib/photos";
 
@@ -32,7 +33,7 @@ export default function LessonPage({ course: id, slug }: { course: CourseId; slu
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: course.name, href: course.path }, { name: l.title, href: path }]} />
-      <LessonPlayer key={l.slug} course={id} lesson={l} next={{ slug: next.slug, title: next.title }}>
+      <LessonPlayer key={l.slug} course={id} outline={outlineOf(id === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh")} lesson={l} next={{ slug: next.slug, title: next.title }}>
         {/* Nội dung buổi học render sẵn trong HTML: đọc được khi không bật JS và để Google hiểu trang */}
         <details className="mt-10 ui-card px-5 py-1">
           <summary className="py-4 cursor-pointer"><h2 className="inline font-bold text-primary text-lg">Xem nhanh toàn bộ nội dung buổi học</h2></summary>

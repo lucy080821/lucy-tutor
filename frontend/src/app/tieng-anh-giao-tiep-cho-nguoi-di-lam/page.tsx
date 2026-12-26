@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
-import SpeakingPath from "@/components/speaking/SpeakingPath";
-import CourseOverview from "@/components/speaking/CourseOverview";
 import { WORK_PATH } from "@/lib/speaking/work";
+import CourseContent from "@/components/courses/CourseContent";
+import { outlineOf } from "@/lib/courseNav";
 import { PHOTOS } from "@/lib/photos";
 import CourseHero from "@/components/courses/CourseHero";
 import { ALL_COURSES } from "@/lib/courses";
@@ -39,13 +39,8 @@ export default function Page() {
         <a href="#bat-dau" className="btn-outline min-h-[46px]">Xem 34 buổi học</a>
       </CourseHero>
 
-      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
-        <section aria-labelledby="lo-trinh">
-          <h2 id="lo-trinh" className="ui-section-title text-2xl mb-6">Nội dung khóa: 6 module, 34 buổi</h2>
-          <SpeakingPath course="work" />
-        </section>
-        <div className="mt-12"><CourseOverview course="work" /></div>
-
+      <CourseContent outline={outlineOf("giao-tiep-nguoi-di-lam")} />
+      <div className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <ToolNextSteps links={[
           { href: "/kiem-tra-dau-vao", label: "Kiểm tra đầu vào 4 kỹ năng", text: "biết nên vào module nào." },
           { href: "/cach-phat-am-ed-s-es", label: "Cách phát âm đuôi -ed, -s/-es", text: "nói rõ âm cuối để người nghe không phải hỏi lại." },

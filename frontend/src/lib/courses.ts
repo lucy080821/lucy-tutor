@@ -8,7 +8,7 @@ import { FREE_TOOLS } from "./freeTools";
 // `open: false` = chưa đủ bài → trang chi tiết noindex; `slugs` = các buổi đã học được.
 // Soạn xong khóa nào thì đổi `open` và cho các buổi link tới bài học.
 /** `part`: phần lớn của khóa (Writing Task 1, Task 2), các module liền nhau cùng tên thì gom lại */
-export type CourseModule = { name: string; note: string; lessons: string[]; part?: string };
+export type CourseModule = { name: string; note: string; lessons: string[]; part?: string; /** Phút mỗi buổi khi khác 40 */ minutes?: number };
 export type Course = {
   slug: string;
   href: string;
@@ -86,7 +86,7 @@ export const IELTS_COURSES: Course[] = [
     slug: "ielts-speaking", href: IELTS_PATH, name: "IELTS Speaking", short: "IELTS Speaking", open: true, unit: "bài",
     desc: "Đủ Part 1, 2, 3 với giám khảo AI, câu mẫu, ước tính band và sửa từng câu.",
     thumb: photo("luyen-phat-am-cung-ai"), alt: "Micro thu âm dùng để luyện IELTS Speaking",
-    modules: [...fromSpeaking(IELTS.levels.map((lv) => ({ id: lv.id, name: lv.name, grades: lv.desc })), IELTS.lessons), ...IELTS_MORE.map((x) => m(x.name, x.desc, x.lessons.map((l) => l.title), `Part ${x.part}`))],
+    modules: [...fromSpeaking(IELTS.levels.map((lv) => ({ id: lv.id, name: lv.name, grades: lv.desc })), IELTS.lessons).map((x) => ({ ...x, part: "Part 1" })), ...IELTS_MORE.map((x) => m(x.name, x.desc, x.lessons.map((l) => l.title), `Part ${x.part}`))],
   },
 ];
 
@@ -112,7 +112,7 @@ export const OTHER_COURSES: Course[] = [
       ["/ʃ/ và /ʒ/: she, vision", "/tʃ/ và /dʒ/: cheap, job", "/m/ và /n/: man, no", "/h/ và /ŋ/: house, sing", "/l/ và /r/: leg, red", "/w/ và /j/: wet, yes", "Ôn tập và kiểm tra module 5"],
       ["Âm cuối /t/, /d/, /k/, /p/", "Đuôi -s và -es", "Đuôi -ed", "Trọng âm từ"],
       ["Trọng âm câu", "Nối âm", "Dạng yếu: can, to, of", "Ngữ điệu lên và xuống"],
-    ]),
+    ]).map((x, i) => (i === 0 ? { ...x, minutes: 20 } : x)),
   },
   {
     slug: WORK_SLUG, href: WORK_PATH, name: "Giao tiếp cho người đi làm", short: "Giao tiếp đi làm", open: true,

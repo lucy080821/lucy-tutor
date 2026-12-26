@@ -66,12 +66,8 @@ export const BASE_COUNT = WORK_BASE.reduce((n, m) => n + m.lessons.length, 0);
 export const baseKey = (slug: string) => `${WORK_SLUG}/${slug}`;
 export const baseHref = (slug: string) => `/khoa-hoc/${baseKey(slug)}`;
 
-/** Vị trí của 1 buổi hoặc bài thi: tên module, và buổi/bài thi kế tiếp trong module */
-export function basePlace(slug: string): { place: string; next?: BaseLesson } {
-  for (const [i, m] of WORK_BASE.entries()) {
-    const list = [...m.lessons, m.exam], at = list.findIndex((l) => l.slug === slug);
-    if (at < 0) continue;
-    return { place: `Module ${i + 1}: ${m.name}${at < m.lessons.length ? `, buổi ${at + 1}/${m.lessons.length}` : ""}`, next: list[at + 1] ?? WORK_BASE[i + 1]?.lessons[0] };
-  }
-  return { place: "Cuối khóa" };
+/** Buổi hoặc bài thi kế tiếp trong 3 module nền tảng */
+export function baseNext(slug: string): BaseLesson | undefined {
+  const list = WORK_BASE.flatMap((m): BaseLesson[] => [...m.lessons, m.exam]), at = list.findIndex((l) => l.slug === slug);
+  return at < 0 ? undefined : list[at + 1];
 }

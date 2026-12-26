@@ -6,8 +6,8 @@ import { COURSE_LESSONS, PLACEMENT, audioNeeded, isRight } from "./courseData.mj
 const { OUTLINED } = await import("../src/lib/courses.ts");
 const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
 const { examItems, itemRight } = await import("../src/lib/courseExams/types.ts");
-const { WORK_BASE, WORK_FINAL, WORK_SLUG, basePlace } = await import("../src/lib/speaking/workBase.ts");
-const { nextLesson } = await import("../src/lib/speaking/courses.ts");
+const { WORK_BASE, WORK_FINAL, WORK_SLUG, baseNext } = await import("../src/lib/speaking/workBase.ts");
+const { nextLesson } = await import("../src/lib/courseProgress.ts");
 const { WORK_LESSONS } = await import("../src/lib/speaking/work.ts");
 
 // Chấm câu điền
@@ -35,9 +35,9 @@ assert.equal(new Set(COURSE_LESSONS.map((l) => `${l.course}/${l.slug}`)).size, C
 // Khóa người đi làm: buổi và bài thi khớp khung ở workBase.ts
 const work = COURSE_LESSONS.filter((l) => l.course === WORK_SLUG);
 assert.deepEqual(work.map((l) => l.slug), [...WORK_BASE.flatMap((m) => [...m.lessons, m.exam]), WORK_FINAL].map((l) => l.slug));
-assert.equal(basePlace("am-cuoi").next.slug, "duoi-s-va-ed");
-assert.equal(basePlace("thi-phat-am").next.slug, WORK_BASE[1].lessons[0].slug);
-assert.equal(basePlace("thi-tu-vung").next, undefined);
+assert.equal(baseNext("am-cuoi").slug, "duoi-s-va-ed");
+assert.equal(baseNext("thi-phat-am").slug, WORK_BASE[1].lessons[0].slug);
+assert.equal(baseNext("thi-tu-vung"), undefined);
 const vocab = work.flatMap((l) => l.steps.flatMap((s) => s.blocks)).filter((b) => b.t === "cards" && b.mode === "learn").flatMap((b) => b.words);
 assert.equal(vocab.length, 96);
 assert.equal(new Set(vocab.map((w) => w.en.toLowerCase())).size, 96, "từ vựng bị trùng giữa các chủ đề");
@@ -116,6 +116,28 @@ for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample
     const c = OUTLINED.find((x) => x.slug === p.slug);
     assert.ok(p.level === "exam" || Number.isInteger(p.level) && (!c || c.modules[p.level]), `${goal} ${nghe} ${noi}: ${p.slug} ${p.level}`);
   }
+}
+// Đề cương chung (sidebar): đường dẫn, số phút đề thi khớp nội dung thật
+{
+  const { OUTLINES, EXAM_MINUTES, SPEAKING_MINUTES } = await import("../src/lib/courseNav.ts");
+  const { ALL_EXAMS, examHref } = await import("../src/lib/courseExams/index.ts");
+  const { IELTS_TESTS } = await import("../src/lib/speaking/ieltsTests.ts");
+  const { lessonHref } = await import("../src/lib/courseLessons/index.ts");
+  const examsOf = (o) => [...o.modules.flatMap((m) => [m.exam, m.after]), ...o.finals].filter(Boolean);
+  const all = OUTLINES.flatMap(({ outline: o }) => [...o.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, m }))), ...examsOf(o)]);
+  assert.equal(new Set(all.map((x) => x.href)).size, all.length, "Đề cương trùng đường dẫn");
+  for (const { info, outline: o } of OUTLINES) assert.deepEqual(o.modules.map((m) => m.lessons.map((l) => l.title)), info.modules.map((m) => m.lessons), info.slug);
+  for (const l of COURSE_LESSONS) {
+    const x = all.find((y) => y.href === lessonHref(l));
+    assert.ok(x, `${lessonHref(l)} không có trong đề cương`);
+    if (!x.m) continue;
+    assert.deepEqual(l.steps.map((s) => s.id), x.m.steps.map((s) => s.id), l.slug);
+    const exam = l.steps.flatMap((s) => s.blocks).find((b) => b.exam)?.exam;
+    assert.equal(x.testId, exam, `${l.slug}: khóa điểm`);
+  }
+  assert.deepEqual(ALL_EXAMS.map((e) => [examHref(e), e.minutes]).sort(), Object.entries(EXAM_MINUTES).flatMap(([c, x]) => Object.entries(x).map(([m, n]) => [`/khoa-hoc/${c}/de-thi/${m}`, n])).sort());
+  for (const e of ALL_EXAMS) assert.ok(all.some((x) => x.href === examHref(e)), examHref(e));
+  assert.deepEqual(Object.fromEntries(IELTS_TESTS.map((t) => [t.id, t.minutes])), SPEAKING_MINUTES);
 }
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { COURSES, moduleNo, type CourseId } from "@/lib/speaking/courses";
 import { FINAL_LEVEL } from "@/lib/speaking/workBase";
-import { CourseFrame } from "./SpeakingPath";
+import LearnFrame from "@/components/courses/LearnFrame";
+import { outlineOf } from "@/lib/courseNav";
 import ModuleTest from "./ModuleTest";
 import LoginGate from "./LoginGate";
 
@@ -21,11 +22,11 @@ export const testMetadata = (id: CourseId, module: string): Metadata => ({
 
 export default function ModuleTestPage({ course: id, module }: { course: CourseId; module: string }) {
   const level = module === FINAL_LEVEL ? FINAL_LEVEL : Number(module);
+  const slug = id === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh";
   return (
-    <CourseFrame course={id} level={level} current={level === FINAL_LEVEL ? "Thi cuối khóa" : "Kiểm tra nói"}>
-      <h1 className="learn-title">{testTitle(id, module)}</h1>
+    <LearnFrame outline={outlineOf(slug)}>
       <p className="text-muted mt-2 mb-6">Không có kịch bản. Bạn tự nói bằng câu của mình, khoảng 10 phút.</p>
-      <LoginGate course={id === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh"} what="bài kiểm tra"><ModuleTest course={id} level={level} /></LoginGate>
-    </CourseFrame>
+      <LoginGate course={slug} what="bài kiểm tra"><ModuleTest course={id} level={level} /></LoginGate>
+    </LearnFrame>
   );
 }

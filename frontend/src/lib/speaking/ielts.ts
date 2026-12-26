@@ -32,7 +32,6 @@ export const IELTS = {
     { id: "giam-khao", name: "Talk to the examiner", minutes: 6 },
   ],
 };
-export const TOPIC_MINUTES = IELTS.steps.reduce((t, s) => t + s.minutes, 0);
 
 /** Mỗi chủ đề 1 giám khảo, đổi vùng giọng qua từng chủ đề. */
 const EXAMINERS: Voice[] = ["a", "us-m1", "au-f1", "uk-m2", "us-f1", "au-m1", "uk-f2", "uk-m3", "us-f2", "au-m2", "uk-f3", "us-m2"];

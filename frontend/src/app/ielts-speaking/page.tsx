@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
-import IeltsPath from "@/components/speaking/IeltsPath";
 import { IELTS_PATH } from "@/lib/speaking/ielts";
-import { IELTS_TESTS } from "@/lib/speaking/ieltsTests";
+import CourseContent from "@/components/courses/CourseContent";
+import { outlineOf } from "@/lib/courseNav";
 import { PHOTOS } from "@/lib/photos";
 
 // Từ khoá chính: "ielts speaking part 1"
@@ -17,11 +17,6 @@ export const metadata = pageMetadata({
 });
 
 const crumbs = [{ name: "IELTS Speaking", href: IELTS_PATH }];
-const PARTS = [
-  { name: "Part 1", what: "Hỏi đáp ngắn về bản thân và chủ đề quen thuộc, 4 đến 5 phút.", href: "#part-1" },
-  { name: "Part 2", what: "Nhận thẻ đề, chuẩn bị 1 phút rồi nói một mình 1 đến 2 phút.", href: "#part-2" },
-  { name: "Part 3", what: "Thảo luận sâu hơn, mở rộng từ chủ đề Part 2, 4 đến 5 phút.", href: "#part-3" },
-];
 const faqs: Faq[] = [
   { q: "IELTS Speaking Part 1 hỏi gì?", a: "Giám khảo hỏi về bản thân bạn và vài chủ đề quen thuộc như nơi ở, công việc, sở thích, trong 4 đến 5 phút. Phần này thường mở đầu bằng chuyện học tập, công việc hoặc nơi ở, rồi chuyển sang các chủ đề khác." },
   { q: "Part 2 và Part 3 học thế nào?", a: "Mỗi phần có 4 module, mỗi module 3 buổi 40 phút: cách làm, các bẫy hay gặp và luyện đúng thời gian thi. Part 2 chia theo loại thẻ đề (người, nơi chốn, đồ vật, trải nghiệm), Part 3 chia theo loại câu hỏi. Học xong mỗi phần có một bài kiểm tra, cuối khóa có một đề thi thử và một đề thi thật đủ 3 part." },
@@ -39,20 +34,8 @@ export default function Page() {
         subtitle="Học từng part, nói với giám khảo AI, xem band ước tính và nghe lại câu của chính bạn sau khi sửa. Cuối khóa có đề thi đủ 3 part."
         photo={photo} highlights={["Câu mẫu band 6 và 7+", "Giọng Anh, Mỹ và Úc"]} cta="Xem lộ trình" />
 
-      <div id="bat-dau" className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8 scroll-mt-16">
-        <section aria-labelledby="ba-phan" className="mb-12">
-          <h2 id="ba-phan" className="ui-section-title text-2xl mb-6">Khóa học đi theo 3 phần của bài thi</h2>
-          <ul className="grid sm:grid-cols-3 gap-4">
-            {PARTS.map((p) => (
-              <li key={p.name} className="ui-card p-5">
-                <h3 className="text-lg font-extrabold text-primary"><a href={p.href} className="hover:underline underline-offset-4">{p.name}</a></h3>
-                <p className="mt-1 text-foreground">{p.what}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <IeltsPath exams={IELTS_TESTS.map(({ id, title, minutes, what }) => ({ id, title, minutes, what }))} />
-
+      <CourseContent outline={outlineOf("ielts-speaking")} />
+      <div className="learn max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <ToolNextSteps links={[
           { href: "/ielts-band-calculator", label: "Tính band IELTS", text: "gộp điểm bốn kỹ năng thành band Overall." },
           { href: "/cham-writing-mien-phi", label: "Chấm IELTS Writing miễn phí", text: "xem band và lỗi của bài viết." },
