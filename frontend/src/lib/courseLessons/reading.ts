@@ -1,5 +1,5 @@
 // IELTS Reading, module 1, buổi 2–4 (buổi 1 ở reading-01.ts)
-import { fill, lesson, mc } from "./build";
+import { fill, lesson, mc, words } from "./build";
 import type { CourseLesson } from "./types";
 
 const COURSE = "ielts-reading";
@@ -99,18 +99,15 @@ export const READING: CourseLesson[] = [
     ],
     [
       { t: "review" },
-      {
-        t: "words", title: "Từ nên nhớ trong bài", items: [
-          { en: "laboratory", ipa: "/ləˈbɒrətri/", vi: "phòng thí nghiệm", ex: "She took a job at a research laboratory." },
-          { en: "duty", ipa: "/ˈdjuːti/", vi: "nhiệm vụ", ex: "Her first duties were small ones." },
-          { en: "depth", ipa: "/depθ/", vi: "độ sâu", ex: "They measured the depth of the ocean." },
-          { en: "measure", ipa: "/ˈmeʒə/", vi: "đo", ex: "They measured how long it took." },
-          { en: "valley", ipa: "/ˈvæli/", vi: "thung lũng", ex: "A deep valley ran along the middle." },
-          { en: "earthquake", ipa: "/ˈɜːθkweɪk/", vi: "động đất", ex: "Earthquakes happened under the ocean." },
-          { en: "notice", ipa: "/ˈnəʊtɪs/", vi: "nhận thấy", ex: "She noticed something strange." },
-          { en: "award", ipa: "/əˈwɔːd/", vi: "giải thưởng", ex: "She received several awards." },
-        ],
-      },
+      words("Từ nên nhớ trong bài", [
+      "geology | /dʒiˈɒlədʒi/ | địa chất học | She had a degree in geology.",
+      "laboratory | /ləˈbɒrətri/ | phòng thí nghiệm | She took a job at a research laboratory.",
+      "duty | /ˈdjuːti/ | nhiệm vụ | Her first duties were small ones.",
+      "depth | /depθ/ | độ sâu | They measured the depth of the ocean.",
+      "valley | /ˈvæli/ | thung lũng | A deep valley ran between the mountains.",
+      "pull apart | /ˌpʊl əˈpɑːt/ | tách rời ra | The sea floor was slowly pulling apart.",
+      "line up with | /ˌlaɪn ˈʌp wɪð/ | khớp thẳng hàng với | The earthquakes lined up with the valley.",
+      "award | /əˈwɔːd/ | giải thưởng | She received several awards late in life."]),
     ],
     [{ t: "todo", title: "Làm thêm trước buổi 3", items: ["Mở một trang tiếng Anh có nhiều số liệu, ví dụ trang giới thiệu một bảo tàng hoặc một thành phố.", "Tự đặt 5 câu hỏi về năm, giá tiền, tên người. Hôm sau quay lại tìm đáp án và bấm giờ.", "Mục tiêu: dưới 20 giây cho mỗi chi tiết."] }],
   ]),
@@ -193,18 +190,15 @@ export const READING: CourseLesson[] = [
     ],
     [
       { t: "review" },
-      {
-        t: "words", title: "Từ nên nhớ trong bài", items: [
-          { en: "gather", ipa: "/ˈɡæðə/", vi: "gom, thu nhặt", ex: "They walked from door to door to gather rags." },
-          { en: "scarce", ipa: "/skeəs/", vi: "khan hiếm", ex: "Rags became scarce." },
-          { en: "insect", ipa: "/ˈɪnsekt/", vi: "côn trùng", ex: "He watched these insects." },
-          { en: "layer", ipa: "/ˈleɪə/", vi: "lớp", ex: "They spread it in thin layers." },
-          { en: "neglect", ipa: "/nɪˈɡlekt/", vi: "bỏ mặc, không để ý", ex: "His idea was neglected." },
-          { en: "abundant", ipa: "/əˈbʌndənt/", vi: "dồi dào", ex: "Wood was abundant." },
-          { en: "luxury", ipa: "/ˈlʌkʃəri/", vi: "thứ xa xỉ", ex: "Books were once a luxury." },
-          { en: "ordinary", ipa: "/ˈɔːdnri/", vi: "bình thường", ex: "Ordinary families could buy books." },
-        ],
-      },
+      words("Từ nên nhớ trong bài", [
+      "scarce | /skeəs/ | khan hiếm | Rags became scarce and prices rose.",
+      "abundant | /əˈbʌndənt/ | dồi dào | Wood was abundant, so paper became cheap.",
+      "neglect | /nɪˈɡlekt/ | bỏ quên, không quan tâm | His idea was neglected for a hundred years.",
+      "scrape | /skreɪp/ | cạo, nạo | Wasps scrape tiny pieces of wood from trees.",
+      "moist | /mɔɪst/ | ẩm | They chewed the wood until it was soft and moist.",
+      "layer | /ˈleɪə/ | lớp | They spread it in thin layers.",
+      "pulp | /pʌlp/ | bột nhão (để làm giấy) | They found ways to turn wood into pulp.",
+      "within the reach of | /wɪˌðɪn ðə ˈriːtʃ əv/ | trong khả năng của | Books were now within the reach of ordinary families."]),
     ],
     [{ t: "todo", title: "Làm thêm trước buổi 4", items: ["Đọc một bài tiếng Anh ngắn và gạch 5 từ lạ.", "Với mỗi từ, ghi nghĩa bạn đoán và loại manh mối đã dùng.", "Đoán xong cả 5 từ mới tra từ điển. Đúng ý chính là được, không cần trùng từng chữ."] }],
   ]),
@@ -283,18 +277,15 @@ export const READING: CourseLesson[] = [
     ],
     [
       { t: "review" },
-      {
-        t: "words", title: "Từ nên nhớ trong bài", items: [
-          { en: "region", ipa: "/ˈriːdʒən/", vi: "vùng", ex: "The Sahel is a dry region." },
-          { en: "stretch", ipa: "/stretʃ/", vi: "trải dài", ex: "It stretches across Africa." },
-          { en: "represent", ipa: "/ˌreprɪˈzent/", vi: "đại diện", ex: "It represents the countries of Africa." },
-          { en: "root", ipa: "/ruːt/", vi: "rễ cây", ex: "Small trees grew from old roots." },
-          { en: "shade", ipa: "/ʃeɪd/", vi: "bóng râm", ex: "The trees gave shade to the crops." },
-          { en: "crop", ipa: "/krɒp/", vi: "cây trồng, vụ mùa", ex: "Crops need water." },
-          { en: "soil", ipa: "/sɔɪl/", vi: "đất trồng", ex: "They kept water in the soil." },
-          { en: "provide", ipa: "/prəˈvaɪd/", vi: "cung cấp", ex: "The trees provided wood." },
-        ],
-      },
+      words("Từ nên nhớ trong bài", [
+      "stretch | /stretʃ/ | trải dài | The region stretches across Africa.",
+      "region | /ˈriːdʒən/ | vùng, khu vực | It is a dry region below the desert.",
+      "represent | /ˌreprɪˈzent/ | đại diện cho | The organisation represents many countries.",
+      "turn out | /ˌtɜːn ˈaʊt/ | hóa ra là | Planting trees there turned out to be difficult.",
+      "root | /ruːt/ | rễ cây | New trees grew from old roots.",
+      "crop | /krɒp/ | cây trồng, vụ mùa | The trees gave shade to the crops.",
+      "soil | /sɔɪl/ | đất trồng | Trees keep water in the soil.",
+      "organisation | /ˌɔːɡənaɪˈzeɪʃn/ | tổ chức | The African Union is a large organisation."]),
     ],
     [
       {

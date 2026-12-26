@@ -1,3 +1,4 @@
+import { words } from "./build";
 import type { CourseLesson, Question } from "./types";
 
 const BEES = ["Bees do much more than make honey.", "When they visit flowers, they carry pollen from plant to plant.", "Apples, almonds and pumpkins all need this help.", "Without bees, many farms would produce less food."];
@@ -118,18 +119,15 @@ export const READING_01: CourseLesson = {
     {
       id: "chua-bai", name: "Chữa bài", minutes: 3, blocks: [
         { t: "review" },
-        {
-          t: "words", title: "Từ nên nhớ trong bài", items: [
-            { en: "throw away", ipa: "/ˌθrəʊ əˈweɪ/", vi: "vứt đi", ex: "Many people throw it away and buy another one." },
-            { en: "mend", ipa: "/mend/", vi: "sửa, vá", ex: "Volunteers help visitors to mend broken things." },
-            { en: "volunteer", ipa: "/ˌvɒlənˈtɪə/", vi: "tình nguyện viên", ex: "They sit down with a volunteer." },
-            { en: "founder", ipa: "/ˈfaʊndə/", vi: "người sáng lập", ex: "Its founder wanted to reduce rubbish." },
-            { en: "rubbish", ipa: "/ˈrʌbɪʃ/", vi: "rác", ex: "People produce a lot of rubbish." },
-            { en: "fault", ipa: "/fɔːlt/", vi: "lỗi, chỗ hỏng", ex: "They look for the fault together." },
-            { en: "company", ipa: "/ˈkʌmpəni/", vi: "sự bầu bạn; công ty", ex: "The best part is the company." },
-            { en: "spare part", ipa: "/ˌspeə ˈpɑːt/", vi: "linh kiện thay thế", ex: "Spare parts can be hard to find." },
-          ],
-        },
+        words("Từ nên nhớ trong bài", [
+      "volunteer | /ˌvɒlənˈtɪə/ | tình nguyện viên | Volunteers help visitors to mend broken things.",
+      "founder | /ˈfaʊndə/ | người sáng lập | Its founder opened the first café in 2009.",
+      "reduce | /rɪˈdjuːs/ | giảm bớt | She wanted to reduce the amount of rubbish.",
+      "mend | /mend/ | sửa, vá | He mended the broken lamp.",
+      "fault | /fɔːlt/ | chỗ hỏng, lỗi kỹ thuật | They look for the fault together.",
+      "glue | /ɡluː/ | dán bằng keo | Some modern products are glued shut.",
+      "spare part | /ˌspeə ˈpɑːt/ | linh kiện thay thế | Spare parts can be hard to find.",
+      "repair | /rɪˈpeə/ | sửa chữa; việc sửa chữa | A new product can cost less than a repair."]),
       ],
     },
     {
