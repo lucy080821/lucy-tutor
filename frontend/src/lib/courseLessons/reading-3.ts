@@ -16,7 +16,7 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Khác Matching Headings", body: ["Matching Headings hỏi ý chính của cả đoạn. Matching Information hỏi một chi tiết, có thể chỉ nằm trong nửa câu. Câu hỏi không theo thứ tự bài, một đoạn có thể là đáp án của hai câu, và có đoạn không được dùng tới.", "Vì tốn thời gian, hãy làm dạng này sau cùng trong mỗi bài đọc, khi bạn đã quen bài."] },
+      { t: "text", title: "Khác Matching Headings", body: ["**Matching Headings hỏi ý chính của cả đoạn. Matching Information hỏi một chi tiết**, có thể chỉ nằm trong nửa câu. Câu hỏi **không theo thứ tự bài**, một đoạn có thể là đáp án của hai câu, và có đoạn không được dùng tới.", "Vì tốn thời gian, hãy **làm dạng này sau cùng** trong mỗi bài đọc, khi bạn đã quen bài."] },
       rules("Danh từ mở đầu báo trước điều gì",
         "a reason for | Tìm because, so, due to.",
         "a description of how | Tìm các bước hoặc cách hoạt động.",
@@ -26,7 +26,7 @@ export const READING_3: CourseLesson[] = [
       rules("Cách làm",
         "1. Gạch danh từ mở đầu và chủ đề | a reason for / the vault's location.",
         "2. Đoán đoạn nào có thể chứa | Dựa vào ý chính bạn đã ghi ở lề.",
-        "3. Đọc kỹ đoạn đó | Thấy đúng loại thông tin mới chọn, không chọn vì cùng chủ đề."),
+        "3. Đọc kỹ đoạn đó | Thấy đúng loại thông tin mới chọn, **không chọn vì cùng chủ đề**."),
     ],
     [{
       t: "quiz", title: "Tìm đoạn",
@@ -76,16 +76,16 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Dạng dễ dò nhất", body: ["Tên người viết hoa nên mắt bắt được ngay. Khó ở chỗ khác: một người có thể được nhắc ở hai đoạn, và ý của họ có thể nằm trước hoặc sau tên."] },
+      { t: "text", title: "Dạng dễ dò nhất", body: ["Tên người viết hoa nên mắt bắt được ngay. Khó ở chỗ khác: một người có thể được nhắc ở hai đoạn, và **ý của họ có thể nằm trước hoặc sau tên**."] },
       rules("Cách làm",
-        "1. Khoanh mọi chỗ có tên | Cả bài, trước khi đọc câu hỏi. Họ thường được gọi bằng họ ở lần sau.",
+        "1. Khoanh mọi chỗ có tên | Cả bài, **trước khi đọc câu hỏi**. Họ thường được gọi bằng họ ở lần sau.",
         "2. Đọc quanh từng tên | Một câu trước, một câu sau. Ghi 3 chữ tóm ý.",
         "3. Nối với câu hỏi | Câu hỏi luôn viết lại bằng từ khác.",
         "4. Kiểm tra đại từ | She, they, his team đang chỉ ai?"),
       rules("Động từ báo ý kiến",
         "found, showed, discovered | Kết quả nghiên cứu.",
         "argues, believes, suggests | Ý kiến, chưa chắc chắn.",
-        "doubts, questions, rejects | Phản đối ý vừa nêu. Đừng nối ý đó cho người này."),
+        "doubts, questions, rejects | Phản đối ý vừa nêu. **Đừng nối ý đó cho người này**."),
     ],
     [{
       t: "quiz", title: "Nối ý với người",
@@ -132,7 +132,7 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Ngữ pháp giúp loại, bài đọc giúp chọn", body: ["Nửa câu sau luôn nhiều hơn số câu hỏi. Ngữ pháp loại được vài cái ngay, nhưng những cái còn lại đều ghép được về ngữ pháp. Lúc đó phải quay lại bài.", "Tin tốt: nửa câu đầu đi theo thứ tự bài, nên bạn chỉ cần dò xuôi."] },
+      { t: "text", title: "Ngữ pháp giúp loại, bài đọc giúp chọn", body: ["**Nửa câu sau luôn nhiều hơn số câu hỏi**. Ngữ pháp loại được vài cái ngay, nhưng những cái còn lại đều ghép được về ngữ pháp. Lúc đó **phải quay lại bài**.", "Tin tốt: **nửa câu đầu đi theo thứ tự bài**, nên bạn chỉ cần dò xuôi."] },
       rules("Cách làm",
         "1. Đọc nửa đầu, đoán nốt | Tự hoàn thành bằng ý của bạn.",
         "2. Tìm chỗ trong bài | Dùng từ dễ dò của nửa đầu.",
@@ -187,16 +187,16 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Ba đáp án sai đều có nguồn gốc", body: ["Người ra đề viết đáp án sai từ chính bài đọc, nên cái nào cũng quen. Bạn không cần tìm cái đúng ngay. Tìm lý do loại từng cái sẽ chắc hơn."] },
+      { t: "text", title: "Ba đáp án sai đều có nguồn gốc", body: ["Người ra đề viết đáp án sai từ chính bài đọc, nên cái nào cũng quen. Bạn không cần tìm cái đúng ngay. **Tìm lý do loại từng cái** sẽ chắc hơn."] },
       rules("Bốn kiểu đáp án sai",
         "Trái với bài | Dễ loại nhất, thường do đổi một từ.",
-        "Bài không nói | Nghe hợp lý, nhưng bạn không chỉ ra được câu nào.",
+        "Bài không nói | Nghe hợp lý, nhưng bạn **không chỉ ra được câu nào**.",
         "Đúng nhưng không trả lời câu hỏi | Câu hỏi hỏi vì sao, đáp án lại nói khi nào.",
         "Nói quá | Bài viết may, some; đáp án viết will, all."),
       rules("Cách làm",
         "1. Đọc câu hỏi, chưa đọc đáp án | Tìm chỗ trong bài và tự trả lời.",
         "2. So với 4 đáp án | Chọn cái cùng nghĩa với câu trả lời của bạn.",
-        "3. Loại 3 cái còn lại | Mỗi cái một lý do. Không loại được thì đọc lại đoạn đó."),
+        "3. Loại 3 cái còn lại | **Mỗi cái một lý do**. Không loại được thì đọc lại đoạn đó."),
     ],
     [{
       t: "quiz", title: "Loại từng cái",
@@ -241,7 +241,7 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Tập nhìn ra câu viết lại", body: ["Đáp án đúng gần như luôn nói lại ý trong bài bằng từ khác. Bạn càng quen các kiểu viết lại thì càng nhanh thấy đáp án."] },
+      { t: "text", title: "Tập nhìn ra câu viết lại", body: ["Đáp án đúng gần như luôn **nói lại ý trong bài bằng từ khác**. Bạn càng quen các kiểu viết lại thì càng nhanh thấy đáp án."] },
       rules("Năm kiểu viết lại",
         "Từ cùng nghĩa | refuse và turn down, buy và purchase.",
         "Phủ định của từ trái nghĩa | difficult và not easy.",
@@ -250,7 +250,7 @@ export const READING_3: CourseLesson[] = [
         "Gộp chi tiết thành ý chung | apples, pears and plums thành fruit."),
       rules("Kiểm tra trước khi chọn",
         "Che đáp án | Nói lại câu trong bài bằng tiếng Việt.",
-        "Đọc từng đáp án | Dịch ý sang tiếng Việt, so hai câu tiếng Việt với nhau.",
+        "Đọc từng đáp án | **Dịch ý sang tiếng Việt**, so hai câu tiếng Việt với nhau.",
         "Chú ý ai làm gì | Bẫy hay giữ nguyên các chữ và đổi người làm."),
     ],
     [{
@@ -295,7 +295,7 @@ export const READING_3: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Câu cuối cùng của bộ câu hỏi", body: ["Câu hỏi về cả bài thường đứng cuối. Nên làm sau cùng, khi bạn đã đọc gần hết bài để làm các câu khác. Lúc đó bạn đã có sẵn câu trả lời."] },
+      { t: "text", title: "Câu cuối cùng của bộ câu hỏi", body: ["Câu hỏi về cả bài thường đứng cuối. **Nên làm sau cùng**, khi bạn đã đọc gần hết bài để làm các câu khác. Lúc đó bạn đã có sẵn câu trả lời."] },
       rules("Động từ chỉ mục đích",
         "describe, explain | Kể ra hoặc giải thích, không khen chê.",
         "compare | Ít nhất hai thứ, xuyên suốt bài.",

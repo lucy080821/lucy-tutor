@@ -6,7 +6,7 @@ import type { Block } from "@/lib/courseLessons/types";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
-const H3 = "ui-serif text-2xl md:text-[1.7rem]";
+const H3 = "ui-serif text-xl";
 export const countWords = (t: string) => (t.match(/[A-Za-z0-9'’-]+/g) || []).length;
 /** Dữ liệu JSON lưu trên trình duyệt, hỏng thì coi như chưa có */
 function useJson<T>(key: string, empty: T): [T, (v: T) => void] {
@@ -17,7 +17,7 @@ function useJson<T>(key: string, empty: T): [T, (v: T) => void] {
 
 export function Model({ b }: { b: Of<"model"> }) {
   return (
-    <div className="max-w-[48em]">
+    <div className="max-w-[48rem]">
       <h3 className={H3}>{b.title}</h3>
       {b.intro && <p className="mt-2 text-lg">{b.intro}</p>}
       <dl className="mt-3 rounded-2xl bg-white px-5 divide-y divide-line">
@@ -35,7 +35,7 @@ export function Model({ b }: { b: Of<"model"> }) {
 
 export function Compose({ b, storeKey }: { b: Of<"compose">; storeKey: string }) {
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <h3 className={H3}>{b.title}</h3>
       <p className="mt-2 text-muted">{b.intro}</p>
       <ul className="mt-4 space-y-4">{b.items.map((it, i) => <li key={it.cue}><ComposeItem it={it} storeKey={`${storeKey}:cau-${b.title}-${i}`} /></li>)}</ul>
@@ -78,7 +78,7 @@ export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
     setBusy(false);
   };
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <p className="text-lg">{b.intro}</p>
       <p lang="en" className="mt-4 rounded-2xl bg-white p-5 text-lg leading-relaxed whitespace-pre-line">{b.prompt}</p>
       <label className="mt-4 block font-bold">Bài viết của bạn
@@ -99,8 +99,8 @@ export function EssayReview({ b, storeKey, stepHref }: { b: Of<"essay">; storeKe
     <div className="space-y-6">
       <h3 className={H3}>Bài viết của bạn</h3>
       {result ? <WritingResult result={result} /> : <p className="text-lg">Bài này chưa được AI chấm. Bạn tự soát theo danh sách dưới đây.</p>}
-      <div className="max-w-[46em]"><h3 className={H3}>Tự soát lại</h3><ul className="mt-3 list-disc pl-5 space-y-2 text-lg">{b.checklist.map((c) => <li key={c}>{c}</li>)}</ul></div>
-      <div className="max-w-[46em]"><h3 className={H3}>Bài mẫu</h3><p lang="en" className="mt-3 rounded-2xl bg-white p-5 text-lg leading-[1.75] whitespace-pre-line">{b.sample}</p></div>
+      <div className="max-w-[48rem]"><h3 className={H3}>Tự soát lại</h3><ul className="mt-3 list-disc pl-5 space-y-2 text-lg">{b.checklist.map((c) => <li key={c}>{c}</li>)}</ul></div>
+      <div className="max-w-[48rem]"><h3 className={H3}>Bài mẫu</h3><p lang="en" className="mt-3 rounded-2xl bg-white p-5 text-lg leading-[1.75] whitespace-pre-line">{b.sample}</p></div>
     </div>
   );
 }

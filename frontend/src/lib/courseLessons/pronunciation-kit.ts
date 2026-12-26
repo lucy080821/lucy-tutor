@@ -56,7 +56,7 @@ export const pairLesson = (o: PairLesson): CourseLesson => lesson(COURSE, o.slug
 type ModuleTest = { slug: string; title: string; goal: string; exam: string; remind: Block[]; practice: Block[]; qs: Question[]; read: string[]; home: string[] };
 /** Buổi cuối module: ôn nhanh rồi thi, đạt từ 70/100 */
 export const moduleTest = (o: ModuleTest, minutes = [3, 7, 10, 14, 4, 2]): CourseLesson => lesson(COURSE, o.slug, o.title, o.goal, [
-  [{ t: "text", body: ["Buổi này không có âm mới. Bạn xem lại bảng tóm tắt, luyện lại những chỗ hay nhầm, rồi làm bài kiểm tra.", "Đạt từ 70 điểm là qua module. Chưa đạt thì thi lại bao nhiêu lần cũng được, web giữ điểm cao nhất."] }],
+  [{ t: "text", body: ["Buổi này không có âm mới. Bạn xem lại bảng tóm tắt, luyện lại những chỗ hay nhầm, rồi làm bài kiểm tra.", "Đạt **từ 70 điểm** là qua module. Chưa đạt thì thi lại bao nhiêu lần cũng được, web giữ điểm cao nhất."] }],
   o.remind, o.practice,
   [{ t: "test", exam: o.exam, minutes: 14, intro: `${o.qs.length} câu hỏi và ${o.read.length} câu đọc to, mỗi phần tính một nửa số điểm. Nên đeo tai nghe và ngồi chỗ yên tĩnh.`, qs: o.qs, read: says(o.read) }],
   [{ t: "review" }],

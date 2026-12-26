@@ -17,7 +17,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k2", "Bạn mới nói 50 giây thì hết ý. Điều gì xảy ra?", ["Không sao", "Giám khảo có thể hỏi còn gì để nói thêm không, và bài bị coi là ngắn", "Được đổi thẻ"], 1, "Mục tiêu là 1 đến 2 phút, càng gần 2 phút càng có chỗ để thể hiện."),
     ] }],
     [
-      { t: "text", title: "Chọn người bạn có chuyện để kể", body: ["Đừng chọn người nổi tiếng hay người giỏi nhất. Hãy chọn người mà bạn nhớ được một chuyện cụ thể. Một câu chuyện nhỏ cho bạn 40 giây nói, còn năm tính từ chỉ cho 5 giây."] },
+      { t: "text", title: "Chọn người bạn có chuyện để kể", body: ["Đừng chọn người nổi tiếng hay người giỏi nhất. Hãy chọn **người mà bạn nhớ được một chuyện cụ thể**. Một câu chuyện nhỏ cho bạn 40 giây nói, còn năm tính từ chỉ cho 5 giây."] },
       rules("1 phút chuẩn bị: ghi 4 dòng", "Ai | Tên, quan hệ, quen lúc nào.", "Chuyện | Một ngày cụ thể, việc gì xảy ra.", "Chi tiết | Một thứ nhìn, nghe hoặc sờ thấy được.", "Cảm xúc | Vì sao người đó quan trọng, giờ ra sao."),
       spoken("Nghe một bài nói mẫu", "uk-f2", "Khoảng 1 phút rưỡi. Chú ý phần giữa: một chuyện cụ thể chiếm gần nửa bài.",
         "Ai | I'd like to talk about my uncle Hai. He's a mechanic, not a teacher, but he taught me how to ride a motorbike, and actually how to stay calm as well.",
@@ -44,9 +44,9 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "A: “She is very generous.” B: “She cooks for six although she lives alone, because someone always turns up.”", ["A", "B"], 1, "B cho thấy, A chỉ nói."),
     ] }],
     [
-      { t: "text", title: "Bẫy của thẻ tả người", body: ["Người học hay dùng hết tính từ trong 20 giây rồi im. Cách thoát: mỗi tính từ kéo theo một hành động, mỗi hành động kéo theo một lần cụ thể."] },
+      { t: "text", title: "Bẫy của thẻ tả người", body: ["Người học hay dùng hết tính từ trong 20 giây rồi im. Cách thoát: **mỗi tính từ kéo theo một hành động, mỗi hành động kéo theo một lần cụ thể**."] },
       rules("Công thức ba bậc", "Tính cách | She's the kind of person who never sits still.", "Thói quen | She's always fixing something for the neighbours.", "Một lần | Last month, for instance, she climbed onto our roof in the rain."),
-      rules("Lỗi hay gặp", "He, she lẫn lộn | Tiếng Việt không chia, nên dừng nửa giây trước đại từ.", "Quên -s | She lives, she cooks, she always helps.", "She like / She is like | She likes music. She is like a sister to me.", "Ngoại hình quá lâu | Một câu là đủ, trừ khi thẻ hỏi."),
+      rules("Lỗi hay gặp", "He, she lẫn lộn | Tiếng Việt không chia, nên **dừng nửa giây trước đại từ**.", "Quên -s | She lives, she cooks, she always helps.", "She like / She is like | She likes music. She is like a sister to me.", "Ngoại hình quá lâu | Một câu là đủ, trừ khi thẻ hỏi."),
       model("Từ tính từ tới câu chuyện", undefined,
         "Kiên nhẫn | He's incredibly patient. He'll explain the same thing five times and never look at his watch.",
         "Hài hước | She can make anybody laugh. At my brother's wedding she forgot her speech, so she sang it instead.",
@@ -90,7 +90,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "Tả một quán cà phê. Thứ tự nào dễ hình dung nhất?", ["Giá, tên chủ quán, cái cửa, mùi", "Từ ngoài đường, qua cửa, tới chỗ bạn hay ngồi", "Ngẫu nhiên"], 1, "Đi theo bước chân của bạn."),
     ] }],
     [
-      { t: "text", title: "Cho người nghe đi cùng bạn", body: ["Tưởng tượng bạn cầm máy quay: từ ngoài vào trong, dừng ở một góc. Ở mỗi chỗ dừng, thêm một giác quan: nghe gì, ngửi gì, sáng hay tối."] },
+      { t: "text", title: "Cho người nghe đi cùng bạn", body: ["Tưởng tượng bạn cầm máy quay: **từ ngoài vào trong, dừng ở một góc**. Ở mỗi chỗ dừng, **thêm một giác quan**: nghe gì, ngửi gì, sáng hay tối."] },
       rules("Từ dẫn đường", "Vị trí | It's tucked away behind the post office.", "Đi vào | As soon as you walk in, you notice …", "Dừng lại | In the far corner there's …", "Nhìn ra | It looks out over the river."),
       rules("Giác quan", "Nghe | All you can hear is the fan and somebody turning pages.", "Ngửi | It smells of coffee and old wood.", "Ánh sáng | In the late afternoon the light comes in low."),
       spoken("Nghe một bài nói mẫu", "uk-m3", "Bài đi từ ngoài đường vào tới cái ghế, rồi mới nói cảm xúc.",
@@ -118,7 +118,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "Chữ nào không được bỏ quên?", ["place", "changed", "child"], 1, "Nhiều bài tả nơi đó rất hay nhưng không nói nó thay đổi thế nào."),
     ] }],
     [
-      { t: "text", title: "Gạch chân chữ làm thẻ này khác thẻ kia", body: ["Quiet, changed, crowded, would like to visit: mỗi chữ đòi một nội dung khác. Trong 1 phút chuẩn bị, viết chữ đó lên đầu giấy và quay lại nó ít nhất hai lần khi nói."] },
+      { t: "text", title: "Gạch chân chữ làm thẻ này khác thẻ kia", body: ["Quiet, changed, crowded, would like to visit: mỗi chữ đòi một nội dung khác. Trong 1 phút chuẩn bị, **viết chữ đó lên đầu giấy và quay lại nó ít nhất hai lần khi nói**."] },
       rules("Thẻ khác, ngữ pháp khác", "has changed | used to, now, it has become.", "would like to visit | I'd love to, it would be, I imagine.", "visited | Quá khứ đơn suốt bài.", "often go | Hiện tại đơn, usually, whenever."),
       rules("Nói về thay đổi", "Trước kia | There used to be rice fields on both sides.", "Bây giờ | They've been replaced by blocks of flats.", "Còn lại | The only thing that hasn't changed is …"),
       model("Quay về chữ then chốt", undefined,
@@ -161,7 +161,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "Tả màu, cỡ, chất liệu của một cái đồng hồ mất khoảng 15 giây. Phần còn lại nên nói gì?", ["Tả kỹ hơn", "Vì sao có nó, đã xảy ra chuyện gì với nó", "Giá tiền"], 1, "Món đồ chỉ là cửa vào câu chuyện."),
     ] }],
     [
-      { t: "text", title: "Cuộc đời của món đồ", body: ["Món đồ nào cũng có ba đoạn đời: nó tới với bạn thế nào, nó đã cùng bạn qua chuyện gì, bây giờ nó ở đâu. Ba đoạn đó cộng 15 giây tả là đủ 2 phút."] },
+      { t: "text", title: "Cuộc đời của món đồ", body: ["Món đồ nào cũng có ba đoạn đời: **nó tới với bạn thế nào, nó đã cùng bạn qua chuyện gì, bây giờ nó ở đâu**. Ba đoạn đó cộng 15 giây tả là đủ 2 phút."] },
       rules("Tả nhanh trong hai câu", "Chất liệu | It's made of dark wood.", "Cỡ, so với vật quen | It's about the size of a matchbox.", "Dấu vết | One corner is broken, because I dropped it on the stairs."),
       rules("Đời của món đồ", "Tới với tôi | It was given to me by, I came across it in.", "Đã trải qua | It's been with me ever since.", "Nếu mất | I'd be heartbroken if I lost it."),
       spoken("Nghe một bài nói mẫu", "us-f4", "Chỉ hai câu tả, còn lại là chuyện.",
@@ -189,7 +189,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "Bạn muốn nói “cái kìm” mà quên từ. Cách nào tốt nhất?", ["Im lặng nghĩ 8 giây", "Nói tiếng Việt", "Nói: a tool you use to hold or pull things"], 2, "Diễn giải được là một kỹ năng giám khảo tính điểm."),
     ] }],
     [
-      { t: "text", title: "Đi vòng là một điểm cộng", body: ["Tiêu chí từ vựng có nhắc tới khả năng diễn giải (paraphrase). Người nói band 7 cũng quên từ, nhưng họ đi vòng trong 2 giây rồi kể tiếp."] },
+      { t: "text", title: "Đi vòng là một điểm cộng", body: ["Tiêu chí từ vựng có nhắc tới khả năng diễn giải (paraphrase). Người nói band 7 cũng quên từ, nhưng họ **đi vòng trong 2 giây rồi kể tiếp**."] },
       rules("Bốn cách đi vòng", "Loại + công dụng | It's a kind of tool that you use to open bottles.", "Giống cái gì | It's like a small spoon, but flat.", "Trái nghĩa | It's not heavy at all, quite the opposite.", "Thú nhận nhẹ nhàng | I don't know the exact word, but it's the part that turns."),
       rules("Từ chung nên có sẵn", "a device | Thiết bị.", "a tool | Dụng cụ.", "a container | Đồ đựng.", "the part that | Bộ phận mà.", "stuff, material | Chất liệu."),
       model("Đi vòng trong bài thật", undefined,
@@ -212,7 +212,7 @@ export const SPEAKING_2: CourseLesson[] = [
   ]),
   lesson(C, "part-2/do-vat-hai-phut", "Đồ vật: nói đủ 2 phút", "Sau buổi này bạn nói liền hai thẻ về đồ vật, gồm cả quà tặng và ảnh.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Ba đoạn đời của món đồ là gì?", ["Màu, cỡ, giá", "Tới với bạn, đã trải qua, bây giờ", "Mua, bán, đổi"], 1, "Cộng hai câu tả nhanh.")] }],
-    [rules("Quà và ảnh có thêm gì", "Quà bạn tặng | Vì sao chọn món đó, mặt người nhận lúc mở.", "Ảnh | Ai chụp, ngay trước và sau lúc chụp có gì.", "Sách, phim | Kể cốt truyện nhiều nhất 30 giây, còn lại nói bạn nghĩ gì.")],
+    [rules("Quà và ảnh có thêm gì", "Quà bạn tặng | Vì sao chọn món đó, mặt người nhận lúc mở.", "Ảnh | Ai chụp, ngay trước và sau lúc chụp có gì.", "Sách, phim | Kể cốt truyện **nhiều nhất 30 giây**, còn lại nói bạn nghĩ gì.")],
     [compose("Khoảnh khắc quanh món đồ", "Mỗi câu mở ra một đoạn.",
       "Lúc người nhận mở quà. | She didn't say anything at first, and I was afraid that she hated it. | at first tạo chờ đợi.",
       "Ngay sau khi chụp ảnh. | Two seconds after this photo was taken, the boat turned over. | was taken: bị động.",
@@ -231,7 +231,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "A: “I went to Da Lat. It was nice.” B: “The bus left without me, and my phone was still on it.”", ["A", "B"], 1, "Có rắc rối thì có chuyện."),
     ] }],
     [
-      { t: "text", title: "Bốn cảnh của một câu chuyện", body: ["Thẻ Describe a time when chiếm rất nhiều trong Part 2. Chuyện không cần to tát, chỉ cần có một rắc rối nhỏ và một thay đổi."] },
+      { t: "text", title: "Bốn cảnh của một câu chuyện", body: ["Thẻ Describe a time when chiếm rất nhiều trong Part 2. Chuyện không cần to tát, chỉ cần có **một rắc rối nhỏ và một thay đổi**."] },
       rules("Bốn cảnh", "Bối cảnh | It happened last summer, when I was working in …", "Rắc rối | Everything was fine until …", "Xử lý | So I decided to …, In the end …", "Nhìn lại | Looking back, I think …"),
       rules("Từ nối thời gian", "At first | Lúc đầu (sau đó khác đi).", "All of a sudden | Bất ngờ.", "By the time | By the time I got there, it had closed.", "In the end | Cuối cùng, sau nhiều chuyện."),
       spoken("Nghe một bài nói mẫu", "uk-m4", "Đếm xem có mấy từ nối thời gian.",
@@ -259,7 +259,7 @@ export const SPEAKING_2: CourseLesson[] = [
       mc("k1", "“I arrived at the station and I see that the train is late.” Sửa thế nào?", ["I arrive … I see …", "I arrived … I saw that the train was late.", "Không cần sửa"], 1, "Chuyện quá khứ thì giữ quá khứ tới hết."),
     ] }],
     [
-      { t: "text", title: "Lỗi số một của người Việt khi kể chuyện", body: ["Tiếng Việt không chia thì, nên cứ tới đoạn gay cấn là động từ tuột về hiện tại. Mẹo: trong 1 phút chuẩn bị, viết sẵn 5 động từ chính ở dạng quá khứ."] },
+      { t: "text", title: "Lỗi số một của người Việt khi kể chuyện", body: ["Tiếng Việt không chia thì, nên cứ tới đoạn gay cấn là động từ tuột về hiện tại. Mẹo: trong 1 phút chuẩn bị, **viết sẵn 5 động từ chính ở dạng quá khứ**."] },
       rules("Ba thì là đủ kể mọi chuyện", "Quá khứ đơn: việc nối nhau | I opened the box and called my sister.", "Quá khứ tiếp diễn: nền phía sau | It was raining and everybody was running.", "Quá khứ hoàn thành: việc trước đó | I realised that I had left the tickets at home."),
       rules("Khi nào được dùng hiện tại", "Sự thật còn đúng | My sister, who lives in Vinh, called me.", "Kết bài | I still laugh when I think about it."),
       model("Cùng một chuyện, trước và sau", undefined,
@@ -282,7 +282,7 @@ export const SPEAKING_2: CourseLesson[] = [
   ]),
   lesson(C, "part-2/trai-nghiem-hai-phut", "Trải nghiệm: nói đủ 2 phút", "Sau buổi này bạn đã luyện đủ 4 nhóm thẻ và sẵn sàng làm bài kiểm tra Part 2.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Bốn cảnh của câu chuyện?", ["Bối cảnh, rắc rối, xử lý, nhìn lại", "Mở, thân, thân, kết", "Ai, gì, đâu, nào"], 0, "Cảnh rắc rối đáng nói lâu nhất.")] }],
-    [rules("Một chuyện dùng cho nhiều thẻ", "Chuyện bị lạc | Dùng được cho: a trip, a time you needed help, someone who helped you, a surprise.", "Đổi góc | Giữ sự việc, đổi câu mở và câu kết cho khớp chữ trên thẻ.", "Cẩn thận | Chuyện phải trả lời đúng thẻ, đừng ép.")],
+    [rules("Một chuyện dùng cho nhiều thẻ", "Chuyện bị lạc | Dùng được cho: a trip, a time you needed help, someone who helped you, a surprise.", "Đổi góc | Giữ sự việc, **đổi câu mở và câu kết** cho khớp chữ trên thẻ.", "Cẩn thận | Chuyện phải trả lời đúng thẻ, đừng ép.")],
     [compose("Đổi góc một câu chuyện", "Dùng chuyện bị lạc ở buổi trước.",
       "Thẻ: a time you needed help. | The time I really needed help was when I got lost near Hoi An. | Đưa chữ needed help lên đầu.",
       "Thẻ: a person who was kind to you. | The boy's mother, whom I'd never met before, gave me lunch. | Đưa người lên trước.",

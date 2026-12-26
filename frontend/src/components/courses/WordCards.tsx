@@ -54,7 +54,7 @@ export default function WordCards({ mode, words }: { mode: "learn" | "review"; w
 
   const card = queue?.[0];
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       {!queue ? (
         <>
           <p className="text-lg">{learn ? `${words.length} từ mới. Nhìn từ, đọc to, đoán nghĩa rồi mới lật thẻ. Chưa nhớ thì thẻ quay lại cuối lượt này.` : "Nhìn nghĩa tiếng Việt, nói to từ tiếng Anh rồi mới lật thẻ. Chỉ những từ của khóa này đã tới hạn ôn mới hiện ra, mỗi lượt tối đa 20 từ."}</p>

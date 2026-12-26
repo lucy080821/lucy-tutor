@@ -20,15 +20,15 @@ export const PRONUNCIATION_2: CourseLesson[] = [
       hear("k4", "lab", ["lap", "lab"], 1, "Mím môi, nguyên âm kéo dài: lab là phòng thí nghiệm.", "a"),
     ] }],
     [
-      { t: "text", title: "Vì sao người Việt hay mất âm cuối?", body: ["Tiếng Việt cũng có p, t, c ở cuối từ như họp, hát, học. Nhưng ta chỉ khép miệng lại rồi thôi, không bật hơi. Tiếng Việt cũng không có d, b, g ở cuối, nên seat và seed dễ thành một.", "Trong tiếng Anh, âm cuối mang nghĩa. Bỏ /k/ thì like (thích) thành lie (nói dối)."] },
+      { t: "text", title: "Vì sao người Việt hay mất âm cuối?", body: ["Tiếng Việt cũng có p, t, c ở cuối từ như họp, hát, học. Nhưng ta chỉ khép miệng lại rồi thôi, **không bật hơi**. Tiếng Việt cũng không có d, b, g ở cuối, nên seat và seed dễ thành một.", "Trong tiếng Anh, **âm cuối mang nghĩa**. Bỏ /k/ thì like (thích) thành lie (nói dối)."] },
       { t: "rules", title: "Đặt miệng cho từng âm", items: [
-        { name: "/p/ và /b/", desc: "Mím hai môi chặn hơi. /p/ bật hơi nhẹ, /b/ rung cổ họng: lap, lab." },
-        { name: "/t/ và /d/", desc: "Chạm đầu lưỡi vào lợi trên. /t/ bật hơi nhẹ, /d/ rung cổ họng: seat, seed." },
-        { name: "/k/ và /ɡ/", desc: "Nâng cuống lưỡi chạm vòm miệng phía sau. /k/ bật hơi nhẹ, /ɡ/ rung: back, bag." },
+        { name: "/p/ và /b/", desc: "**Mím hai môi chặn hơi**. /p/ bật hơi nhẹ, /b/ rung cổ họng: lap, lab." },
+        { name: "/t/ và /d/", desc: "**Chạm đầu lưỡi vào lợi trên**. /t/ bật hơi nhẹ, /d/ rung cổ họng: seat, seed." },
+        { name: "/k/ và /ɡ/", desc: "**Nâng cuống lưỡi chạm vòm miệng phía sau**. /k/ bật hơi nhẹ, /ɡ/ rung: back, bag." },
       ] },
       { t: "rules", title: "Mẹo: nghe nguyên âm, không chỉ nghe đuôi", items: [
         { name: "Trước /p, t, k/", desc: "Nguyên âm ngắn gọn lại: seat, back, lap." },
-        { name: "Trước /b, d, ɡ/", desc: "Nguyên âm kéo dài hơn: seed, bag, lab. Đây là dấu hiệu người nghe dựa vào rất nhiều." },
+        { name: "Trước /b, d, ɡ/", desc: "**Nguyên âm kéo dài hơn**: seed, bag, lab. Đây là dấu hiệu người nghe dựa vào rất nhiều." },
         { name: "Đừng thêm ơ", desc: "Bật hơi thật nhẹ. like không phải là lai-cờ." },
       ] },
     ],
@@ -79,15 +79,15 @@ export const PRONUNCIATION_2: CourseLesson[] = [
       hear("k4", "eyes", ["ice", "eyes"], 1, "Đuôi rung /z/, nguyên âm dài: đôi mắt.", "a"),
     ] }],
     [
-      { t: "text", title: "Một chữ s, ba cách đọc", body: ["Đuôi -s dùng cho số nhiều (books), động từ ngôi thứ ba (she works) và sở hữu (Anna's). Cả ba đều theo chung một quy tắc.", "Hãy nhìn vào âm đứng ngay trước s, không phải chữ cái. Ví dụ laugh viết gh nhưng đọc /f/."] },
+      { t: "text", title: "Một chữ s, ba cách đọc", body: ["Đuôi -s dùng cho số nhiều (books), động từ ngôi thứ ba (she works) và sở hữu (Anna's). **Cả ba đều theo chung một quy tắc**.", "Hãy **nhìn vào âm đứng ngay trước s, không phải chữ cái**. Ví dụ laugh viết gh nhưng đọc /f/."] },
       { t: "rules", title: "Quy tắc", items: [
-        { name: "/ɪz/ thêm một âm tiết", desc: "Sau các âm có tiếng xì: /s/, /z/, /ʃ/, /ʒ/, /tʃ/, /dʒ/. Ví dụ: buses, dishes, watches, pages." },
-        { name: "/s/ không rung", desc: "Sau các âm không rung /p/, /t/, /k/, /f/, /θ/. Ví dụ: maps, cats, books, laughs, months." },
-        { name: "/z/ có rung", desc: "Sau tất cả các âm còn lại, kể cả nguyên âm. Ví dụ: dogs, phones, cars, days." },
+        { name: "/ɪz/ thêm một âm tiết", desc: "Sau **các âm có tiếng xì**: /s/, /z/, /ʃ/, /ʒ/, /tʃ/, /dʒ/. Ví dụ: buses, dishes, watches, pages." },
+        { name: "/s/ không rung", desc: "Sau **các âm không rung** /p/, /t/, /k/, /f/, /θ/. Ví dụ: maps, cats, books, laughs, months." },
+        { name: "/z/ có rung", desc: "Sau **tất cả các âm còn lại**, kể cả nguyên âm. Ví dụ: dogs, phones, cars, days." },
       ] },
       { t: "rules", title: "Hai lỗi hay gặp", items: [
-        { name: "Bỏ hẳn đuôi", desc: "two book. Người nghe vẫn đoán được, nhưng trong bài thi nói đây là lỗi ngữ pháp rõ nhất." },
-        { name: "Đọc mọi chữ s thành /s/", desc: "eyes thành ice, plays thành place. Đặt tay lên cổ: đuôi /z/ phải rung." },
+        { name: "Bỏ hẳn đuôi", desc: "two book. Người nghe vẫn đoán được, nhưng trong bài thi nói đây là **lỗi ngữ pháp rõ nhất**." },
+        { name: "Đọc mọi chữ s thành /s/", desc: "eyes thành ice, plays thành place. Đặt tay lên cổ: **đuôi /z/ phải rung**." },
       ] },
     ],
     [
@@ -137,15 +137,15 @@ export const PRONUNCIATION_2: CourseLesson[] = [
       hear("k4", "needed", ["need", "needed"], 1, "Hai âm tiết: đã cần.", "a"),
     ] }],
     [
-      { t: "text", title: "Phần lớn đuôi -ed không thêm âm tiết", body: ["Nhiều người đọc walked thành hai âm tiết vì nhìn thấy chữ e. Thật ra walked chỉ có một âm tiết: /wɔːkt/.", "Chỉ khi động từ kết thúc bằng âm /t/ hoặc /d/, đuôi -ed mới thành một âm tiết riêng, vì nếu không thì không đọc ra được."] },
+      { t: "text", title: "Phần lớn đuôi -ed không thêm âm tiết", body: ["Nhiều người đọc walked thành hai âm tiết vì nhìn thấy chữ e. Thật ra **walked chỉ có một âm tiết**: /wɔːkt/.", "**Chỉ khi động từ kết thúc bằng âm /t/ hoặc /d/**, đuôi -ed mới thành một âm tiết riêng, vì nếu không thì không đọc ra được."] },
       { t: "rules", title: "Quy tắc", items: [
-        { name: "/ɪd/ thêm một âm tiết", desc: "Sau /t/ và /d/. Ví dụ: wanted, started, needed, decided." },
-        { name: "/t/ không rung", desc: "Sau các âm không rung /p/, /k/, /f/, /s/, /ʃ/, /tʃ/, /θ/. Ví dụ: stopped, walked, laughed, missed, washed, watched." },
-        { name: "/d/ có rung", desc: "Sau tất cả các âm còn lại. Ví dụ: played, called, lived, opened." },
+        { name: "/ɪd/ thêm một âm tiết", desc: "**Sau /t/ và /d/**. Ví dụ: wanted, started, needed, decided." },
+        { name: "/t/ không rung", desc: "Sau **các âm không rung** /p/, /k/, /f/, /s/, /ʃ/, /tʃ/, /θ/. Ví dụ: stopped, walked, laughed, missed, washed, watched." },
+        { name: "/d/ có rung", desc: "Sau **tất cả các âm còn lại**. Ví dụ: played, called, lived, opened." },
       ] },
       { t: "rules", title: "Đọc cho dễ", items: [
-        { name: "Mượn từ sau", desc: "Nếu từ sau bắt đầu bằng nguyên âm, kéo /t/ hoặc /d/ sang đó: looked at nghe như look-tat." },
-        { name: "Tính từ ngoại lệ", desc: "Vài tính từ vẫn đọc /ɪd/ dù không theo quy tắc: naked (trần truồng), wicked (độc ác)." },
+        { name: "Mượn từ sau", desc: "Nếu từ sau bắt đầu bằng nguyên âm, **kéo /t/ hoặc /d/ sang đó**: looked at nghe như look-tat." },
+        { name: "Tính từ ngoại lệ", desc: "Vài tính từ **vẫn đọc /ɪd/** dù không theo quy tắc: naked (trần truồng), wicked (độc ác)." },
       ] },
     ],
     [
@@ -194,16 +194,16 @@ export const PRONUNCIATION_2: CourseLesson[] = [
       BEAT("banana", 1, "ba-NA-na: /bəˈnɑːnə/."),
     ] }],
     [
-      { t: "text", title: "Tiếng Việt đọc đều, tiếng Anh thì không", body: ["Trong tiếng Việt, âm tiết nào cũng rõ ngang nhau. Trong tiếng Anh, một âm tiết được đọc dài hơn, to hơn và cao hơn. Các âm tiết khác bị thu nhỏ lại, nguyên âm thường biến thành /ə/.", "Nhấn sai chỗ khó hiểu hơn cả đọc sai một âm, vì người nghe nhận ra từ qua nhịp của nó."] },
+      { t: "text", title: "Tiếng Việt đọc đều, tiếng Anh thì không", body: ["Trong tiếng Việt, âm tiết nào cũng rõ ngang nhau. Trong tiếng Anh, một âm tiết được đọc **dài hơn, to hơn và cao hơn**. Các âm tiết khác bị thu nhỏ lại, nguyên âm thường biến thành /ə/.", "**Nhấn sai chỗ khó hiểu hơn cả đọc sai một âm**, vì người nghe nhận ra từ qua nhịp của nó."] },
       { t: "rules", title: "Quy tắc hay dùng", items: [
-        { name: "Danh từ, tính từ 2 âm tiết", desc: "Phần lớn nhấn âm tiết 1: TA-ble, MO-ney, HAP-py. Ngoại lệ hay gặp: hotel, idea, asleep." },
-        { name: "Động từ 2 âm tiết", desc: "Nhiều từ nhấn âm tiết 2: be-GIN, re-LAX, de-CIDE. Nhưng O-pen, AN-swer, VI-sit nhấn âm tiết 1." },
-        { name: "Đuôi -tion, -sion, -ic, -ity", desc: "Nhấn ngay trước đuôi: edu-CA-tion, de-CI-sion, fan-TAS-tic, a-BI-lity." },
+        { name: "Danh từ, tính từ 2 âm tiết", desc: "**Phần lớn nhấn âm tiết 1**: TA-ble, MO-ney, HAP-py. Ngoại lệ hay gặp: hotel, idea, asleep." },
+        { name: "Động từ 2 âm tiết", desc: "**Nhiều từ nhấn âm tiết 2**: be-GIN, re-LAX, de-CIDE. Nhưng O-pen, AN-swer, VI-sit nhấn âm tiết 1." },
+        { name: "Đuôi -tion, -sion, -ic, -ity", desc: "**Nhấn ngay trước đuôi**: edu-CA-tion, de-CI-sion, fan-TAS-tic, a-BI-lity." },
         { name: "Danh từ ghép", desc: "Nhấn phần đầu: AIR-port, BUS stop, HOME-work." },
-        { name: "Không chắc", desc: "Tra từ điển và tìm dấu ˈ. Quy tắc nào cũng có ngoại lệ." },
+        { name: "Không chắc", desc: "Tra từ điển và **tìm dấu ˈ**. Quy tắc nào cũng có ngoại lệ." },
       ] },
       { t: "rules", title: "Cùng cách viết, đổi trọng âm đổi nghĩa", items: [
-        { name: "record", desc: "REC-ord là danh từ, bản ghi. re-CORD là động từ, ghi lại." },
+        { name: "record", desc: "**REC-ord là danh từ**, bản ghi. **re-CORD là động từ**, ghi lại." },
         { name: "present", desc: "PRES-ent là món quà. pre-SENT là trình bày." },
         { name: "increase", desc: "IN-crease là sự tăng. in-CREASE là tăng lên." },
       ] },

@@ -14,7 +14,7 @@ export const WRITING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Vì sao cần cả ba loại câu", body: ["Một trong bốn tiêu chí chấm Writing là ngữ pháp đa dạng và chính xác. Bài toàn câu ngắn sẽ khó lên Band 5. Bài toàn câu dài mà sai cũng vậy.", "Mục tiêu của bạn: viết câu ngắn cho chắc, rồi thêm vài câu ghép và câu phức đúng."] },
+      { t: "text", title: "Vì sao cần cả ba loại câu", body: ["Một trong bốn tiêu chí chấm Writing là **ngữ pháp đa dạng và chính xác**. Bài toàn câu ngắn sẽ khó lên Band 5. Bài toàn câu dài mà sai cũng vậy.", "Mục tiêu của bạn: **viết câu ngắn cho chắc, rồi thêm vài câu ghép và câu phức đúng**."] },
       {
         t: "model", title: "Ba loại câu", parts: [
           { label: "Câu đơn", text: "My street is quiet." },
@@ -25,13 +25,13 @@ export const WRITING: CourseLesson[] = [
       },
       {
         t: "rules", title: "Bốn lỗi người Việt hay mắc", items: [
-          { name: "Although … but", desc: "Tiếng Việt nói tuy… nhưng, tiếng Anh chỉ dùng một từ. Bỏ but." },
-          { name: "Because … so", desc: "Tương tự: chọn because hoặc so, không dùng cả hai." },
-          { name: "Nối hai câu bằng dấu phẩy", desc: "Sai: I like my town, it is small. Đúng: I like my town because it is small." },
-          { name: "Bỏ quên động từ", desc: "Sai: The people friendly. Đúng: The people are friendly." },
+          { name: "Although … but", desc: "Tiếng Việt nói tuy… nhưng, **tiếng Anh chỉ dùng một từ**. Bỏ but." },
+          { name: "Because … so", desc: "Tương tự: **chọn because hoặc so, không dùng cả hai**." },
+          { name: "Nối hai câu bằng dấu phẩy", desc: "Sai: I like my town, it is small. **Đúng: I like my town because it is small.**" },
+          { name: "Bỏ quên động từ", desc: "Sai: The people friendly. **Đúng: The people are friendly.**" },
         ],
       },
-      { t: "text", title: "Dấu phẩy trong câu phức", body: ["Ý phụ đứng trước thì có dấu phẩy: When it rains, the road floods. Ý phụ đứng sau thì thường không: The road floods when it rains."] },
+      { t: "text", title: "Dấu phẩy trong câu phức", body: ["**Ý phụ đứng trước thì có dấu phẩy**: When it rains, the road floods. Ý phụ đứng sau thì thường không: The road floods when it rains."] },
     ],
     [
       {
@@ -80,7 +80,7 @@ export const WRITING: CourseLesson[] = [
       qs: [mc("k1", "Câu nào nên bỏ?", ["Câu 2", "Câu 3", "Câu 4"], 1, "Cả đoạn nói về lợi ích của đi bộ tới trường. Thư viện mới không liên quan.")],
     }],
     [
-      { t: "text", title: "Một đoạn chỉ có một ý", body: ["Giám khảo đọc câu đầu tiên của mỗi đoạn để biết đoạn đó nói gì. Câu đó gọi là câu chủ đề. Mọi câu còn lại chỉ làm một việc: chứng minh câu chủ đề là đúng."] },
+      { t: "text", title: "Một đoạn chỉ có một ý", body: ["Giám khảo đọc câu đầu tiên của mỗi đoạn để biết đoạn đó nói gì. Câu đó gọi là câu chủ đề. Mọi câu còn lại chỉ làm một việc: **chứng minh câu chủ đề là đúng**."] },
       {
         t: "model", title: "Đoạn văn mẫu, tách từng phần", parts: [
           { label: "Câu chủ đề", text: "Learning to cook helps young people to save money." },
@@ -92,12 +92,12 @@ export const WRITING: CourseLesson[] = [
       },
       {
         t: "rules", title: "Câu chủ đề tốt", items: [
-          { name: "Nêu một ý, không nêu sự thật hiển nhiên", desc: "Yếu: Many people cook. Tốt hơn: Cooking at home saves money." },
+          { name: "Nêu một ý, không nêu sự thật hiển nhiên", desc: "Yếu: Many people cook. **Tốt hơn: Cooking at home saves money.**" },
           { name: "Không quá rộng", desc: "Yếu: Cooking has many advantages. Bạn sẽ phải viết nhiều đoạn mới chứng minh hết." },
-          { name: "Không quá hẹp", desc: "Yếu: I cooked rice yesterday. Đây là ví dụ, không phải ý chính." },
+          { name: "Không quá hẹp", desc: "Yếu: I cooked rice yesterday. Đây là ví dụ, **không phải ý chính**." },
         ],
       },
-      { t: "text", title: "Khi bí phần giải thích", body: ["Hãy tự hỏi: Vì sao? Rồi sao nữa? Trả lời hai câu hỏi đó bằng tiếng Anh đơn giản là bạn có phần giải thích."] },
+      { t: "text", title: "Khi bí phần giải thích", body: ["Hãy tự hỏi: **Vì sao? Rồi sao nữa?** Trả lời hai câu hỏi đó bằng tiếng Anh đơn giản là bạn có phần giải thích."] },
     ],
     [
       {
@@ -139,12 +139,12 @@ export const WRITING: CourseLesson[] = [
 
   lesson(COURSE, "task-1-xu-huong", "Task 1: mô tả xu hướng", "Sau buổi này bạn viết được câu tổng quan và mô tả số liệu tăng, giảm trên biểu đồ đường.", [
     [
-      { t: "text", body: ["Nhìn biểu đồ trong 30 giây, đừng đọc từng con số. Chỉ trả lời: điều gì nổi bật nhất?"] },
+      { t: "text", body: ["Nhìn biểu đồ trong 30 giây, đừng đọc từng con số. Chỉ trả lời: **điều gì nổi bật nhất?**"] },
       { t: "chart", title: "How people in one city read the news, 2010–2025", unit: "%", x: ["2010", "2015", "2020", "2025"], series: [{ name: "Paper", values: [62, 48, 30, 18] }, { name: "Phone", values: [10, 35, 58, 71] }] },
       { t: "quiz", title: "Điều gì nổi bật nhất?", qs: [mc("k1", "Chọn câu tóm tắt đúng nhất.", ["Năm 2015, 48% người đọc báo giấy.", "Đọc trên điện thoại tăng mạnh, còn báo giấy giảm mạnh.", "Mọi người đọc nhiều tin tức hơn trước."], 1, "Câu 1 chỉ là một chi tiết. Câu 3 biểu đồ không nói tới.")] },
     ],
     [
-      { t: "text", title: "Task 1 chấm điều gì", body: ["Bạn có khoảng 20 phút để viết ít nhất 150 từ mô tả một biểu đồ. Không nêu ý kiến, không đoán lý do. Chỉ báo cáo những gì nhìn thấy.", "Bài không có câu tổng quan rất khó đạt điểm cao ở tiêu chí đầu tiên. Vì vậy, đây là câu bạn phải tập trước."] },
+      { t: "text", title: "Task 1 chấm điều gì", body: ["Bạn có khoảng **20 phút để viết ít nhất 150 từ** mô tả một biểu đồ. **Không nêu ý kiến, không đoán lý do**. Chỉ báo cáo những gì nhìn thấy.", "**Bài không có câu tổng quan rất khó đạt điểm cao** ở tiêu chí đầu tiên. Vì vậy, đây là câu bạn phải tập trước."] },
       {
         t: "model", title: "Bốn phần của một bài Task 1", parts: [
           { label: "Mở bài", text: "The line graph shows how people in one city read the news between 2010 and 2025." },
@@ -156,11 +156,11 @@ export const WRITING: CourseLesson[] = [
       },
       {
         t: "rules", title: "Từ để tả tăng và giảm", items: [
-          { name: "Tăng", desc: "rise, increase, grow, reach (chạm mốc). Quá khứ: rose, increased, grew, reached." },
-          { name: "Giảm", desc: "fall, decrease, drop. Quá khứ: fell, decreased, dropped." },
+          { name: "Tăng", desc: "rise, increase, grow, reach (chạm mốc). Quá khứ: **rose, increased, grew, reached**." },
+          { name: "Giảm", desc: "fall, decrease, drop. Quá khứ: **fell, decreased, dropped**." },
           { name: "Không đổi", desc: "stay the same, remain stable." },
-          { name: "Nhanh hay chậm", desc: "sharply là mạnh, steadily là đều, slightly là nhẹ." },
-          { name: "Giới từ", desc: "from 62% to 18% là từ mức này tới mức kia. by 44 points là chênh bao nhiêu. at 71% là đứng ở mức." },
+          { name: "Nhanh hay chậm", desc: "**sharply là mạnh, steadily là đều, slightly là nhẹ**." },
+          { name: "Giới từ", desc: "from 62% to 18% là từ mức này tới mức kia. **by 44 points là chênh bao nhiêu**. at 71% là đứng ở mức." },
         ],
       },
     ],
@@ -212,12 +212,12 @@ export const WRITING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "5 phút đầu quyết định cả bài", body: ["Task 2 cần ít nhất 250 từ trong khoảng 40 phút và tính điểm gấp đôi Task 1. Nhiều bạn viết ngay để kịp giờ, tới giữa bài thì hết ý hoặc lạc đề.", "Hãy dùng 5 phút đầu để đọc đề và lập dàn ý. Bạn sẽ viết nhanh hơn ở 35 phút sau."] },
+      { t: "text", title: "5 phút đầu quyết định cả bài", body: ["Task 2 cần **ít nhất 250 từ trong khoảng 40 phút và tính điểm gấp đôi Task 1**. Nhiều bạn viết ngay để kịp giờ, tới giữa bài thì hết ý hoặc lạc đề.", "Hãy dùng **5 phút đầu để đọc đề và lập dàn ý**. Bạn sẽ viết nhanh hơn ở 35 phút sau."] },
       {
         t: "rules", title: "Đọc đề bằng ba câu hỏi", items: [
           { name: "Chủ đề là gì?", desc: "Ví dụ: mobile phones." },
-          { name: "Giới hạn ở đâu?", desc: "Ai, ở đâu, khi nào: children. Đây là chỗ hay bị bỏ sót nhất." },
-          { name: "Phải làm gì?", desc: "Agree or disagree: nêu quan điểm. Discuss both views: nói cả hai phía rồi nêu ý mình. Causes and solutions: nguyên nhân và cách giải quyết." },
+          { name: "Giới hạn ở đâu?", desc: "Ai, ở đâu, khi nào: children. Đây là **chỗ hay bị bỏ sót nhất**." },
+          { name: "Phải làm gì?", desc: "Agree or disagree: nêu quan điểm. Discuss both views: **nói cả hai phía rồi nêu ý mình**. Causes and solutions: nguyên nhân và cách giải quyết." },
         ],
       },
       {
@@ -229,7 +229,7 @@ export const WRITING: CourseLesson[] = [
         ],
         note: "Mỗi thân bài chỉ một ý chính, kèm một ví dụ. Hai ý viết kỹ tốt hơn bốn ý viết lướt.",
       },
-      { t: "text", title: "Mở bài chỉ cần 2 câu", body: ["Câu 1: nói lại đề bằng từ của bạn. Chép nguyên đề không được tính là từ của bạn. Câu 2: trả lời thẳng câu hỏi."] },
+      { t: "text", title: "Mở bài chỉ cần 2 câu", body: ["Câu 1: **nói lại đề bằng từ của bạn**. Chép nguyên đề không được tính là từ của bạn. Câu 2: **trả lời thẳng câu hỏi**."] },
     ],
     [
       {

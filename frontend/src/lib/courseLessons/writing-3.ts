@@ -19,9 +19,9 @@ export const WRITING_3: CourseLesson[] = [
       mc("k2", "“I agree that cooking lessons are useful, but I do not think they should be compulsory.”", ["Đồng ý hoàn toàn", "Đồng ý một phần", "Không đồng ý"], 1, "Nêu rõ phần đồng ý và phần không."),
     ] }],
     [
-      { t: "text", title: "Ba mức trả lời, mức nào cũng được điểm cao", body: ["Bạn có thể đồng ý hoàn toàn, không đồng ý, hoặc đồng ý một phần. Giám khảo không chấm bạn nghĩ gì, mà chấm bạn có nói rõ và giữ ý đó tới cuối bài không."] },
+      { t: "text", title: "Ba mức trả lời, mức nào cũng được điểm cao", body: ["Bạn có thể đồng ý hoàn toàn, không đồng ý, hoặc đồng ý một phần. Giám khảo không chấm bạn nghĩ gì, mà chấm bạn có **nói rõ và giữ ý đó tới cuối bài** không."] },
       rules("Mẫu câu cho ba mức", "Hoàn toàn | I completely agree that … because …", "Không | I disagree with this idea, mainly because …", "Một phần | I agree that …, but I do not believe that …"),
-      rules("Mở bài hai câu", "Câu 1 | Nói lại đề bằng từ của bạn.", "Câu 2 | Ý kiến, kèm hai lý do sẽ viết ở thân bài.", "Bỏ | Nowadays, in this modern world, this essay will discuss. Chúng tốn chữ mà không nói gì."),
+      rules("Mở bài hai câu", "Câu 1 | Nói lại đề bằng từ của bạn.", "Câu 2 | Ý kiến, kèm hai lý do sẽ viết ở thân bài.", "Bỏ | Nowadays, in this modern world, this essay will discuss. Chúng **tốn chữ mà không nói gì**."),
       model("Hai mở bài cho cùng một đề", "Cả hai đều rõ. Chọn cái bạn có nhiều ý hơn.",
         "Đồng ý | Some people believe that cooking should be taught at school. I completely agree, because it helps children to eat well and prepares them for living alone.",
         "Một phần | It is often said that schools should give cooking lessons. While I agree that this skill is important, I think it should be an optional subject rather than a compulsory one."),
@@ -46,9 +46,9 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "A: “Cooking is good. It is healthy, cheap and fun. It also helps families.” B: “Children who can cook eat less fast food, because they have another choice when their parents come home late.”", ["A, vì có nhiều ý", "B, vì giải thích một ý"], 1, "A nêu bốn ý, không ý nào được giải thích."),
     ] }],
     [
-      { t: "text", title: "Hỏi Vì sao hai lần", body: ["Viết xong lý do, tự hỏi vì sao. Trả lời xong, hỏi thêm: vậy thì sao? Hai câu trả lời đó chính là phần giải thích mà bài band 5 hay thiếu."] },
+      { t: "text", title: "Hỏi Vì sao hai lần", body: ["Viết xong lý do, tự hỏi **vì sao**. Trả lời xong, hỏi thêm: **vậy thì sao?** Hai câu trả lời đó chính là phần giải thích mà bài band 5 hay thiếu."] },
       rules("Khung một thân bài", "Câu chủ đề | Một lý do, nói gọn.", "Giải thích | Vì sao điều đó đúng, dẫn tới điều gì.", "Ví dụ | Một trường hợp cụ thể, có người, có nơi.", "Câu nối về đề | Vì thế ý kiến của tôi là …"),
-      rules("Ví dụ thật thà", "Được | A friend of mine, in my home town, in many Vietnamese cities.", "Tránh | According to a study by Harvard, 85% of … Số liệu bịa rất dễ lộ và không giúp gì.", "Đủ cụ thể | Ai, ở đâu, chuyện gì xảy ra."),
+      rules("Ví dụ thật thà", "Được | A friend of mine, in my home town, in many Vietnamese cities.", "Tránh | According to a study by Harvard, 85% of … **Số liệu bịa rất dễ lộ** và không giúp gì.", "Đủ cụ thể | Ai, ở đâu, chuyện gì xảy ra."),
       model("Một thân bài hoàn chỉnh", undefined,
         "Câu chủ đề | The main reason is that children who can cook have a better diet.",
         "Giải thích | When parents work late, a child who cannot cook will buy fast food or eat instant noodles. A child who knows a few simple recipes has another choice.",
@@ -72,7 +72,7 @@ export const WRITING_3: CourseLesson[] = [
 
   lesson(C, "t2-opinion-250-tu", "Opinion: viết đủ 250 từ", "Sau buổi này bạn có một bài Task 2 dạng ý kiến hoàn chỉnh, được chấm theo 4 tiêu chí.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Bài opinion 4 đoạn gồm gì?", ["Mở bài, lý do 1, lý do 2, kết bài", "Mở bài, 4 lý do", "Hai mở bài, hai kết bài"], 0, "Mỗi thân bài một lý do.")] }],
-    [rules("Kết bài hai câu", "Câu 1 | Nhắc lại ý kiến bằng từ khác: In conclusion, I believe that …", "Câu 2 | Gói hai lý do lại, hoặc một điều nên làm.", "Đừng | Thêm lý do mới.")],
+    [rules("Kết bài hai câu", "Câu 1 | **Nhắc lại ý kiến bằng từ khác**: In conclusion, I believe that …", "Câu 2 | Gói hai lý do lại, hoặc một điều nên làm.", "Đừng | Thêm lý do mới.")],
     [compose("Lập dàn ý 8 phút", "Đề: Adults should continue to take classes throughout their lives, even if they do not need them for their job. To what extent do you agree or disagree?",
       "Ý kiến của bạn và hai lý do. | Agree. 1 keeps the mind active and gives purpose, especially after retirement. 2 brings different people together. | Hai lý do phải khác hẳn nhau.",
       "Lý do 1: vì sao, vậy thì sao, ví dụ. | People stop thinking when life is routine. Learning gives a goal. Example: grandfather learned to paint at 68. | Ghi từ khóa thôi.",
@@ -90,7 +90,7 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "“Exams make students lazy.” Trong bài Discussion, câu này gây hiểu lầm gì?", ["Người đọc tưởng đó là ý của bạn", "Không gây gì", "Sai ngữ pháp"], 0, "Cần nói rõ ai nghĩ vậy: Some teachers argue that …"),
     ] }],
     [
-      { t: "text", title: "Đề Discuss both views đòi ba việc", body: ["Nói về quan điểm thứ nhất, nói về quan điểm thứ hai và nêu ý của bạn. Thiếu một việc là tiêu chí đầu khó qua band 5."] },
+      { t: "text", title: "Đề Discuss both views đòi ba việc", body: ["Nói về quan điểm thứ nhất, nói về quan điểm thứ hai và nêu ý của bạn. **Thiếu một việc là tiêu chí đầu khó qua band 5**."] },
       rules("Gắn ý với người nói", "Trung lập | Some people argue that, Others believe that.", "Cụ thể hơn thì hay hơn | Many parents feel that, Employers often say that.", "Tránh | People think, Everyone knows that."),
       rules("Trình bày cho công bằng", "Tìm lý do tốt nhất của phía đó | Đừng chọn lý do ngớ ngẩn để dễ bác bỏ.", "Giữ giọng kể | According to this view, They point out that.", "Không chen ý mình vào giữa đoạn | Để dành cho đoạn sau hoặc câu cuối."),
       model("Hai cách mở một thân bài", "Đề: xe đạp nên có đường riêng, hay đi chung với ô tô.",
@@ -117,8 +117,8 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "Bài Discussion chỉ nêu ý mình ở câu cuối cùng. Rủi ro là gì?", ["Không sao", "Giám khảo thấy ý kiến không được phát triển", "Bài quá dài"], 1, "Ý kiến cần có lý do như mọi ý khác."),
     ] }],
     [
-      { t: "text", title: "Đứng về một phía ngay từ mở bài", body: ["Cách gọn nhất: mở bài nói bạn nghiêng về phía nào. Thân bài 1 viết phía kia. Thân bài 2 viết phía của bạn, câu đầu nói luôn I agree with this view. Như vậy ý kiến đã có cả một đoạn để phát triển."] },
-      rules("Hai khung bài", "4 đoạn | Mở bài có ý kiến, phía kia, phía mình, kết bài.", "5 đoạn | Mở bài, phía 1, phía 2, ý mình, kết bài. Chỉ dùng khi bạn có một lý do thứ ba."),
+      { t: "text", title: "Đứng về một phía ngay từ mở bài", body: ["Cách gọn nhất: mở bài nói bạn nghiêng về phía nào. **Thân bài 1 viết phía kia. Thân bài 2 viết phía của bạn**, câu đầu nói luôn I agree with this view. Như vậy ý kiến đã có cả một đoạn để phát triển."] },
+      rules("Hai khung bài", "4 đoạn | Mở bài có ý kiến, phía kia, phía mình, kết bài.", "5 đoạn | Mở bài, phía 1, phía 2, ý mình, kết bài. **Chỉ dùng khi bạn có một lý do thứ ba**."),
       rules("Câu bắc cầu", "Từ phía kia sang phía mình | Although this argument is reasonable, I find the opposite view more convincing.", "Công nhận một phần | There is some truth in this, but …"),
       model("Mở bài và câu bắc cầu", undefined,
         "Mở bài | People disagree about whether it is better to work at home or in an office. While both have clear advantages, I believe that an office is the better place for most young employees.",
@@ -158,8 +158,8 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "Nguyên nhân: thư viện đóng cửa lúc 5 giờ nên người đi làm không tới được. Giải pháp nào khớp?", ["Mua thêm sách", "Mở cửa tới 9 giờ tối hai ngày mỗi tuần", "Dạy trẻ em đọc"], 1, "Giải pháp phải chữa chính nguyên nhân đó."),
     ] }],
     [
-      { t: "text", title: "Đọc kỹ đề hỏi cặp nào", body: ["Có đề hỏi causes và solutions, có đề hỏi problems và solutions, có đề hỏi causes và effects. Gạch chân hai chữ đó trước. Viết nguyên nhân khi đề hỏi hậu quả là lạc đề."] },
-      rules("Bảng hai cột", "Cột trái | Hai nguyên nhân, khác hẳn nhau.", "Cột phải | Mỗi nguyên nhân một giải pháp.", "Kiểm tra | Che cột trái. Nhìn giải pháp có đoán ra nguyên nhân không?"),
+      { t: "text", title: "Đọc kỹ đề hỏi cặp nào", body: ["Có đề hỏi causes và solutions, có đề hỏi problems và solutions, có đề hỏi causes và effects. **Gạch chân hai chữ đó trước**. **Viết nguyên nhân khi đề hỏi hậu quả là lạc đề**."] },
+      rules("Bảng hai cột", "Cột trái | Hai nguyên nhân, khác hẳn nhau.", "Cột phải | Mỗi nguyên nhân một giải pháp.", "Kiểm tra | Che cột trái. **Nhìn giải pháp có đoán ra nguyên nhân không?**"),
       rules("Câu nêu nguyên nhân", "The main cause of this is that + mệnh đề | The main cause is that rents are too high.", "This is largely due to + danh từ | due to high rents.", "lead to, result in | High rents lead to empty shops."),
       model("Một cặp khớp nhau", "Đề: người trẻ rời làng quê lên thành phố.",
         "Nguyên nhân | The main cause is that there are few jobs in the countryside apart from farming.",
@@ -185,7 +185,7 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "Chọn giải pháp cụ thể nhất cho nạn kẹt xe trước cổng trường.", ["The government should solve this problem.", "People should be more aware.", "Schools could let each grade finish fifteen minutes apart."], 2, "Có người làm, có việc, có thể hình dung."),
     ] }],
     [
-      { t: "text", title: "Ba câu hỏi cho mỗi giải pháp", body: ["Ai làm? Làm gì? Vì sao nó có tác dụng? Trả lời đủ ba câu là bạn có luôn ba câu viết."] },
+      { t: "text", title: "Ba câu hỏi cho mỗi giải pháp", body: ["**Ai làm? Làm gì? Vì sao nó có tác dụng?** Trả lời đủ ba câu là bạn có luôn ba câu viết."] },
       rules("Ai làm", "Chính quyền thành phố | the city council, local authorities.", "Trường, công ty, cửa hàng | schools, employers, supermarkets.", "Cá nhân | parents, neighbours, each of us."),
       rules("Động từ cho giải pháp", "Khuyến khích | encourage people to walk.", "Cấm, hạn chế | ban cars from the centre, limit the number of.", "Hỗ trợ tiền | pay part of the cost of, lower the tax on.", "Đầu tư | invest in public transport."),
       rules("Nói kết quả", "If + quá khứ, would | If buses came every ten minutes, more people would use them.", "This would | This would make the street safer.", "Thừa nhận giới hạn | This would not end the problem, but it would reduce it."),
@@ -207,7 +207,7 @@ export const WRITING_3: CourseLesson[] = [
 
   lesson(C, "t2-problem-250-tu", "Problem and Solution: viết đủ 250 từ", "Sau buổi này bạn có một bài nguyên nhân và giải pháp hoàn chỉnh, hai phần khớp nhau.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Dạng đề này có cần nêu ý kiến đồng ý hay không đồng ý không?", ["Có", "Không, chỉ cần trả lời hai câu hỏi"], 1, "Mở bài báo trước: this essay sẽ nói nguyên nhân và cách giải quyết, bằng ý cụ thể.")] }],
-    [rules("Mở bài cho dạng này", "Câu 1 | Nêu hiện tượng.", "Câu 2 | Tóm hai nguyên nhân và hướng giải quyết: This is mainly caused by A and B, and both could be reduced if …")],
+    [rules("Mở bài cho dạng này", "Câu 1 | Nêu hiện tượng.", "Câu 2 | **Tóm hai nguyên nhân và hướng giải quyết**: This is mainly caused by A and B, and both could be reduced if …")],
     [compose("Lập dàn ý 8 phút", "Đề: In many countries, small local shops are closing. What are the causes of this, and what can be done to help them?",
       "Hai nguyên nhân. | 1 online shopping: cheaper, delivered to the door. 2 high rents in town centres. | Khác hẳn nhau.",
       "Hai giải pháp khớp. | 1 shops offer what a website cannot: advice, repair, events. 2 council lowers rent or tax for shops owned by one person. | Có người làm.",
@@ -226,8 +226,8 @@ export const WRITING_3: CourseLesson[] = [
       mc("k2", "Do the advantages of this development outweigh the disadvantages?", ["Nêu lợi và hại, không cần ý kiến", "Phải nói bên nào nặng hơn và vì sao"], 1, "outweigh là nặng hơn."),
     ] }],
     [
-      { t: "text", title: "Một chữ outweigh đổi cả bài", body: ["Kiểu 1 chỉ cần hai mặt cân bằng. Kiểu 2 là một đề ý kiến: bạn phải trả lời có hoặc không ngay ở mở bài. Rất nhiều bài kiểu 2 mất điểm vì chỉ liệt kê."] },
-      rules("Cách nói lợi và hại", "Lợi | One clear benefit is that, A further advantage of … is.", "Hại | The main drawback is that, One serious disadvantage is.", "Cho ai? | for employees, for the environment. Nói rõ ai được, ai mất."),
+      { t: "text", title: "Một chữ outweigh đổi cả bài", body: ["Kiểu 1 chỉ cần hai mặt cân bằng. **Kiểu 2 là một đề ý kiến**: bạn phải trả lời **có hoặc không ngay ở mở bài**. Rất nhiều bài kiểu 2 mất điểm vì chỉ liệt kê."] },
+      rules("Cách nói lợi và hại", "Lợi | One clear benefit is that, A further advantage of … is.", "Hại | The main drawback is that, One serious disadvantage is.", "Cho ai? | for employees, for the environment. **Nói rõ ai được, ai mất**."),
       model("Hai mở bài", undefined,
         "Kiểu 1 | Living in a small town is attractive to many people. It offers a quieter and cheaper life, but it also has some drawbacks, especially for those who are looking for work.",
         "Kiểu 2 | More and more people are choosing to live in small towns. I believe that the benefits of this, such as lower costs and cleaner air, clearly outweigh the disadvantages."),
@@ -252,9 +252,9 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "Một đề có ba lợi nhỏ và một hại rất lớn. Kết luận nào hợp lý?", ["Lợi nhiều hơn vì có ba ý", "Hại có thể nặng hơn, tùy mức độ", "Không kết luận được"], 1, "Cân bằng mức độ, không bằng số lượng."),
     ] }],
     [
-      { t: "text", title: "Dùng cái cân, đừng dùng máy đếm", body: ["Muốn nói một bên nặng hơn, bạn cần một lý do để so. Có bốn cái cân dễ dùng dưới đây. Chọn một cái và nói ra."] },
+      { t: "text", title: "Dùng cái cân, đừng dùng máy đếm", body: ["Muốn nói một bên nặng hơn, bạn cần **một lý do để so**. Có bốn cái cân dễ dùng dưới đây. Chọn một cái và nói ra."] },
       rules("Bốn cái cân", "Số người | It affects everyone, whereas the drawback concerns only a few.", "Thời gian | The cost is paid once, but the benefit lasts for decades.", "Mức nghiêm trọng | Losing an hour is annoying, losing your health is not the same.", "Có chữa được không | This problem can be solved with a simple rule."),
-      rules("Khung bài kiểu outweigh", "Mở bài | Trả lời luôn.", "Thân bài 1 | Mặt yếu hơn, kèm câu cho thấy nó nhỏ hoặc chữa được.", "Thân bài 2 | Mặt nặng hơn, hai lý do hoặc một lý do kỹ.", "Kết bài | Nhắc lại cái cân."),
+      rules("Khung bài kiểu outweigh", "Mở bài | Trả lời luôn.", "Thân bài 1 | Mặt yếu hơn, kèm câu cho thấy **nó nhỏ hoặc chữa được**.", "Thân bài 2 | Mặt nặng hơn, hai lý do hoặc một lý do kỹ.", "Kết bài | Nhắc lại cái cân."),
       model("Câu đặt lên cân", undefined,
         "Thời gian | Building a metro line is noisy for three or four years, but the city will use it for a century.",
         "Chữa được | It is true that older workers may find the new system confusing, but a short course would be enough to help them."),
@@ -293,8 +293,8 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "Đề này cần trả lời mấy việc?", ["Một: vì sao", "Hai: vì sao, và bạn nghĩ bạn trên mạng có thay thế được không", "Ba: lợi, hại, giải pháp"], 1, "Mỗi dấu hỏi là một việc."),
     ] }],
     [
-      { t: "text", title: "Mỗi câu hỏi một thân bài", body: ["Dạng này dễ xếp nhất: câu hỏi 1 là thân bài 1, câu hỏi 2 là thân bài 2. Mở bài trả lời ngắn cả hai. Lỗi hay gặp là viết rất kỹ câu đầu rồi chỉ còn hai dòng cho câu sau."] },
-      rules("Các loại câu hỏi", "Vì sao | Why is this the case? Viết nguyên nhân.", "Bạn nghĩ sao | Do you think …? Is this a positive or negative development? Viết ý kiến.", "Làm thế nào | How can …? Viết cách làm.", "Ảnh hưởng | What effects …? Viết hậu quả."),
+      { t: "text", title: "Mỗi câu hỏi một thân bài", body: ["Dạng này dễ xếp nhất: **câu hỏi 1 là thân bài 1, câu hỏi 2 là thân bài 2**. Mở bài trả lời ngắn cả hai. Lỗi hay gặp là viết rất kỹ câu đầu rồi chỉ còn hai dòng cho câu sau."] },
+      rules("Các loại câu hỏi", "Vì sao | Why is this the case? Viết nguyên nhân.", "Bạn nghĩ sao | Do you think …? Is this a positive or negative development? **Viết ý kiến**.", "Làm thế nào | How can …? Viết cách làm.", "Ảnh hưởng | What effects …? Viết hậu quả."),
       model("Mở bài trả lời cả hai", undefined,
         "Hiện tượng | It is true that many people now have only one or two close friends.",
         "Hai câu trả lời | This is mainly because they move and work more than their parents did, and in my opinion online friends can only partly fill the gap."),
@@ -318,9 +318,9 @@ export const WRITING_3: CourseLesson[] = [
       mc("k1", "“Firstly, I like tea. Moreover, it is hot. Furthermore, I drink it. In addition, it is cheap.” Vấn đề là gì?", ["Thiếu từ nối", "Quá nhiều từ nối, ý không liên quan", "Sai chính tả"], 1, "Từ nối không tạo ra mạch ý."),
     ] }],
     [
-      { t: "text", title: "Bốn sợi dây ngoài từ nối", body: ["Tiêu chí Coherence and Cohesion trừ điểm bài dùng từ nối máy móc. Hãy nối bằng chính nội dung: câu sau nhặt lại một thứ ở cuối câu trước."] },
+      { t: "text", title: "Bốn sợi dây ngoài từ nối", body: ["Tiêu chí Coherence and Cohesion trừ điểm bài dùng từ nối máy móc. Hãy nối bằng chính nội dung: **câu sau nhặt lại một thứ ở cuối câu trước**."] },
       rules("Bốn sợi dây", "this, these + danh từ | Many shops closed. This change affected older people most.", "Đại từ | My neighbour runs a farm. He starts work at five.", "Từ cùng nhóm | a repair, a repaired radio, someone who can repair things.", "Nối trong câu | which, because, so that, although."),
-      rules("Từ nối nên giữ", "However | Khi thật sự đổi hướng.", "For example | Trước ví dụ, một lần mỗi đoạn.", "Therefore, As a result | Khi có quan hệ nhân quả thật.", "Quy tắc | Không quá một từ nối đầu câu cho mỗi 2 đến 3 câu."),
+      rules("Từ nối nên giữ", "However | Khi thật sự đổi hướng.", "For example | Trước ví dụ, một lần mỗi đoạn.", "Therefore, As a result | Khi có quan hệ nhân quả thật.", "Quy tắc | **Không quá một từ nối đầu câu cho mỗi 2 đến 3 câu**."),
       model("Trước và sau", "Bản sau chỉ còn một từ nối đầu câu.",
         "Trước | Firstly, cities are noisy. Moreover, people cannot sleep. Therefore, they are tired. Furthermore, they work badly.",
         "Sau | Cities are noisy, and this noise continues at night. People who are woken several times are tired the next day, which makes them work more slowly."),

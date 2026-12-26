@@ -18,6 +18,14 @@ for (const l of COURSE_LESSONS) for (const s of l.steps) for (const [i, b] of s.
   if (ids) assert.ok(new Set(ids).size >= needOf(actsOf(b)), `${l.slug} ${s.id} khối ${i}: câu trùng nhau nên không đủ 60%`);
 }
 
+// **ý cần nhớ**: đủ cặp, và chỉ dùng ở phần lý thuyết vì chỗ khác không tô nổi được
+for (const l of COURSE_LESSONS) for (const b of l.steps.flatMap((s) => s.blocks)) {
+  assert.ok(!/\/[^/]*[ːˈəɪʊɒɔæʌɜθðʃʒŋ][^/]*\//.test(b.title ?? ""), `${l.slug}: tiêu đề bị in hoa nên đừng ghi phiên âm ở "${b.title}"`);
+  const theory = b.t === "text" ? b.body : b.t === "rules" ? b.items.map((i) => i.desc) : [];
+  for (const x of theory) assert.ok(x.split("**").length % 2, `${l.slug}: thiếu dấu ** ở "${x}"`);
+  assert.equal(JSON.stringify(b).split("**").length, theory.join("").split("**").length, `${l.slug}: ** nằm ngoài phần lý thuyết`);
+}
+
 // Chấm câu điền
 const q = { accept: ["4.50"] };
 assert.ok(isRight(q, "4:50") && isRight(q, " 4.50 ") && !isRight(q, "450") && !isRight(q, "") && !isRight(q, undefined));

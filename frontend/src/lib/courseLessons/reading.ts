@@ -18,19 +18,19 @@ export const READING: CourseLesson[] = [
       },
     ],
     [
-      { t: "text", title: "Quét khác đọc lướt ở đâu", body: ["Đọc lướt là đọc nhanh cả đoạn để nắm ý chính. Quét là bạn đã biết mình tìm gì, rồi đưa mắt chạy qua chữ cho tới khi gặp nó, giống như tìm tên mình trong danh sách lớp.", "Muốn quét nhanh, bạn cần một từ dễ nhìn thấy từ xa. Chọn đúng từ đó là xong một nửa."] },
+      { t: "text", title: "Quét khác đọc lướt ở đâu", body: ["**Đọc lướt là đọc nhanh cả đoạn để nắm ý chính**. **Quét là bạn đã biết mình tìm gì**, rồi đưa mắt chạy qua chữ cho tới khi gặp nó, giống như tìm tên mình trong danh sách lớp.", "Muốn quét nhanh, bạn cần **một từ dễ nhìn thấy từ xa**. Chọn đúng từ đó là xong một nửa."] },
       {
         t: "rules", title: "Từ nào dễ dò", items: [
-          { name: "Con số, năm, giá tiền", desc: "Khác hẳn chữ thường nên mắt bắt được ngay. Nhưng số cũng có thể viết bằng chữ: four years." },
-          { name: "Tên người, tên nơi chốn", desc: "Viết hoa và gần như không bao giờ bị thay bằng từ khác." },
-          { name: "Danh từ riêng của chủ đề", desc: "Những từ như glass, volcano, piano khó thay, nên thường giữ nguyên." },
-          { name: "Động từ, tính từ thông dụng", desc: "Đừng dò những từ này. Đề hỏi begin, bài viết start. Đề hỏi large, bài viết huge." },
+          { name: "Con số, năm, giá tiền", desc: "Khác hẳn chữ thường nên mắt bắt được ngay. Nhưng **số cũng có thể viết bằng chữ**: four years." },
+          { name: "Tên người, tên nơi chốn", desc: "Viết hoa và **gần như không bao giờ bị thay bằng từ khác**." },
+          { name: "Danh từ riêng của chủ đề", desc: "Những từ như glass, volcano, piano khó thay, nên **thường giữ nguyên**." },
+          { name: "Động từ, tính từ thông dụng", desc: "**Đừng dò những từ này**. Đề hỏi begin, bài viết start. Đề hỏi large, bài viết huge." },
         ],
       },
       {
         t: "rules", title: "Bốn bước cho mỗi câu", items: [
           { name: "1. Gạch từ dễ dò", desc: "Trong câu hỏi, chọn 1 hoặc 2 từ theo bảng trên." },
-          { name: "2. Đoán loại đáp án", desc: "Chỗ trống cần số, tên người hay một đồ vật? Biết trước thì dừng mắt đúng chỗ." },
+          { name: "2. Đoán loại đáp án", desc: "**Chỗ trống cần số, tên người hay một đồ vật?** Biết trước thì dừng mắt đúng chỗ." },
           { name: "3. Đưa mắt chạy", desc: "Không đọc từng câu. Gặp từ cần tìm thì dừng." },
           { name: "4. Đọc kỹ câu đó và câu bên cạnh", desc: "Đáp án thường nằm ngay trong 2 câu này." },
         ],
@@ -127,14 +127,14 @@ export const READING: CourseLesson[] = [
       },
     ],
     [
-      { t: "text", title: "Bạn không cần biết hết từ", body: ["Bài Reading luôn có từ khó, kể cả với người bản xứ. Đề không kiểm tra bạn thuộc bao nhiêu từ, mà xem bạn có hiểu bài khi thiếu vài từ hay không.", "Trước hết hãy hỏi: từ này có cần cho câu hỏi không? Nếu không, đọc tiếp. Nếu cần, tìm một trong năm manh mối dưới đây."] },
+      { t: "text", title: "Bạn không cần biết hết từ", body: ["Bài Reading luôn có từ khó, kể cả với người bản xứ. Đề không kiểm tra bạn thuộc bao nhiêu từ, mà xem bạn có **hiểu bài khi thiếu vài từ** hay không.", "Trước hết hãy hỏi: **từ này có cần cho câu hỏi không?** Nếu không, đọc tiếp. Nếu cần, tìm một trong năm manh mối dưới đây."] },
       {
         t: "rules", title: "Năm loại manh mối", items: [
-          { name: "Giải thích ngay cạnh", desc: "Sau that is, called, or, hoặc giữa hai dấu phẩy: a dam, that is, a wall across a river." },
-          { name: "Ví dụ", desc: "Sau such as, for example: citrus fruits, such as lemons and oranges." },
-          { name: "Ý ngược lại", desc: "Sau but, unlike, however: Unlike his timid sister, Tom is not afraid of anyone." },
-          { name: "Nguyên nhân và kết quả", desc: "Sau so, because, so … that: The road was so slippery that three cars crashed." },
-          { name: "Các mảnh của từ", desc: "un- và -less là không, re- là làm lại, over- là quá mức, -er thường là người hoặc máy." },
+          { name: "Giải thích ngay cạnh", desc: "Sau **that is, called, or**, hoặc giữa hai dấu phẩy: a dam, that is, a wall across a river." },
+          { name: "Ví dụ", desc: "Sau **such as, for example**: citrus fruits, such as lemons and oranges." },
+          { name: "Ý ngược lại", desc: "Sau **but, unlike, however**: Unlike his timid sister, Tom is not afraid of anyone." },
+          { name: "Nguyên nhân và kết quả", desc: "Sau **so, because, so … that**: The road was so slippery that three cars crashed." },
+          { name: "Các mảnh của từ", desc: "**un- và -less là không, re- là làm lại, over- là quá mức**, -er thường là người hoặc máy." },
         ],
       },
       {
@@ -219,15 +219,15 @@ export const READING: CourseLesson[] = [
       },
     ],
     [
-      { t: "text", title: "Câu dài chỉ là câu ngắn mặc thêm áo", body: ["Mỗi câu có một khung chính: ai hoặc cái gì, và làm gì hoặc thế nào. Người viết học thuật chèn thêm thông tin vào giữa, nên chủ ngữ và động từ bị đẩy ra xa nhau.", "Bạn chỉ cần tháo từng lớp áo ra, đọc khung chính, rồi mới mặc lại."] },
+      { t: "text", title: "Câu dài chỉ là câu ngắn mặc thêm áo", body: ["Mỗi câu có một **khung chính: ai hoặc cái gì, và làm gì hoặc thế nào**. Người viết học thuật chèn thêm thông tin vào giữa, nên chủ ngữ và động từ bị đẩy ra xa nhau.", "Bạn chỉ cần tháo từng lớp áo ra, **đọc khung chính**, rồi mới mặc lại."] },
       {
         t: "rules", title: "Tháo ba lớp áo", items: [
-          { name: "Cụm bắt đầu bằng giới từ", desc: "of, in, on, with, near, from… The price of houses in small towns has risen: khung là The price has risen." },
-          { name: "Cụm who, which, that", desc: "Chúng mô tả danh từ đứng ngay trước. Che lại tới khi gặp động từ thứ hai." },
-          { name: "Phần nằm giữa hai dấu phẩy", desc: "The bridge, built in 1902, is closed: khung là The bridge is closed." },
+          { name: "Cụm bắt đầu bằng giới từ", desc: "of, in, on, with, near, from… The price of houses in small towns has risen: **khung là The price has risen**." },
+          { name: "Cụm who, which, that", desc: "Chúng mô tả danh từ đứng ngay trước. **Che lại tới khi gặp động từ thứ hai**." },
+          { name: "Phần nằm giữa hai dấu phẩy", desc: "The bridge, built in 1902, is closed: **khung là The bridge is closed**." },
         ],
       },
-      { t: "text", title: "Khi chủ ngữ không phải một danh từ", body: ["Chủ ngữ có thể là cả một cụm hành động: Learning to cook saves money. Hoặc cả một mệnh đề: What she said surprised me. Khi câu mở đầu bằng V-ing hoặc What, hãy đi tìm động từ chính trước."] },
+      { t: "text", title: "Khi chủ ngữ không phải một danh từ", body: ["Chủ ngữ có thể là cả một cụm hành động: Learning to cook saves money. Hoặc cả một mệnh đề: What she said surprised me. Khi câu mở đầu bằng V-ing hoặc What, **hãy đi tìm động từ chính trước**."] },
       {
         t: "demo", title: "Thu gọn một câu ba dòng",
         sentences: [

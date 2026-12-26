@@ -26,7 +26,7 @@ export const PRONUNCIATION_01: CourseLesson = {
     },
     {
       id: "bai-giang", name: "Bài giảng ngắn", minutes: 8, blocks: [
-        { t: "text", title: "Hai âm, không phải một âm đọc dài hay ngắn", body: ["Tiếng Việt chỉ có một âm i, nên người Việt hay đọc sheep và ship giống hệt nhau. Kéo dài hơn thôi chưa đủ, vì miệng và lưỡi của hai âm này đặt khác nhau."] },
+        { t: "text", title: "Hai âm, không phải một âm đọc dài hay ngắn", body: ["Tiếng Việt chỉ có một âm i, nên người Việt hay đọc sheep và ship giống hệt nhau. **Kéo dài hơn thôi chưa đủ**, vì **miệng và lưỡi của hai âm này đặt khác nhau**."] },
         {
           t: "sounds", items: [
             { ipa: "/iː/", name: "Âm dài", mouth: "wide", how: "Kéo hai khóe môi sang hai bên như đang cười. Nâng lưỡi lên cao và ra trước. Giữ âm lâu một chút.", examples: ["sheep", "seat", "tea"], spelling: "Hay viết là ee, ea: green, tea. Có khi là ie, eo, i: people, machine." },
@@ -34,9 +34,9 @@ export const PRONUNCIATION_01: CourseLesson = {
           ],
         },
         { t: "rules", title: "Tự kiểm tra trong 10 giây", items: [
-          { name: "Soi gương", desc: "Đọc sheep: môi kéo ngang. Đọc ship: môi gần như không động." },
-          { name: "Đọc liền ba từ i, ê, ship", desc: "Âm trong ship phải nằm giữa hai âm đầu. Nếu nghe giống hệt i là lưỡi còn cao." },
-          { name: "Đừng bỏ âm cuối", desc: "sheep và ship đều kết thúc bằng /p/. Mím môi lại ở cuối từ." },
+          { name: "Soi gương", desc: "Đọc sheep: **môi kéo ngang**. Đọc ship: **môi gần như không động**." },
+          { name: "Đọc liền ba từ i, ê, ship", desc: "Âm trong ship phải nằm giữa hai âm đầu. **Nếu nghe giống hệt i là lưỡi còn cao**." },
+          { name: "Đừng bỏ âm cuối", desc: "sheep và ship đều kết thúc bằng /p/. **Mím môi lại ở cuối từ**." },
         ] },
       ],
     },

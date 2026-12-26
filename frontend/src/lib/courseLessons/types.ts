@@ -40,6 +40,7 @@ export type MapItem = [kind: "road" | "water" | "green" | "building", x: number,
 export type Line = { en: string; vi: string; voice?: Voice };
 export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
+  /** `body` và `desc` của rules: đặt ý cần nhớ giữa **hai dấu sao** để tô nổi, mỗi đoạn 1 cụm ngắn là đủ */
   | { t: "text"; title?: string; body: string[] }
   | { t: "rules"; title: string; items: { name: string; desc: string }[] }
   /** Đọc trong giới hạn giờ rồi trả lời, hết giờ thì che bài */

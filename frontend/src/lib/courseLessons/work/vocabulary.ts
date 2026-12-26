@@ -130,7 +130,7 @@ const blank = (w: Word) => fill("", `${w.ex.replace(new RegExp(`\\b${w.en}\\b`, 
 export const WORK_VOCABULARY: CourseLesson[] = [
   ...TOPICS.map(([slug, list], n) => base(slug, [
     n === 0
-      ? [{ t: "text", title: "Vì sao học thẻ rồi còn phải ôn?", body: ["Học 12 từ hôm nay, vài ngày sau bạn sẽ quên quá nửa. Ôn lại đúng lúc sắp quên thì nhớ lâu hơn nhiều so với học dồn một lần.", "Bạn chỉ cần bấm Nhớ hoặc Chưa nhớ. Nhớ thì từ đó quay lại sau 1 ngày, 6 ngày, rồi thưa dần. Quên thì mai gặp lại."] }]
+      ? [{ t: "text", title: "Vì sao học thẻ rồi còn phải ôn?", body: ["Học 12 từ hôm nay, vài ngày sau bạn sẽ quên quá nửa. **Ôn lại đúng lúc sắp quên** thì nhớ lâu hơn nhiều so với học dồn một lần.", "Bạn chỉ cần bấm Nhớ hoặc Chưa nhớ. Nhớ thì từ đó quay lại **sau 1 ngày, 6 ngày, rồi thưa dần**. Quên thì mai gặp lại."] }]
       : [{ t: "cards", mode: "review", words: TOPICS.slice(0, n).flatMap(([, l]) => l) }],
     [{ t: "cards", mode: "learn", words: list }],
     [

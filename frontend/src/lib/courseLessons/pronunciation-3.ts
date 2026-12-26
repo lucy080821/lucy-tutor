@@ -19,11 +19,11 @@ export const PRONUNCIATION_3: CourseLesson[] = [
       ask("k3", "She works at a bank.", "She works at a bank.", ["at, a", "works, bank"], 1, "works và bank mang nghĩa.", "a"),
     ] }],
     [
-      { t: "text", title: "Tiếng Anh có từ mạnh, từ nhẹ", body: ["Tiếng Việt đọc các tiếng khá đều nhau. Nếu mang nhịp đó sang tiếng Anh, câu nghe như đếm từng từ, và người nghe không biết từ nào quan trọng.", "Hãy tưởng tượng bạn gửi một tin nhắn thật ngắn: SHOP CLOSED. NEED WATER. Những từ bạn giữ lại chính là những từ cần nhấn."] },
+      { t: "text", title: "Tiếng Anh có từ mạnh, từ nhẹ", body: ["Tiếng Việt đọc các tiếng khá đều nhau. Nếu mang nhịp đó sang tiếng Anh, câu nghe như đếm từng từ, và **người nghe không biết từ nào quan trọng**.", "Hãy tưởng tượng bạn gửi một tin nhắn thật ngắn: SHOP CLOSED. NEED WATER. **Những từ bạn giữ lại chính là những từ cần nhấn**."] },
       { t: "rules", title: "Nhấn từ nào?", items: [
-        { name: "Từ mang nghĩa: nhấn", desc: "Danh từ, động từ chính, tính từ, trạng từ, từ để hỏi, từ phủ định: bank, works, cheap, never, where, don't." },
-        { name: "Từ nối câu: đọc lướt", desc: "a, the, to, of, at, and, but, is, are, can, my, him. Đọc nhanh và nhẹ." },
-        { name: "Từ mới nhất mạnh nhất", desc: "Khi câu nói bình thường, từ mang nghĩa cuối cùng thường mạnh nhất: She works at a BANK." },
+        { name: "Từ mang nghĩa: nhấn", desc: "**Danh từ, động từ chính, tính từ, trạng từ, từ để hỏi, từ phủ định**: bank, works, cheap, never, where, don't." },
+        { name: "Từ nối câu: đọc lướt", desc: "a, the, to, of, at, and, but, is, are, can, my, him. **Đọc nhanh và nhẹ**." },
+        { name: "Từ mới nhất mạnh nhất", desc: "Khi câu nói bình thường, **từ mang nghĩa cuối cùng thường mạnh nhất**: She works at a BANK." },
       ] },
       { t: "rules", title: "Đổi chỗ nhấn là đổi ý", items: [
         { name: "I ordered TEA.", desc: "Tôi gọi trà, không phải cà phê." },
@@ -76,16 +76,16 @@ export const PRONUNCIATION_3: CourseLesson[] = [
       dictate("k3", "Can you ___?", "Can you pick it up?", ["pick it up"], "Nghe như pi-ki-tup: pick it up.", "a"),
     ] }],
     [
-      { t: "text", title: "Ranh giới từ biến mất khi nói", body: ["Trên giấy có khoảng trắng giữa các từ, trong lời nói thì không. Đây là lý do bạn đọc thì hiểu mà nghe lại không ra.", "Nối âm không phải nói nhanh. Bạn vẫn nói chậm được, chỉ là không ngắt hơi giữa các từ trong cùng một cụm."] },
+      { t: "text", title: "Ranh giới từ biến mất khi nói", body: ["Trên giấy có khoảng trắng giữa các từ, **trong lời nói thì không**. Đây là lý do bạn đọc thì hiểu mà nghe lại không ra.", "Nối âm không phải nói nhanh. Bạn vẫn nói chậm được, chỉ là **không ngắt hơi giữa các từ trong cùng một cụm**."] },
       { t: "rules", title: "Ba kiểu nối hay gặp", items: [
-        { name: "Phụ âm sang nguyên âm", desc: "Kéo phụ âm cuối sang từ sau: turn off thành tur-noff, an egg thành a-negg. Đây là kiểu gặp nhiều nhất." },
-        { name: "Hai phụ âm giống nhau", desc: "Đọc một lần nhưng giữ lâu hơn: good day, big game, this story." },
-        { name: "Nguyên âm sang nguyên âm", desc: "Chèn một âm lướt nhỏ. Sau môi tròn là /w/: go out nghe như go-wout. Sau môi dẹt là /j/: I am nghe như I-yam." },
+        { name: "Phụ âm sang nguyên âm", desc: "**Kéo phụ âm cuối sang từ sau**: turn off thành tur-noff, an egg thành a-negg. Đây là kiểu gặp nhiều nhất." },
+        { name: "Hai phụ âm giống nhau", desc: "**Đọc một lần nhưng giữ lâu hơn**: good day, big game, this story." },
+        { name: "Nguyên âm sang nguyên âm", desc: "Chèn một âm lướt nhỏ. **Sau môi tròn là /w/**: go out nghe như go-wout. **Sau môi dẹt là /j/**: I am nghe như I-yam." },
       ] },
       { t: "rules", title: "Lưu ý", items: [
         { name: "Nhìn âm, không nhìn chữ", desc: "an hour nối được vì chữ h không đọc. a university không nối kiểu này vì từ sau bắt đầu bằng âm /j/." },
-        { name: "Âm r trong giọng Anh", desc: "Bình thường r cuối từ không đọc, nhưng trước nguyên âm thì hiện ra: far away nghe như fa-raway." },
-        { name: "Âm cuối phải có trước đã", desc: "Nếu bạn nuốt âm cuối thì không có gì để nối. Xem lại buổi Âm cuối nếu cần." },
+        { name: "Âm r trong giọng Anh", desc: "Bình thường r cuối từ không đọc, nhưng **trước nguyên âm thì hiện ra**: far away nghe như fa-raway." },
+        { name: "Âm cuối phải có trước đã", desc: "Nếu bạn **nuốt âm cuối thì không có gì để nối**. Xem lại buổi Âm cuối nếu cần." },
       ] },
     ],
     [
@@ -134,17 +134,17 @@ export const PRONUNCIATION_3: CourseLesson[] = [
       ask("k3", "Bạn nghe thấy từ nào?", "I can swim.", ["can", "can't"], 0, "can lướt qua, swim mới là từ mạnh.", "a"),
     ] }],
     [
-      { t: "text", title: "Một từ, hai cách đọc", body: ["Các từ nhỏ như can, to, of có một dạng mạnh khi đứng riêng và một dạng yếu khi nằm trong câu. Từ điển thường ghi cả hai.", "Phần lớn thời gian người ta dùng dạng yếu, và nguyên âm gần như luôn thành /ə/. Đọc dạng mạnh ở mọi chỗ không sai, nhưng câu nghe cứng và người nghe tưởng bạn đang nhấn từ đó."] },
+      { t: "text", title: "Một từ, hai cách đọc", body: ["Các từ nhỏ như can, to, of có một **dạng mạnh khi đứng riêng và một dạng yếu khi nằm trong câu**. Từ điển thường ghi cả hai.", "Phần lớn thời gian người ta dùng dạng yếu, và **nguyên âm gần như luôn thành /ə/**. Đọc dạng mạnh ở mọi chỗ không sai, nhưng câu nghe cứng và người nghe tưởng bạn đang nhấn từ đó."] },
       { t: "rules", title: "Các từ gặp nhiều nhất", items: [
         { name: "can", desc: "Mạnh /kæn/, yếu /kən/: I can SWIM." }, { name: "to", desc: "Mạnh /tuː/, yếu /tə/: I want to GO." },
         { name: "of", desc: "Mạnh /ɒv/, yếu /əv/: a cup of TEA." }, { name: "and", desc: "Mạnh /ænd/, yếu /ən/: fish and CHIPS." },
         { name: "for", desc: "Mạnh /fɔː/, yếu /fə/: wait for ME." }, { name: "at", desc: "Mạnh /æt/, yếu /ət/: at HOME." },
-        { name: "him, her", desc: "Trong câu thường mất âm h: tell him nghe như tel-lim." },
+        { name: "him, her", desc: "Trong câu thường **mất âm h**: tell him nghe như tel-lim." },
       ] },
       { t: "rules", title: "Khi nào đọc dạng mạnh?", items: [
         { name: "Ở cuối câu", desc: "Yes, I CAN. What are you looking AT?" },
         { name: "Khi muốn nhấn", desc: "I CAN do it! (Tôi làm được thật mà.)" },
-        { name: "Dạng phủ định", desc: "can't luôn mạnh: /kɑːnt/ giọng Anh. Nghe thấy âm a dài và rõ là can't." },
+        { name: "Dạng phủ định", desc: "**can't luôn mạnh**: /kɑːnt/ giọng Anh. Nghe thấy âm a dài và rõ là can't." },
       ] },
     ],
     [
@@ -192,10 +192,10 @@ export const PRONUNCIATION_3: CourseLesson[] = [
       ask("k2", "Người này đang làm gì?", "You're from London.", ["Kể", "Hỏi"], 0, "Giọng đi xuống ở London: nói một điều đã biết.", "b") /* phải khác giọng k1: tên file mp3 không phân biệt dấu ? */,
     ] }],
     [
-      { t: "text", title: "Giọng lên xuống nằm ở cả câu, không ở từng từ", body: ["Tiếng Việt dùng cao thấp để phân biệt từ: ma, má, mạ. Tiếng Anh dùng cao thấp để cho biết thái độ: đã nói xong chưa, chắc hay chưa chắc, đang kể hay đang hỏi.", "Chỗ đổi giọng nằm ở từ được nhấn cuối cùng. Phần trước đó giữ bình thường. Người Việt hay thêm dấu sắc cho mọi âm cuối, nghe như đang hỏi suốt."] },
+      { t: "text", title: "Giọng lên xuống nằm ở cả câu, không ở từng từ", body: ["Tiếng Việt dùng cao thấp để phân biệt từ: ma, má, mạ. **Tiếng Anh dùng cao thấp để cho biết thái độ**: đã nói xong chưa, chắc hay chưa chắc, đang kể hay đang hỏi.", "Chỗ đổi giọng nằm ở **từ được nhấn cuối cùng**. Phần trước đó giữ bình thường. Người Việt hay thêm dấu sắc cho mọi âm cuối, nghe như đang hỏi suốt."] },
       { t: "rules", title: "Xuống giọng ↘: đã xong, chắc chắn", items: [
         { name: "Câu kể", desc: "I live in Hue. ↘" },
-        { name: "Câu hỏi có từ để hỏi", desc: "Where do you live? ↘ Dễ sai: nhiều người nghĩ câu hỏi nào cũng lên giọng." },
+        { name: "Câu hỏi có từ để hỏi", desc: "Where do you live? ↘ Dễ sai: **nhiều người nghĩ câu hỏi nào cũng lên giọng**." },
         { name: "Yêu cầu, lời chào", desc: "Come in. ↘ Good morning. ↘" },
       ] },
       { t: "rules", title: "Lên giọng ↗: chưa xong, đang chờ", items: [

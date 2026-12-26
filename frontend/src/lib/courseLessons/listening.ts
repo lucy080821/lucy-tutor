@@ -103,18 +103,18 @@ export const LISTENING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Điểm dễ lấy nhất của bài Listening", body: ["Part 1 của bài thi luôn có số: giá tiền, ngày, giờ, số điện thoại. Người nói đọc rõ và khá chậm. Bạn chỉ mất điểm khi chưa quen cách người Anh đọc số."] },
+      { t: "text", title: "Điểm dễ lấy nhất của bài Listening", body: ["Part 1 của bài thi luôn có **số: giá tiền, ngày, giờ, số điện thoại**. Người nói đọc rõ và khá chậm. Bạn chỉ mất điểm khi chưa quen cách người Anh đọc số."] },
       {
         t: "rules", title: "Cách người Anh đọc số", items: [
-          { name: "Số điện thoại", desc: "Đọc từng số, nghỉ theo nhóm. Số 0 đọc là oh. Hai số giống nhau đọc là double: double seven là 77." },
+          { name: "Số điện thoại", desc: "Đọc từng số, nghỉ theo nhóm. **Số 0 đọc là oh**. Hai số giống nhau đọc là double: **double seven là 77**." },
           { name: "Giờ", desc: "quarter past four là 4.15, half past six là 6.30, quarter to nine là 8.45." },
-          { name: "Ngày", desc: "the twenty-third of March. Viết 23 March hoặc March 23 đều được. Tên tháng viết hoa." },
-          { name: "Năm", desc: "Đọc thành hai cặp: nineteen ninety-eight là 1998, twenty fifteen là 2015." },
-          { name: "Giá tiền", desc: "four pounds fifty là £4.50. Đề đã in sẵn £ thì bạn chỉ viết số." },
+          { name: "Ngày", desc: "the twenty-third of March. Viết 23 March hoặc March 23 đều được. **Tên tháng viết hoa**." },
+          { name: "Năm", desc: "**Đọc thành hai cặp**: nineteen ninety-eight là 1998, twenty fifteen là 2015." },
+          { name: "Giá tiền", desc: "four pounds fifty là £4.50. Đề đã in sẵn £ thì bạn **chỉ viết số**." },
           { name: "Số trăm", desc: "Người Anh thêm and: a hundred and seventeen là 117." },
         ],
       },
-      { t: "text", title: "Phân biệt -teen và -ty", body: ["-teen: nhấn mạnh phần cuối, kéo dài, có âm n. -ty: nhấn phần đầu, phần cuối đọc rất gọn.", "Nếu vẫn chưa chắc, hãy viết cả hai số ra nháp. Người nói thường nhắc lại hoặc thêm một chi tiết giúp bạn chọn, ví dụ: No, the sixteenth. It's a Tuesday."] },
+      { t: "text", title: "Phân biệt -teen và -ty", body: ["-teen: **nhấn mạnh phần cuối, kéo dài, có âm n**. -ty: **nhấn phần đầu**, phần cuối đọc rất gọn.", "Nếu vẫn chưa chắc, hãy **viết cả hai số ra nháp**. Người nói thường nhắc lại hoặc thêm một chi tiết giúp bạn chọn, ví dụ: No, the sixteenth. It's a Tuesday."] },
     ],
     [{
       t: "quiz", title: "Nghe và ghi lại", intro: "Nghe tối đa 2 lần, gõ câu trả lời bằng số. Bấm Chậm chỉ khi thật sự cần.", qs: [
@@ -157,7 +157,7 @@ export const LISTENING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Người nói sẽ đánh vần giúp bạn", body: ["Trong Part 1, tên người hoặc tên phố lạ gần như luôn được đánh vần, thường chỉ một lần. Tên quen như Mary hay London thì không, bạn phải tự viết đúng.", "Sai một chữ cái là mất điểm cả câu. Vì vậy hãy viết ngay khi nghe, đừng chờ hết rồi mới nhớ lại."] },
+      { t: "text", title: "Người nói sẽ đánh vần giúp bạn", body: ["Trong Part 1, tên người hoặc tên phố lạ **gần như luôn được đánh vần, thường chỉ một lần**. Tên quen như Mary hay London thì không, bạn phải tự viết đúng.", "Sai một chữ cái là mất điểm cả câu. Vì vậy hãy **viết ngay khi nghe**, đừng chờ hết rồi mới nhớ lại."] },
       {
         t: "rules", title: "Những chữ người Việt hay nhầm", items: [
           { name: "A, E, I", desc: "A /eɪ/ vần với day. E /iː/ vần với see. I /aɪ/ vần với my." },
@@ -169,9 +169,9 @@ export const LISTENING: CourseLesson[] = [
         ],
       },
       { t: "rules", title: "Email và địa chỉ", items: [
-        { name: "at, dot", desc: "at là @, dot là dấu chấm. all one word là viết liền, không cách." },
-        { name: "Tên phố", desc: "Road, Street, Avenue, Lane. Viết hoa chữ đầu của tên riêng." },
-        { name: "Postcode", desc: "Ở Anh, mã bưu điện có cả chữ và số, ví dụ BV7 3PE. Người nói đọc từng ký tự." },
+        { name: "at, dot", desc: "at là @, dot là dấu chấm. all one word là **viết liền, không cách**." },
+        { name: "Tên phố", desc: "Road, Street, Avenue, Lane. **Viết hoa chữ đầu** của tên riêng." },
+        { name: "Postcode", desc: "Ở Anh, mã bưu điện **có cả chữ và số**, ví dụ BV7 3PE. Người nói đọc từng ký tự." },
       ] },
     ],
     [{
@@ -213,12 +213,12 @@ export const LISTENING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "30 giây trước khi nghe quan trọng nhất", body: ["Bài thi cho bạn thời gian đọc câu hỏi. Đừng chỉ đọc lướt. Với mỗi chỗ trống, hãy tự hỏi: số, tên, ngày, hay đồ vật? Khi biết mình chờ gì, tai bạn sẽ tự bắt được."] },
+      { t: "text", title: "30 giây trước khi nghe quan trọng nhất", body: ["Bài thi cho bạn thời gian đọc câu hỏi. Đừng chỉ đọc lướt. Với mỗi chỗ trống, hãy tự hỏi: **số, tên, ngày, hay đồ vật?** Khi biết mình chờ gì, tai bạn sẽ tự bắt được."] },
       {
         t: "rules", title: "Bốn bẫy hay gặp ở Part 1", items: [
-          { name: "Người nói đổi ý", desc: "Nghe Actually, Oh hold on, Sorry I mean, Make that… thì đáp án là thứ đứng sau." },
-          { name: "Có hai lựa chọn", desc: "Người nói nhắc cả hai, rồi mới chọn một. Chờ câu chốt." },
-          { name: "Quá số từ", desc: "NO MORE THAN ONE WORD mà bạn viết a dishwasher là sai. Chỉ viết dishwasher." },
+          { name: "Người nói đổi ý", desc: "Nghe Actually, Oh hold on, Sorry I mean, Make that… thì **đáp án là thứ đứng sau**." },
+          { name: "Có hai lựa chọn", desc: "Người nói nhắc cả hai, rồi mới chọn một. **Chờ câu chốt**." },
+          { name: "Quá số từ", desc: "NO MORE THAN ONE WORD mà bạn viết a dishwasher là sai. **Chỉ viết dishwasher**." },
           { name: "Thiếu s số nhiều", desc: "Nghe towels mà viết towel là mất điểm." },
         ],
       },
@@ -278,7 +278,7 @@ export const LISTENING: CourseLesson[] = [
       ],
     }],
     [
-      { t: "text", title: "Nghe đúng chữ chưa chắc đã đúng đáp án", body: ["Người ra đề hiếm khi để người nói đọc y nguyên câu hỏi. Nếu bạn nghe được một từ giống hệt trong đáp án, hãy cẩn thận: đó thường là bẫy.", "Việc của bạn là nghe ý, không nghe chữ."] },
+      { t: "text", title: "Nghe đúng chữ chưa chắc đã đúng đáp án", body: ["Người ra đề hiếm khi để người nói đọc y nguyên câu hỏi. Nếu bạn **nghe được một từ giống hệt trong đáp án**, hãy cẩn thận: đó **thường là bẫy**.", "Việc của bạn là **nghe ý, không nghe chữ**."] },
       {
         t: "rules", title: "Bốn cách đề đổi chữ", items: [
           { name: "Từ cùng nghĩa", desc: "children thành kids, begin thành start, ill thành not well." },
@@ -289,8 +289,8 @@ export const LISTENING: CourseLesson[] = [
       },
       {
         t: "rules", title: "Gạch từ khóa thế nào", items: [
-          { name: "Từ ít bị thay", desc: "Tên riêng, con số, danh từ cụ thể như goats, river. Dùng chúng để biết người nói đã tới câu nào." },
-          { name: "Từ dễ bị thay", desc: "Động từ, tính từ. Gạch rồi nghĩ sẵn một cách nói khác trước khi nghe." },
+          { name: "Từ ít bị thay", desc: "**Tên riêng, con số, danh từ cụ thể** như goats, river. Dùng chúng để biết người nói đã tới câu nào." },
+          { name: "Từ dễ bị thay", desc: "Động từ, tính từ. Gạch rồi **nghĩ sẵn một cách nói khác** trước khi nghe." },
         ],
       },
     ],

@@ -31,12 +31,12 @@ export const PRONUNCIATION_00: CourseLesson[] = [
       mc("k3", "Từ nào có chữ k không được đọc lên?", ["keep", "know", "kind"], 1, "know đọc là /nəʊ/, giống hệt no."),
     ])],
     [
-      explain("Vì sao phát âm quan trọng?", "Bạn có thể thuộc nhiều từ và nắm chắc ngữ pháp mà người nghe vẫn hỏi lại, vì họ không nhận ra từ bạn vừa nói. Phát âm là phần nối giữa từ bạn biết và từ người khác nghe được.", "Mục tiêu của khóa này là nói rõ để ai cũng hiểu. Bạn không cần nói giống hệt người Anh hay người Mỹ, và có giọng Việt là chuyện bình thường."),
+      explain("Vì sao phát âm quan trọng?", "Bạn có thể thuộc nhiều từ và nắm chắc ngữ pháp mà người nghe vẫn hỏi lại, vì họ không nhận ra từ bạn vừa nói. Phát âm là **phần nối giữa từ bạn biết và từ người khác nghe được**.", "Mục tiêu của khóa này là **nói rõ để ai cũng hiểu**. Bạn không cần nói giống hệt người Anh hay người Mỹ, và có giọng Việt là chuyện bình thường."),
       rows("Học phát âm được gì?",
-        "Người khác hiểu ngay | Gọi soup (súp) mà nghe thành soap (xà phòng) là câu chuyện rẽ sang hướng khác. Sai một âm có thể thành một từ khác.",
-        "Nghe tốt hơn | Nếu bạn vẫn đọc sai một từ trong đầu, bạn khó nhận ra nó khi người khác đọc đúng. Sửa cách đọc là sửa luôn tai nghe.",
-        "Tự học được từ mới | Biết đọc phiên âm thì tra từ điển là đọc được, không phải chờ ai đọc mẫu.",
-        "Có ích khi đi thi | Trong IELTS Speaking, phát âm là một trong bốn tiêu chí chấm, chiếm một phần tư điểm."),
+        "Người khác hiểu ngay | Gọi soup (súp) mà nghe thành soap (xà phòng) là câu chuyện rẽ sang hướng khác. **Sai một âm có thể thành một từ khác**.",
+        "Nghe tốt hơn | Nếu bạn vẫn đọc sai một từ trong đầu, bạn khó nhận ra nó khi người khác đọc đúng. **Sửa cách đọc là sửa luôn tai nghe**.",
+        "Tự học được từ mới | Biết đọc phiên âm thì **tra từ điển là đọc được**, không phải chờ ai đọc mẫu.",
+        "Có ích khi đi thi | Trong IELTS Speaking, phát âm là một trong bốn tiêu chí chấm, chiếm **một phần tư điểm**."),
       rows("Khóa học đi theo đường nào?",
         "Module 1 | Làm quen: bảng IPA, cách đặt môi lưỡi, âm tiết, trọng âm. Học tự do, không cần tài khoản.",
         "Module 2 đến 5 | Học lần lượt 44 âm, mỗi buổi 2 âm dễ nhầm với nhau. Cuối module có bài kiểm tra.",
@@ -47,7 +47,7 @@ export const PRONUNCIATION_00: CourseLesson[] = [
       rows("Mỗi buổi có 6 bước",
         "Khởi động | Nghe thử xem tai bạn đang ở đâu.",
         "Bài giảng ngắn | Biết đặt môi và lưỡi ở đâu.",
-        "Luyện từng bước | Nghe mẫu, đọc theo, ghi âm. Máy cho biết nó nghe ra từ gì.",
+        "Luyện từng bước | **Nghe mẫu, đọc theo, ghi âm**. Máy cho biết nó nghe ra từ gì.",
         "Làm bài có chấm | Vài câu nghe và vài câu đọc to.",
         "Chữa bài | Xem vì sao đúng, vì sao sai.",
         "Bài về nhà | Vài câu đọc mỗi ngày, chừng 5 phút."),
@@ -70,11 +70,11 @@ export const PRONUNCIATION_00: CourseLesson[] = [
       mc("k3", "Từ car có âm nào?", ["/ɑː/ dài", "/ʌ/ ngắn"], 0, "car /kɑː/: há miệng, kéo dài.", { say: { text: "car", voice: "a" } }),
     ])],
     [
-      explain("Bảng IPA là gì?", "Tiếng Anh có 26 chữ cái nhưng khoảng 44 âm, nên chữ viết không đủ để ghi cách đọc. IPA là bộ ký hiệu ghi âm: mỗi ký hiệu chỉ đứng cho một âm. Từ điển đặt phiên âm giữa hai dấu gạch chéo, ví dụ sheep /ʃiːp/.", "Khóa này dùng giọng Anh. Giọng Mỹ có vài âm khác, nhưng bảng ký hiệu đọc theo cùng một cách. Buổi này học nguyên âm, buổi sau học phụ âm."),
+      explain("Bảng IPA là gì?", "Tiếng Anh có 26 chữ cái nhưng khoảng 44 âm, nên chữ viết không đủ để ghi cách đọc. IPA là bộ ký hiệu ghi âm: **mỗi ký hiệu chỉ đứng cho một âm**. Từ điển đặt phiên âm giữa hai dấu gạch chéo, ví dụ sheep /ʃiːp/.", "**Khóa này dùng giọng Anh**. Giọng Mỹ có vài âm khác, nhưng bảng ký hiệu đọc theo cùng một cách. Buổi này học nguyên âm, buổi sau học phụ âm."),
       { t: "ipa", title: "20 nguyên âm, bấm vào ô nào nghe ô đó", intro: "Máy đọc một từ có âm đó, chữ gạch chân là chỗ mang âm. Bấm nghe hết một lượt, chưa cần nhớ ngay.", groups: VOWELS },
     ],
     [
-      rows("6 ký hiệu nhìn lạ", "/æ/ | a trong bad. Miệng mở rộng, nằm giữa e và a.", "/ʌ/ | u trong cup. Gần với ă của tiếng Việt.", "/ɒ/ | o trong hot. Gọn, môi hơi tròn.", "/ɔː/ | oor trong door. Môi tròn, kéo dài.", "/ɜː/ | ir trong bird. Âm ơ kéo dài.", "/ə/ | a trong about. Âm ơ rất ngắn và nhẹ, gặp nhiều nhất trong tiếng Anh."),
+      rows("6 ký hiệu nhìn lạ", "/æ/ | a trong bad. Miệng mở rộng, nằm giữa e và a.", "/ʌ/ | u trong cup. Gần với ă của tiếng Việt.", "/ɒ/ | o trong hot. Gọn, môi hơi tròn.", "/ɔː/ | oor trong door. Môi tròn, kéo dài.", "/ɜː/ | ir trong bird. Âm ơ kéo dài.", "/ə/ | a trong about. Âm ơ rất ngắn và nhẹ, **gặp nhiều nhất trong tiếng Anh**."),
       quiz("Phiên âm này là từ nào?", "Quên ký hiệu nào thì quay lại bảng ở bước trước.", [
         mc("p1", "/bed/", ["bad", "bed", "bird"], 1, "/e/ là e trong bed: cái giường."),
         mc("p2", "/bɜːd/", ["bed", "bad", "bird"], 2, "/ɜː/ là âm ơ dài: bird, con chim."),
@@ -108,8 +108,8 @@ export const PRONUNCIATION_00: CourseLesson[] = [
       rows("8 ký hiệu nhìn lạ", "/ʃ/ | sh trong she", "/ʒ/ | si trong vision, giống /ʃ/ nhưng cổ họng rung", "/tʃ/ | ch trong cheap", "/dʒ/ | j trong job", "/θ/ | th trong think, không rung", "/ð/ | th trong this, có rung", "/ŋ/ | ng trong sing", "/j/ | y trong yes. Đừng nhầm với chữ j."),
     ],
     [
-      rows("Cách đọc một phiên âm: computer /kəmˈpjuːtə/", "Dấu ˈ | Âm tiết ngay sau dấu này đọc mạnh nhất: kəm-PJUː-tə.", "Dấu ː | Âm ngay trước dấu này đọc dài: /uː/.", "Ký hiệu /ə/ | Âm ơ rất ngắn và nhẹ, chỉ có ở âm tiết không nhấn.", "Chữ không đọc | Chữ r ở cuối computer không có trong phiên âm giọng Anh, nên không đọc."),
-      rows("Tra từ điển trong 4 bước", "1. Chọn đúng từ điển | Cambridge, Oxford và Longman đều có bản miễn phí trên web, có phiên âm và giọng đọc.", "2. Tìm nhãn UK | UK là giọng Anh, US là giọng Mỹ. Khóa này theo UK.", "3. Tự đọc trước | Đọc phiên âm từ trái sang phải, tìm dấu ˈ để biết nhấn vào đâu.", "4. Rồi mới bấm loa | So với bản bạn vừa đọc. Tự đoán trước sẽ nhớ lâu hơn nghe luôn."),
+      rows("Cách đọc phiên âm của từ computer", "Dấu ˈ | **Âm tiết ngay sau dấu này đọc mạnh nhất**: kəm-PJUː-tə.", "Dấu ː | Âm ngay trước dấu này đọc dài: /uː/.", "Ký hiệu /ə/ | Âm ơ rất ngắn và nhẹ, **chỉ có ở âm tiết không nhấn**.", "Chữ không đọc | Chữ r ở cuối computer không có trong phiên âm giọng Anh, **nên không đọc**."),
+      rows("Tra từ điển trong 4 bước", "1. Chọn đúng từ điển | Cambridge, Oxford và Longman đều có bản miễn phí trên web, có phiên âm và giọng đọc.", "2. Tìm nhãn UK | **UK là giọng Anh, US là giọng Mỹ**. Khóa này theo UK.", "3. Tự đọc trước | Đọc phiên âm từ trái sang phải, **tìm dấu ˈ để biết nhấn vào đâu**.", "4. Rồi mới bấm loa | So với bản bạn vừa đọc. **Tự đoán trước sẽ nhớ lâu hơn** nghe luôn."),
       quiz("Đọc phiên âm, tìm từ", "Đọc chậm từng ký hiệu từ trái sang phải.", [
         mc("p1", "/θɪn/", ["tin", "thin", "sin"], 1, "/θ/ là th không rung: thin, mỏng."),
         mc("p2", "/tʃeə/", ["share", "chair", "there"], 1, "/tʃ/ là ch, /eə/ như trong hair: chair, cái ghế."),
@@ -132,13 +132,13 @@ export const PRONUNCIATION_00: CourseLesson[] = [
   ], [2, 8, 7, 6, 1, 1]),
 
   start("moi-luoi-hoi-rung", "Môi, lưỡi, hơi và độ rung", "Sau buổi này bạn biết bốn thứ tạo ra một âm, và tự sửa được khi đọc chưa đúng.", [
-    [talk("Đặt hai ngón tay lên cổ họng. Kéo dài sssss rồi zzzzz. Một âm làm tay bạn rung, một âm thì không. Đó là khác biệt duy nhất giữa hai âm này."), quiz("Âm nào làm cổ họng rung?", undefined, [
+    [talk("Đặt hai ngón tay lên cổ họng. Kéo dài sssss rồi zzzzz. **Một âm làm tay bạn rung, một âm thì không**. Đó là khác biệt duy nhất giữa hai âm này."), quiz("Âm nào làm cổ họng rung?", undefined, [
       mc("k1", "/f/ trong fish hay /v/ trong very?", ["/f/", "/v/"], 1, "Hình miệng giống nhau, chỉ /v/ có rung."),
       mc("k2", "/m/ trong man có rung không?", ["Có", "Không"], 0, "Ngân mmmm sẽ thấy rung rõ. Mọi nguyên âm cũng đều rung."),
     ])],
     [
-      explain("Mỗi âm là một tư thế", "Đọc sai thường không phải vì khó, mà vì môi hoặc lưỡi đang đặt theo tiếng Việt. Khi một âm nghe chưa đúng, hãy hỏi lần lượt bốn câu dưới đây."),
-      rows("Bốn câu hỏi để tự sửa", "Môi | Kéo ngang, thả lỏng hay chu tròn? Đọc she phải chu môi, đọc see thì kéo ngang.", "Lưỡi | Đầu lưỡi ở đâu? Giữa hai hàm răng khi đọc think, chạm lợi trên khi đọc tea.", "Hơi | Chặn lại rồi bật ra, hay thổi đều? /t/ bật một cái là hết, /s/ kéo dài được.", "Độ rung | Cổ họng có rung không? /s/ không rung, /z/ có rung."),
+      explain("Mỗi âm là một tư thế", "Đọc sai thường không phải vì khó, mà vì **môi hoặc lưỡi đang đặt theo tiếng Việt**. Khi một âm nghe chưa đúng, hãy hỏi lần lượt bốn câu dưới đây."),
+      rows("Bốn câu hỏi để tự sửa", "Môi | **Kéo ngang, thả lỏng hay chu tròn?** Đọc she phải chu môi, đọc see thì kéo ngang.", "Lưỡi | **Đầu lưỡi ở đâu?** Giữa hai hàm răng khi đọc think, chạm lợi trên khi đọc tea.", "Hơi | **Chặn lại rồi bật ra, hay thổi đều?** /t/ bật một cái là hết, /s/ kéo dài được.", "Độ rung | **Cổ họng có rung không?** /s/ không rung, /z/ có rung."),
       { t: "sounds", items: [
         { ipa: "/p/", name: "Chặn hơi bằng môi", mouth: "closed", how: "Mím hai môi, dồn hơi rồi bật ra. Để tay trước miệng, bạn thấy một luồng gió.", examples: ["pen", "map"], spelling: "Cùng cách chặn rồi bật: /t/, /k/, /b/, /d/, /ɡ/." },
         { ipa: "/f/", name: "Hơi lách qua khe hẹp", mouth: "lip", how: "Răng trên chạm nhẹ môi dưới, thổi hơi đều. Giữ được bao lâu tùy hơi của bạn.", examples: ["fish", "five"], spelling: "Cùng cách thổi đều: /s/, /ʃ/, /θ/, /v/, /z/." },
@@ -160,12 +160,12 @@ export const PRONUNCIATION_00: CourseLesson[] = [
   ]),
 
   start("am-tiet", "Âm tiết: đếm nhịp của từ", "Sau buổi này bạn đếm đúng số âm tiết và không thêm âm ơ vào giữa hay cuối từ.", [
-    [talk("Âm tiết là một nhịp. Tiếng Việt viết mỗi tiếng một nhịp, tiếng Anh thì nhiều nhịp dính liền trong một từ. Nghe và gõ tay theo."), quiz("Có mấy nhịp?", undefined, [
+    [talk("**Âm tiết là một nhịp**. Tiếng Việt viết mỗi tiếng một nhịp, tiếng Anh thì nhiều nhịp dính liền trong một từ. Nghe và gõ tay theo."), quiz("Có mấy nhịp?", undefined, [
       beats("k1", "banana", 3, "ba-na-na: 3 nhịp."), beats("k2", "stop", 1, "Chỉ một nhịp. Đừng đọc thành sờ-tóp."), beats("k3", "money", 2, "mo-ney: 2 nhịp."),
     ])],
     [
-      explain("Đếm nguyên âm bạn nghe thấy, đừng đếm chữ", "Mỗi âm tiết có đúng một âm nguyên âm. cake có hai chữ nguyên âm là a và e, nhưng chỉ nghe một âm /eɪ/, nên là một âm tiết.", "Người Việt hay làm sai số nhịp theo hai kiểu: chèn thêm ơ vào giữa các phụ âm, hoặc đọc cả chữ e câm ở cuối."),
-      rows("Bốn mẹo đếm", "Cằm hạ xuống | Đặt tay dưới cằm. Mỗi lần cằm hạ là một âm tiết.", "e cuối từ thường câm | like, phone, table: chữ e cuối không thêm nhịp. (table có 2 nhịp là nhờ âm /l/.)", "Phụ âm đứng liền thì đọc liền | stop, green, play: không chèn ơ. Kéo dài sss rồi vào top: sss-top.", "Nhiều từ dài bị rút ngắn | chocolate chỉ có 2 nhịp /ˈtʃɒklət/, vegetable có 3 nhịp /ˈvedʒtəbl/."),
+      explain("Đếm nguyên âm bạn nghe thấy, đừng đếm chữ", "**Mỗi âm tiết có đúng một âm nguyên âm**. cake có hai chữ nguyên âm là a và e, nhưng chỉ nghe một âm /eɪ/, nên là một âm tiết.", "Người Việt hay làm sai số nhịp theo hai kiểu: **chèn thêm ơ vào giữa các phụ âm**, hoặc **đọc cả chữ e câm ở cuối**."),
+      rows("Bốn mẹo đếm", "Cằm hạ xuống | Đặt tay dưới cằm. **Mỗi lần cằm hạ là một âm tiết**.", "e cuối từ thường câm | like, phone, table: **chữ e cuối không thêm nhịp**. (table có 2 nhịp là nhờ âm /l/.)", "Phụ âm đứng liền thì đọc liền | stop, green, play: **không chèn ơ**. Kéo dài sss rồi vào top: sss-top.", "Nhiều từ dài bị rút ngắn | chocolate **chỉ có 2 nhịp** /ˈtʃɒklət/, vegetable có 3 nhịp /ˈvedʒtəbl/."),
     ],
     [
       quiz("Từ này có mấy âm tiết?", "Đoán trước, rồi bấm nghe và gõ nhịp.", [
@@ -183,11 +183,11 @@ export const PRONUNCIATION_00: CourseLesson[] = [
   ]),
 
   start("trong-am-va-am-o", "Trọng âm và âm /ə/", "Sau buổi này bạn nhìn dấu ˈ là biết nhấn vào đâu, và đọc nhẹ được những chỗ còn lại.", [
-    [talk("Trong từ có từ hai âm tiết trở lên, luôn có một chỗ đọc mạnh hơn hẳn. Nghe và tìm chỗ đó."), quiz("Chỗ nào mạnh nhất?", undefined, [
+    [talk("Trong từ có từ hai âm tiết trở lên, **luôn có một chỗ đọc mạnh hơn hẳn**. Nghe và tìm chỗ đó."), quiz("Chỗ nào mạnh nhất?", undefined, [
       strong("k1", "teacher", ["TEA-cher", "tea-CHER"], 0, "Nhấn đầu: /ˈtiːtʃə/."), strong("k2", "about", ["A-bout", "a-BOUT"], 1, "Nhấn sau: /əˈbaʊt/."), strong("k3", "hotel", ["HO-tel", "ho-TEL"], 1, "Nhấn sau: /həʊˈtel/."),
     ])],
     [
-      explain("Mạnh một chỗ, nhẹ những chỗ còn lại", "Tiếng Việt đọc tiếng nào cũng rõ như nhau. Tiếng Anh thì không. Nhấn sai chỗ, người nghe có thể không nhận ra từ, dù từng âm đều đúng."),
+      explain("Mạnh một chỗ, nhẹ những chỗ còn lại", "Tiếng Việt đọc tiếng nào cũng rõ như nhau. Tiếng Anh thì không. **Nhấn sai chỗ, người nghe có thể không nhận ra từ**, dù từng âm đều đúng."),
       rows("Đọc mạnh là thế nào?", "To hơn | Nói rõ hơn các âm tiết khác.", "Dài hơn | Giữ nguyên âm lâu hơn một chút.", "Cao hơn | Giọng nhích lên ở âm tiết đó."),
       { t: "sounds", items: [{ ipa: "/ə/", name: "Âm ơ lười", mouth: "relaxed", how: "Thả lỏng hết: môi, lưỡi, hàm. Phát ra tiếng ơ thật ngắn và nhỏ rồi đi tiếp ngay.", examples: ["about", "teacher", "banana"], spelling: "Chữ nào cũng có thể đọc thành /ə/ khi không nhấn: about, problem, doctor, support." }] },
     ],
@@ -214,9 +214,9 @@ export const PRONUNCIATION_00: CourseLesson[] = [
       mc("k3", "answer", ["n", "s", "w"], 2, "/ˈɑːnsə/: chữ w không đọc.", { say: { text: "answer", voice: "a" } }),
     ])],
     [
-      explain("Chữ viết cũ, cách đọc mới", "Cách viết tiếng Anh gần như đứng yên từ vài trăm năm trước, còn cách đọc thì đổi. Vì vậy có chữ còn trên giấy mà không ai đọc nữa. Đa số đi theo nhóm nên không phải học từng từ."),
+      explain("Chữ viết cũ, cách đọc mới", "Cách viết tiếng Anh gần như đứng yên từ vài trăm năm trước, còn cách đọc thì đổi. Vì vậy có chữ còn trên giấy mà không ai đọc nữa. **Đa số đi theo nhóm** nên không phải học từng từ."),
       rows("Các nhóm chữ câm hay gặp", "k trước n | know, knee, knife", "w trước r | write, wrong, wrist", "b sau m, trước t | climb, comb, doubt", "gh sau i và ei | night, light, eight", "l trước k, m, d | walk, calm, could. Không phải lúc nào cũng vậy: milk, cold vẫn đọc l.", "t trong st giữa từ | listen, castle, Christmas"),
-      rows("Một chữ, nhiều âm", "a | cat /æ/, car /ɑː/, cake /eɪ/, about /ə/, water /ɔː/", "o | hot /ɒ/, go /əʊ/, do /uː/, son /ʌ/, women /ɪ/", "c | cat /k/, city /s/. Trước e, i, y thường đọc /s/.", "ough | though /ðəʊ/, through /θruː/, enough /ɪˈnʌf/, bought /bɔːt/"),
+      rows("Một chữ, nhiều âm", "a | cat /æ/, car /ɑː/, cake /eɪ/, about /ə/, water /ɔː/", "o | hot /ɒ/, go /əʊ/, do /uː/, son /ʌ/, women /ɪ/", "c | cat /k/, city /s/. **Trước e, i, y thường đọc /s/**.", "ough | though /ðəʊ/, through /θruː/, enough /ɪˈnʌf/, bought /bɔːt/"),
     ],
     [
       quiz("Chữ nào câm?", "Chọn xong hãy bấm nghe để kiểm tra.", ([["knife", "k, n, f", 0, "/naɪf/: k trước n không đọc."], ["climb", "c, m, b", 2, "/klaɪm/: b sau m không đọc."], ["write", "w, r, t", 0, "/raɪt/: w trước r không đọc, nên giống hệt right."], ["half", "h, l, f", 1, "/hɑːf/: l không đọc."], ["castle", "c, s, t", 2, "/ˈkɑːsl/: t không đọc."]] as const)
@@ -240,19 +240,19 @@ export const PRONUNCIATION_00: CourseLesson[] = [
   ]),
 
   start("loi-nguoi-viet-hay-mac", "7 lỗi phát âm người Việt hay mắc", "Sau buổi này bạn biết mình đang mắc lỗi nào trong 7 lỗi hay gặp, và buổi nào sẽ sửa nó.", [
-    [talk("Lỗi phát âm phần lớn đến từ thói quen của tiếng Việt, không phải vì bạn kém. Biết lỗi nào là của mình thì sửa nhanh hơn nhiều."), quiz("Bạn nghe thấy từ nào?", undefined, hears("k", "a", [
+    [talk("Lỗi phát âm phần lớn đến từ **thói quen của tiếng Việt**, không phải vì bạn kém. Biết lỗi nào là của mình thì sửa nhanh hơn nhiều."), quiz("Bạn nghe thấy từ nào?", undefined, hears("k", "a", [
       "like | lie, like | like | Có /k/ ở cuối. Bỏ nó đi thì thích thành nói dối.", "three | tree, three | three | Lưỡi giữa răng, có hơi thổi: số ba.", "see | she, see | see | Môi kéo ngang: nhìn thấy.",
     ]))],
     [
       rows("7 lỗi hay gặp",
-        "1. Nuốt âm cuối | like nghe thành lai, five thành fai. Lỗi này làm người nghe phải hỏi lại nhiều nhất.",
-        "2. th thành t hoặc đ | think thành tink, they thành đây. Đầu lưỡi phải ra giữa hai hàm răng.",
+        "1. Nuốt âm cuối | like nghe thành lai, five thành fai. Lỗi này làm **người nghe phải hỏi lại nhiều nhất**.",
+        "2. th thành t hoặc đ | think thành tink, they thành đây. **Đầu lưỡi phải ra giữa hai hàm răng**.",
         "3. Không phân biệt dài và ngắn | sheep và ship đọc như nhau.",
         "4. sh thành s | she thành see vì không chu môi.",
         "5. Chèn ơ giữa phụ âm | school thành sờ-kun, please thành pờ-li.",
         "6. Đọc đều đều | Tiếng nào cũng mạnh như nhau, nên người nghe không bắt được chỗ quan trọng.",
         "7. Lẫn l và n | light thành night. Tùy vùng, nhiều người không mắc lỗi này."),
-      explain("Sửa theo thứ tự nào?", "Bắt đầu từ lỗi làm sai nghĩa: âm cuối, dài và ngắn, th. Trọng âm sửa song song vì từ nào cũng cần. Những khác biệt nhỏ khác cứ để sau."),
+      explain("Sửa theo thứ tự nào?", "Bắt đầu từ lỗi làm sai nghĩa: **âm cuối, dài và ngắn, th**. Trọng âm sửa song song vì từ nào cũng cần. Những khác biệt nhỏ khác cứ để sau."),
     ],
     [
       pairs(["like /laɪk/ thích | lie /laɪ/ nói dối", "three /θriː/ số ba +3 | tree /triː/ cái cây", "sheep /ʃiːp/ con cừu | ship /ʃɪp/ con tàu", "she /ʃiː/ cô ấy | see /siː/ nhìn thấy +sea", "light /laɪt/ ánh sáng | night /naɪt/ ban đêm +knight", "play /pleɪ/ chơi | pay /peɪ/ trả tiền"], "Cặp nào máy nghe nhầm nhiều lần, ghi lại: đó là lỗi của bạn."),
@@ -267,18 +267,18 @@ export const PRONUNCIATION_00: CourseLesson[] = [
   ]),
 
   start("cach-tu-luyen", "Cách tự luyện mỗi ngày", "Sau buổi này bạn có một bài tập 10 phút mỗi ngày, tự luyện được mà không cần ai kèm.", [
-    [talk("Phát âm giống tập thể thao: mỗi ngày một ít tốt hơn dồn cả buổi vào cuối tuần."), quiz("Bạn nghĩ sao?", undefined, [
+    [talk("Phát âm giống tập thể thao: **mỗi ngày một ít tốt hơn dồn cả buổi** vào cuối tuần."), quiz("Bạn nghĩ sao?", undefined, [
       mc("k1", "Cách nào giúp sửa phát âm nhanh hơn?", ["Nghe thật nhiều, không cần đọc", "Đọc theo, ghi âm, nghe lại", "Đọc thầm trong đầu"], 1, "Phải nói ra và nghe lại chính mình thì mới biết sai ở đâu."),
       mc("k2", "Nên luyện thế nào?", ["10 phút mỗi ngày", "70 phút vào Chủ nhật"], 0, "Môi và lưỡi cần lặp lại đều đặn để thành thói quen."),
     ])],
     [
       explain("Nghe, nhại, ghi, so", "Đây là vòng lặp dùng cho mọi buổi trong khóa. Mỗi vòng chỉ cần một câu ngắn."),
-      rows("Bốn bước với một câu", "1. Nghe | Nghe 2 lần, chưa đọc. Để ý chỗ mạnh và âm cuối.", "2. Nhại | Đọc đè lên giọng mẫu, bắt chước cả nhịp. Chưa kịp thì nghe bản chậm.", "3. Ghi | Tắt mẫu, tự đọc và ghi âm.", "4. So | Nghe mẫu rồi nghe mình. Tìm đúng một chỗ khác nhất, sửa chỗ đó rồi ghi lại."),
+      rows("Bốn bước với một câu", "1. Nghe | Nghe 2 lần, chưa đọc. Để ý chỗ mạnh và âm cuối.", "2. Nhại | Đọc đè lên giọng mẫu, **bắt chước cả nhịp**. Chưa kịp thì nghe bản chậm.", "3. Ghi | Tắt mẫu, tự đọc và ghi âm.", "4. So | Nghe mẫu rồi nghe mình. Tìm **đúng một chỗ khác nhất**, sửa chỗ đó rồi ghi lại."),
       rows("Bài tập 10 phút", "2 phút đầu | Khởi động miệng: đọc iː, ɑː, uː, đổi môi thật rõ. Rồi đọc p, t, k bật hơi.", "3 phút | Một cặp từ khó của bạn, mỗi từ 10 lần.", "4 phút | Ba câu trong phần Bài về nhà, theo vòng nghe, nhại, ghi, so.", "1 phút cuối | Nói tự do hai câu về hôm nay, có dùng âm vừa luyện."),
     ],
     [
       lines("Làm thử một vòng", "Với mỗi câu: nghe 2 lần, đọc đè lên mẫu, rồi mới ghi âm. Gạch liền là chỗ mạnh.", ["Could you {say} that a{gain}, please? | Bạn nói lại được không?", "I'm {learn}ing to speak {clear}ly. | Tôi đang học nói cho rõ.", "It {takes} a little {time} every {day}. | Mỗi ngày mất một chút thời gian."]),
-      rows("Những điều hay làm nản", "Nghe giọng mình thấy lạ | Ai cũng vậy. Vài lần là quen.", "Máy nghe nhầm dù bạn đọc đúng | Máy chỉ đoán chữ. Đọc lại chậm và gần micro hơn. Nhầm 3 lần liền thì mới coi là lỗi.", "Mãi không thấy tiến bộ | So với bản ghi tháng trước, đừng so với hôm qua."),
+      rows("Những điều hay làm nản", "Nghe giọng mình thấy lạ | Ai cũng vậy. Vài lần là quen.", "Máy nghe nhầm dù bạn đọc đúng | Máy chỉ đoán chữ. Đọc lại chậm và gần micro hơn. **Nhầm 3 lần liền thì mới coi là lỗi**.", "Mãi không thấy tiến bộ | So với **bản ghi tháng trước**, đừng so với hôm qua."),
     ],
     test("5 câu hỏi và 3 câu đọc to. Phần đọc chính là một vòng luyện.", [
       mc("1", "Bước đầu tiên với một câu mới là gì?", ["Ghi âm ngay", "Nghe, chưa đọc", "Tra nghĩa từng từ"], 1, "Nghe trước để biết chỗ mạnh và âm cuối."),
@@ -295,7 +295,7 @@ export const PRONUNCIATION_00: CourseLesson[] = [
     slug: "kiem-tra-module-1", title: "Ôn tập và kiểm tra module 1", exam: "phat-am-1",
     goal: "Xem lại bảng IPA, âm tiết, trọng âm và chữ câm, rồi làm bài kiểm tra trước khi học từng âm.",
     remind: [
-      rows("Tóm tắt cả module", "Phiên âm | Nằm giữa hai dấu gạch chéo. ˈ là chỗ nhấn, ː là đọc dài.", "44 âm | 20 nguyên âm (12 đơn, 8 đôi) và 24 phụ âm (9 không rung, 15 rung).", "Khi đọc chưa đúng | Hỏi lần lượt: môi, lưỡi, hơi, độ rung.", "Âm tiết | Đếm âm nguyên âm nghe thấy, không đếm chữ. Không chèn ơ.", "Trọng âm | Một chỗ to, dài, cao hơn. Các chỗ còn lại thường thành /ə/.", "Chữ câm | k trước n, w trước r, b sau m, gh sau i."),
+      rows("Tóm tắt cả module", "Phiên âm | Nằm giữa hai dấu gạch chéo. **ˈ là chỗ nhấn, ː là đọc dài**.", "44 âm | **20 nguyên âm** (12 đơn, 8 đôi) và **24 phụ âm** (9 không rung, 15 rung).", "Khi đọc chưa đúng | Hỏi lần lượt: môi, lưỡi, hơi, độ rung.", "Âm tiết | **Đếm âm nguyên âm nghe thấy, không đếm chữ**. Không chèn ơ.", "Trọng âm | **Một chỗ to, dài, cao hơn**. Các chỗ còn lại thường thành /ə/.", "Chữ câm | k trước n, w trước r, b sau m, gh sau i."),
       { t: "ipa", title: "Bảng 44 âm", intro: "Bấm nghe lại những ô bạn còn quên.", groups: [...VOWELS, ...CONSONANTS] },
     ],
     practice: [quiz("Luyện lại nhanh", undefined, [

@@ -14,7 +14,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k2", "Trả lời Part 3 nên dài bao lâu?", ["Một câu", "Khoảng 30 đến 45 giây", "2 phút"], 1, "Dài hơn Part 1, vì cần lý do và ví dụ."),
     ] }],
     [
-      { t: "text", title: "Bốn câu: trả lời, vì sao, ví dụ, chốt", body: ["Giám khảo muốn thấy bạn bảo vệ được một ý. Đừng nói ba lý do sơ sài. Một lý do, giải thích kỹ, thêm ví dụ rồi quay về câu hỏi."] },
+      { t: "text", title: "Bốn câu: trả lời, vì sao, ví dụ, chốt", body: ["Giám khảo muốn thấy bạn bảo vệ được một ý. Đừng nói ba lý do sơ sài. **Một lý do, giải thích kỹ, thêm ví dụ rồi quay về câu hỏi**."] },
       rules("Bốn câu", "Trả lời | Yes, I'd say so. / Not necessarily.", "Vì sao | The main reason is that …", "Ví dụ | Take my town, for example. / You only have to look at …", "Chốt | So on the whole, I think …"),
       rules("Thay cho I think", "I'd say (that) | Tự nhiên nhất.", "It seems to me that | Nhẹ nhàng.", "I'm not convinced that | Nghi ngờ.", "I strongly believe that | Dùng một lần thôi."),
       model("Một câu trả lời mẫu", "Câu hỏi: Should cooking be taught at school?",
@@ -44,7 +44,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "Why do people move to big cities? “I moved here because my uncle lives here.” Vấn đề là gì?", ["Sai ngữ pháp", "Chỉ nói về mình, trong khi câu hỏi về mọi người", "Quá dài"], 1, "Chuyện của bạn chỉ nên là ví dụ."),
     ] }],
     [
-      { t: "text", title: "Bắt đầu rộng, rồi mới tới mình", body: ["Câu đầu nói về nhóm người. Câu sau mới lấy bạn hoặc người quen làm ví dụ. Và đừng nói all, everyone, always: chỉ cần một ngoại lệ là câu đó sai."] },
+      { t: "text", title: "Bắt đầu rộng, rồi mới tới mình", body: ["**Câu đầu nói về nhóm người**. Câu sau mới lấy bạn hoặc người quen làm ví dụ. Và **đừng nói all, everyone, always**: chỉ cần một ngoại lệ là câu đó sai."] },
       rules("Nói về nhóm người", "Phần lớn | Most people, the majority of families.", "Một số | Some parents, quite a few students.", "Có xu hướng | Young people tend to …", "Tùy | It depends on where you live."),
       rules("Giảm độ chắc", "can, may, might | It can be stressful.", "generally, usually | Generally speaking, …", "probably, perhaps | That's probably because …", "not necessarily | More money doesn't necessarily mean …"),
       model("Từ rộng tới hẹp", "Câu hỏi: Why do people move to big cities?",
@@ -91,7 +91,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "“In the past, people write letters. Now they are sending messages.” Sửa thế nào?", ["In the past, people wrote letters. Now they send messages.", "Đúng rồi", "In the past, people have written letters."], 0, "Xưa: quá khứ. Thói quen bây giờ: hiện tại đơn."),
     ] }],
     [
-      { t: "text", title: "Đừng chỉ nêu hai vế, hãy nói cái gì làm nó đổi", body: ["How has … changed là câu rất hay gặp ở Part 3. Câu trả lời band 5 nói xưa thế này, nay thế kia. Câu trả lời band 7 thêm nguyên nhân và nói điều gì vẫn giữ nguyên."] },
+      { t: "text", title: "Đừng chỉ nêu hai vế, hãy nói cái gì làm nó đổi", body: ["How has … changed là câu rất hay gặp ở Part 3. Câu trả lời band 5 nói xưa thế này, nay thế kia. Câu trả lời band 7 **thêm nguyên nhân và nói điều gì vẫn giữ nguyên**."] },
       rules("Xưa", "used to | Children used to play in the street.", "would | We would all eat together at six.", "There was/were much less, far fewer | There were far fewer cars."),
       rules("Nay", "have become | Houses have become smaller.", "no longer, not … any more | People no longer need to queue.", "more and more | More and more people are working at home."),
       model("So sánh có nguyên nhân", "Câu hỏi: How have family meals changed?",
@@ -122,7 +122,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "What's the difference between living in a city and a village? “Cities are noisy and expensive.” Thiếu gì?", ["Vế làng quê", "Ví dụ về ô tô", "Không thiếu"], 0, "So sánh thì cần cả hai vế trên cùng một điểm."),
     ] }],
     [
-      { t: "text", title: "So trên cùng một điểm", body: ["Đừng nói thành phố ồn còn làng quê rẻ. Hãy chọn một điểm, ví dụ hàng xóm, rồi nói cả hai vế. Xong điểm đó mới sang điểm khác."] },
+      { t: "text", title: "So trên cùng một điểm", body: ["Đừng nói thành phố ồn còn làng quê rẻ. Hãy **chọn một điểm**, ví dụ hàng xóm, rồi **nói cả hai vế**. Xong điểm đó mới sang điểm khác."] },
       rules("Nối hai vế", "whereas, while | Older people save, whereas younger ones spend.", "on the other hand | Mở câu mới cho vế kia.", "compared with | Compared with a village, a city is …", "Both … but | Both are busy, but in different ways."),
       rules("Thay cho more than", "not as … as | A village isn't as lively as a city.", "far, slightly | slightly quieter, far more expensive.", "The more …, the more … | The older you get, the more you value sleep.", "tend to prefer | Teenagers tend to prefer …"),
       model("Một điểm, hai vế", "Câu hỏi: Do men and women enjoy the same kinds of films?",
@@ -169,7 +169,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "Why do people like coffee shops? “Because they are comfortable.” Bạn còn nói được gì?", ["Không còn gì", "Vì sao thoải mái lại quan trọng, thoải mái so với đâu", "Giá cà phê"], 1, "Hỏi tiếp vì sao cho chính câu trả lời của mình."),
     ] }],
     [
-      { t: "text", title: "Hai tầng vì sao", body: ["Tầng một là lý do ai cũng thấy. Tầng hai là lý do phía sau nó. Chỉ cần thêm tầng hai là câu trả lời của bạn dài gấp đôi và sâu hơn hẳn."] },
+      { t: "text", title: "Hai tầng vì sao", body: ["Tầng một là lý do ai cũng thấy. **Tầng hai là lý do phía sau nó**. Chỉ cần thêm tầng hai là câu trả lời của bạn dài gấp đôi và sâu hơn hẳn."] },
       rules("Mở lý do", "One obvious reason is that | Tầng một.", "But I think it goes deeper than that | Sang tầng hai.", "It also has to do with | Lý do khác loại.", "That's why | Nối ngược về câu hỏi."),
       rules("Tầng hai thường nằm ở", "Cảm xúc | People want to feel that they belong.", "Tiền, thời gian | They can't afford anything else.", "Thói quen, văn hóa | It's what they grew up with."),
       model("Hai tầng", "Câu hỏi: Why do people like coffee shops?",
@@ -197,7 +197,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "“Noise is bad. It's not good for people. It's terrible.” Có mấy ý?", ["Một", "Ba"], 0, "Ba câu, một ý. Cần nói: rồi sao nữa?"),
     ] }],
     [
-      { t: "text", title: "Rồi sao nữa?", body: ["Với câu What effect, hãy đi theo chuỗi: việc này dẫn tới việc kia, việc kia dẫn tới việc nữa. Ba mắt xích là đủ 30 giây."] },
+      { t: "text", title: "Rồi sao nữa?", body: ["Với câu What effect, hãy đi theo chuỗi: **việc này dẫn tới việc kia, việc kia dẫn tới việc nữa**. Ba mắt xích là đủ 30 giây."] },
       rules("Nối chuỗi", "which means (that) | They sleep less, which means they can't concentrate.", "as a result | As a result, they make mistakes.", "end up + -ing | They end up buying things they don't need.", "in the long run | In the long run, it costs more."),
       rules("Đề xuất giải pháp", "One thing that would help is | One thing that would help is a later start.", "It's up to | It's up to parents to set an example.", "could, would | Thay cho must.", "It won't solve everything, but | Thật thà nên thuyết phục."),
       model("Một chuỗi và một giải pháp", "Câu hỏi: What effect does noise have on people in cities?",
@@ -245,7 +245,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "Câu nào ít chắc chắn nhất?", ["It'll definitely happen.", "It's likely to happen.", "It might happen."], 2, "might < likely < definitely."),
     ] }],
     [
-      { t: "text", title: "Không ai chấm bạn đoán đúng", body: ["Giám khảo chấm cách bạn nói về điều chưa biết. Người nói tốt thay đổi mức chắc chắn trong cùng một câu trả lời, rồi nói rõ dựa vào đâu."] },
+      { t: "text", title: "Không ai chấm bạn đoán đúng", body: ["Giám khảo chấm cách bạn nói về điều chưa biết. Người nói tốt **thay đổi mức chắc chắn trong cùng một câu trả lời**, rồi nói rõ dựa vào đâu."] },
       rules("Thang chắc chắn", "Gần như chắc | will almost certainly, is bound to.", "Nhiều khả năng | is likely to, will probably.", "Có thể | may, might, could.", "Khó xảy ra | is unlikely to, I doubt that … will."),
       rules("Dựa vào đâu", "Đang diễn ra | It's already happening in my city.", "Trong bao lâu | within ten years, by the time I retire.", "Điều kiện | unless something changes, as long as."),
       model("Ba mức trong một câu trả lời", "Câu hỏi: Will people still read printed books in fifty years?",
@@ -276,7 +276,7 @@ export const SPEAKING_3: CourseLesson[] = [
       mc("k1", "“What would happen if all cars disappeared tomorrow?” Trả lời bằng thì nào?", ["will", "would", "did"], 1, "Tưởng tượng thì dùng would."),
     ] }],
     [
-      { t: "text", title: "Câu khó thì hạ xuống mặt đất", body: ["What makes a society happy? nghe rất to. Hãy thu nhỏ nó: một khu phố hạnh phúc trông ra sao? Từ một hình ảnh nhỏ, bạn nói lên ý lớn."] },
+      { t: "text", title: "Câu khó thì hạ xuống mặt đất", body: ["What makes a society happy? nghe rất to. **Hãy thu nhỏ nó**: một khu phố hạnh phúc trông ra sao? Từ một hình ảnh nhỏ, bạn nói lên ý lớn."] },
       rules("Hạ câu hỏi xuống", "It depends on what you mean by | It depends on what you mean by success.", "If I think about my own street | Thu nhỏ phạm vi.", "Let me give you an example first | Ví dụ trước, ý sau."),
       rules("Giả định", "If + quá khứ, would | If there were no cars, streets would be quieter.", "Suppose, Imagine | Imagine a city without lights.", "I wonder whether | I wonder whether people would accept it."),
       model("Hạ một câu hỏi lớn", "Câu hỏi: What makes a person successful?",

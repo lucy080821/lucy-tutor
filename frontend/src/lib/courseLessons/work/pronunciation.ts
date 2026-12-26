@@ -24,11 +24,11 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("card", ["cart", "card"], 1, "Kết thúc bằng /d/: card là thẻ."),
     ]) }],
     [
-      { t: "text", title: "Thiếu âm cuối là thành từ khác", body: ["Tiếng Việt khép âm cuối rất nhẹ, nên người Việt hay bỏ mất nó khi nói tiếng Anh. Khi đó right, ride và rice nghe giống hệt nhau và người nghe phải đoán.", "Đây là lỗi nên sửa đầu tiên. Chỉ cần bật nhẹ âm cuối ra, bạn đã dễ nghe hơn hẳn."] },
+      { t: "text", title: "Thiếu âm cuối là thành từ khác", body: ["Tiếng Việt khép âm cuối rất nhẹ, nên **người Việt hay bỏ mất nó** khi nói tiếng Anh. Khi đó right, ride và rice nghe giống hệt nhau và người nghe phải đoán.", "Đây là lỗi nên sửa đầu tiên. Chỉ cần **bật nhẹ âm cuối ra**, bạn đã dễ nghe hơn hẳn."] },
       { t: "rules", title: "Ba việc cần làm", items: [
-        { name: "Bật hơi nhẹ ở cuối", desc: "Đọc back, để tay trước miệng: phải thấy một chút hơi. Đừng thêm âm ờ thành back-ờ." },
-        { name: "/t/ ngắn, /d/ dài", desc: "Nguyên âm trước /t/, /k/, /s/ đọc ngắn. Trước /d/, /g/, /z/ kéo dài hơn: right ngắn, ride dài." },
-        { name: "Hai phụ âm thì đọc cả hai", desc: "Next có /k/, /s/, /t/. Nói chậm từng âm rồi nhanh dần: neks, nekst." },
+        { name: "Bật hơi nhẹ ở cuối", desc: "Đọc back, để tay trước miệng: phải thấy một chút hơi. **Đừng thêm âm ờ** thành back-ờ." },
+        { name: "/t/ ngắn, /d/ dài", desc: "Nguyên âm trước /t/, /k/, /s/ **đọc ngắn**. Trước /d/, /g/, /z/ **kéo dài hơn**: right ngắn, ride dài." },
+        { name: "Hai phụ âm thì đọc cả hai", desc: "Next có /k/, /s/, /t/. **Nói chậm từng âm rồi nhanh dần**: neks, nekst." },
       ] },
     ],
     [
@@ -63,11 +63,11 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("They want a discount.", ["They want a discount.", "They wanted a discount."], 0, "Không có /ɪd/: đang muốn, ở hiện tại.", "a", "Bạn nghe thấy câu nào?"),
     ]) }],
     [
-      { t: "text", title: "Đuôi nhỏ, nghĩa lớn", body: ["Bỏ -s là mất số nhiều. Bỏ -ed là việc hôm qua thành việc hằng ngày. Cách đọc phụ thuộc vào âm đứng ngay trước nó, không phải chữ."] },
+      { t: "text", title: "Đuôi nhỏ, nghĩa lớn", body: ["Bỏ -s là mất số nhiều. Bỏ -ed là việc hôm qua thành việc hằng ngày. Cách đọc phụ thuộc vào **âm đứng ngay trước nó, không phải chữ**."] },
       { t: "rules", title: "-s có ba cách đọc", items: [
         { name: "/ɪz/, thêm một âm tiết", desc: "Sau /s/, /z/, /ʃ/, /tʃ/, /dʒ/: prices, dishes, watches, changes." },
         { name: "/s/", desc: "Sau /p/, /t/, /k/, /f/, /θ/: shops, reports, clocks." },
-        { name: "/z/", desc: "Sau mọi âm còn lại: files, customers, days, goes." },
+        { name: "/z/", desc: "Sau **mọi âm còn lại**: files, customers, days, goes." },
       ] },
       { t: "rules", title: "-ed cũng có ba cách đọc", items: [
         { name: "/ɪd/, thêm một âm tiết", desc: "Chỉ sau /t/ và /d/: wanted, needed." },
@@ -102,7 +102,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("bed", ["bed", "bad"], 0, "Miệng mở vừa: bed là cái giường."),
     ]) }],
     [
-      { t: "text", title: "Tiếng Việt có một âm, tiếng Anh có hai", body: ["Người Việt hay đọc leave và live giống nhau, men và man giống nhau. I want to live here (tôi muốn sống ở đây) dễ thành I want to leave here (tôi muốn rời khỏi đây)."] },
+      { t: "text", title: "Tiếng Việt có một âm, tiếng Anh có hai", body: ["Người Việt hay đọc leave và live giống nhau, men và man giống nhau. **I want to live here (tôi muốn sống ở đây) dễ thành I want to leave here** (tôi muốn rời khỏi đây)."] },
       { t: "sounds", items: [
         { ipa: "/iː/", name: "Dài, căng", mouth: "wide", how: "Kéo khóe môi sang hai bên như đang cười, giữ âm lâu một chút.", examples: ["sheep", "seat", "feel"], spelling: "Hay viết ee, ea: meeting, team." },
         { ipa: "/ɪ/", name: "Ngắn, lỏng", mouth: "relaxed", how: "Thả lỏng môi, âm nằm giữa i và ê của tiếng Việt, đọc gọn.", examples: ["ship", "sit", "fill"], spelling: "Hay viết i: list, big, visit." },
@@ -141,7 +141,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("they", ["they", "day"], 0, "Lưỡi ở giữa hai hàm răng: they là họ."),
     ]) }],
     [
-      { t: "text", title: "Nhìn lưỡi và môi", body: ["Bốn nhóm âm này không có trong tiếng Việt chuẩn, nên ta hay thay bằng t, đ, s, ch hoặc gi. Soi gương là cách sửa nhanh nhất."] },
+      { t: "text", title: "Nhìn lưỡi và môi", body: ["Bốn nhóm âm này không có trong tiếng Việt chuẩn, nên ta hay thay bằng t, đ, s, ch hoặc gi. **Soi gương là cách sửa nhanh nhất**."] },
       { t: "sounds", items: [
         { ipa: "/θ/ /ð/", name: "th", mouth: "teeth", how: "Ló nhẹ đầu lưỡi giữa hai hàm răng rồi thổi hơi. think không rung cổ họng, this có rung.", examples: ["think", "three", "this"], spelling: "Luôn viết là th: month, weather." },
         { ipa: "/ʃ/", name: "sh", mouth: "pout", how: "Chu môi, thổi hơi dài như bảo người khác giữ im lặng.", examples: ["she", "shop", "wash"], spelling: "sh, và ti, ci trong station, special." },
@@ -179,11 +179,11 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("engineer", ["Âm tiết 1", "Âm tiết 2", "Âm tiết 3"], 2, "en-gi-NEER.", "a", "Nghe từ: en-gi-neer"),
     ]) }],
     [
-      { t: "text", title: "Nhấn sai thì từ đúng cũng thành khó nghe", body: ["Tiếng Việt đọc các tiếng đều nhau. Tiếng Anh thì một âm tiết nổi hẳn lên, các âm còn lại đọc nhẹ và nhanh, thường thành âm ơ. Người nghe nhận ra từ nhờ âm tiết nổi đó."] },
+      { t: "text", title: "Nhấn sai thì từ đúng cũng thành khó nghe", body: ["Tiếng Việt đọc các tiếng đều nhau. Tiếng Anh thì một âm tiết nổi hẳn lên, các âm còn lại đọc nhẹ và nhanh, thường thành âm ơ. **Người nghe nhận ra từ nhờ âm tiết nổi đó**."] },
       { t: "rules", title: "Quy tắc dùng được ngay", items: [
-        { name: "Danh từ, tính từ 2 âm tiết", desc: "Thường nhấn âm đầu: OFfice, CLIent, BUsy. Có ngoại lệ: hoTEL, adVICE." },
+        { name: "Danh từ, tính từ 2 âm tiết", desc: "**Thường nhấn âm đầu**: OFfice, CLIent, BUsy. Có ngoại lệ: hoTEL, adVICE." },
         { name: "Động từ 2 âm tiết", desc: "Thường nhấn âm sau: aGREE, conFIRM, reDUCE." },
-        { name: "Đuôi -tion, -sion, -ic", desc: "Nhấn âm tiết ngay trước đuôi: presenTAtion, deCIsion, ecoNOmic." },
+        { name: "Đuôi -tion, -sion, -ic", desc: "**Nhấn âm tiết ngay trước đuôi**: presenTAtion, deCIsion, ecoNOmic." },
         { name: "Đuôi -ee, -eer", desc: "Nhấn vào chính đuôi: traiNEE, engiNEER." },
         { name: "Danh từ và động từ viết giống nhau", desc: "a REcord (bản ghi), to reCORD (ghi lại). an INcrease, to inCREASE." },
       ] },
@@ -209,12 +209,12 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       hear("I'd like a cup of tea.", ["I'd like a cup of tea.", "I like a cup of tea."], 0, "Có /d/ rất nhẹ sau I: tôi muốn, lịch sự.", "a", "Câu nào vừa được nói?"),
     ]) }],
     [
-      { t: "text", title: "Nói theo cụm, không theo từng từ", body: ["Đọc rời từng từ nghe như máy và làm người nghe mệt. Ba thói quen dưới đây giúp câu trôi hơn mà không cần nói nhanh."] },
+      { t: "text", title: "Nói theo cụm, không theo từng từ", body: ["Đọc rời từng từ nghe như máy và làm người nghe mệt. **Ba thói quen** dưới đây giúp câu trôi hơn mà không cần nói nhanh."] },
       { t: "rules", title: "Ba thói quen", items: [
-        { name: "Nhấn từ mang ý", desc: "Danh từ, động từ chính, tính từ, con số được nhấn. The, a, to, of, can, for đọc lướt. I can SEND it on FRIday." },
-        { name: "Nối phụ âm với nguyên âm", desc: "Từ trước kết thúc bằng phụ âm, từ sau bắt đầu bằng nguyên âm thì đọc dính: turn it off thành tur-ni-toff." },
-        { name: "Xuống giọng để kết", desc: "Câu kể và câu hỏi Wh- xuống giọng ở cuối. Câu hỏi yes, no lên giọng: Are you READY?" },
-        { name: "Nhấn để sửa thông tin", desc: "It's on TUESday, not THURSday. Nhấn đúng chỗ cần sửa, người nghe hiểu ngay." },
+        { name: "Nhấn từ mang ý", desc: "**Danh từ, động từ chính, tính từ, con số được nhấn**. The, a, to, of, can, for đọc lướt. I can SEND it on FRIday." },
+        { name: "Nối phụ âm với nguyên âm", desc: "**Từ trước kết thúc bằng phụ âm, từ sau bắt đầu bằng nguyên âm** thì đọc dính: turn it off thành tur-ni-toff." },
+        { name: "Xuống giọng để kết", desc: "**Câu kể và câu hỏi Wh- xuống giọng ở cuối**. **Câu hỏi yes, no lên giọng**: Are you READY?" },
+        { name: "Nhấn để sửa thông tin", desc: "It's on TUESday, not THURSday. **Nhấn đúng chỗ cần sửa**, người nghe hiểu ngay." },
       ] },
     ],
     [{ t: "quiz", title: "Chọn cách nói tự nhiên", qs: num("s", [

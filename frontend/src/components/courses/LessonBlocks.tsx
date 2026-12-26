@@ -11,7 +11,7 @@ import WordCards from "./WordCards";
 import { Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
-const H3 = "ui-serif text-2xl md:text-[1.7rem]";
+const H3 = "ui-serif text-xl";
 const RIGHT = "border-emerald-600 bg-emerald-50 text-emerald-800";
 /** Câu hỏi viết bằng tiếng Việt thì không gắn lang="en" cho trình đọc màn hình */
 const VI = /[À-ỹ]/;
@@ -19,12 +19,12 @@ const WRONG = "border-red-400 bg-red-50 text-red-800";
 
 export default function BlockView({ block: b, lesson, storeKey }: { block: Block; lesson: CourseLesson; storeKey: string }) {
   switch (b.t) {
-    case "text": return <div className="max-w-[40em] space-y-3 text-lg leading-relaxed">{b.title && <h3 className={H3}>{b.title}</h3>}{b.body.map((p) => <p key={p}>{p}</p>)}</div>;
+    case "text": return <div className="max-w-[48rem] space-y-3 text-lg leading-relaxed">{b.title && <h3 className={H3}>{b.title}</h3>}{b.body.map((p) => <p key={p}><Key text={p} /></p>)}</div>;
     case "rules": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
-        <dl className="mt-3 max-w-[48em] divide-y divide-line-strong border-y border-line-strong">
-          {b.items.map((r) => <div key={r.name} className="py-3.5 grid sm:grid-cols-[15em_1fr] gap-x-6"><dt className="font-bold text-primary">{r.name}</dt><dd>{r.desc}</dd></div>)}
+        <dl className="mt-3 max-w-[48rem] divide-y divide-line-strong border-y border-line-strong">
+          {b.items.map((r) => <div key={r.name} className="py-3 grid sm:grid-cols-[14rem_1fr] gap-x-6 gap-y-1"><dt className="font-bold text-primary">{r.name}</dt><dd><Key text={r.desc} /></dd></div>)}
         </dl>
       </div>
     );
@@ -34,9 +34,9 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     case "quiz": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
-        {b.intro && <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>}
-        {b.passage && <div className="mt-4 max-w-[46em]"><PassageView p={b.passage} /></div>}
-        {b.clip && <div className="mt-4 max-w-[46em]"><ClipPlayer clip={b.clip} transcript /></div>}
+        {b.intro && <p className="mt-2 text-muted max-w-[48rem]">{b.intro}</p>}
+        {b.passage && <div className="mt-4 max-w-[48rem]"><PassageView p={b.passage} /></div>}
+        {b.clip && <div className="mt-4 max-w-[48rem]"><ClipPlayer clip={b.clip} transcript /></div>}
         <div className="mt-4 space-y-4">{b.qs.map((q) => <QuickQuestion key={q.id} q={q} />)}</div>
       </div>
     );
@@ -45,14 +45,14 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     case "pairs": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
-        <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+        <p className="mt-2 text-muted max-w-[48rem]">{b.intro}</p>
         <ul className="mt-4 grid xl:grid-cols-2 gap-4">{b.items.map((pair) => <li key={pair[0].en} className="rounded-2xl bg-white grid grid-cols-2 divide-x divide-line">{pair.map((w, i) => <PairWord key={w.en} word={w} other={pair[1 - i]} />)}</li>)}</ul>
       </div>
     );
     case "lines": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
-        <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+        <p className="mt-2 text-muted max-w-[48rem]">{b.intro}</p>
         <ul className="mt-4 space-y-4">{b.items.map((l) => <li key={l.en}><ReadLine line={l} /></li>)}</ul>
       </div>
     );
@@ -88,9 +88,12 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
       </div>
     );
     case "write": return <Write b={b} storeKey={storeKey} />;
-    case "todo": return <div><h3 className={H3}>{b.title}</h3><ul className="mt-3 max-w-[42em] list-disc pl-5 space-y-2 text-lg">{b.items.map((i) => <li key={i}>{i}</li>)}</ul></div>;
+    case "todo": return <div><h3 className={H3}>{b.title}</h3><ul className="mt-3 max-w-[48rem] list-disc pl-5 space-y-2 text-lg">{b.items.map((i) => <li key={i}>{i}</li>)}</ul></div>;
   }
 }
+
+/** **ý cần nhớ** trong phần lý thuyết */
+const Key = ({ text }: { text: string }) => text.split("**").map((p, i) => (i % 2 ? <strong key={i} className="font-bold bg-amber-100 rounded-sm px-0.5 box-decoration-clone">{p}</strong> : p));
 
 /** {ee} gạch liền (âm 1), <i> gạch chấm (âm 2), [j] gạch sóng (âm 3): phân biệt bằng kiểu gạch, không chỉ bằng màu */
 function Marked({ text }: { text: string }) {
@@ -103,7 +106,7 @@ function Marked({ text }: { text: string }) {
 function PassageView({ p }: { p: Passage }) {
   return (
     <article lang="en" className="rounded-2xl bg-white p-5 md:p-7">
-      <h4 className="ui-serif text-2xl">{p.title}</h4>
+      <h4 className="ui-serif text-xl">{p.title}</h4>
       {p.paras.map((x) => <p key={x.text} className="mt-3 text-lg leading-[1.75]">{x.label && <b className="text-primary mr-2">{x.label}</b>}{x.text}</p>)}
     </article>
   );
@@ -142,18 +145,18 @@ function Skim({ b }: { b: Of<"skim"> }) {
   const left = useLeft(closed ? null : endAt);
   if (!endAt) return <button type="button" onClick={() => setEndAt(Date.now() + b.seconds * 1000)} className="btn-primary min-h-[46px] cursor-pointer">Bắt đầu đọc {b.seconds} giây</button>;
   if (!closed && left !== 0) return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <PassageView p={b.passage} />
       <div className="mt-4 flex items-center gap-5"><span role="timer" className="text-2xl font-bold tabular-nums text-primary">{clock(left ?? b.seconds)}</span><button type="button" onClick={() => setClosed(true)} className="btn-outline cursor-pointer min-h-11">Tôi đọc xong rồi</button></div>
     </div>
   );
-  return <div className="max-w-[46em] space-y-4"><p>Bài đọc đã được che lại.</p>{b.qs.map((q) => <QuickQuestion key={q.id} q={q} after={<PassageView p={b.passage} />} />)}</div>;
+  return <div className="max-w-[48rem] space-y-4"><p>Bài đọc đã được che lại.</p>{b.qs.map((q) => <QuickQuestion key={q.id} q={q} after={<PassageView p={b.passage} />} />)}</div>;
 }
 
 function Demo({ b }: { b: Of<"demo"> }) {
   const [on, setOn] = useState(false);
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <h3 className={H3}>{b.title}</h3>
       <p lang="en" className="mt-3 rounded-2xl bg-white p-5 md:p-7 text-lg leading-[1.9]">
         {b.sentences.map((s) => <span key={s.text} className={!on ? "" : s.keep ? "bg-orange-200 box-decoration-clone px-1 -mx-1 rounded" : "text-muted/80"}>{s.text} </span>)}
@@ -168,7 +171,7 @@ function Pick({ b }: { b: Of<"pick"> }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const act = useAct();
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <h3 className={H3}>{b.title}</h3>
       <div className="mt-4 space-y-5">
         {b.items.map((it, n) => {
@@ -199,7 +202,7 @@ function QuickQuestion({ q, after }: { q: Question; after?: ReactNode }) {
   const ok = p !== null && isRight(q, p);
   const word = q.say && q.q.toLowerCase() === q.say.text; // "nhìn chữ đoán âm": chỉ cho nghe sau khi chọn
   return (
-    <div className="rounded-2xl bg-white p-5 max-w-[46em]">
+    <div className="rounded-2xl bg-white p-5 max-w-[48rem]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className={word ? "ui-serif text-2xl" : "text-lg leading-relaxed"} lang={word ? "en" : undefined}>{q.q}</p>
         {(!word || p !== null) && <Say q={q} />}
@@ -249,7 +252,7 @@ function IpaChart({ b }: { b: Of<"ipa"> }) {
   return (
     <div>
       <h3 className={H3}>{b.title}</h3>
-      <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+      <p className="mt-2 text-muted max-w-[48rem]">{b.intro}</p>
       {b.groups.map((g) => (
         <section key={g.name} aria-label={g.name} className="mt-6">
           <h4 className="font-bold text-lg">{g.name}</h4>
@@ -305,7 +308,7 @@ function ReadLine({ line, onHeard }: { line: Line; onHeard?: (heard: string) => 
   const [r, setR] = useState<{ heard: string; n: number } | null>(null);
   const { state, error, toggle } = useRecorder((heard) => { setR((x) => ({ heard, n: (x?.n ?? 0) + 1 })); onHeard?.(heard); }, { seconds: 15 });
   return (
-    <div className="rounded-2xl bg-white p-5 max-w-[46em]">
+    <div className="rounded-2xl bg-white p-5 max-w-[48rem]">
       <p className="text-xl leading-relaxed"><Marked text={line.en} /></p>
       <p className="text-muted">{line.vi}</p>
       <div onClick={onButton(() => { if (!onHeard) act(line.en); })} className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} voice={line.voice} /><PlayButton text={text} voice={line.voice} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
@@ -353,7 +356,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
       <button type="button" onClick={() => save(EMPTY)} className="btn-outline min-h-11 cursor-pointer">Làm lại từ đầu</button>
     </div>
   );
-  if (!s.endAt) return <div className="max-w-[42em]"><p className="text-lg">{b.intro}</p><button type="button" onClick={() => save({ ...EMPTY, endAt: Date.now() + b.minutes * 60000 })} className="btn-primary mt-5 min-h-[46px] cursor-pointer">Bắt đầu làm bài</button></div>;
+  if (!s.endAt) return <div className="max-w-[48rem]"><p className="text-lg">{b.intro}</p><button type="button" onClick={() => save({ ...EMPTY, endAt: Date.now() + b.minutes * 60000 })} className="btn-primary mt-5 min-h-[46px] cursor-pointer">Bắt đầu làm bài</button></div>;
 
   const pickOption = (q: Question, i: number | string) => save({ ...s, a: { ...s.a, [q.id]: i } });
   const number = (q: Question) => b.qs.indexOf(q) + 1;
@@ -372,8 +375,8 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
       <div className={b.passage ? "mt-5 grid xl:grid-cols-[1.15fr_1fr] gap-6 items-start" : "mt-5"}>
         {b.passage && <div className="xl:sticky xl:top-32 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto rounded-2xl" tabIndex={0} role="region" aria-label="Bài đọc"><PassageView p={b.passage} /></div>}
         <div className="space-y-4 min-w-0">
-          {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">{b.once ? "Nghe đúng 1 lần, không tạm dừng, như thi thật." : "Nghe tối đa 2 lần."} Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
-          {b.image && <img src={b.image.src} alt={b.image.alt} width={640} height={560} className="w-full max-w-[40em] h-auto rounded-2xl bg-white" />}
+          {b.clip && <div className="max-w-[48rem]"><p className="mb-3 text-muted">{b.once ? "Nghe đúng 1 lần, không tạm dừng, như thi thật." : "Nghe tối đa 2 lần."} Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
+          {b.image && <img src={b.image.src} alt={b.image.alt} width={640} height={560} className="w-full max-w-[48rem] h-auto rounded-2xl bg-white" />}
           {runs.map(({ kind, qs }) => {
           if (kind === "match") return (
             <div key={qs[0].id} className="rounded-2xl bg-white p-5">
@@ -389,7 +392,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
             </div>
           );
           if (kind === "fill") return (
-            <div key={qs[0].id} className="rounded-2xl bg-white p-5 max-w-[46em]">
+            <div key={qs[0].id} className="rounded-2xl bg-white p-5 max-w-[48rem]">
               <p className="font-bold">Câu {number(qs[0])}–{number(qs[qs.length - 1])}. Điền vào chỗ trống</p>
               <ul lang="en" className="mt-2 divide-y divide-line">
                 {qs.map((q) => {
@@ -404,7 +407,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
             </div>
           );
           return qs.map((q) => (
-            <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[46em]">
+            <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[48rem]">
               <legend className="sr-only">Câu {number(q)}</legend>
               <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{number(q)}.</b> <span lang={q.say || VI.test(q.q) ? undefined : "en"}>{q.q}</span></p>
                 {q.say && <Say q={q} />}</div>
@@ -450,7 +453,7 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
         {test.qs.map((q, n) => {
           const p = s.a[q.id], ok = isRight(q, p);
           return (
-            <li key={q.id} className="rounded-2xl bg-white p-5 max-w-[50em]">
+            <li key={q.id} className="rounded-2xl bg-white p-5 max-w-[48rem]">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang={!q.say && VI.test(q.q) ? undefined : "en"}>{q.say ? q.say.text : q.q}</span></p><Say q={q} />
               </div>
@@ -462,13 +465,13 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
           );
         })}
       </ol>
-      {test.clip && <details className="rounded-2xl bg-white p-5 max-w-[50em]"><summary className="cursor-pointer font-bold text-primary min-h-10 flex items-center">Nghe lại và đọc lời thoại</summary><ClipPlayer clip={test.clip} /><Transcript clip={test.clip} /></details>}
+      {test.clip && <details className="rounded-2xl bg-white p-5 max-w-[48rem]"><summary className="cursor-pointer font-bold text-primary min-h-10 flex items-center">Nghe lại và đọc lời thoại</summary><ClipPlayer clip={test.clip} /><Transcript clip={test.clip} /></details>}
       {test.read && (
         <div>
           <h3 className={H3}>{test.read.length} câu đọc to</h3>
-          <p className="mt-2 text-muted max-w-[42em]">Điểm tính theo số từ máy nghe ra đúng. Đây là ước lượng từ máy nhận giọng nói, không phải giám khảo chấm từng âm.</p>
+          <p className="mt-2 text-muted max-w-[48rem]">Điểm tính theo số từ máy nghe ra đúng. Đây là ước lượng từ máy nhận giọng nói, không phải giám khảo chấm từng âm.</p>
           <CourseContext.Provider value={COURSES.work}>
-            <ul className="mt-4 space-y-4">{test.read.map((r) => <li key={r.en} className="rounded-2xl bg-white p-5 max-w-[50em]"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><Marked text={r.en} /></p><PlayButton text={plain(r.en)} voice={r.voice} /></div>
+            <ul className="mt-4 space-y-4">{test.read.map((r) => <li key={r.en} className="rounded-2xl bg-white p-5 max-w-[48rem]"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><Marked text={r.en} /></p><PlayButton text={plain(r.en)} voice={r.voice} /></div>
               {s.heard[r.en] ? <PronunciationResult target={plain(r.en)} heard={s.heard[r.en]} strict /> : <p className="mt-2 text-muted">Bạn chưa đọc câu này.</p>}</li>)}</ul>
           </CourseContext.Provider>
         </div>
@@ -482,7 +485,7 @@ function Write({ b, storeKey }: { b: Of<"write">; storeKey: string }) {
   const [open, setOpen] = useState(false);
   const act = useAct();
   return (
-    <div className="max-w-[46em]">
+    <div className="max-w-[48rem]">
       <h3 className={H3}>{b.title}</h3>
       <p className="mt-2 mb-4 text-lg">{b.intro}</p>
       <PassageView p={b.passage} />

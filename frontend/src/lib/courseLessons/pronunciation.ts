@@ -21,7 +21,7 @@ export const BED_BAD: CourseLesson = lesson(COURSE, "bed-va-bad", "/e/ và /æ/:
       ],
     }],
     [
-      { t: "text", title: "Khác nhau ở hàm dưới", body: ["Người Việt hay đọc cả bed và bad bằng âm e. Người nghe sẽ khó biết bạn nói một người đàn ông (man) hay nhiều người (men).", "Bí quyết nằm ở hàm: đọc /e/ thì miệng mở vừa, đọc /æ/ thì hạ hàm xuống thật thấp."] },
+      { t: "text", title: "Khác nhau ở hàm dưới", body: ["**Người Việt hay đọc cả bed và bad bằng âm e**. Người nghe sẽ khó biết bạn nói một người đàn ông (man) hay nhiều người (men).", "Bí quyết nằm ở hàm: đọc /e/ thì miệng mở vừa, **đọc /æ/ thì hạ hàm xuống thật thấp**."] },
       {
         t: "sounds", items: [
           { ipa: "/e/", name: "Miệng mở vừa", mouth: "mid", how: "Gần với âm e của tiếng Việt nhưng gọn hơn. Môi thả lỏng, hai hàm răng cách nhau khoảng một ngón tay.", examples: ["bed", "men", "head"], spelling: "Hay viết là e, ea: pen, head. Có khi là ai, ie, a: said, friend, many." },
@@ -29,9 +29,9 @@ export const BED_BAD: CourseLesson = lesson(COURSE, "bed-va-bad", "/e/ và /æ/:
         ],
       },
       { t: "rules", title: "Tự kiểm tra trong 10 giây", items: [
-        { name: "Đặt tay dưới cằm", desc: "Đọc bed rồi bad. Khi đọc bad, cằm phải đẩy tay bạn xuống thấp hơn." },
-        { name: "Đọc liền e, bad, a", desc: "Âm trong bad nằm giữa e và a của tiếng Việt. Nếu nghe giống hệt e là hàm chưa hạ đủ." },
-        { name: "Giữ âm cuối", desc: "bed và bad đều kết thúc bằng /d/. Chạm đầu lưỡi vào lợi trên rồi mới dừng." },
+        { name: "Đặt tay dưới cằm", desc: "Đọc bed rồi bad. Khi đọc bad, **cằm phải đẩy tay bạn xuống thấp hơn**." },
+        { name: "Đọc liền e, bad, a", desc: "Âm trong bad nằm giữa e và a của tiếng Việt. **Nếu nghe giống hệt e là hàm chưa hạ đủ**." },
+        { name: "Giữ âm cuối", desc: "bed và bad đều kết thúc bằng /d/. **Chạm đầu lưỡi vào lợi trên** rồi mới dừng." },
       ] },
     ],
     [
@@ -90,7 +90,7 @@ export const THINK_THIS: CourseLesson = lesson(COURSE, "think-va-this", "/θ/ v�
       ],
     }],
     [
-      { t: "text", title: "Chữ th của tiếng Anh không phải th của tiếng Việt", body: ["Trong tiếng Việt, th là âm t bật hơi, lưỡi nằm sau răng. Trong tiếng Anh, đầu lưỡi phải ló ra giữa hai hàm răng. Bạn sẽ thấy hơi kỳ, nhưng đó là đúng.", "Có hai âm cùng viết là th. Vị trí lưỡi giống nhau, chỉ khác ở cổ họng: một âm không rung, một âm có rung."] },
+      { t: "text", title: "Chữ th của tiếng Anh không phải th của tiếng Việt", body: ["Trong tiếng Việt, th là âm t bật hơi, lưỡi nằm sau răng. Trong tiếng Anh, **đầu lưỡi phải ló ra giữa hai hàm răng**. Bạn sẽ thấy hơi kỳ, nhưng đó là đúng.", "Có hai âm cùng viết là th. Vị trí lưỡi giống nhau, chỉ khác ở cổ họng: **một âm không rung, một âm có rung**."] },
       {
         t: "sounds", items: [
           { ipa: "/θ/", name: "Cổ họng không rung", mouth: "teeth", how: "Đặt nhẹ đầu lưỡi giữa hai hàm răng, thổi hơi ra đều. Giữ được hơi thật lâu là đúng.", examples: ["think", "three", "month"], spelling: "Phần lớn danh từ, động từ, tính từ và số: think, thin, bath, thirty." },
@@ -98,9 +98,9 @@ export const THINK_THIS: CourseLesson = lesson(COURSE, "think-va-this", "/θ/ v�
         ],
       },
       { t: "rules", title: "Tự kiểm tra trong 10 giây", items: [
-        { name: "Soi gương", desc: "Đọc think. Phải nhìn thấy đầu lưỡi giữa hai hàm răng." },
-        { name: "Giữ âm 3 giây", desc: "Âm th tiếng Anh kéo dài được. Nếu chỉ bật ra rồi hết, bạn đang đọc t hoặc đ." },
-        { name: "Đặt tay lên cổ", desc: "Đọc think: không rung lúc bắt đầu. Đọc this: rung ngay từ đầu." },
+        { name: "Soi gương", desc: "Đọc think. **Phải nhìn thấy đầu lưỡi giữa hai hàm răng**." },
+        { name: "Giữ âm 3 giây", desc: "Âm th tiếng Anh **kéo dài được**. Nếu chỉ bật ra rồi hết, bạn đang đọc t hoặc đ." },
+        { name: "Đặt tay lên cổ", desc: "Đọc think: không rung lúc bắt đầu. **Đọc this: rung ngay từ đầu**." },
       ] },
     ],
     [

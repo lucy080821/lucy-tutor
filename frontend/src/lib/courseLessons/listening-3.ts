@@ -113,10 +113,10 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k3", "Nghe câu trả lời", ["Đồng ý ngay", "Đổi ý rồi đồng ý"], 1, "That's a good point báo rằng người nói vừa bị thuyết phục.", say("Hmm, that's a good point. OK, photo first.", "a")),
     ] }],
     [
-      { t: "text", title: "Người Anh hiếm khi nói I disagree", body: ["Section 3 là hai, ba người bàn bài. Đề hỏi ý kiến của từng người, hoặc điều họ thống nhất. Muốn đúng, bạn phải hiểu cách họ đồng ý và phản đối vòng vo."] },
+      { t: "text", title: "Người Anh hiếm khi nói I disagree", body: ["Section 3 là hai, ba người bàn bài. Đề hỏi ý kiến của từng người, hoặc điều họ thống nhất. Muốn đúng, bạn phải hiểu **cách họ đồng ý và phản đối vòng vo**."] },
       rules("Đồng ý", "Mạnh | Absolutely. Exactly. Definitely.", "Vừa đổi ý | That's a good point. I hadn't thought of that. I've come round to it.", "Miễn cưỡng | I suppose so. All right, one line."),
       rules("Không đồng ý", "Khen rồi chê | It sounds nice, but … Yes, but …", "Tỏ ý nghi ngờ | I'm not sure about that. I can't see it lasting.", "Hỏi ngược | Really? Do you think so?"),
-      { t: "text", body: ["Ghi tên hai người thành hai cột trước khi nghe. Mỗi ý nghe được thì đánh dấu cộng hoặc trừ vào cột của người nói. Nhận giọng ngay ở hai câu đầu."] },
+      { t: "text", body: ["Ghi tên hai người **thành hai cột trước khi nghe**. Mỗi ý nghe được thì đánh dấu cộng hoặc trừ vào cột của người nói. Nhận giọng ngay ở hai câu đầu."] },
     ],
     [{ t: "quiz", title: "Đoán thái độ", qs: [
       mc("t1", "Người nói nghĩ gì về ứng dụng?", ["Sẽ thành công", "Sẽ không bền", "Quá đắt"], 1, "Can't see it lasting: không tin nó tồn tại lâu.", say("Apps need someone to update them. I can't see it lasting.", "us-m1")),
@@ -149,7 +149,7 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k2", "What makes the difference?", ["height", "leaves", "number"], 1, "At first I thought … But … báo ý đúng ở sau.", say("At first I thought it was height. But it seems to be the leaves.", "au-f1")),
     ] }],
     [
-      { t: "text", title: "Nghe thấy chưa phải là đúng", body: ["Ở Section 3, người ra đề đưa cả ba lựa chọn vào lời thoại. Hai cái bị loại bằng một chữ rất ngắn: not, but, at first, in the end. Nghe được một từ có trong đề chỉ có nghĩa là bạn đang ở đúng chỗ."] },
+      { t: "text", title: "Nghe thấy chưa phải là đúng", body: ["Ở Section 3, người ra đề **đưa cả ba lựa chọn vào lời thoại**. Hai cái bị loại bằng một chữ rất ngắn: **not, but, at first, in the end**. Nghe được một từ có trong đề chỉ có nghĩa là bạn đang ở đúng chỗ."] },
       rules("Bốn cách loại đáp án",
         "Phủ định | The weather was fine: không phải do thời tiết.",
         "Ý định cũ | I thought about, I was going to, we'd planned to.",
@@ -191,7 +191,7 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k2", "Người nói bây giờ nghĩ gì?", ["Thích ý đó", "Vẫn không thích"], 0, "Come round to it: đã đổi ý sang thích.", say("I wasn't keen on that at first, but I've come round to it.", "au-m1")),
     ] }],
     [
-      { t: "text", title: "Khi có ba người", body: ["Tên người thường được gọi ngay câu đầu: Hello, Jack. Hello, Mei. Gắn mỗi tên với một đặc điểm giọng, ví dụ nam giọng Úc, nữ giọng Mỹ. Sau đó bạn không cần nghe tên nữa."] },
+      { t: "text", title: "Khi có ba người", body: ["Tên người thường được gọi ngay câu đầu: Hello, Jack. Hello, Mei. **Gắn mỗi tên với một đặc điểm giọng**, ví dụ nam giọng Úc, nữ giọng Mỹ. Sau đó bạn không cần nghe tên nữa."] },
       rules("Câu phân công việc",
         "Nhận việc | I'll do that. Leave that with me.",
         "Giao việc | Could you look at …? Who's writing …?",
@@ -233,7 +233,7 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k2", "Nghe câu này, bạn đang ở phần nào?", ["Mở đầu", "Ví dụ", "Ý cuối"], 2, "My last point.", say("And that brings me to my last point, the difficulties.", "a")),
     ] }],
     [
-      { t: "text", title: "Dàn ý nằm ngay ở câu mở đầu", body: ["Giảng viên gần như luôn nói trước sẽ bàn những gì: I'll begin with, then, I'll finish with. Trong tờ đề, các tiêu đề nhỏ của phần ghi chú chính là dàn ý đó. Nối hai thứ này lại thì bạn luôn biết mình đang ở câu mấy."] },
+      { t: "text", title: "Dàn ý nằm ngay ở câu mở đầu", body: ["Giảng viên gần như luôn **nói trước sẽ bàn những gì**: I'll begin with, then, I'll finish with. Trong tờ đề, **các tiêu đề nhỏ của phần ghi chú chính là dàn ý đó**. Nối hai thứ này lại thì bạn luôn biết mình đang ở câu mấy."] },
       rules("Câu báo hiệu",
         "Mở phần | So, first. Let's move on to. Now, what about.",
         "Thêm ý | A second problem is. Also. Finally.",
@@ -274,7 +274,7 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k2", "Ghi chú: Fresnel's job was making ___", ["roads", "lenses", "lamps"], 0, "Building roads là nghề, light là thú riêng.", say("His job was building roads, and he studied light in his free time.", "uk-m2")),
     ] }],
     [
-      { t: "text", title: "Chỗ trống luôn là chữ bạn nghe thấy", body: ["Phần quanh chỗ trống được viết lại, nhưng chữ điền vào thì lấy nguyên từ bài nghe. Vì vậy hãy tập trung bắt ý quanh chỗ trống, rồi chép đúng chữ nghe được, không đổi dạng, không thay từ đồng nghĩa."] },
+      { t: "text", title: "Chỗ trống luôn là chữ bạn nghe thấy", body: ["Phần quanh chỗ trống được viết lại, nhưng chữ điền vào thì lấy nguyên từ bài nghe. Vì vậy hãy tập trung bắt ý quanh chỗ trống, rồi **chép đúng chữ nghe được, không đổi dạng, không thay từ đồng nghĩa**."] },
       rules("Ba bước cho mỗi chỗ trống",
         "Đoán dạng từ | Sau tính từ là danh từ, sau to là động từ.",
         "Đoán cách nói khác | hid the light có thể thành prevented sailors from seeing.",
@@ -315,10 +315,10 @@ export const LISTENING_3: CourseLesson[] = [
       mc("k2", "Người ta lấy bao nhiêu hạt?", ["khoảng 1/5", "khoảng 1/2", "tất cả"], 0, "About a fifth.", say("They usually take about a fifth of the seeds.", "au-f2")),
     ] }],
     [
-      { t: "text", title: "Không có quãng nghỉ", body: ["Ba phần đầu có một đoạn dừng ở giữa, Section 4 thì không. Bạn phải đọc trước cả 10 câu, và khi lỡ một câu thì bỏ ngay. Mất một câu là chuyện nhỏ, mất nhịp là mất ba câu."] },
+      { t: "text", title: "Không có quãng nghỉ", body: ["Ba phần đầu có một đoạn dừng ở giữa, Section 4 thì không. Bạn phải **đọc trước cả 10 câu**, và khi **lỡ một câu thì bỏ ngay**. Mất một câu là chuyện nhỏ, mất nhịp là mất ba câu."] },
       rules("45 giây đọc trước",
         "Lượt 1 | Đọc các tiêu đề nhỏ để có dàn ý.",
-        "Lượt 2 | Gạch 1 từ khóa khó thay đổi trước mỗi chỗ trống: X-ray, glass, oak.",
+        "Lượt 2 | **Gạch 1 từ khóa khó thay đổi** trước mỗi chỗ trống: X-ray, glass, oak.",
         "Lượt 3 | Ghi loại từ cần điền cho 3 câu đầu."),
       rules("Trong khi nghe",
         "Ngón tay chỉ câu hiện tại | Mắt nhìn câu kế tiếp.",

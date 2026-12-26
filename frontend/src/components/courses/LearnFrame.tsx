@@ -193,7 +193,7 @@ export default function LearnFrame({ outline: o, steps, children }: { outline: O
 }
 
 /** Tên bước đang học */
-export const STEP_TITLE = "ui-serif mt-1 text-3xl md:text-[2.5rem] outline-none";
+export const STEP_TITLE = "ui-serif mt-1 text-2xl md:text-3xl outline-none";
 /** Bọc nội dung 1 bước: bài ngắn thì StepBar vẫn nằm sát đáy màn hình */
 export const STEP_PAGE = "flex flex-col min-h-[calc(100dvh-10.75rem)] lg:min-h-[calc(100dvh-7.7rem)]";
 

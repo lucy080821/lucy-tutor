@@ -38,7 +38,7 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
       <h2 id="buoc" ref={top} tabIndex={-1} className={STEP_TITLE}>{step.name}</h2>
       {at === 0 && <p className="mt-3 text-lg text-muted max-w-[38em]">{lesson.goal}</p>}
       {/* key theo bước: đổi bước là làm lại phần luyện từ đầu, riêng bài có chấm được lưu */}
-      <div key={step.id} className="w-full mt-7 mb-12 space-y-10 max-w-[58rem]">
+      <div key={step.id} className="learn-body w-full mt-6 mb-12 space-y-9 max-w-[58rem]">
         {step.blocks.map((b, i) => <ActProvider key={i} value={(x) => act(`${prefix}${i}/${x}`)}><BlockView block={b} lesson={lesson} storeKey={`lucy_course_test:${key}`} /></ActProvider>)}
       </div>
       <StepBar onBack={at > 0 ? () => go(at - 1) : undefined}>

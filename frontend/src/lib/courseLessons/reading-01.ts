@@ -23,7 +23,7 @@ export const READING_01: CourseLesson = {
   steps: [
     {
       id: "khoi-dong", name: "Khởi động", minutes: 3, blocks: [
-        { t: "text", body: ["Bạn có 40 giây để đọc đoạn dưới đây. Hết giờ, bài đọc sẽ bị che lại. Đừng dịch từng từ, chỉ cần biết đoạn này nói về chuyện gì."] },
+        { t: "text", body: ["Bạn có 40 giây để đọc đoạn dưới đây. Hết giờ, bài đọc sẽ bị che lại. **Đừng dịch từng từ**, chỉ cần biết đoạn này nói về chuyện gì."] },
         {
           t: "skim", seconds: 40,
           passage: { title: "Meetings without chairs", paras: [{ text: "In some offices, the most popular meeting place has no table, no screen and no chairs. It is the path around the building. Workers walk side by side and talk about their plans for the week. Many of them say that they feel more relaxed and find new ideas more easily. Walking meetings do not suit every job, of course. It is hard to look at a long report while you walk, and rain can ruin the plan. For a short talk between two or three people, though, a walk can work better than a room." }] },
@@ -37,15 +37,15 @@ export const READING_01: CourseLesson = {
     },
     {
       id: "bai-giang", name: "Bài giảng ngắn", minutes: 8, blocks: [
-        { t: "text", title: "Bạn không cần hiểu hết để làm đúng", body: ["Bài Reading có 3 bài đọc và 40 câu trong 60 phút. Nếu đọc kỹ từng chữ ngay từ đầu, bạn sẽ không kịp giờ.", "Đọc lướt là đọc nhanh những chỗ thường chứa ý chính, rồi mới quay lại đọc kỹ khi câu hỏi cần."] },
+        { t: "text", title: "Bạn không cần hiểu hết để làm đúng", body: ["Bài Reading có **3 bài đọc và 40 câu trong 60 phút**. Nếu đọc kỹ từng chữ ngay từ đầu, bạn sẽ không kịp giờ.", "Đọc lướt là **đọc nhanh những chỗ thường chứa ý chính**, rồi mới quay lại đọc kỹ khi câu hỏi cần."] },
         {
           t: "rules", title: "Nhìn vào 3 chỗ này trước", items: [
-            { name: "Hai câu đầu đoạn", desc: "Phần lớn đoạn văn học thuật nêu ý chính ngay ở đây." },
-            { name: "Câu đứng sau but, however, in fact", desc: "Người viết vừa đổi hướng. Ý thật thường nằm sau những từ này, không phải trước." },
-            { name: "Câu cuối đoạn", desc: "Có đoạn đưa ví dụ trước rồi mới chốt ý ở câu cuối." },
+            { name: "Hai câu đầu đoạn", desc: "Phần lớn đoạn văn học thuật **nêu ý chính ngay ở đây**." },
+            { name: "Câu đứng sau but, however, in fact", desc: "Người viết vừa đổi hướng. **Ý thật thường nằm sau những từ này**, không phải trước." },
+            { name: "Câu cuối đoạn", desc: "Có đoạn đưa ví dụ trước rồi mới **chốt ý ở câu cuối**." },
           ],
         },
-        { t: "text", title: "Những thứ lướt qua được", body: ["Ví dụ, con số, tên riêng và danh sách. Chúng giải thích cho ý chính chứ không phải ý chính. Khi có câu hỏi về chi tiết, bạn quay lại tìm sau."] },
+        { t: "text", title: "Những thứ lướt qua được", body: ["**Ví dụ, con số, tên riêng và danh sách**. Chúng giải thích cho ý chính chứ không phải ý chính. Khi có câu hỏi về chi tiết, bạn quay lại tìm sau."] },
         {
           t: "demo", title: "Thử nhìn một đoạn bằng mắt của người đọc lướt",
           sentences: [

@@ -9,7 +9,7 @@ const DASH = [undefined, "7 5", "2 5", "12 4 2 4"];
 /** Hình cho đề Task 1: biểu đồ, sơ đồ quy trình, bản đồ */
 export function FigureView({ b }: { b: Figure }) {
   if (b.t === "process") return (
-    <figure className="max-w-[46em] rounded-2xl bg-white p-5">
+    <figure className="max-w-[48rem] rounded-2xl bg-white p-5">
       <figcaption lang="en" className="font-bold">{b.title}</figcaption>
       <ol lang="en" className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
         {b.steps.map((s, i) => <li key={s} className="rounded-xl bg-primary-soft p-3 leading-snug"><span className="ui-serif block text-2xl text-primary">{i + 1}</span>{s}</li>)}
@@ -29,7 +29,7 @@ export function FigureView({ b }: { b: Figure }) {
       <tbody>{b.x.map((x, i) => <tr key={x}><td className="font-bold">{x}</td>{b.series.map((s) => <td key={s.name} className="tabular-nums">{s.values[i]}{b.unit}</td>)}</tr>)}</tbody></table></div>
   );
   return (
-    <figure className="max-w-[46em] rounded-2xl bg-white p-5">
+    <figure className="max-w-[48rem] rounded-2xl bg-white p-5">
       <figcaption><span lang="en" className="font-bold">{b.title}</span><span className="block text-muted">Số liệu minh họa, soạn riêng cho bài học.</span></figcaption>
       <div className="mt-3">{b.kind === "table" ? table : b.kind === "pie" ? <Pies b={b} /> : <Axes b={b} />}</div>
       {b.kind !== "table" && <details className="mt-2"><summary className="cursor-pointer min-h-10 flex items-center font-bold text-primary">Xem bảng số liệu</summary>{table}</details>}
