@@ -62,7 +62,16 @@ function Tree({ outline: o, path, steps, onPick }: { outline: Outline; path: str
     <>
       <SideHead outline={o} count={p.count} link />
       {o.modules.map((m, i) => {
-        const group = groupName(o, i);
+        const group = groupName(o, i), before = o.modules[i - 1]?.exam;
+        if (before && !p.exam(before) && !p.part(m)) return (
+          <div key={m.level}>
+            {group && <SideGroup>{group}</SideGroup>}
+            <p className={`${SIDE_ROW} text-muted`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              <span className="min-w-0 flex-1"><span className="block">Module {i + 1}</span><span className="block text-[15px]">{m.name}</span><span className="sr-only">Chưa mở</span></span>
+            </p>
+          </div>
+        );
         return (
           <div key={m.level}>
             {group && <SideGroup>{group}</SideGroup>}

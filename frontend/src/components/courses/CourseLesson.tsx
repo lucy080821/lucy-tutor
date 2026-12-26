@@ -2,16 +2,16 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import LoginGate from "@/components/speaking/LoginGate";
-import { ActProvider, stopLine, useActs, useStepProgress } from "@/components/speaking/kit";
+import { ActProvider, stopLine, useActs, useStepProgress, useTestResults } from "@/components/speaking/kit";
 import { actsOf, lessonKey, needOf, type CourseLesson as Lesson } from "@/lib/courseLessons/types";
 import type { Outline } from "@/lib/courseProgress";
 import LearnFrame, { Dot, NextButton, STEP_PAGE, STEP_TITLE, StepBar } from "./LearnFrame";
-import BlockView from "./LessonBlocks";
+import BlockView, { EXAM_PASS } from "./LessonBlocks";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
 /** 1 buổi học của khóa soạn bằng khối (`lib/courseLessons`). Bước nằm trên #hash nên gửi link thẳng được. `free`: học không cần đăng nhập. */
-export default function CourseLesson({ lesson, outline, free, next }: { lesson: Lesson; outline: Outline; free?: boolean; next?: { title: string; href: string } }) {
+export default function CourseLesson({ lesson, outline, free, next, gate }: { lesson: Lesson; outline: Outline; free?: boolean; /** Bài kiểm tra cuối module: chưa đạt điểm này thì chưa mở module sau */ gate?: { testId: string; no: number }; next?: { title: string; href: string } }) {
   const key = lessonKey(lesson);
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
   const at = Math.max(0, lesson.steps.findIndex((s) => s.id === hash));
@@ -21,6 +21,8 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
   const last = at === lesson.steps.length - 1;
   const todo = lesson.steps.findIndex((s) => !isDone(key, s.id)); // bước chưa xong đầu tiên
   const allDone = todo < 0;
+  const [tests] = useTestResults();
+  const shut = !!gate && !tests[gate.testId]?.pass;
   const [count, act] = useActs();
   const prefix = `${key}/${step.id}/`;
   // Bước đã xong từ trước thì qua lại tự do
@@ -42,7 +44,14 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
         {step.blocks.map((b, i) => <ActProvider key={i} value={(x) => act(`${prefix}${i}/${x}`)}><BlockView block={b} lesson={lesson} storeKey={`lucy_course_test:${key}`} /></ActProvider>)}
       </div>
       <StepBar onBack={at > 0 ? () => go(at - 1) : undefined}>
-        {last
+        {shut && step.blocks.some((b) => b.t === "test")
+          ? (
+            <div className="min-w-0 flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
+              <p className="text-muted text-right">Đúng từ {EXAM_PASS}% để mở Module {gate.no + 1}</p>
+              <button type="button" disabled className="btn-primary min-h-[46px] disabled:cursor-not-allowed disabled:opacity-50">Tiếp tục Module {gate.no + 1}</button>
+            </div>
+          )
+          : last
           ? allDone
             ? (
               <div className="min-w-0 flex flex-wrap items-center justify-end gap-x-5 gap-y-2">

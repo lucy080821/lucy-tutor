@@ -340,7 +340,7 @@ const readRatio = (en: string, heard?: string) => heard ? matchSpoken(plain(en),
 const rightCount = (t: Test, s: Saved) => t.qs.filter((q) => isRight(q, s.a[q.id])).length;
 const readScore = (t: Test, s: Saved) => t.read ? Math.round((t.read.reduce((n, r) => n + readRatio(r.en, s.heard[r.en]), 0) / t.read.length) * 100) : null;
 /** Bài thi: có phần đọc to thì câu hỏi và đọc to mỗi phần một nửa. Đạt từ 70/100. */
-const EXAM_PASS = 70;
+export const EXAM_PASS = 80;
 function examScore(t: Test, s: Saved) {
   const asked = (100 * rightCount(t, s)) / t.qs.length, read = readScore(t, s);
   return Math.round(read === null ? asked : (asked + read) / 2);
