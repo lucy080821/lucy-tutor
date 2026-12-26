@@ -731,4 +731,11 @@ mark.user-hl.user-hl-noted {
 .dark .recharts-legend-item-text { color: var(--muted) !important; }
 
 /* Thanh thời gian nói ở buổi IELTS Speaking */
+/* Popup xong 1 bước (LearnFrame DonePop): vòng tròn rồi dấu tick tự vẽ */
+.done-pop { animation: done-pop 1.7s ease both; }
+@keyframes done-pop { 0% { opacity: 0; transform: scale(.85); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.done-pop circle, .done-pop path { stroke-dasharray: 1; animation: done-draw .45s .1s ease-out both; }
+.done-pop path { animation-delay: .5s; animation-duration: .3s; }
+@keyframes done-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .done-pop, .done-pop circle, .done-pop path { animation: none; } }
 @keyframes speak-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

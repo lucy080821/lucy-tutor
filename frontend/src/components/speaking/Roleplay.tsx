@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { castOf, type SpeakingLesson } from "@/lib/speaking/lessons";
-import { AccentTag, MicButton, PlayButton, PronunciationResult, playLine, stopLine, useRecorder } from "./kit";
+import { AccentTag, MicButton, PlayButton, PronunciationResult, playLine, stopLine, useAct, useRecorder } from "./kit";
 import { matchSpoken } from "@/lib/textGrading";
 
 type Role = "A" | "B";
@@ -38,7 +38,8 @@ export default function Roleplay({ lesson, showVi }: { lesson: SpeakingLesson; s
     setAt(-1);
     setMode(m === "play" ? "done" : "idle");
   };
-  const next = () => go(at + 1, "play", role);
+  const act = useAct();
+  const next = () => { act(at); go(at + 1, "play", role); };
   const start = (r: Role) => { setRole(r); setSaid({}); go(0, "play", r); };
 
   const { state, error, toggle } = useRecorder((heard) => {

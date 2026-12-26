@@ -81,6 +81,20 @@ export type Block =
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
   | { t: "todo"; title: string; items: string[] };
 
+/** Phải làm từ 60% số câu/mục của bước mới được tính là xong */
+export const needOf = (total: number) => Math.ceil((total * 60) / 100);
+/** Số câu/mục phải làm của 1 khối. Khối chỉ đọc, xem, nghe thì là 0; bài nộp 1 lần (test, essay, cards, write) là 1. */
+export function actsOf(b: Block): number {
+  switch (b.t) {
+    case "quiz": case "skim": return b.qs.length;
+    case "pick": case "lines": case "compose": case "speak": return b.items.length;
+    case "pairs": return b.items.flat().length;
+    case "chat": return 3;
+    case "test": case "essay": case "cards": case "write": return 1;
+    default: return 0;
+  }
+}
+
 export type LessonStep = { id: string; name: string; minutes: number; blocks: Block[] };
 export type CourseLesson = {
   course: string;

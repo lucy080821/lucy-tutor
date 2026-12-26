@@ -10,6 +10,14 @@ const { WORK_BASE, WORK_FINAL, WORK_SLUG, baseNext } = await import("../src/lib/
 const { nextLesson } = await import("../src/lib/courseProgress.ts");
 const { WORK_LESSONS } = await import("../src/lib/speaking/work.ts");
 
+// Mốc 60% để xong 1 bước: bước nào có việc phải làm thì cũng làm đủ được
+const { actsOf, needOf } = await import("../src/lib/courseLessons/types.ts");
+assert.deepEqual([0, 1, 3, 5, 8, 10].map(needOf), [0, 1, 2, 3, 5, 6]);
+for (const l of COURSE_LESSONS) for (const s of l.steps) for (const [i, b] of s.blocks.entries()) {
+  const ids = b.t === "quiz" || b.t === "skim" ? b.qs.map((x) => x.id) : b.t === "lines" ? b.items.map((x) => x.en) : b.t === "pairs" ? b.items.flat().map((x) => x.en) : b.t === "compose" ? b.items.map((x) => x.cue) : null;
+  if (ids) assert.ok(new Set(ids).size >= needOf(actsOf(b)), `${l.slug} ${s.id} khối ${i}: câu trùng nhau nên không đủ 60%`);
+}
+
 // Chấm câu điền
 const q = { accept: ["4.50"] };
 assert.ok(isRight(q, "4:50") && isRight(q, " 4.50 ") && !isRight(q, "450") && !isRight(q, "") && !isRight(q, undefined));

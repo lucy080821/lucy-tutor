@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import CueCard from "@/components/speaking/CueCard";
 import { Result, type Graded } from "@/components/speaking/IeltsExam";
-import { AccentTag, MicButton, PlayButton, SPEAKING_API, useRecorder, useStored } from "@/components/speaking/kit";
-import type { Block, SpeakItem } from "@/lib/courseLessons/types";
+import { AccentTag, MicButton, PlayButton, SPEAKING_API, useAct, useRecorder, useStored } from "@/components/speaking/kit";
+import { needOf, type Block, type SpeakItem } from "@/lib/courseLessons/types";
 
 type B = Extract<Block, { t: "speak" }>;
 type Said = { text: string; seconds: number; tries: number };
@@ -21,7 +21,7 @@ export default function SpeakBlock({ b, storeKey }: { b: B; storeKey: string }) 
   const { said, result } = parse(raw, b.items.length);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const need = Math.ceil(b.items.length / 2), done = said.filter(Boolean).length;
+  const need = needOf(b.items.length), done = said.filter(Boolean).length;
   // Đọc lại từ máy lúc lưu: câu trước có thể vừa được máy nghe xong sau khi câu này bắt đầu
   const save = (i: number, s: Said) => { const now = parse(localStorage.getItem(`${storeKey}:speak`) ?? "", b.items.length); setRaw(JSON.stringify({ said: now.said.map((x, k) => (k === i ? s : x)), result: null })); };
 
@@ -60,6 +60,9 @@ function Item({ b, item, n, said, onSay }: { b: B; item: SpeakItem; n: number; s
     const from = Date.now();
     return () => { spoke.current = Math.round((Date.now() - from) / 1000); };
   }, [state]);
+  const act = useAct();
+  // Lỗi micro hoặc máy nghe cũng tính, không để người học bị kẹt
+  useEffect(() => { if (said || error) act(item.q); }, [said, error, item.q, act]);
   const [until, setUntil] = useState<number | null>(null);
   const [open, setOpen] = useState(b.part === 3); // thẻ Part 2 chỉ hiện khi bắt đầu chuẩn bị
   const [show, setShow] = useState(!b.strict);

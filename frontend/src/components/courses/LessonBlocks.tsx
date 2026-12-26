@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { CourseContext, MicButton, PlayButton, playLine, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
+import { CourseContext, MicButton, onButton, PlayButton, playLine, PronunciationResult, stopLine, useAct, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
 import AiChat from "@/components/speaking/AiChat";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
-import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Line, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import { answerText, clipSrc, isRight, needOf, plain, type Block, type Clip, type CourseLesson, type Line, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
 import SpeakBlock, { SpeakReview } from "./SpeakBlock";
 import { FigureView } from "./Figures";
 import WordCards from "./WordCards";
@@ -166,6 +166,7 @@ function Demo({ b }: { b: Of<"demo"> }) {
 
 function Pick({ b }: { b: Of<"pick"> }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
+  const act = useAct();
   return (
     <div className="max-w-[46em]">
       <h3 className={H3}>{b.title}</h3>
@@ -175,7 +176,7 @@ function Pick({ b }: { b: Of<"pick"> }) {
           return (
             <div key={it.id} role="group" aria-label={`Đoạn ${n + 1}`} className="rounded-2xl bg-white p-4 md:p-6">
               {it.sentences.map((s, i) => (
-                <button key={s} type="button" lang="en" disabled={ok} aria-pressed={p === i} onClick={() => setPicked({ ...picked, [it.id]: i })}
+                <button key={s} type="button" lang="en" disabled={ok} aria-pressed={p === i} onClick={() => { setPicked({ ...picked, [it.id]: i }); act(it.id); }}
                   className={`block w-full text-left text-lg rounded-lg border px-3 py-2 ${ok ? "" : "cursor-pointer hover:bg-primary-soft"} ${p === i ? (ok ? RIGHT : WRONG) : "border-transparent"}`}>{s}</button>
               ))}
               <p aria-live="polite" className="px-3 pt-2">{p === undefined ? <span className="text-muted">Chọn 1 câu.</span> : ok ? <><b className="text-emerald-700">Đúng.</b> {it.why}</> : <><b className="text-red-700">Chưa phải.</b> Câu này là chi tiết hoặc ý mở đầu. Thử câu khác.</>}</p>
@@ -191,7 +192,9 @@ const Say = ({ q }: { q: Question }) => q.say ? <span className="flex gap-2"><Pl
 
 /** Câu luyện: chọn là biết đúng sai ngay */
 function QuickQuestion({ q, after }: { q: Question; after?: ReactNode }) {
-  const [p, setP] = useState<number | string | null>(null);
+  const [p, choose] = useState<number | string | null>(null);
+  const act = useAct();
+  const setP = (v: number | string) => { choose(v); act(q.id); };
   const [text, setText] = useState("");
   const ok = p !== null && isRight(q, p);
   const word = q.say && q.q.toLowerCase() === q.say.text; // "nhìn chữ đoán âm": chỉ cho nghe sau khi chọn
@@ -275,6 +278,7 @@ function IpaChart({ b }: { b: Of<"ipa"> }) {
 type Pair = Of<"pairs">["items"][number][number];
 function PairWord({ word, other }: { word: Pair; other: Pair }) {
   const [heard, setHeard] = useState("");
+  const act = useAct();
   const { state, error, toggle } = useRecorder(setHeard, { seconds: 4 });
   const said = heard.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const is = (w: Pair) => [w.en, ...(w.also ?? [])].some((x) => said.includes(x));
@@ -282,7 +286,7 @@ function PairWord({ word, other }: { word: Pair; other: Pair }) {
     <div className="p-4 min-w-0">
       <p lang="en" className="ui-serif text-3xl">{word.en}</p>
       <p className="text-muted">{word.ipa}, {word.vi}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={word.en} /><MicButton state={state} onClick={toggle} label="Đọc" /></div>
+      <div onClick={onButton(() => act(word.en))} className="mt-3 flex flex-wrap gap-2"><PlayButton text={word.en} /><MicButton state={state} onClick={toggle} label="Đọc" /></div>
       <p aria-live="polite" className="mt-2 text-[15px]">
         {error ? <span className="text-amber-800">{error}</span>
           : !heard ? null
@@ -297,13 +301,14 @@ function PairWord({ word, other }: { word: Pair; other: Pair }) {
 /** Nghe mẫu rồi đọc, so đúng từng chữ. onHeard: bài có chấm lưu lại chữ máy nghe ra. */
 function ReadLine({ line, onHeard }: { line: Line; onHeard?: (heard: string) => void }) {
   const text = plain(line.en);
+  const act = useAct();
   const [r, setR] = useState<{ heard: string; n: number } | null>(null);
   const { state, error, toggle } = useRecorder((heard) => { setR((x) => ({ heard, n: (x?.n ?? 0) + 1 })); onHeard?.(heard); }, { seconds: 15 });
   return (
     <div className="rounded-2xl bg-white p-5 max-w-[46em]">
       <p className="text-xl leading-relaxed"><Marked text={line.en} /></p>
       <p className="text-muted">{line.vi}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} voice={line.voice} /><PlayButton text={text} voice={line.voice} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
+      <div onClick={onButton(() => { if (!onHeard) act(line.en); })} className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} voice={line.voice} /><PlayButton text={text} voice={line.voice} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
       <div aria-live="polite">
         {error && <p className="mt-2 text-amber-800">{error}</p>}
         {r && !error && (onHeard ? <p className="mt-2 text-muted">Đã ghi lại. Nộp bài để xem điểm, hoặc đọc lại nếu chưa ưng.</p>
@@ -336,8 +341,11 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   const [s, save] = useTest(storeKey);
   const [, saveResult] = useTestResults();
   const left = useLeft(s.submitted ? null : s.endAt);
+  const act = useAct();
+  useEffect(() => { if (s.submitted) act("nop"); }, [s.submitted, act]);
   const total = b.qs.length + (b.read?.length ?? 0);
   const answered = b.qs.filter((q) => (s.a[q.id] ?? "") !== "").length + (b.read?.filter((r) => s.heard[r.en]).length ?? 0);
+  const need = needOf(total);
   if (s.submitted) return (
     <div className="space-y-4">
       <Score test={b} s={s} />
@@ -412,7 +420,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
           })}
           {b.read && <h3 className={`${H3} pt-4`}>Đọc to {b.read.length} câu</h3>}
           {b.read?.map((r) => <ReadLine key={r.en} line={r} onHeard={(heard) => save({ ...s, heard: { ...s.heard, [r.en]: heard } })} />)}
-          <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); if (b.exam) { const n = examScore(b, s); saveResult(b.exam, n, n >= EXAM_PASS); } window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
+          <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); if (b.exam) { const n = examScore(b, s); saveResult(b.exam, n, n >= EXAM_PASS); } window.scrollTo({ top: 0 }); }} disabled={answered < need} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < need ? ` (làm ít nhất ${need} câu, đã làm ${answered})` : answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
         </div>
       </div>
     </div>
@@ -472,13 +480,14 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
 function Write({ b, storeKey }: { b: Of<"write">; storeKey: string }) {
   const [text, setText] = useStored(`${storeKey}:write`);
   const [open, setOpen] = useState(false);
+  const act = useAct();
   return (
     <div className="max-w-[46em]">
       <h3 className={H3}>{b.title}</h3>
       <p className="mt-2 mb-4 text-lg">{b.intro}</p>
       <PassageView p={b.passage} />
       <label className="mt-4 block font-bold">Ý chính theo bạn<textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={500} className="ui-input mt-1.5 w-full font-normal" /></label>
-      <button type="button" disabled={!text.trim()} onClick={() => setOpen(true)} className="btn-outline mt-3 min-h-11 cursor-pointer disabled:opacity-50">Xem gợi ý</button>
+      <button type="button" disabled={!text.trim()} onClick={() => { setOpen(true); act("viet"); }} className="btn-outline mt-3 min-h-11 cursor-pointer disabled:opacity-50">Xem gợi ý</button>
       <p aria-live="polite" className="mt-3 text-lg">{open && b.sample}</p>
     </div>
   );

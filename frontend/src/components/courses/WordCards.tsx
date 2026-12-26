@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ProgressBar } from "@/components/games/GameKit";
-import { PlayButton, playLine } from "@/components/speaking/kit";
-import type { Word } from "@/lib/courseLessons/types";
+import { PlayButton, playLine, useAct } from "@/components/speaking/kit";
+import { needOf, type Word } from "@/lib/courseLessons/types";
 import { getSessionUserId } from "@/lib/session";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -25,6 +25,11 @@ export default function WordCards({ mode, words }: { mode: "learn" | "review"; w
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  const act = useAct();
+  // Hết từ tới hạn hoặc máy chủ lỗi cũng tính, không để người học bị kẹt
+  const enough = !!error || (!!queue && total - queue.length >= needOf(total));
+  useEffect(() => { if (enough) act("the"); }, [enough, act]);
 
   const run = async (work: () => Promise<void>) => {
     setBusy(true); setError("");

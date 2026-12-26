@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import NavIcon from "@/components/nav/NavIcon";
-import { useSpeakingProgress, useStepProgress, useTestResults } from "@/components/speaking/kit";
+import { STEP_DONE, useSpeakingProgress, useStepProgress, useTestResults } from "@/components/speaking/kit";
 import { progressOf, type NavExam, type NavModule, type NavStep, type Outline } from "@/lib/courseProgress";
 
 /** Vòng tròn tiến độ: rỗng, đang học (tô theo phần đã xong), xong */
@@ -52,7 +52,8 @@ export const ExamLink = ({ exam: e, value, here }: { exam: NavExam; value: numbe
   <Link href={e.href} aria-current={here ? "page" : undefined} className={SIDE_ROW}><Dot value={value} /><span className="min-w-0 flex-1">{e.title}</span></Link>
 );
 
-type Steps = { list: NavStep[]; at: number; go: (i: number) => void };
+/** `open`: bước xa nhất được bấm trong mục lục (các bước trước đó phải xong), bỏ trống = mở hết */
+type Steps = { list: NavStep[]; at: number; go: (i: number) => void; open?: number };
 
 /** Mục lục trong lúc học: module → buổi → các bước của buổi đang mở */
 function Tree({ outline: o, path, steps, onPick }: { outline: Outline; path: string; steps?: Steps; onPick?: () => void }) {
@@ -80,7 +81,7 @@ function Tree({ outline: o, path, steps, onPick }: { outline: Outline; path: str
                         <ol aria-label="Các bước của buổi học" className="ml-[1.35rem] pl-2 border-l-2 border-line-strong">
                           {steps.list.map((s, k) => (
                             <li key={s.id}>
-                              <button type="button" onClick={() => { steps.go(k); onPick?.(); }} aria-current={k === steps.at ? "step" : undefined} className={`${SIDE_ROW} cursor-pointer text-[15px]`}>
+                              <button type="button" disabled={k !== steps.at && k > (steps.open ?? k)} title={k !== steps.at && k > (steps.open ?? k) ? "Học xong bước trước để mở" : undefined} onClick={() => { steps.go(k); onPick?.(); }} aria-current={k === steps.at ? "step" : undefined} className={`${SIDE_ROW} cursor-pointer text-[15px] disabled:cursor-not-allowed disabled:opacity-55`}>
                                 <Dot value={p.stepDone(l.key, s.id) ? 1 : 0} /><span className="min-w-0 flex-1">{s.name}</span><span className="shrink-0 font-normal text-muted">{s.minutes} phút</span>
                               </button>
                             </li>
@@ -117,6 +118,29 @@ function placeOf(o: Outline, path: string) {
   return { where: `${o.name}, thi cuối khóa`, title: o.finals.find((e) => e.href === path)?.title ?? "" };
 }
 
+/** Dấu tick tự vẽ khi vừa xong 1 bước, tự tắt và không chặn thao tác */
+function DonePop() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const show = () => { clearTimeout(timer); setN((x) => x + 1); timer = setTimeout(() => setN(0), 1700); };
+    window.addEventListener(STEP_DONE, show);
+    return () => { clearTimeout(timer); window.removeEventListener(STEP_DONE, show); };
+  }, []);
+  return (
+    <div role="status" className="fixed inset-0 z-[70] grid place-items-center pointer-events-none">
+      {n > 0 && (
+        <div key={n} className="done-pop rounded-2xl border border-line-strong bg-surface shadow-card-hover px-10 py-8 text-center">
+          <svg aria-hidden="true" viewBox="0 0 52 52" className="w-24 h-24 mx-auto text-emerald-600" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+            <circle pathLength="1" cx="26" cy="26" r="23" /><path pathLength="1" d="m15 27 8 8 15-17" />
+          </svg>
+          <p lang="en" className="mt-4 text-2xl font-bold">Lesson completed</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** Khung trang học của mọi khóa: mục lục bên trái (điện thoại: mở bằng nút "Nội dung khóa học"), nội dung bên phải. */
 export default function LearnFrame({ outline: o, steps, children }: { outline: Outline; steps?: Steps; children: ReactNode }) {
   const path = usePathname();
@@ -140,6 +164,7 @@ export default function LearnFrame({ outline: o, steps, children }: { outline: O
 
   return (
     <div className="learn bg-surface min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4rem)] lg:grid lg:grid-cols-[19.5rem_minmax(0,1fr)]">
+      <DonePop />
       <nav ref={side} aria-label="Nội dung khóa học" className="hidden lg:block sticky top-16 h-[calc(100dvh-4rem)] overflow-y-auto border-r border-line-strong px-3 pt-5 pb-10">
         <Tree outline={o} path={path} steps={steps} />
       </nav>
@@ -177,5 +202,13 @@ export const StepBar = ({ onBack, children }: { onBack?: () => void; children: R
   <div className="sticky bottom-0 z-10 mt-auto -mx-5 lg:-mx-11 px-5 lg:px-11 py-3 bg-surface border-t border-line-strong flex items-center justify-between gap-4">
     {onBack ? <button type="button" onClick={onBack} className="min-h-11 shrink-0 font-bold text-primary cursor-pointer hover:underline underline-offset-4">Quay lại</button> : <span />}
     {children}
+  </div>
+);
+
+/** Nút đi tiếp: chưa làm đủ `need` câu/mục thì khóa và nói rõ còn thiếu bao nhiêu */
+export const NextButton = ({ made, need, onClick, children }: { made: number; need: number; onClick: () => void; children: ReactNode }) => (
+  <div className="min-w-0 flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
+    <p role="status" className="text-muted text-right">{made < need && `Làm bài ở trên trước nhé: ${made}/${need}`}</p>
+    <button type="button" disabled={made < need} onClick={onClick} className="btn-primary min-h-[46px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">{children}</button>
   </div>
 );

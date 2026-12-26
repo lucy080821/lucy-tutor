@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { audioSrc } from "@/lib/speaking/lessons";
 import { COURSES, type SpeakingCourse } from "@/lib/speaking/courses";
@@ -237,6 +238,22 @@ export function PlayButton({ text, voice = "a", slow = false, recorded = true, l
   );
 }
 
+// ───────────── Đếm câu/mục đã làm trong 1 bước (mốc 60%, needOf) ─────────────
+const ActContext = createContext<(item: string | number) => void>(() => {});
+export const ActProvider = ActContext.Provider;
+/** Báo đã làm xong 1 câu/mục, báo lại nhiều lần vẫn tính 1 */
+export const useAct = () => useContext(ActContext);
+/** Dùng cho onClick của khung chứa nút nghe/ghi âm: bấm nút nào cũng tính, nên máy không có micro vẫn học tiếp được */
+export const onButton = (work: () => void) => (e: React.MouseEvent) => { if ((e.target as HTMLElement).closest("button")) work(); };
+export function useActs(): [(prefix: string) => number, (id: string) => void] {
+  const [hits, setHits] = useState<ReadonlySet<string>>(new Set());
+  const act = useCallback((id: string) => setHits((h) => (h.has(id) ? h : new Set(h).add(id))), []);
+  return [(prefix) => [...hits].filter((h) => h.startsWith(prefix)).length, act];
+}
+/** Vừa xong 1 bước lần đầu: LearnFrame nghe sự kiện này để hiện dấu tick */
+export const STEP_DONE = "lucy-step-done";
+const celebrate = () => window.dispatchEvent(new Event(STEP_DONE));
+
 // ───────────── Tiến độ + tuỳ chọn, lưu trên trình duyệt (tiến độ còn đồng bộ vào tài khoản, xem progressSync.ts) ─────────────
 const subscribe = (cb: () => void) => {
   window.addEventListener(STORE_CHANGE, cb);
@@ -272,7 +289,7 @@ export function useSpeakingProgress(): [Record<string, number>, (slug: string, s
   useEffect(syncProgress, []); // trang nào hiện tiến độ cũng gọi hook này
   let done: Record<string, number> = {};
   try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") done = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
-  return [done, (slug, stars) => set(JSON.stringify({ ...done, [slug]: Math.max(stars, done[slug] ?? 0) }))];
+  return [done, (slug, stars) => { set(JSON.stringify({ ...done, [slug]: Math.max(stars, done[slug] ?? 0) })); if (!done[slug]) celebrate(); }];
 }
 
 /** Bước nào của buổi nào đã học. Qua trò chơi cuối buổi (useSpeakingProgress) = xong cả buổi. */
@@ -282,7 +299,7 @@ export function useStepProgress(): [(slug: string, step: string) => boolean, (sl
   let steps: Record<string, string[]> = {};
   try { const p = JSON.parse(raw || "{}"); if (p && typeof p === "object") steps = p; } catch { /* dữ liệu hỏng → coi như chưa học */ }
   const has = (slug: string, step: string) => !!done[slug] || !!steps[slug]?.includes?.(step);
-  return [has, (slug, step) => { if (!has(slug, step)) set(JSON.stringify({ ...steps, [slug]: [...(steps[slug] ?? []), step] })); }];
+  return [has, (slug, step) => { if (has(slug, step)) return; set(JSON.stringify({ ...steps, [slug]: [...(steps[slug] ?? []), step] })); celebrate(); }];
 }
 
 /** Khóa học viên đã chọn (slug trong lib/courses.ts). Chỉ để biết hiện khóa nào, chưa phải quyền đã đóng học phí. */

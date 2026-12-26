@@ -2,10 +2,10 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import LoginGate from "@/components/speaking/LoginGate";
-import { stopLine, useStepProgress } from "@/components/speaking/kit";
-import { lessonKey, type CourseLesson as Lesson } from "@/lib/courseLessons/types";
+import { ActProvider, stopLine, useActs, useStepProgress } from "@/components/speaking/kit";
+import { actsOf, lessonKey, needOf, type CourseLesson as Lesson } from "@/lib/courseLessons/types";
 import type { Outline } from "@/lib/courseProgress";
-import LearnFrame, { Dot, STEP_PAGE, STEP_TITLE, StepBar } from "./LearnFrame";
+import LearnFrame, { Dot, NextButton, STEP_PAGE, STEP_TITLE, StepBar } from "./LearnFrame";
 import BlockView from "./LessonBlocks";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
@@ -19,7 +19,12 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
   const [isDone, markStep] = useStepProgress();
   const top = useRef<HTMLHeadingElement>(null);
   const last = at === lesson.steps.length - 1;
-  const allDone = lesson.steps.every((s) => isDone(key, s.id));
+  const todo = lesson.steps.findIndex((s) => !isDone(key, s.id)); // bước chưa xong đầu tiên
+  const allDone = todo < 0;
+  const [count, act] = useActs();
+  const prefix = `${key}/${step.id}/`;
+  // Bước đã xong từ trước thì qua lại tự do
+  const need = isDone(key, step.id) ? 0 : needOf(step.blocks.reduce((n, b) => n + actsOf(b), 0));
 
   const go = (i: number) => {
     stopLine();
@@ -34,7 +39,7 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
       {at === 0 && <p className="mt-3 text-lg text-muted max-w-[38em]">{lesson.goal}</p>}
       {/* key theo bước: đổi bước là làm lại phần luyện từ đầu, riêng bài có chấm được lưu */}
       <div key={step.id} className="w-full mt-7 mb-12 space-y-10 max-w-[58rem]">
-        {step.blocks.map((b, i) => <BlockView key={i} block={b} lesson={lesson} storeKey={`lucy_course_test:${key}`} />)}
+        {step.blocks.map((b, i) => <ActProvider key={i} value={(x) => act(`${prefix}${i}/${x}`)}><BlockView block={b} lesson={lesson} storeKey={`lucy_course_test:${key}`} /></ActProvider>)}
       </div>
       <StepBar onBack={at > 0 ? () => go(at - 1) : undefined}>
         {last
@@ -50,13 +55,15 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
                 </Link>
               </div>
             )
-            : <button type="button" onClick={() => markStep(key, step.id)} className="btn-primary min-h-[46px] cursor-pointer">{lesson.steps.length === 2 ? "Xong bài thi" : "Xong buổi học"}</button>
-          : <button type="button" onClick={() => { markStep(key, step.id); go(at + 1); }} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {lesson.steps[at + 1].name}</button>}
+            : todo < at
+              ? <button type="button" onClick={() => go(todo)} className="btn-primary min-h-[46px] cursor-pointer">Học nốt: {lesson.steps[todo].name}</button>
+              : <NextButton made={count(prefix)} need={need} onClick={() => markStep(key, step.id)}>{lesson.steps.length === 2 ? "Xong bài thi" : "Xong buổi học"}</NextButton>
+          : <NextButton made={count(prefix)} need={need} onClick={() => { markStep(key, step.id); go(at + 1); }}>Tiếp: {lesson.steps[at + 1].name}</NextButton>}
       </StepBar>
     </section>
   );
   return (
-    <LearnFrame outline={outline} steps={{ list: lesson.steps, at, go }}>
+    <LearnFrame outline={outline} steps={{ list: lesson.steps, at, go, open: allDone ? undefined : todo }}>
       {free ? body : <LoginGate course={lesson.course} what={`${lesson.steps.length === 2 ? "bài" : "buổi"} “${lesson.title}”`}>{body}</LoginGate>}
     </LearnFrame>
   );

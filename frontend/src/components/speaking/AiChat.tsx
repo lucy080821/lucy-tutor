@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { SpeakingLesson } from "@/lib/speaking/lessons";
 import type { Voice } from "@/lib/speaking/voices";
-import { MicButton, PlayButton, PracticeLine, SPEAKING_API, playLine, stopLine, useCourse, useRecorder } from "./kit";
+import { MicButton, PlayButton, PracticeLine, SPEAKING_API, playLine, stopLine, useAct, useCourse, useRecorder } from "./kit";
 
 type Msg = { role: "user" | "assistant"; content: string; vi?: string; better?: string; tip?: string };
 
@@ -15,6 +15,8 @@ export default function AiChat({ slug, chat, voice, showVi }: { slug: string; ch
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [finished, setFinished] = useState(false);
+  const act = useAct();
+  const sent = useRef(0);
   const alive = useRef(true);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { alive.current = true; return () => { alive.current = false; stopLine(); }; }, []);
@@ -30,6 +32,7 @@ export default function AiChat({ slug, chat, voice, showVi }: { slug: string; ch
     const content = raw.trim().slice(0, maxChars);
     if (!content || busy || finished) return;
     stopLine();
+    act(++sent.current); // tính cả lượt lỗi: AI hỏng thì vẫn học tiếp được
     const next: Msg[] = [...msgs, { role: "user", content }];
     setMsgs(next); setText(""); setError(""); setBusy(true);
     try {

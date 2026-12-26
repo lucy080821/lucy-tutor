@@ -1,7 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { WritingResult, type Result as EssayResult } from "@/components/tools/FreeWritingChecker";
-import { PlayButton, useStored } from "@/components/speaking/kit";
+import { PlayButton, useAct, useStored } from "@/components/speaking/kit";
 import type { Block } from "@/lib/courseLessons/types";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -44,12 +44,13 @@ export function Compose({ b, storeKey }: { b: Of<"compose">; storeKey: string })
 }
 function ComposeItem({ it, storeKey }: { it: Of<"compose">["items"][number]; storeKey: string }) {
   const [text, setText] = useStored(storeKey);
+  const act = useAct();
   const [open, setOpen] = useState(false);
   return (
     <div className="rounded-2xl bg-white p-5">
       <label className="block text-lg">{it.cue}
         <textarea lang="en" value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={400} className="ui-input mt-2 w-full" /></label>
-      <button type="button" disabled={!text.trim()} onClick={() => setOpen(true)} className="btn-outline mt-2 min-h-11 cursor-pointer disabled:opacity-50">So với câu mẫu</button>
+      <button type="button" disabled={!text.trim()} onClick={() => { setOpen(true); act(it.cue); }} className="btn-outline mt-2 min-h-11 cursor-pointer disabled:opacity-50">So với câu mẫu</button>
       <div aria-live="polite">{open && <><p lang="en" className="mt-3 text-lg font-bold">{it.sample}</p>{it.note && <p className="text-muted">{it.note}</p>}</>}</div>
     </div>
   );
@@ -63,6 +64,9 @@ export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const words = countWords(text);
+  const act = useAct();
+  // Đủ số từ là được đi tiếp: AI hết lượt chấm thì vẫn tự đối chiếu được
+  useEffect(() => { if (words >= b.min) act("bai-viet"); }, [words, b.min, act]);
   const submit = async () => {
     setBusy(true); setError("");
     try {
