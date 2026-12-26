@@ -677,7 +677,7 @@ Danh sách các câu làm sai được tự động lưu sau mỗi bài thi. L�
 ```
 <html>
   <body>
-    <SiteHeader>     ← Logo, Khóa học, Kiểm tra đầu vào, Công cụ (menu xổ, có Blog), nút sáng/tối, Khóa của tôi
+    <SiteHeader>     ← Logo, Khóa học, Kiểm tra đầu vào, Công cụ (menu xổ, có Blog), nút sáng/tối, Khóa của tôi (đã đăng nhập: ảnh + tên, bấm mở [AccountMenu](frontend/src/components/AccountMenu.tsx); đổi ảnh/tên thì gọi `notifySession()`)
     <main flex-1>    ← {children}
   </body>
 </html>

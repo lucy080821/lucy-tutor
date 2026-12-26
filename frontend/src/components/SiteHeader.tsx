@@ -1,9 +1,11 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import AccountMenu from "@/components/AccountMenu";
 import ThemeToggle from "@/components/ThemeToggle";
 import { FREE_TOOLS } from "@/lib/freeTools";
+import { getSessionUserId, SESSION_EVENT } from "@/lib/session";
 
 const LEVEL_TEST = "/kiem-tra-dau-vao";
 const isCourse = (p: string) => p.startsWith("/khoa-hoc") || p.startsWith("/tieng-anh-giao-tiep-") || p.startsWith("/ielts-speaking");
@@ -14,23 +16,32 @@ const TOOLS = [
   { href: "/blog", title: "Blog" },
 ];
 
+const subscribe = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  window.addEventListener(SESSION_EVENT, cb);
+  return () => { window.removeEventListener("storage", cb); window.removeEventListener(SESSION_EVENT, cb); };
+};
+
 /** Header toàn site. Giữ chiều cao h-14 md:h-16 vì nhiều trang tính chiều cao theo số này. */
 export default function SiteHeader() {
   const path = usePathname();
-  const menu = useRef<HTMLDetailsElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const userId = useSyncExternalStore(subscribe, getSessionUserId, () => null);
 
-  useEffect(() => { menu.current?.removeAttribute("open"); }, [path]);
+  // Đóng menu xổ (Công cụ, tài khoản) khi đổi trang, bấm vào 1 mục, bấm ra ngoài hoặc nhấn Esc
+  useEffect(() => { header.current?.querySelectorAll("details").forEach((d) => { d.open = false; }); }, [path]);
   useEffect(() => {
     const close = (e: Event) => {
-      const el = menu.current;
-      if (!el?.open) return;
-      if (e instanceof KeyboardEvent) {
-        if (e.key === "Escape") { el.open = false; el.querySelector("summary")?.focus(); }
-      } else if (!el.contains(e.target as Node)) el.open = false;
+      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((el) => {
+        if (e instanceof KeyboardEvent) {
+          if (e.key === "Escape") { el.open = false; el.querySelector("summary")?.focus(); }
+        } else if (e.type === "click" ? (e.target as Element).closest("details a") : !el.contains(e.target as Node)) el.open = false;
+      });
     };
     document.addEventListener("pointerdown", close);
+    document.addEventListener("click", close);
     document.addEventListener("keydown", close);
-    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
   }, []);
 
   const item = "min-h-11 px-3 lg:px-4 inline-flex items-center rounded-full whitespace-nowrap hover:bg-primary-soft hover:text-primary";
@@ -39,16 +50,16 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className={`sticky top-0 z-50 bg-background border-b ${path === "/" ? "border-transparent" : "border-line"}`}>
+    <header ref={header} className={`sticky top-0 z-50 bg-background border-b ${path === "/" ? "border-transparent" : "border-line"}`}>
       <div className="max-w-[1240px] mx-auto px-4 md:px-5 h-14 md:h-16 flex items-center justify-between gap-2">
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg md:text-xl text-foreground whitespace-nowrap">
+        <Link href="/" aria-label="Lucy Tutor, trang chủ" className="flex items-center gap-2 font-bold text-lg md:text-xl text-foreground whitespace-nowrap">
           <img src="/logo.png" alt="" width={36} height={36} className="w-9 h-9 object-contain" />
-          Lucy Tutor
+          <span className={userId ? "max-[440px]:hidden" : ""}>Lucy Tutor</span>
         </Link>
         <nav aria-label="Menu chính" className="flex items-center text-[15px] md:text-base">
           {link("/khoa-hoc", "Khóa học", isCourse(path))}
           {link(LEVEL_TEST, "Kiểm tra đầu vào", path === LEVEL_TEST, "max-md:hidden")}
-          <details ref={menu} className="md:relative">
+          <details className="md:relative">
             <summary className={`${item} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
               <span className="max-md:hidden">Công cụ</span><span className="md:hidden">Menu</span>
             </summary>
@@ -61,9 +72,9 @@ export default function SiteHeader() {
             </ul>
           </details>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <ThemeToggle />
-          <Link href="/dashboard" className="btn-outline max-md:hidden bg-transparent px-5">Khóa của tôi</Link>
+          {userId ? <AccountMenu userId={userId} /> : <Link href="/dashboard" className="btn-outline max-md:hidden bg-transparent px-5">Khóa của tôi</Link>}
         </div>
       </div>
     </header>

@@ -10,6 +10,10 @@ const KEY = "userId";
 // Role của phiên (chỉ để chặn tài khoản Ghi chú vào khu app học — xem AccountAreaGuard). Không dùng để phân quyền API.
 const ROLE_KEY = "lucy_session_role";
 
+/** Báo cho header biết phiên hoặc hồ sơ (ảnh, tên) vừa đổi. Gửi trễ 1 nhịp vì getSessionUserId có thể được gọi lúc đang render. */
+export const SESSION_EVENT = "lucy:session";
+export const notifySession = () => queueMicrotask(() => window.dispatchEvent(new Event(SESSION_EVENT)));
+
 function safeGet(storage: Storage, key: string): string | null {
   try { return storage.getItem(key); } catch { return null; }
 }
@@ -67,4 +71,5 @@ export function clearSession() {
   safeRemove(sessionStorage, ROLE_KEY);
   // Dữ liệu cá nhân hoá theo người dùng trước — không để lọt sang tài khoản sau
   safeRemove(localStorage, "lucy_previous_xp");
+  notifySession();
 }

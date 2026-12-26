@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { getSessionUserId, clearSession, redirectToOwnArea } from "@/lib/session";
+import { getSessionUserId, clearSession, notifySession, redirectToOwnArea } from "@/lib/session";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -60,6 +60,18 @@ const isSkillProgress = (d: any) => !!d && typeof d === 'object' && !('error' in
 export default function StudentDashboard() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("OVERVIEW");
+  // Menu tài khoản trên header mở đúng tab bằng dấu #, đọc xong thì bỏ để bấm lại lần nữa vẫn chạy
+  useEffect(() => {
+    const open = () => {
+      const tab = { "#khoa-cua-toi": "OVERVIEW", "#cai-dat": "SETTINGS" }[window.location.hash];
+      if (!tab) return;
+      setActiveTab(tab);
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
   const [practiceFilter, setPracticeFilter] = useState<string>("ALL");
   const [user, setUser] = useState<any>(null);
   // Tóm tắt Nông Trại Qilin để nhắc người học ngay trên Dashboard (cây chín, Qilin về, vòng quay chưa quay)
@@ -128,6 +140,7 @@ export default function StudentDashboard() {
       if (res.ok) {
         const updatedUser = await res.json();
         setUser(updatedUser);
+        notifySession();
       } else {
         Swal.fire('Lỗi', 'Lỗi tải ảnh', 'error');
       }
