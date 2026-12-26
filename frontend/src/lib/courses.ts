@@ -91,12 +91,12 @@ export const IELTS_COURSES: Course[] = [
 
 export const OTHER_COURSES: Course[] = [
   {
-    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: false, slugs: ["sheep-va-ship", "bed-va-bad", "think-va-this", "she-cheap-job"],
-    desc: "Từ những âm người Việt hay nhầm tới nối âm và ngữ điệu, có ghi âm chấm điểm.",
+    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: true, slugs: ["vi-sao-hoc-ngu-am", "sheep-va-ship", "bed-va-bad", "think-va-this", "she-cheap-job", "am-cuoi", "duoi-s-es", "duoi-ed", "trong-am-tu", "trong-am-cau", "noi-am", "dang-yeu", "ngu-dieu"],
+    desc: "Từ bảng IPA, những âm người Việt hay nhầm tới nối âm và ngữ điệu, có ghi âm chấm điểm.",
     thumb: photo("luyen-phat-am-duoi-ed-s"), alt: "Học viên nói vào ống lon nối dây, luyện phát âm tiếng Anh",
     meanwhile: { href: "/phonetics", label: "Nghe bảng 44 âm IPA" },
-    modules: modules([["Âm dễ nhầm", "Nguyên âm và phụ âm khó"], ["Âm cuối và trọng âm", "Nói rõ từng từ"], ["Nói liền mạch", "Nói tự nhiên cả câu"]], [
-      ["/iː/ và /ɪ/: sheep, ship", "/e/ và /æ/: bed, bad", "/θ/ và /ð/: think, this", "/ʃ/, /tʃ/, /dʒ/: she, cheap, job"],
+    modules: modules([["Bảng IPA và âm dễ nhầm", "Vì sao học ngữ âm, nguyên âm và phụ âm khó"], ["Âm cuối và trọng âm", "Nói rõ từng từ"], ["Nói liền mạch", "Nói tự nhiên cả câu"]], [
+      ["Vì sao học ngữ âm, làm quen bảng IPA", "/iː/ và /ɪ/: sheep, ship", "/e/ và /æ/: bed, bad", "/θ/ và /ð/: think, this", "/ʃ/, /tʃ/, /dʒ/: she, cheap, job"],
       ["Âm cuối /t/, /d/, /k/, /p/", "Đuôi -s và -es", "Đuôi -ed", "Trọng âm từ"],
       ["Trọng âm câu", "Nối âm", "Dạng yếu: can, to, of", "Ngữ điệu lên và xuống"],
     ]),

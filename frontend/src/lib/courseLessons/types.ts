@@ -2,8 +2,8 @@
 // rồi khai báo trong index.ts; giao diện ở components/courses/CourseLesson.tsx dựng theo từng loại `block`.
 import type { Voice } from "../speaking/voices";
 
-/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3 */
-export const plain = (s: string) => s.replace(/[{}<>[\]]/g, "");
+/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3, ↗ ↘ = lên, xuống giọng */
+export const plain = (s: string) => s.replace(/[{}<>[\]]|\s*[↗↘]/g, "");
 
 /** Bài nghe nhiều lượt nói, courseAudio.mjs ghép thành 1 file mp3 */
 export type Clip = { id: string; turns: { who?: string; text: string; voice: Voice }[] };
@@ -45,6 +45,8 @@ export type Block =
   | { t: "pick"; title: string; items: { id: string; sentences: string[]; answer: number; why: string }[] }
   | { t: "quiz"; title: string; intro?: string; passage?: Passage; clip?: Clip; qs: Question[] }
   | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: Mouth; examples: string[]; spelling: string }[] }
+  /** Bảng IPA bấm nghe, mỗi ô "ký hiệu|từ có {chỗ mang âm}|nghĩa" */
+  | { t: "ipa"; title: string; intro: string; groups: { name: string; note: string; items: string[] }[] }
   /** Cặp từ chỉ khác 1 âm: nghe, đọc, máy cho biết nghe ra từ nào */
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
   | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }

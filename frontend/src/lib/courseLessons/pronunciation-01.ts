@@ -99,7 +99,7 @@ export const PRONUNCIATION_01: CourseLesson = {
             { en: "S<i>t st<i>ll and l<i>sten to m{e}, pl{ea}se.", vi: "Ngồi yên và nghe tôi nói nào." },
           ],
         },
-        { t: "todo", title: "Trước buổi 2", items: ["Đọc 3 câu trên trước gương, nhìn môi đổi giữa hai âm.", "Tìm 5 từ có ee hoặc ea và 5 từ có i trong bài bạn đang học, đọc to từng cặp.", "Quay lại phần Khởi động và nghe lại 4 từ. Lần này phải đúng cả 4."] },
+        { t: "todo", title: "Trước buổi 3", items: ["Đọc 3 câu trên trước gương, nhìn môi đổi giữa hai âm.", "Tìm 5 từ có ee hoặc ea và 5 từ có i trong bài bạn đang học, đọc to từng cặp.", "Quay lại phần Khởi động và nghe lại 4 từ. Lần này phải đúng cả 4."] },
       ],
     },
   ],

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, useRecorder, useStored } from "@/components/speaking/kit";
+import { CourseContext, MicButton, PlayButton, playLine, PronunciationResult, stopLine, useRecorder, useStored } from "@/components/speaking/kit";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
@@ -11,6 +11,8 @@ import { Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
 const H3 = "ui-serif text-2xl md:text-[1.7rem]";
 const RIGHT = "border-emerald-600 bg-emerald-50 text-emerald-800";
+/** Câu hỏi viết bằng tiếng Việt thì không gắn lang="en" cho trình đọc màn hình */
+const VI = /[À-ỹ]/;
 const WRONG = "border-red-400 bg-red-50 text-red-800";
 
 export default function BlockView({ block: b, lesson, storeKey }: { block: Block; lesson: CourseLesson; storeKey: string }) {
@@ -36,6 +38,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         <div className="mt-4 space-y-4">{b.qs.map((q) => <QuickQuestion key={q.id} q={q} />)}</div>
       </div>
     );
+    case "ipa": return <IpaChart b={b} />;
     case "sounds": return <Sounds b={b} />;
     case "pairs": return (
       <div>
@@ -243,6 +246,38 @@ function Sounds({ b }: { b: Of<"sounds"> }) {
   );
 }
 
+/** Mỗi ô: ký hiệu, từ ví dụ có gạch chân chỗ mang âm. Bấm là nghe từ đó. */
+function IpaChart({ b }: { b: Of<"ipa"> }) {
+  const [last, setLast] = useState("");
+  return (
+    <div>
+      <h3 className={H3}>{b.title}</h3>
+      <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+      {b.groups.map((g) => (
+        <section key={g.name} aria-label={g.name} className="mt-6">
+          <h4 className="font-bold text-lg">{g.name}</h4>
+          <p className="text-muted">{g.note}</p>
+          <ul className="mt-3 grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
+            {g.items.map((item) => {
+              const [ipa, word, vi] = item.split("|");
+              return (
+                <li key={ipa}>
+                  <button type="button" aria-label={`Nghe âm ${ipa} trong từ ${plain(word)}, ${vi}`} onClick={() => { setLast(ipa); playLine(plain(word)); }}
+                    className={`w-full h-full rounded-2xl border bg-white px-2 py-3 text-center cursor-pointer hover:border-primary ${last === ipa ? "border-primary ring-1 ring-primary" : "border-line"}`}>
+                    <span className="ui-serif block text-3xl text-primary">{ipa}</span>
+                    <span className="block mt-1 text-lg"><Marked text={word} /></span>
+                    <span className="block text-sm text-muted">{vi}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 type Pair = Of<"pairs">["items"][number][number];
 function PairWord({ word, other }: { word: Pair; other: Pair }) {
   const [heard, setHeard] = useState("");
@@ -258,7 +293,7 @@ function PairWord({ word, other }: { word: Pair; other: Pair }) {
         {error ? <span className="text-amber-800">{error}</span>
           : !heard ? null
             : is(word) ? <b className="text-emerald-700">Máy nghe ra “{word.en}”.</b>
-              : is(other) ? <span className="text-red-700">Máy nghe thành <b>“{other.en}”</b>. Nghe lại và để ý môi.</span>
+              : is(other) ? <span className="text-red-700">Máy nghe thành <b>“{other.en}”</b>. Nghe lại hai từ rồi thử lần nữa.</span>
                 : <span className="text-amber-800">Máy nghe thành “{heard}”. Đọc rõ và chậm hơn nhé.</span>}
       </p>
     </div>
@@ -350,7 +385,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
                   return (
                     <li key={q.id} className="py-2.5 text-lg leading-[2.6]"><b>{number(q)}.</b> {before}
                       <input aria-label={`Câu ${number(q)}: ${q.q.replace("___", "chỗ trống")}`} value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, e.target.value)} maxLength={60} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-                        className="ui-input inline-block align-middle min-h-11 w-44 max-w-full text-base mx-1" />{after}</li>
+                        className="ui-input inline-block align-middle min-h-11 w-44 max-w-full text-base mx-1" />{after}{q.say && <Say q={q} />}</li>
                   );
                 })}
               </ul>
@@ -359,7 +394,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
           return qs.map((q) => (
             <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[46em]">
               <legend className="sr-only">Câu {number(q)}</legend>
-              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{number(q)}.</b> <span lang={q.say ? undefined : "en"}>{q.q}</span></p>
+              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{number(q)}.</b> <span lang={q.say || VI.test(q.q) ? undefined : "en"}>{q.q}</span></p>
                 {q.say && <Say q={q} />}</div>
               <div className={`mt-3 flex gap-2.5 ${q.say ? "flex-wrap" : "flex-col"}`}>
                 {q.options.map((o, i) => (
@@ -385,7 +420,7 @@ function Score({ test, s }: { test: Test; s: Saved }) {
   const read = test.read ? Math.round((test.read.reduce((n, r) => n + readRatio(r.en, s.heard[r.en]), 0) / test.read.length) * 100) : null;
   return (
     <div className="flex flex-wrap gap-x-12 gap-y-3">
-      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>{test.read ? "câu nghe đúng" : "câu đúng"}</p>
+      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>câu đúng</p>
       {read !== null && <p><span className="ui-serif block text-6xl text-primary">{read}/100</span>điểm đọc to</p>}
     </div>
   );
@@ -403,7 +438,7 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
           return (
             <li key={q.id} className="rounded-2xl bg-white p-5 max-w-[50em]">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang="en">{q.say ? q.say.text : q.q}</span></p><Say q={q} />
+                <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang={!q.say && VI.test(q.q) ? undefined : "en"}>{q.say ? q.say.text : q.q}</span></p><Say q={q} />
               </div>
               {!ok && <p className="mt-1">{q.accept ? "Bạn viết" : "Bạn chọn"}: {(p ?? "") === "" ? "bỏ trống" : <span lang="en">{typeof p === "number" ? q.options[p] : p}</span>}</p>}
               <p>Đáp án: <b lang="en">{answerText(q)}</b></p>
