@@ -6,11 +6,14 @@ import { useChosenCourses } from "./kit";
 
 const subscribe = (cb: () => void) => { window.addEventListener("storage", cb); return () => window.removeEventListener("storage", cb); };
 
+/** Tài khoản đang đăng nhập; null trong HTML từ máy chủ (chưa biết), "" = khách */
+export const useUserId = () => useSyncExternalStore(subscribe, () => getSessionUserId() ?? "", () => null);
+
 /** Trang khóa học ai cũng xem được; vào học thì mới cần đăng nhập, xong quay lại đúng bài.
  *  Đăng nhập rồi vào học = đã chọn khóa đó (`course` là slug trong lib/courses.ts). */
 export default function LoginGate({ course, what, page, children }: { course: string; what: string; /** Đứng một mình cả trang nên tự chừa lề */ page?: boolean; children: ReactNode }) {
   const router = useRouter();
-  const signedIn = useSyncExternalStore(subscribe, () => !!getSessionUserId(), () => null);
+  const signedIn = useUserId();
   const [chosen, choose] = useChosenCourses();
   const isNew = !!signedIn && !chosen[course];
   useEffect(() => { if (isNew) choose(course); });

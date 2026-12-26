@@ -20,7 +20,7 @@ export type NavModule = {
   /** Bài thi cuối module; `after`: bài kiểm tra cuối phần (Part 1, Task 1), đứng sau module cuối của phần */
   exam?: NavExam; after?: NavExam;
 };
-export type Outline = { name: string; href: string; unit: string; modules: NavModule[]; finals: NavExam[] };
+export type Outline = { slug: string; name: string; href: string; unit: string; modules: NavModule[]; finals: NavExam[] };
 export type Score = { score: number; pass: boolean };
 
 export const total = (steps: NavStep[]) => steps.reduce((t, s) => t + s.minutes, 0);

@@ -76,6 +76,29 @@ body {
   text-wrap: balance;
 }
 
+/* Thư chào mừng khóa học (WelcomeLetter): chữ viết tay trên giấy, giấy và mực giữ nguyên ở bản tối */
+@font-face {
+  font-family: "Dancing Script";
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/dancing-script-vietnamese.woff2) format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Dancing Script";
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/dancing-script-latin.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
+}
+.letter {
+  font: 600 1.3125rem/1.57 "Dancing Script", cursive;
+  background: #fffdf6;
+  color: #1f2f5c;
+  box-shadow: 0 1px 2px #1e3a8a26, 0 18px 40px -14px #1e3a8a55;
+}
+@media (min-width: 768px) { .letter { font-size: 1.53rem; line-height: 1.51; } }
+
 /* ===================================================================
    Component classes — phong cách ieltsonlinetests.com
    Đặt trong @layer components để class Tailwind utility vẫn override được.

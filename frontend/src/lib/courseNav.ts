@@ -26,7 +26,7 @@ function outlined(c: Course): Outline {
   const exam = (mode: string, title: string, note: string): NavExam => ({ testId: `${c.slug}-${mode}`, title, note: `${mins[mode]} phút, ${note}`, href: `${c.href}/de-thi/${mode}` });
   let n = 0;
   return {
-    name: c.name, href: c.href, unit: c.unit ?? "buổi",
+    slug: c.slug, name: c.name, href: c.href, unit: c.unit ?? "buổi",
     modules: c.modules.map((m, level) => {
       const mode = m.part?.toLowerCase().replace(" ", "-");
       return {
@@ -47,7 +47,7 @@ function talking(c: Course, id: "kids" | "work"): Outline {
   const pick = (cls: boolean): NavStep[] => s.steps.map((x) => ({ id: x.id, name: x.name, minutes: cls ? x.minutes : x.self.minutes, tip: cls ? x.tip : x.self.tip }));
   const self = pick(false), classSteps = pick(true);
   return {
-    name: c.name, href: c.href, unit: "buổi",
+    slug: c.slug, name: c.name, href: c.href, unit: "buổi",
     modules: [
       ...s.base.map((m, i): NavModule => ({
         level: i - s.base.length, name: m.name, note: m.desc, steps: m.steps, minutes: total(m.steps),
@@ -71,7 +71,7 @@ function ielts(c: Course): Outline {
   const exam = (id: string, title: string, note: string): NavExam => ({ testId: `ielts-test-${id}`, title, note: `${SPEAKING_MINUTES[id]} phút, ${note}`, href: `${IELTS.path}/kiem-tra-noi/${id}` });
   const after = (part: number, last: boolean) => (last ? { after: exam(`part-${part}`, `Kiểm tra Part ${part}`, "có band") } : {});
   return {
-    name: c.name, href: c.href, unit: "bài",
+    slug: c.slug, name: c.name, href: c.href, unit: "bài",
     modules: [
       ...IELTS.levels.map((lv): NavModule => ({
         level: lv.id, name: lv.name, note: lv.desc, part: "Part 1", steps: IELTS.steps, minutes: total(IELTS.steps),

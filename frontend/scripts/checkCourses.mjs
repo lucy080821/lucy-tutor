@@ -48,6 +48,11 @@ for (const c of OUTLINED) {
 }
 assert.equal(new Set(COURSE_LESSONS.map((l) => `${l.course}/${l.slug}`)).size, COURSE_LESSONS.length);
 
+// Lucy ở máy chủ biết đúng tên 7 khóa
+const { ALL_COURSES } = await import("../src/lib/courses.ts");
+const tutor = fs.readFileSync(new URL("../../backend/src/routes/courseTutor.routes.js", import.meta.url), "utf8");
+assert.deepEqual(Object.fromEntries([...tutor.match(/const COURSES = \{([^}]+)\}/)[1].matchAll(/'([^']+)': '([^']+)'/g)].map((m) => [m[1], m[2]])), Object.fromEntries(ALL_COURSES.map((c) => [c.slug, c.name])));
+
 // Khóa người đi làm: buổi và bài thi khớp khung ở workBase.ts
 const work = COURSE_LESSONS.filter((l) => l.course === WORK_SLUG);
 assert.deepEqual(work.map((l) => l.slug), [...WORK_BASE.flatMap((m) => [...m.lessons, m.exam]), WORK_FINAL].map((l) => l.slug));

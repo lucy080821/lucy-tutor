@@ -85,6 +85,9 @@ Biến môi trường frontend: `NEXT_PUBLIC_API_URL` (mặc định `http://loc
   - **Trang học và kiểm tra** = [LearnFrame](frontend/src/components/courses/LearnFrame.tsx): mục lục khóa bên trái (điện thoại: nút "Nội dung khóa học" mở ngăn kéo), `StepBar` = Quay lại/Tiếp luôn ở đáy. Riêng đề 40 câu và đề Writing (`/de-thi/`) vẫn toàn màn hình
   - Thêm khóa hoặc loại bài mới: thêm vào `courseNav.ts`, không dựng khung riêng
   - **Xong 1 bước** (26/12/2026, mọi khóa): bước có bài phải làm ≥60% số câu/mục (`needOf`, tính theo đã làm, không theo đúng/sai) thì nút Tiếp mới mở, mục lục khóa các bước sau của buổi đó (buổi khác vẫn vào tự do; học với giáo viên thì không khóa). Bước chỉ đọc/nghe không khóa. Component báo đã làm bằng `useAct()`; thêm loại `block` tương tác mới phải khai số mục ở `actsOf` (`courseLessons/types.ts`) và gọi `act`. Micro hoặc AI lỗi vẫn tính là đã làm để không kẹt người học. Xong bước lần đầu hiện popup "Lesson completed" (`DonePop` trong `LearnFrame`, nghe sự kiện `STEP_DONE`)
+  - **Thư chào mừng** (26/12/2026, [WelcomeLetter](frontend/src/components/courses/WelcomeLetter.tsx)): người đã đăng nhập mở trang học của 1 khóa lần đầu thì thấy thư trước, mỗi khóa 1 lần (đã đọc = khóa `thu/<slug>` trong `lucy_courses`, tự đồng bộ). Thư ký **"Be yourself!", tôn chỉ của app do chủ dự án chọn**. Chữ viết tay Dancing Script (class `.letter`, file ở `public/fonts/`) chỉ dùng cho thư; giấy và mực giữ nguyên màu ở bản tối
+  - **Gia sư AI Lucy** ([AskLucy](frontend/src/components/courses/AskLucy.tsx) ↔ `POST /api/course-tutor`): nút góc phải trong mọi trang học có `steps`, chỉ cho người đã đăng nhập, ẩn ở bước có khối `test` và mọi bài thi. Client gửi chữ đang hiện trên màn hình làm ngữ cảnh; luật trả lời (chỉ trong khóa, gợi ý trước, từ chối chuyện nhạy cảm/bảo mật) nằm ở `courseTutor.routes.js`, máy chủ kiểm tra tài khoản đã chọn khóa đó. Không lưu câu hỏi. Hạn mức trong RAM: `TUTOR_PER_USER` 30, `TUTOR_DAILY_CAP` 800 lượt/ngày. Kiểm tra: `node backend/scripts/checkCourseTutor.js`
+  - **Biểu cảm Lucy** ở `public/images/lucy/*.webp` (8 hình tách từ bộ ảnh chủ dự án gửi): `tam-biet` chào, `binh-thuong` mặc định, `hoc-tap` hướng dẫn, `suy-nghi` đang chờ, `vui-ve` trả lời đúng, `nhay-mat` từ chối nhẹ, `buon` động viên hoặc báo lỗi, `hao-hung` popup "Lesson completed"
 - **Tổng quan học viên** ([StudyOverview](frontend/src/app/dashboard/_components/StudyOverview.tsx)): lưới thẻ số liệu (`ov-tile`, `ov-tab`), lọc 7/30/90 ngày, số liệu từ `GET /api/skill-progress/:userId/attempts` (500 lượt gần nhất) + tiến độ khóa ở `localStorage`. Vạch đứt trên biểu đồ = `targetScore`. Banner navy đầu dashboard và panel radar 4 kỹ năng đã bỏ
 
 ### SEO
@@ -98,7 +101,7 @@ Biến môi trường frontend: `NEXT_PUBLIC_API_URL` (mặc định `http://loc
 
 ### Font mặc định
 
-**Calibri** là font mặc định của toàn app. Ngoại lệ có chủ đích: tiêu đề trang chủ, khóa học và "Khóa của tôi" dùng **Newsreader** qua class `ui-serif` (file tự lưu ở `frontend/public/fonts/`, chỉ có nét 400 nên không dùng kèm `font-bold`), và ( nội dung trang Lucy Notes khi người dùng tự chọn font — chỉ font hệ thống, xem mục `/notes`). Được set tại `globals.css` trên cả `html`, `body` và `*, *::before, *::after { font-family: inherit }` để override Tailwind preflight. Không import Google Fonts hay font nào khác.
+**Calibri** là font mặc định của toàn app. Ngoại lệ có chủ đích: thư chào mừng khóa học dùng Dancing Script (class `.letter`); tiêu đề trang chủ, khóa học và "Khóa của tôi" dùng **Newsreader** qua class `ui-serif` (file tự lưu ở `frontend/public/fonts/`, chỉ có nét 400 nên không dùng kèm `font-bold`), và ( nội dung trang Lucy Notes khi người dùng tự chọn font — chỉ font hệ thống, xem mục `/notes`). Được set tại `globals.css` trên cả `html`, `body` và `*, *::before, *::after { font-family: inherit }` để override Tailwind preflight. Không import Google Fonts hay font nào khác.
 
 ---
 
@@ -778,6 +781,7 @@ Cho phép học sinh cài app lên điện thoại (Add to Home Screen):
 | `POST /api/speaking-kids/transcribe` · `POST /api/speaking-kids/pronunciation` · `POST /api/speaking-kids/chat` · `POST /api/speaking-kids/test` | Tiếng Anh giao tiếp lớp 3–9: ghi âm → chữ (không lưu), góp ý phát âm, AI đóng vai người nước ngoài, chấm bài kiểm tra nói cuối module (công khai, giới hạn lượt) |
 | `POST /api/speaking-kids/placement` | Bài kiểm tra đầu vào: ước tính bậc CEFR phần viết và nói + nhận xét |
 | `POST /api/speaking-kids/ielts` | Ước tính band IELTS Speaking (mỗi câu kèm `part` 1–3) + sửa từng câu (dùng chung hạn mức chat) |
+| `POST /api/course-tutor` | Gia sư AI Lucy trong trang học (cần tài khoản đã chọn khóa, giới hạn lượt/ngày) |
 | `GET /api/free-tools/flashcards` | Từ vựng flashcard lớp 1–12 theo Unit (bản chụp quét từ bài học giáo viên, làm mới mỗi ngày 23:30 giờ VN) |
 | `PUT /api/auth/change-password` | Đổi mật khẩu (yêu cầu đúng mật khẩu hiện tại, hash bằng bcrypt) |
 | `GET /api/free-students/teacher/:teacherId` | Danh sách học viên tự do do 1 giáo viên phụ trách, kèm trạng thái dùng thử/hoạt động/khóa |

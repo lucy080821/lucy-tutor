@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import NavIcon from "@/components/nav/NavIcon";
 import { STEP_DONE, useSpeakingProgress, useStepProgress, useTestResults } from "@/components/speaking/kit";
+import AskLucy from "./AskLucy";
+import WelcomeLetter, { useLetter } from "./WelcomeLetter";
 import { progressOf, type NavExam, type NavModule, type NavStep, type Outline } from "@/lib/courseProgress";
 
 /** Vòng tròn tiến độ: rỗng, đang học (tô theo phần đã xong), xong */
@@ -52,8 +54,8 @@ export const ExamLink = ({ exam: e, value, here }: { exam: NavExam; value: numbe
   <Link href={e.href} aria-current={here ? "page" : undefined} className={SIDE_ROW}><Dot value={value} /><span className="min-w-0 flex-1">{e.title}</span></Link>
 );
 
-/** `open`: bước xa nhất được bấm trong mục lục (các bước trước đó phải xong), bỏ trống = mở hết */
-type Steps = { list: NavStep[]; at: number; go: (i: number) => void; open?: number };
+/** `open`: bước xa nhất được bấm trong mục lục (các bước trước đó phải xong), bỏ trống = mở hết. `test`: bước đang mở là bài có chấm → ẩn Lucy */
+type Steps = { list: NavStep[]; at: number; go: (i: number) => void; open?: number; test?: boolean };
 
 /** Mục lục trong lúc học: module → buổi → các bước của buổi đang mở */
 function Tree({ outline: o, path, steps, onPick }: { outline: Outline; path: string; steps?: Steps; onPick?: () => void }) {
@@ -130,11 +132,12 @@ function DonePop() {
   return (
     <div role="status" className="fixed inset-0 z-[70] grid place-items-center pointer-events-none">
       {n > 0 && (
-        <div key={n} className="done-pop rounded-2xl border border-line-strong bg-surface shadow-card-hover px-10 py-8 text-center">
-          <svg aria-hidden="true" viewBox="0 0 52 52" className="w-24 h-24 mx-auto text-emerald-600" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+        <div key={n} className="done-pop rounded-2xl border border-line-strong bg-surface shadow-card-hover px-10 py-7 text-center">
+          <img src="/images/lucy/hao-hung.webp" alt="" width={296} height={353} className="h-44 w-auto mx-auto" />
+          <svg aria-hidden="true" viewBox="0 0 52 52" className="mt-4 w-9 h-9 inline-block align-middle mr-2.5 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
             <circle pathLength="1" cx="26" cy="26" r="23" /><path pathLength="1" d="m15 27 8 8 15-17" />
           </svg>
-          <p lang="en" className="mt-4 text-2xl font-bold">Lesson completed</p>
+          <p lang="en" className="mt-4 inline-block align-middle text-2xl font-bold">Lesson completed</p>
         </div>
       )}
     </div>
@@ -149,22 +152,25 @@ export default function LearnFrame({ outline: o, steps, children }: { outline: O
   const drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const step = steps?.list[steps.at];
+  const [letter, closeLetter] = useLetter(o.slug);
   // Khóa dài: kéo mục lục tới bài đang mở, không kéo cả trang
   useEffect(() => {
     const el = side.current, here = el?.querySelector<HTMLElement>("[aria-current]");
     const top = el && here ? here.getBoundingClientRect().top - el.getBoundingClientRect().top : 0;
     if (el && top > el.clientHeight * 0.6) el.scrollTop += top - 140;
-  }, [path]);
+  }, [path, letter]);
   useEffect(() => {
     if (!open) return;
     drawer.current?.showModal();
     drawer.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
   }, [open]);
   const close = () => drawer.current?.close();
+  if (letter) return <WelcomeLetter course={o.name} first={o.modules[0].lessons[0].href === path} onClose={closeLetter} />;
 
   return (
     <div className="learn bg-surface min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4rem)] lg:grid lg:grid-cols-[19.5rem_minmax(0,1fr)]">
       <DonePop />
+      {steps && !steps.test && <AskLucy key={path} outline={o} place={`${place.where}: ${place.title}${step ? `, bước ${step.name}` : ""}`} />}
       <nav ref={side} aria-label="Nội dung khóa học" className="hidden lg:block sticky top-16 h-[calc(100dvh-4rem)] overflow-y-auto border-r border-line-strong px-3 pt-5 pb-10">
         <Tree outline={o} path={path} steps={steps} />
       </nav>

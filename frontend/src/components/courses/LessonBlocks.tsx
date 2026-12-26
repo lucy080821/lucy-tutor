@@ -97,7 +97,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
 }
 
 /** **ý cần nhớ** trong phần lý thuyết */
-const Key = ({ text }: { text: string }) => text.split("**").map((p, i) => (i % 2 ? <strong key={i} className="font-bold bg-amber-100 rounded-sm px-0.5 box-decoration-clone">{p}</strong> : p));
+export const Key = ({ text }: { text: string }) => text.split("**").map((p, i) => (i % 2 ? <strong key={i} className="font-bold bg-amber-100 rounded-sm px-0.5 box-decoration-clone">{p}</strong> : p));
 
 /** {ee} gạch liền (âm 1), <i> gạch chấm (âm 2), [j] gạch sóng (âm 3): phân biệt bằng kiểu gạch, không chỉ bằng màu */
 function Marked({ text }: { text: string }) {

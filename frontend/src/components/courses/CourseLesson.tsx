@@ -63,7 +63,7 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
     </section>
   );
   return (
-    <LearnFrame outline={outline} steps={{ list: lesson.steps, at, go, open: allDone ? undefined : todo }}>
+    <LearnFrame outline={outline} steps={{ list: lesson.steps, at, go, open: allDone ? undefined : todo, test: step.blocks.some((b) => b.t === "test") }}>
       {free ? body : <LoginGate course={lesson.course} what={`${lesson.steps.length === 2 ? "bài" : "buổi"} “${lesson.title}”`}>{body}</LoginGate>}
     </LearnFrame>
   );
