@@ -127,8 +127,9 @@ Bài viết:
 
 Yêu cầu:
 - ${isIelts ? 'Chấm theo band descriptors IELTS công khai, mỗi tiêu chí band 0-9 (bước 0.5).' : 'Chấm mỗi tiêu chí theo thang 0-9 (bước 0.5) giống thang IELTS để người học dễ so sánh, và ước tính trình độ CEFR (A1, A2, B1, B2, C1, C2).'}
-- Chỉ ra TỐI ĐA 8 lỗi quan trọng nhất (ngữ pháp, từ vựng, collocation, chính tả, liên kết). "original" phải trích NGUYÊN VĂN đoạn ngắn trong bài; "corrected" là bản sửa; "explanation" giải thích ngắn bằng tiếng Việt.
+- Chỉ ra TỐI ĐA 8 lỗi quan trọng nhất (ngữ pháp, từ vựng, collocation, chính tả, liên kết). "original" phải trích NGUYÊN VĂN đoạn ngắn trong bài; "corrected" là bản sửa; "explanation" giải thích ngắn bằng tiếng Việt. Chỉ liệt kê chỗ SAI thật; câu đã đúng mà chỉ có thể viết hay hơn thì không đưa vào "mistakes". Bài ít lỗi thì danh sách ngắn, không cần đủ 8.
 - Nếu bài không phải tiếng Anh hoặc không liên quan đề, cho band thấp và nói rõ trong "overall".
+- Không nêu con số band trong "overall" (hệ thống tự tính).
 - Mọi nhận xét bằng tiếng Việt, ngắn gọn, cụ thể.
 
 Trả về JSON:
@@ -187,7 +188,7 @@ Trả về JSON:
       strengths: list(parsed.strengths, 3),
       improvements: list(parsed.improvements, 4),
       mistakes: (Array.isArray(parsed.mistakes) ? parsed.mistakes : [])
-        .filter((m) => m && m.original && m.corrected)
+        .filter((m) => m && m.original && m.corrected && str(m.original) !== str(m.corrected)) // AI hay liệt kê cả câu vốn đã đúng
         .slice(0, 8)
         .map((m) => ({ original: str(m.original), corrected: str(m.corrected), explanation: str(m.explanation) })),
       remaining: remainingFor(ip),
