@@ -30,6 +30,14 @@ const ENTRIES: Entry[] = ALL_COURSES.map((info) => {
   return { info, lessons: (info.slugs ?? []).map((slug, i) => ({ key: `${info.slug}/${slug}`, ...outline[i], href: `/khoa-hoc/${info.slug}/${slug}`, steps: SIX })) };
 });
 
+/** Buổi đầu của 1 module, hoặc đề thi thử (bài kiểm tra đầu vào dùng để gợi ý chỗ bắt đầu) */
+export function startAt(slug: string, level: number | "exam") {
+  const e = ENTRIES.find((x) => x.info.slug === slug)!;
+  if (level === "exam") return { info: e.info, title: "Thi thử đủ đề", href: slug === "ielts-speaking" ? `${e.info.href}/kiem-tra-noi/thi-thu` : `${e.info.href}/de-thi/thi-thu` };
+  const l = e.lessons.find((x) => x.level === level)!;
+  return { info: e.info, title: l.title, href: l.href };
+}
+
 /** Các khóa của học viên (đã chọn, hoặc đã học dở từ trước) kèm tiến độ, và các khóa chưa chọn. */
 export function useCourseRows() {
   const [chosen] = useChosenCourses();

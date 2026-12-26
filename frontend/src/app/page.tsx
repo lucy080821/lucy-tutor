@@ -32,7 +32,7 @@ export default function Home() {
           Học tiếng Anh online theo khóa: giao tiếp, phát âm và IELTS 4 kỹ năng. Học miễn phí, xem trước thoải mái.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
-          <Link href="/kiem-tra-trinh-do-tieng-anh" className="btn-primary min-h-[46px]">Kiểm tra đầu vào</Link>
+          <Link href="/kiem-tra-dau-vao" className="btn-primary min-h-[46px]">Kiểm tra đầu vào</Link>
           <Link href="/khoa-hoc" className="min-h-11 inline-flex items-center font-bold text-primary underline underline-offset-4">Xem khóa học</Link>
         </div>
       </section>

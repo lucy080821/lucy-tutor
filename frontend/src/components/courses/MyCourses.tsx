@@ -80,7 +80,7 @@ export default function MyCourses({ userId }: { userId: string }) {
       <h1 id="chon-khoa" className="ui-serif text-4xl md:text-5xl">Bạn chưa chọn khóa nào</h1>
       <p className="mt-3 mb-7 text-lg text-muted max-w-[38em]">Chọn khóa bạn muốn học. Trang này chỉ hiện những khóa bạn đã chọn, sau này thêm khóa khác lúc nào cũng được.</p>
       <CoursePicker courses={others} onPick={(s) => choose(...s)} />
-      <p className="mt-6 text-muted">Chưa biết nên học khóa nào? <Link href="/kiem-tra-trinh-do-tieng-anh" className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">Kiểm tra đầu vào, khoảng 15 phút</Link></p>
+      <p className="mt-6 text-muted">Chưa biết nên học khóa nào? <Link href="/kiem-tra-dau-vao" className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">Kiểm tra đầu vào, khoảng 15 đến 25 phút</Link></p>
     </section>
   );
 

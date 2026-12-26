@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   keywords: ["khóa học tiếng anh online", "khóa học tiếng anh online miễn phí", "lộ trình học tiếng anh từ cơ bản đến nâng cao", "khóa học ielts online", "khóa học phát âm tiếng anh", "khóa học tiếng anh giao tiếp"],
 });
 
-const LEVEL_TEST = "/kiem-tra-trinh-do-tieng-anh";
+const LEVEL_TEST = "/kiem-tra-dau-vao";
 
 // Lộ trình: 3 chặng nền rồi mới tới IELTS. Khóa giao tiếp trải qua cả 3 chặng nên mỗi chặng dẫn vào đúng module của nó.
 const [PHAT_AM, WORK, KIDS] = OTHER_COURSES;
@@ -119,7 +119,7 @@ export default function CoursesPage() {
       <header className={`${WRAP} grid lg:grid-cols-[1.6fr_1fr] gap-x-14 items-end`}>
         <div className="pt-9 md:pt-12 pb-9">
           <h1 className="ui-serif text-[2.2rem] sm:text-5xl lg:text-[3.5rem]">Khóa học tiếng Anh theo lộ trình, từ cơ bản đến IELTS</h1>
-          <p className="mt-4 text-lg text-muted max-w-[36em]">Đi lần lượt cơ bản, trung cấp, nâng cao, rồi mới luyện thi IELTS. Đã có nền thì làm 30 câu kiểm tra trong khoảng 15 phút để biết trình độ và vào thẳng chặng vừa sức.</p>
+          <p className="mt-4 text-lg text-muted max-w-[36em]">Đi lần lượt cơ bản, trung cấp, nâng cao, rồi mới luyện thi IELTS. Đã có nền thì làm bài kiểm tra đầu vào 4 kỹ năng, khoảng 15 đến 25 phút, để vào thẳng chỗ vừa sức.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={STAGES[0].stops[0].href} className="btn-primary min-h-[46px]">Bắt đầu từ cơ bản</Link>
             <Link href={LEVEL_TEST} className="btn-outline min-h-[46px]">Kiểm tra đầu vào</Link>

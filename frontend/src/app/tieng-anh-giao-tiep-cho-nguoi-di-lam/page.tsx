@@ -47,7 +47,7 @@ export default function Page() {
         <div className="mt-12"><CourseOverview course="work" /></div>
 
         <ToolNextSteps links={[
-          { href: "/kiem-tra-trinh-do-tieng-anh", label: "Kiểm tra trình độ A1–C1", text: "biết nên vào module nào." },
+          { href: "/kiem-tra-dau-vao", label: "Kiểm tra đầu vào 4 kỹ năng", text: "biết nên vào module nào." },
           { href: "/cach-phat-am-ed-s-es", label: "Cách phát âm đuôi -ed, -s/-es", text: "nói rõ âm cuối để người nghe không phải hỏi lại." },
           { href: "/phonetics", label: "Bảng phiên âm IPA 44 âm", text: "xem cách đặt miệng cho âm bạn hay nói sai." },
         ]} />

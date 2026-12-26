@@ -1,7 +1,7 @@
 // Kiểm tra dữ liệu buổi học của khóa mới: cd frontend && node scripts/checkCourses.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { COURSE_LESSONS, audioNeeded, isRight } from "./courseData.mjs";
+import { COURSE_LESSONS, PLACEMENT, audioNeeded, isRight } from "./courseData.mjs";
 
 const { OUTLINED } = await import("../src/lib/courses.ts");
 const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
@@ -85,6 +85,25 @@ for (const b of COURSE_LESSONS.flatMap((l) => l.steps.flatMap((s) => s.blocks)).
 const { WRITING_EXAMS, writingPrompt } = await import("../src/lib/courseExams/writing.ts");
 const count = (t) => t.match(/[A-Za-z0-9'’-]+/g).length;
 for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample) >= t.min && count(t.sample) <= 350 && `${writingPrompt(t)}${t.facts ?? ""}`.length < 1200, `Writing ${e.mode} ${t.task}: ${count(t.sample)} từ`);
+
+// Bài kiểm tra đầu vào: 5 bậc × 4 câu, thang bậc và gợi ý khóa
+{
+  const { LISTEN, READ, ladder, overall, suggest } = PLACEMENT;
+  const all = [...LISTEN, ...READ];
+  assert.ok(LISTEN.length === 5 && READ.length === 5 && all.every((r) => r.qs.length === 4 && r.qs.every((x) => x.options.length === 4 && x.options[x.answer] && new Set(x.options).size === 4)));
+  assert.equal(new Set(all.flatMap((r) => r.qs.map((x) => x.id))).size, 40);
+  for (const at of [0, 1, 2, 3]) assert.ok(all.flatMap((r) => r.qs).filter((x) => x.answer === at).length === 10, `Đáp án dồn về ${"ABCD"[at]}`);
+  const key = (rungs, n, slip = 0) => Object.fromEntries(rungs.slice(0, n).flatMap((r) => r.qs.map((x, i) => [x.id, i < slip ? -1 : x.answer])));
+  assert.deepEqual([0, 2, 5].map((n) => ladder(READ, key(READ, n))), [0, 2, 5]);
+  assert.equal(ladder(LISTEN, key(LISTEN, 5, 1)), 5); // sai 1 câu mỗi bậc vẫn đạt
+  assert.equal(ladder(LISTEN, key(LISTEN, 5, 2)), 0);
+  assert.equal(overall({ nghe: 4, doc: 4, viet: 3, noi: null }), 3);
+  assert.equal(overall({ nghe: null, doc: null, viet: null, noi: null }), null);
+  for (const goal of ["giao-tiep", "ielts", "tre-em"]) for (let nghe = 0; nghe < 6; nghe++) for (const noi of [null, 0, 1, 2, 3, 4, 5]) for (const p of suggest(goal, { nghe, doc: nghe, viet: null, noi })) {
+    const c = OUTLINED.find((x) => x.slug === p.slug);
+    assert.ok(p.level === "exam" || Number.isInteger(p.level) && (!c || c.modules[p.level]), `${goal} ${nghe} ${noi}: ${p.slug} ${p.level}`);
+  }
+}
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);
 console.log(`${COURSE_LESSONS.length} buổi học, ${COURSE_EXAMS.length} đề thi OK, đủ giọng đọc.`);

@@ -110,7 +110,7 @@ function PassageView({ p }: { p: Passage }) {
 function Transcript({ clip }: { clip: Clip }) {
   return <div lang="en" className="mt-3 space-y-2 leading-relaxed">{clip.turns.map((t, i) => <p key={i}>{t.who && <b className="text-primary">{t.who}: </b>}{t.text}</p>)}</div>;
 }
-function ClipPlayer({ clip, transcript }: { clip: Clip; transcript?: boolean }) {
+export function ClipPlayer({ clip, transcript }: { clip: Clip; transcript?: boolean }) {
   const [error, setError] = useState(false);
   return (
     <div className="rounded-2xl bg-white p-4">

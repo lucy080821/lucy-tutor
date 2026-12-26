@@ -51,10 +51,10 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
       <section aria-labelledby="bat-dau-tu-dau" className="ui-card mb-4 p-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 id="bat-dau-tu-dau" className="text-xl font-bold text-foreground">{!nextUp ? "Bạn đã xong cả khóa" : started ? `Buổi tiếp theo: ${nextUp.title}` : "Chưa biết bắt đầu từ đâu?"}</h3>
-          <p className="text-muted">{!nextUp ? "Quay lại buổi nào cũng được để nói trôi chảy hơn." : started ? `Đã xong ${count}/${all.length} buổi. ${nextUp.goal}` : "Vào buổi 1, hoặc làm bài kiểm tra trình độ để chọn module."}</p>
+          <p className="text-muted">{!nextUp ? "Quay lại buổi nào cũng được để nói trôi chảy hơn." : started ? `Đã xong ${count}/${all.length} buổi. ${nextUp.goal}` : "Vào buổi 1, hoặc làm bài kiểm tra đầu vào để chọn module."}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {!started && <Link href="/kiem-tra-trinh-do-tieng-anh" className="btn-outline px-5 py-2.5">Kiểm tra trình độ</Link>}
+          {!started && <Link href="/kiem-tra-dau-vao" className="btn-outline px-5 py-2.5">Kiểm tra đầu vào</Link>}
           {nextUp && <Link href={nextUp.href} className="btn-primary px-5 py-2.5">{started ? "Học tiếp" : "Vào buổi 1"}</Link>}
         </div>
       </section>

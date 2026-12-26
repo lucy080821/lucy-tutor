@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { ToolBanner, ToolJsonLd, ToolFaq, ToolCta, RelatedTools, ToolNextSteps, type Faq } from "@/components/tools/ToolPage";
 import { PHOTOS } from "@/lib/photos";
@@ -46,6 +47,7 @@ export default function Page() {
 
       <div id="bat-dau" className="max-w-5xl mx-auto px-4 py-6 sm:py-8 scroll-mt-16">
         <PlacementTest />
+        <p className="mt-5">Muốn đo cả nghe, viết, nói và được gợi ý khóa nên học? <Link href="/kiem-tra-dau-vao" className="font-bold text-primary underline underline-offset-4">Làm bài kiểm tra đầu vào 4 kỹ năng</Link></p>
 
         <section className="mt-12 space-y-4 text-foreground/90 leading-relaxed">
             <h2 className="ui-section-title text-xl">Khung trình độ CEFR là gì?</h2>

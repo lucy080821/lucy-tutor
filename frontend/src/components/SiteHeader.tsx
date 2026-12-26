@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ThemeToggle";
 import { FREE_TOOLS } from "@/lib/freeTools";
 
-const LEVEL_TEST = "/kiem-tra-trinh-do-tieng-anh";
+const LEVEL_TEST = "/kiem-tra-dau-vao";
 const isCourse = (p: string) => p.startsWith("/khoa-hoc") || p.startsWith("/tieng-anh-giao-tiep-") || p.startsWith("/ielts-speaking");
 // Khóa học và bài kiểm tra có chỗ riêng trên menu nên không lặp lại trong "Công cụ"
 const TOOLS = [

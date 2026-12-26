@@ -15,6 +15,7 @@ import { IELTS } from "@/lib/speaking/ielts";
 const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/khoa-hoc", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/kiem-tra-dau-vao", priority: 0.9, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/auth", priority: 0.5, changeFrequency: "monthly" },
   // Trang giới thiệu công khai của game cần tài khoản (/farm bản thân noindex vì phải đăng nhập)
@@ -32,6 +33,7 @@ const TOOL_ROUTES = [
 const PAGE_IMAGES: Record<string, string[]> = {
   "": [PHOTOS.pronunciation.src, PHOTOS.placement.src],
   "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.placement.src],
+  "/kiem-tra-dau-vao": [PHOTOS.placement.src],
   "/kiem-tra-trinh-do-tieng-anh": [PHOTOS.placement.src],
   "/cham-writing-mien-phi": [PHOTOS.writing.src],
   "/ielts-band-calculator": [PHOTOS.ielts.src],
