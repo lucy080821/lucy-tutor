@@ -18,7 +18,7 @@ function AuthForm() {
   // ?next=<bài của 3 khóa nói> — vào lại đúng bài (LoginGate)
   // (từ trang giới thiệu /ghi-chu-ai). Chỉ nhận đường dẫn nội bộ này (chặn open redirect kiểu //domain-khac.com)
   const nextParam = searchParams.get('next') || '';
-  const nextPath = (/^\/blog\/[^/\\]/.test(nextParam) || /^\/(ielts-speaking|tieng-anh-giao-tiep-cho-(hoc-sinh|nguoi-di-lam))(\/[\w-]+)*(#[\w-]+)?$/.test(nextParam) || /^\/notes(\?[\w=&%-]*)?$/.test(nextParam)) && !nextParam.startsWith('//') ? nextParam : null;
+  const nextPath = (/^\/blog\/[^/\\]/.test(nextParam) || /^\/(ielts-speaking|tieng-anh-giao-tiep-cho-(hoc-sinh|nguoi-di-lam)|khoa-hoc\/giao-tiep-nguoi-di-lam)(\/[\w-]+)*(#[\w-]+)?$/.test(nextParam) || /^\/notes(\?[\w=&%-]*)?$/.test(nextParam)) && !nextParam.startsWith('//') ? nextParam : null;
 
   const [step, setStep] = useState<"email" | "code" | "name">("email");
   const [email, setEmail] = useState('');

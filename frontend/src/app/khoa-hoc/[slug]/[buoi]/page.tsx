@@ -4,6 +4,9 @@ import CourseLessonPlayer from "@/components/courses/CourseLesson";
 import { ALL_COURSES } from "@/lib/courses";
 import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
+import LoginGate from "@/components/speaking/LoginGate";
+import { WORK_FINAL, WORK_SLUG, baseHref, basePlace } from "@/lib/speaking/workBase";
+import { WORK_LESSONS, WORK_PATH } from "@/lib/speaking/work";
 
 type Props = { params: Promise<{ slug: string; buoi: string }> };
 export const dynamicParams = false;
@@ -16,7 +19,7 @@ const find = async ({ params }: Props) => {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const l = await find(props);
   if (!l) return {};
-  // Khóa chưa mở → chưa cho Google lập chỉ mục
+  // Khóa chưa mở, hoặc buổi phải đăng nhập mới xem được → không cho Google lập chỉ mục
   return { ...pageMetadata({ title: l.title, description: l.goal, path: lessonHref(l), keywords: [l.title] }), robots: { index: false, follow: true } };
 }
 
@@ -24,6 +27,17 @@ export default async function Page(props: Props) {
   const lesson = await find(props);
   if (!lesson) notFound();
   const course = ALL_COURSES.find((c) => c.slug === lesson.course)!;
+  if (course.slug === WORK_SLUG) {
+    const { place, next } = basePlace(lesson.slug);
+    const after = next ? { title: next.title, href: baseHref(next.slug) }
+      : lesson.slug === WORK_FINAL.slug ? { title: "Thi cuối khóa, phần 2: nói", href: `${WORK_PATH}/kiem-tra-noi/cuoi-khoa` }
+        : { title: WORK_LESSONS[0].title, href: `${WORK_PATH}/${WORK_LESSONS[0].slug}` };
+    return (
+      <LoginGate course={WORK_SLUG} what={lesson.steps.length === 2 ? "bài thi" : "buổi học"} page={{ title: lesson.title, goal: lesson.goal }}>
+        <CourseLessonPlayer key={lesson.slug} lesson={lesson} course={{ name: course.name, href: course.href }} place={place} next={after} />
+      </LoginGate>
+    );
+  }
   const at = course.modules.findIndex((m) => m.lessons.includes(lesson.title));
   const titles = course.modules.flatMap((m) => m.lessons);
   const number = titles.indexOf(lesson.title) + 1;

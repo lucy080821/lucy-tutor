@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LESSON_MINUTES, type SpeakingLesson } from "@/lib/speaking/lessons";
+import { lessonNo, moduleNo } from "@/lib/speaking/courses";
 import { useCourse } from "./kit";
 
 // Bản in: mỗi [data-pdf-page] 800×1131px = đúng 1 trang A4 (exportPagesToPDF). Style viết thẳng để không phụ thuộc
@@ -8,12 +9,12 @@ const NAVY = "#1E3A8A";
 const box: CSSProperties = { border: "1px solid #cbd5e1", borderRadius: 10, padding: "8px 12px" };
 
 function Page({ lesson, kind, page, pages, children }: { lesson: SpeakingLesson; kind: string; page: number; pages: number; children: ReactNode }) {
-  const { levels, lessons } = useCourse();
+  const { id, levels } = useCourse();
   return (
     <div data-pdf-page style={{ width: 800, height: 1131, padding: "34px 42px", boxSizing: "border-box", overflow: "hidden", background: "#fff", color: "#0f172a", fontFamily: "Calibri, Arial, sans-serif", fontSize: 14, lineHeight: 1.4 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderBottom: `2px solid ${NAVY}`, paddingBottom: 8, marginBottom: 12 }}>
         <div>
-          <div style={{ fontSize: 13, color: "#64748b" }}>{kind} · Buổi {lessons.findIndex((l) => l.slug === lesson.slug) + 1}/{lessons.length} · Module {lesson.level}: {levels[lesson.level - 1].name}</div>
+          <div style={{ fontSize: 13, color: "#64748b" }}>{kind} · Buổi {lessonNo(id, lesson.slug)} · Module {moduleNo(id, lesson.level)}: {levels[lesson.level - 1].name}</div>
           <div style={{ fontSize: 22, fontWeight: 800, color: NAVY }}>{lesson.title} – {lesson.en}</div>
         </div>
         <div style={{ fontSize: 12, color: "#64748b", textAlign: "right", whiteSpace: "nowrap" }}>lucytutor.online<br />Trang {page}/{pages}</div>

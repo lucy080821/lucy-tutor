@@ -3,11 +3,11 @@ import { COURSES, type CourseId } from "@/lib/speaking/courses";
 
 /** Tóm tắt khóa: số buổi, thời lượng và mỗi bước khác nhau ra sao giữa tự học và học với giáo viên. */
 export default function CourseOverview({ course }: { course: CourseId }) {
-  const { lessons, levels, steps } = COURSES[course];
+  const { base, lessons, levels, steps } = COURSES[course];
   const n = lessons.length;
   return (
     <section aria-labelledby="cach-hoc" className="mb-12">
-      <h2 id="cach-hoc" className="ui-section-title text-2xl mb-6">{levels.length} module, {n} buổi, hai cách học</h2>
+      <h2 id="cach-hoc" className="ui-section-title text-2xl mb-6">{base.length ? `${n} buổi tổng hợp, hai cách học` : `${levels.length} module, ${n} buổi, hai cách học`}</h2>
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="ui-card p-5">
           <h3 className="text-lg font-extrabold text-primary">Tự học</h3>
@@ -21,7 +21,7 @@ export default function CourseOverview({ course }: { course: CourseId }) {
         </div>
       </div>
       <details className="ui-card px-5 py-1 mt-4">
-        <summary className="py-4 cursor-pointer font-bold text-primary">Mỗi buổi gồm {steps.length} bước. Xem từng bước làm gì</summary>
+        <summary className="py-4 cursor-pointer font-bold text-primary">Mỗi buổi{base.length > 0 && " tổng hợp"} gồm {steps.length} bước. Xem từng bước làm gì</summary>
         <div className="overflow-x-auto pb-5">
           <table className="ui-table text-sm min-w-[640px]">
             <thead><tr><th>Bước</th><th>Tự học</th><th>Học với giáo viên</th></tr></thead>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LessonPlayer from "@/components/speaking/LessonPlayer";
-import { COURSES, type CourseId } from "@/lib/speaking/courses";
+import { COURSES, moduleNo, type CourseId } from "@/lib/speaking/courses";
 import type { Photo } from "@/lib/photos";
 
 export function lessonMetadata(id: CourseId, slug: string, image: Photo): Metadata {
@@ -26,7 +26,7 @@ export default function LessonPage({ course: id, slug }: { course: CourseId; slu
   const l = lessons[i];
   if (!l) notFound();
   // Buổi cuối module → bài kiểm tra nói của module
-  const next = lessons[i + 1]?.level === l.level ? lessons[i + 1] : { slug: `kiem-tra-noi/${l.level}`, title: `Kiểm tra nói Module ${l.level}` };
+  const next = lessons[i + 1]?.level === l.level ? lessons[i + 1] : { slug: `kiem-tra-noi/${l.level}`, title: `Kiểm tra nói Module ${moduleNo(id, l.level)}` };
   const path = `${course.path}/${l.slug}`;
 
   return (

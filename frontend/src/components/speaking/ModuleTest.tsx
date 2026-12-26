@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ProgressBar } from "@/components/games/GameKit";
 import { COURSES, type CourseId } from "@/lib/speaking/courses";
+import { FINAL_LEVEL } from "@/lib/speaking/workBase";
 import { PASS, TESTS, pronunciationScore, readVoice, totalScore, type TestTask } from "@/lib/speaking/tests";
 import { matchSpoken } from "@/lib/textGrading";
 import { AccentTag, CourseContext, MicButton, PlayButton, PronunciationResult, SPEAKING_API, playLine, stopLine, useRecorder, useStored, useTestResults } from "./kit";
@@ -26,7 +27,7 @@ function readResult(target: string, a?: Answer) {
   return [a.text, a.second].filter(Boolean).map((heard) => ({ heard, ratio: matchSpoken(target, heard, true).ratio })).sort((x, y) => x.ratio - y.ratio)[0];
 }
 
-export default function ModuleTest({ course: courseId, level }: { course: CourseId; level: number }) {
+export default function ModuleTest({ course: courseId, level }: { course: CourseId; level: number | typeof FINAL_LEVEL }) {
   const id = `${courseId}-${level}`;
   const course = COURSES[courseId];
   const { read, tasks } = TESTS[id];
@@ -182,7 +183,7 @@ function Result({ id, course, result, reads, free, pronunciation, needPron, onRe
     <div className="space-y-6">
       <div className="ui-card p-5 sm:p-7">
         <p className={`text-5xl font-extrabold tabular-nums ${pass ? "text-emerald-700" : "text-amber-700"}`}>{score}<span className="text-xl">/100</span></p>
-        <h2 className="mt-2 text-xl font-extrabold text-foreground">{pass ? "Đạt! Bạn đã xong module này." : score >= PASS.total ? `Nói tốt, nhưng phát âm cần từ ${needPron} điểm.` : `Chưa đạt, cần từ ${PASS.total} điểm. Xem góp ý rồi thi lại nhé.`}</h2>
+        <h2 className="mt-2 text-xl font-extrabold text-foreground">{pass ? id.endsWith(FINAL_LEVEL) ? "Đạt! Bạn đã qua phần nói của bài thi cuối khóa." : "Đạt! Bạn đã xong module này." : score >= PASS.total ? `Nói tốt, nhưng phát âm cần từ ${needPron} điểm.` : `Chưa đạt, cần từ ${PASS.total} điểm. Xem góp ý rồi thi lại nhé.`}</h2>
         <dl className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-3">
           {([[`Phát âm (cần ${needPron})`, pronunciation], ["Rõ ý, mạch lạc", result.clarity * 10], ["Vốn từ", result.vocabulary * 10], ["Ngữ pháp", result.grammar * 10]] as const).map(([name, v]) => (
             <div key={name}>

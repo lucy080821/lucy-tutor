@@ -1,5 +1,6 @@
 import { SPEAKING_LEVELS, SPEAKING_LESSONS, SPEAKING_PATH } from "./speaking/lessons";
 import { WORK_LEVELS, WORK_LESSONS, WORK_PATH } from "./speaking/work";
+import { WORK_BASE, WORK_SLUG } from "./speaking/workBase";
 import { IELTS, IELTS_PATH } from "./speaking/ielts";
 import { FREE_TOOLS } from "./freeTools";
 
@@ -88,10 +89,10 @@ export const OTHER_COURSES: Course[] = [
     ]),
   },
   {
-    slug: "giao-tiep-nguoi-di-lam", href: WORK_PATH, name: "Giao tiếp cho người đi làm", short: "Giao tiếp đi làm", open: true,
-    desc: "Họp, gọi điện, tiếp khách, phỏng vấn. Đóng vai với AI trong tình huống công việc thật.",
+    slug: WORK_SLUG, href: WORK_PATH, name: "Giao tiếp cho người đi làm", short: "Giao tiếp đi làm", open: true,
+    desc: "Phát âm, ngữ pháp, từ vựng rồi ghép lại thành tình huống công việc thật với AI. Thi cuối mỗi module.",
     thumb: photo("luyen-noi-tieng-anh-giao-tiep"), alt: "Nhóm bạn trò chuyện, luyện nói tiếng Anh giao tiếp",
-    modules: fromSpeaking(WORK_LEVELS, WORK_LESSONS),
+    modules: [...WORK_BASE.map((m) => ({ name: m.name, note: m.note, lessons: m.lessons.map((l) => l.title) })), ...fromSpeaking(WORK_LEVELS, WORK_LESSONS)],
   },
   {
     slug: "giao-tiep-hoc-sinh", href: SPEAKING_PATH, name: "Giao tiếp cho học sinh lớp 3–9", short: "Giao tiếp học sinh", open: true,

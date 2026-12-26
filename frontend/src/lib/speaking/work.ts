@@ -6,9 +6,9 @@ import type { SpeakingLesson, SpeakingStep } from "./lessons";
 export const WORK_PATH = "/tieng-anh-giao-tiep-cho-nguoi-di-lam";
 
 export const WORK_LEVELS = [
-  { id: 1, name: "Mở lời", grades: "A2", desc: "Làm quen, nghe điện thoại, hẹn lịch và tiếp khách bằng câu ngắn, rõ ý." },
-  { id: 2, name: "Xử lý việc", grades: "B1", desc: "Giải quyết chuyện phát sinh: phòng khách sạn lỗi, dự án trễ, khách phàn nàn." },
-  { id: 3, name: "Thuyết phục", grades: "B2", desc: "Phỏng vấn, thuyết trình, đàm phán và bất đồng mà vẫn giữ quan hệ tốt." },
+  { id: 1, name: "Tổng hợp, mở lời", grades: "A2", desc: "Làm quen, nghe điện thoại, hẹn lịch và tiếp khách bằng câu ngắn, rõ ý." },
+  { id: 2, name: "Tổng hợp, xử lý việc", grades: "B1", desc: "Giải quyết chuyện phát sinh: phòng khách sạn lỗi, dự án trễ, khách phàn nàn." },
+  { id: 3, name: "Tổng hợp, thuyết phục", grades: "B2", desc: "Phỏng vấn, thuyết trình, đàm phán và bất đồng mà vẫn giữ quan hệ tốt." },
 ] as const;
 
 export const WORK_RESCUE = [

@@ -5,6 +5,8 @@ import type { Voice } from "../speaking/voices";
 /** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3 */
 export const plain = (s: string) => s.replace(/[{}<>[\]]/g, "");
 
+export type Word = { en: string; ipa: string; vi: string; ex: string; exVi: string };
+
 /** Bài nghe nhiều lượt nói, courseAudio.mjs ghép thành 1 file mp3 */
 export type Clip = { id: string; turns: { who?: string; text: string; voice: Voice }[] };
 export const clipSrc = (c: Clip) => `/audio/courses/${c.id}.mp3`;
@@ -47,7 +49,7 @@ export type Block =
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
   | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }
   /** Bài có chấm: 1 trong 2 phần có thể trống. Kết quả lưu lại cho bước Chữa bài. */
-  | { t: "test"; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
+  | { t: "test"; /** Bài thi: lưu điểm vào lucy_speaking_tests với khóa này */ exam?: string; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
   /** Bài mẫu tách thành phần có nhãn; `voice`: nghe được từng phần */
   | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
   /** Tự viết từng câu rồi so với câu mẫu, không chấm */
@@ -57,6 +59,8 @@ export type Block =
   | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
   /** Chữa mọi bài có chấm của buổi (test, essay) */
   | { t: "review" }
+  /** Thẻ lật lưu vào bộ từ ôn ngắt quãng của học viên. learn = học từ mới, review = ôn từ tới hạn trong `words` */
+  | { t: "cards"; mode: "learn" | "review"; words: Word[] }
   | { t: "words"; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
   | { t: "todo"; title: string; items: string[] };

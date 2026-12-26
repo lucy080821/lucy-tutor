@@ -48,10 +48,11 @@ assert.deepEqual(matchSpoken("I like red apples.", "I like apples").words.map((w
 // Bài kiểm tra nói cuối module
 const require = createRequire(import.meta.url);
 assert.deepEqual(require("../../backend/src/data/speakingTests.json"), TESTS, "tests.json ở frontend và backend phải giống nhau");
-assert.deepEqual(Object.keys(TESTS).sort(), [...SPEAKING_LEVELS.map((l) => `kids-${l.id}`), ...WORK_LEVELS.map((l) => `work-${l.id}`)].sort());
+assert.deepEqual(Object.keys(TESTS).sort(), [...SPEAKING_LEVELS.map((l) => `kids-${l.id}`), ...WORK_LEVELS.map((l) => `work-${l.id}`), "work-cuoi-khoa"].sort());
 for (const [id, t] of Object.entries(TESTS)) {
   assert.equal(t.read.length, 4, id);
   assert.deepEqual(t.tasks.map((k) => k.type), ["answer", "answer", "act", "act", "talk"], id);
+  if (id === "work-cuoi-khoa") { for (const k of t.tasks) assert.ok(WORK_LESSONS.some((l) => l.slug === k.lesson), k.lesson); continue; }
   for (const k of t.tasks) assert.equal(ALL.find((l) => l.slug === k.lesson)?.level, Number(id.split("-")[1]), `${id}: ${k.lesson} không thuộc module`);
 }
 const { speakingScore } = require("../../backend/src/utils/speakingScore.js");

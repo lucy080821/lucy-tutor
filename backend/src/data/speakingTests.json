@@ -470,5 +470,73 @@
     "seconds": 60
    }
   ]
+ },
+ "work-cuoi-khoa": {
+  "level": "B1-B2",
+  "read": [
+   "I've worked with clients from three different countries.",
+   "We changed the schedule because the parts arrived late.",
+   "If the price is right, we can sign the contract this month.",
+   "Thanks for your feedback. I'll look into it and call you back."
+  ],
+  "tasks": [
+   {
+    "type": "answer",
+    "lesson": "phong-van-xin-viec",
+    "voice": "uk-f3",
+    "say": "Tell me about your job and something you've achieved there.",
+    "vi": "Kể về công việc của bạn và một điều bạn đã làm được ở đó.",
+    "seconds": 60
+   },
+   {
+    "type": "answer",
+    "lesson": "hop-bao-cao-tien-do",
+    "voice": "us-m1",
+    "say": "What are you working on at the moment, and what will you do next?",
+    "vi": "Hiện bạn đang làm việc gì, và sắp tới bạn sẽ làm gì?",
+    "seconds": 60
+   },
+   {
+    "type": "act",
+    "lesson": "xu-ly-khach-phan-nan",
+    "voice": "au-f3",
+    "where": "Khách nhận hàng trễ một tuần và có hai món bị lỗi. Khách rất bực.",
+    "say": "My order came a week late, and two items are faulty. What are you going to do about it?",
+    "vi": "Đơn của tôi trễ một tuần, lại có hai món bị lỗi. Bạn định xử lý thế nào?",
+    "points": [
+     "Xin lỗi và nhắc lại đúng vấn đề",
+     "Đưa cách xử lý có thời hạn",
+     "Hỏi xem khách có đồng ý không"
+    ],
+    "seconds": 60
+   },
+   {
+    "type": "act",
+    "lesson": "dam-phan-gia",
+    "voice": "uk-m3",
+    "where": "Bạn đi mua hàng cho công ty. Giá chào cao hơn ngân sách của bạn 15%.",
+    "say": "This is our standard price. I'm afraid I can't change it.",
+    "vi": "Đây là giá chuẩn của chúng tôi. Tôi e là không đổi được.",
+    "points": [
+     "Nói rõ ngân sách hoặc so sánh với bên khác",
+     "Đưa một điều kiện bằng câu if",
+     "Chốt bước tiếp theo"
+    ],
+    "seconds": 60
+   },
+   {
+    "type": "talk",
+    "lesson": "thuyet-trinh-ngan",
+    "voice": "us-f2",
+    "say": "Introduce your company to a foreign partner who has never heard of it.",
+    "vi": "Giới thiệu công ty bạn với một đối tác nước ngoài chưa từng nghe tới.",
+    "points": [
+     "Công ty làm gì, ở đâu, từ khi nào",
+     "Khác gì so với đối thủ",
+     "Một ví dụ thật, rồi mời hợp tác"
+    ],
+    "seconds": 90
+   }
+  ]
  }
 }

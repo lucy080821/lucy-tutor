@@ -117,8 +117,7 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
 
   // Khóa đang học = khóa đã chọn có nhiều buổi đã xong nhất
   const course = mine.length ? mine.reduce((a, b) => (b.count > a.count ? b : a)) : null;
-  const modules = course?.info.modules.length ?? 0;
-  const passed = Array.from({ length: modules }, (_, i) => tests[`${course?.testId}-${i + 1}`]?.pass).filter(Boolean).length;
+  const passed = course?.tests?.filter((id) => tests[id]?.pass).length ?? 0;
 
   const level = Math.floor((1 + Math.sqrt(1 + (4 * xp) / 50)) / 2);
   const from = 50 * level * (level - 1), need = 50 * (level + 1) * level - from;
@@ -148,7 +147,7 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
         {course ? (
           <Tile title={course.info.name} href={course.info.href} className="max-sm:col-span-2">
             <Big unit={`/${course.lessons.length} ${course.info.unit ?? "buổi"}`}>{course.count}</Big>
-            {course.testId && <p className="text-sm text-muted mt-2">{course.testId === "ielts" ? "Thi thử: xong" : "Kiểm tra nói: đạt"} {passed}/{modules} module</p>}
+            {course.tests && <p className="text-sm text-muted mt-2">Bài thi: đạt {passed}/{course.tests.length}</p>}
             <Split left={<><b className="text-foreground">{course.count}</b> đã xong</>} right={<><b className="text-foreground">{course.lessons.length - course.count}</b> còn lại</>} share={course.count / course.lessons.length} />
           </Tile>
         ) : (

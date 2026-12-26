@@ -13,10 +13,10 @@ export const FREE_TOOLS: FreeTool[] = [
   {
     href: "/tieng-anh-giao-tiep-cho-nguoi-di-lam",
     title: "Giao Tiếp Cho Người Đi Làm",
-    desc: "Khóa 12 buổi: họp, gọi điện, tiếp khách, phỏng vấn, đàm phán. Tự học với AI hoặc học cùng giáo viên, có giáo án 90 phút.",
+    desc: "Khóa 34 buổi: phát âm, ngữ pháp, từ vựng, rồi họp, gọi điện, phỏng vấn, đàm phán với AI. Có thi cuối mỗi module.",
     thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-nguoi-di-lam.webp",
     alt: "Buổi học tiếng Anh giao tiếp cho người đi làm: chọn tự học hoặc học với giáo viên, 9 bước mỗi buổi",
-    tag: "Khóa 12 buổi",
+    tag: "Khóa 34 buổi",
   },
   {
     href: "/ielts-speaking",

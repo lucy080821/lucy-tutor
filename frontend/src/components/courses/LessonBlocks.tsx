@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, useRecorder, useStored } from "@/components/speaking/kit";
+import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import WordCards from "./WordCards";
 import { ChartBlock, Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
@@ -63,6 +64,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     case "compose": return <Compose b={b} storeKey={storeKey} />;
     case "chart": return <ChartBlock b={b} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
+    case "cards": return <WordCards mode={b.mode} words={b.words} />;
     case "words": return (
       <div>
         <h3 className={H3}>{b.title}</h3>
@@ -290,8 +292,18 @@ function useTest(storeKey: string): [Saved, (s: Saved) => void] {
 }
 const readRatio = (en: string, heard?: string) => heard ? matchSpoken(plain(en), heard, true).ratio : 0;
 
+const rightCount = (t: Test, s: Saved) => t.qs.filter((q) => isRight(q, s.a[q.id])).length;
+const readScore = (t: Test, s: Saved) => t.read ? Math.round((t.read.reduce((n, r) => n + readRatio(r.en, s.heard[r.en]), 0) / t.read.length) * 100) : null;
+/** Bài thi: có phần đọc to thì câu hỏi và đọc to mỗi phần một nửa. Đạt từ 70/100. */
+const EXAM_PASS = 70;
+function examScore(t: Test, s: Saved) {
+  const asked = (100 * rightCount(t, s)) / t.qs.length, read = readScore(t, s);
+  return Math.round(read === null ? asked : (asked + read) / 2);
+}
+
 function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   const [s, save] = useTest(storeKey);
+  const [, saveResult] = useTestResults();
   const left = useLeft(s.submitted ? null : s.endAt);
   const total = b.qs.length + (b.read?.length ?? 0);
   const answered = b.qs.filter((q) => (s.a[q.id] ?? "") !== "").length + (b.read?.filter((r) => s.heard[r.en]).length ?? 0);
@@ -362,7 +374,7 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
           ))}
           {b.read && <h3 className={`${H3} pt-4`}>Đọc to {b.read.length} câu</h3>}
           {b.read?.map((r) => <ReadLine key={r.en} line={r} onHeard={(heard) => save({ ...s, heard: { ...s.heard, [r.en]: heard } })} />)}
-          <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
+          <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); if (b.exam) { const n = examScore(b, s); saveResult(b.exam, n, n >= EXAM_PASS); } window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
         </div>
       </div>
     </div>
@@ -370,12 +382,14 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
 }
 
 function Score({ test, s }: { test: Test; s: Saved }) {
-  const right = test.qs.filter((q) => isRight(q, s.a[q.id])).length;
-  const read = test.read ? Math.round((test.read.reduce((n, r) => n + readRatio(r.en, s.heard[r.en]), 0) / test.read.length) * 100) : null;
+  const right = rightCount(test, s), read = readScore(test, s), score = examScore(test, s);
   return (
+    <div>
+    {test.exam && <p className={`mb-5 text-2xl font-bold ${score >= EXAM_PASS ? "text-emerald-700" : "text-amber-800"}`}>{score}/100. {score >= EXAM_PASS ? "Đạt! Bạn đã qua bài thi này." : `Chưa đạt, cần từ ${EXAM_PASS} điểm. Xem chữa bài rồi thi lại nhé.`}</p>}
     <div className="flex flex-wrap gap-x-12 gap-y-3">
-      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>{test.read ? "câu nghe đúng" : "câu đúng"}</p>
+      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>{test.read && !test.exam ? "câu nghe đúng" : "câu đúng"}</p>
       {read !== null && <p><span className="ui-serif block text-6xl text-primary">{read}/100</span>điểm đọc to</p>}
+    </div>
     </div>
   );
 }
