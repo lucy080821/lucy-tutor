@@ -9,6 +9,7 @@ import { RESCUE_PHRASES, SPEAKING_LESSONS, audioSrc, speakingAudioTexts } from "
 import { WORK_LESSONS, WORK_RESCUE } from "../src/lib/speaking/work.ts";
 import { VOICES } from "../src/lib/speaking/voices.ts";
 import { testAudioTexts } from "../src/lib/speaking/tests.ts";
+import { talkAudioTexts } from "../src/lib/speaking/talks.ts";
 import { examinerOf } from "../src/lib/speaking/ielts.ts";
 import { IELTS_PART1, ieltsAudioTexts } from "../src/lib/speaking/ieltsPart1.ts";
 import { liveAudioTexts } from "../src/lib/speaking/ieltsLive.ts";
@@ -17,7 +18,7 @@ import { testLiveTexts } from "../src/lib/speaking/ieltsTests.ts";
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
 const liveQuestions = (slug) => [...IELTS_PART1[slug].questions, ...IELTS_PART1[slug].more].map((q) => q.q);
-const missing = [...speakingAudioTexts([...SPEAKING_LESSONS, ...WORK_LESSONS], [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions), ...testLiveTexts()].filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
+const missing = [...speakingAudioTexts([...SPEAKING_LESSONS, ...WORK_LESSONS], [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions), ...testLiveTexts(), ...talkAudioTexts()].filter((t) => !existsSync(join(PUBLIC, audioSrc(t.text, t.voice))));
 console.log(`Thiếu ${missing.length} file, ${missing.reduce((s, t) => s + t.text.length, 0)} ký tự`);
 if (process.argv.includes("--list")) {
   missing.forEach((t) => console.log(t.voice, t.text));

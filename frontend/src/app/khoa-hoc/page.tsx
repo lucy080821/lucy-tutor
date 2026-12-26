@@ -32,9 +32,9 @@ const stop = (c: Course, levels: readonly { id: number; name: string; grades: st
 const WORK_ALL = [...WORK_BASE.map((m, i) => ({ id: i + 1, name: m.name, grades: "Nền tảng" })), ...WORK_LEVELS.map((l) => ({ ...l, id: l.id + WORK_BASE.length }))];
 const WORK_ALL_LESSONS = [...WORK_BASE.flatMap((m, i) => m.lessons.map((l) => ({ slug: l.slug, level: i + 1, href: baseHref(l.slug) }))), ...WORK_LESSONS.map((l) => ({ slug: l.slug, level: l.level + WORK_BASE.length }))];
 const STAGES: { name: string; desc: string; stops: Stop[] }[] = [
-  { name: "Cơ bản", desc: "Phát âm cho rõ trước, rồi nói được câu ngắn. Phần giao tiếp chọn một khóa: người đi làm hoặc trẻ em.", work: [1, 2, 3, 4], kids: [1, 2] },
-  { name: "Trung cấp", desc: "Nói qua lại nhiều lượt và xử lý được chuyện phát sinh.", work: [5], kids: [3] },
-  { name: "Nâng cao", desc: "Nêu ý kiến kèm lý do, thuyết phục người nghe, bất đồng mà vẫn lịch sự.", work: [6], kids: [4] },
+  { name: "Cơ bản", desc: "Phát âm cho rõ trước, rồi nói được câu ngắn. Phần giao tiếp chọn một khóa: người đi làm hoặc trẻ em.", work: [1, 2, 3, 4, 5, 6], kids: [1, 2] },
+  { name: "Trung cấp", desc: "Nói qua lại nhiều lượt và xử lý được chuyện phát sinh.", work: [7], kids: [3] },
+  { name: "Nâng cao", desc: "Nêu ý kiến kèm lý do, thuyết phục người nghe, bất đồng mà vẫn lịch sự.", work: [8], kids: [4] },
 ].map(({ name, desc, work, kids }, i) => ({
   name, desc,
   stops: [

@@ -105,7 +105,7 @@ export const OTHER_COURSES: Course[] = [
   },
   {
     slug: WORK_SLUG, href: WORK_PATH, name: "Giao tiếp cho người đi làm", short: "Giao tiếp đi làm", open: true,
-    desc: "Phát âm, ngữ pháp, từ vựng rồi ghép lại thành tình huống công việc thật với AI. Thi cuối mỗi module.",
+    desc: "Phát âm, ngữ pháp, từ vựng, giới thiệu bản thân, triển khai ý, rồi ghép thành tình huống công việc thật với AI. Thi cuối mỗi module.",
     thumb: photo("luyen-noi-tieng-anh-giao-tiep"), alt: "Nhóm bạn trò chuyện, luyện nói tiếng Anh giao tiếp",
     modules: [...WORK_BASE.map((m) => ({ name: m.name, note: m.note, lessons: m.lessons.map((l) => l.title) })), ...fromSpeaking(WORK_LEVELS, WORK_LESSONS)],
   },

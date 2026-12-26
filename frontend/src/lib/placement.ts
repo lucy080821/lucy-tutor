@@ -128,10 +128,10 @@ export function suggest(goal: Goal, l: Levels): Pick[] {
     const s = Math.floor((at("noi") + at("nghe")) / 2);
     const w = `Nghe và nói đang ở khoảng ${LEVELS[s]}.`;
     if (goal === "tre-em") return [{ slug: "giao-tiep-hoc-sinh", level: Math.min(4, Math.max(1, s)), why: w }, ...(s <= 1 ? [sound] : [])];
-    if (s <= 1) return [sound, work(-3, `${w} Học từ đầu, có cả ngữ pháp và từ vựng để nói.`)];
+    if (s <= 1) return [sound, work(-5, `${w} Học từ đầu, có cả ngữ pháp và từ vựng để nói.`)];
     return s >= 4 ? [work(3, w)] : [work(s - 1, w), sound];
   }
-  if (o <= 1) return [sound, work(-3, "Cần nền ngữ pháp và từ vựng trước. Lên khoảng A2 rồi quay lại chọn khóa IELTS.")];
+  if (o <= 1) return [sound, work(-5, "Cần nền ngữ pháp và từ vựng trước. Lên khoảng A2 rồi quay lại chọn khóa IELTS.")];
   const step = (s: Skill, starts: (number | "exam")[]) => starts[Math.max(0, at(s) - 2)]; // A2, B1, B2, C1
   const all: [Skill, Pick][] = [
     ["nghe", { slug: "ielts-listening", level: step("nghe", [0, 1, 3, "exam"]), why: why("nghe") }],

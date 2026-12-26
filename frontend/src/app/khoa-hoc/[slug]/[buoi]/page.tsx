@@ -36,7 +36,7 @@ export default async function Page(props: Props) {
       : lesson.slug === WORK_FINAL.slug ? { title: "Thi cuối khóa, phần 2: nói", href: `${WORK_PATH}/kiem-tra-noi/cuoi-khoa` }
         : { title: WORK_LESSONS[0].title, href: `${WORK_PATH}/${WORK_LESSONS[0].slug}` };
     return (
-      <LoginGate course={WORK_SLUG} what={`${lesson.steps.length === 2 ? "bài" : "buổi"} “${lesson.title}”`} page>
+      <LoginGate course={WORK_SLUG} what={`${lesson.steps.length <= 2 ? "bài" : "buổi"} “${lesson.title}”`} page>
         <CourseLessonPlayer key={lesson.slug} lesson={lesson} course={{ name: course.name, href: course.href }} place={place} next={after} />
       </LoginGate>
     );

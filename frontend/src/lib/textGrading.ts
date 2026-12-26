@@ -30,13 +30,15 @@ export function getHintMask(word: string): string {
 // ── So câu học sinh NÓI (chữ do Whisper nghe ra) với câu mẫu, theo từng từ ──
 const SPOKEN: Record<string, string> = {
   "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
-  "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "20": "twenty", "30": "thirty",
-  "1st": "first", "2nd": "second", "3rd": "third", "6th": "sixth", mom: "mum", okay: "ok",
+  "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen", "19": "nineteen",
+  "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety",
+  "1st": "first", "2nd": "second", "3rd": "third", "6th": "sixth", mom: "mum", okay: "ok", carrie: "carry",
 };
 const spokenWords = (s: string): string[] =>
   s.toLowerCase()
     .replace(/[’‘]/g, "'")
-    .replace(/[£$](\d+)/g, "$1 pounds")
+    .replace(/£(\d+)/g, "$1 pounds").replace(/\$(\d+)/g, "$1 dollars")
+    .replace(/\b([2-9])([1-9])\b/g, "$10 $2")
     .replace(/(\d+)[:.]30/g, "half past $1")
     .replace(/(\d+)[:.]00/g, "$1")
     .replace(/\bcan't\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not")

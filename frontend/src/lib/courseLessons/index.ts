@@ -24,11 +24,13 @@ import { WRITING_2 } from "./writing-2";
 import { WRITING_3 } from "./writing-3";
 import { WORK_FINAL_PAPER } from "./work/final";
 import { WORK_GRAMMAR } from "./work/grammar";
+import { WORK_IDEAS } from "./work/ideas";
+import { WORK_INTRO } from "./work/intro";
 import { WORK_PRONUNCIATION } from "./work/pronunciation";
 import { WORK_VOCABULARY } from "./work/vocabulary";
 
 /** Các buổi đã soạn, xếp theo khóa. Buổi nào có ở đây thì trang đề cương tự gắn link. */
-export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, ...LISTENING_2, ...LISTENING_3, READING_01, ...READING, ...READING_2, ...READING_3, ...READING_4, ...WRITING, ...WRITING_2, ...WRITING_3, ...SPEAKING_2, ...SPEAKING_3, PRONUNCIATION_00, PRONUNCIATION_01, ...PRONUNCIATION, ...PRONUNCIATION_2, ...PRONUNCIATION_STRESS, ...PRONUNCIATION_3, ...WORK_PRONUNCIATION, ...WORK_GRAMMAR, ...WORK_VOCABULARY, WORK_FINAL_PAPER];
+export const COURSE_LESSONS: CourseLesson[] = [...LISTENING, ...LISTENING_2, ...LISTENING_3, READING_01, ...READING, ...READING_2, ...READING_3, ...READING_4, ...WRITING, ...WRITING_2, ...WRITING_3, ...SPEAKING_2, ...SPEAKING_3, PRONUNCIATION_00, PRONUNCIATION_01, ...PRONUNCIATION, ...PRONUNCIATION_2, ...PRONUNCIATION_STRESS, ...PRONUNCIATION_3, ...WORK_PRONUNCIATION, ...WORK_GRAMMAR, ...WORK_VOCABULARY, ...WORK_INTRO, ...WORK_IDEAS, WORK_FINAL_PAPER];
 /** Bài kiểm tra cuối module của 3 khóa IELTS nghe, đọc, viết: bài thứ n ↔ module n */
 export const MODULE_TESTS: CourseLesson[] = [...LISTENING_TESTS, ...READING_TESTS, ...WRITING_TESTS];
 export const findModuleTest = (course: string, n: number) => MODULE_TESTS.find((l) => l.course === course && l.slug === moduleTestSlug(n));

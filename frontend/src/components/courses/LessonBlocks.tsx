@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CourseContext, MicButton, PlayButton, playLine, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import TalkExam from "@/components/speaking/TalkExam";
 import SpeakBlock, { SpeakReview } from "./SpeakBlock";
 import { FigureView } from "./Figures";
 import WordCards from "./WordCards";
@@ -71,6 +72,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
     case "chart": case "process": case "map": return <FigureView b={b} />;
     case "speak": return <SpeakBlock b={b} storeKey={storeKey} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
+    case "talk": return <TalkExam id={b.id} />;
     case "cards": return <WordCards mode={b.mode} words={b.words} />;
     case "words": return (
       <div>
@@ -112,10 +114,27 @@ function Transcript({ clip }: { clip: Clip }) {
 }
 export function ClipPlayer({ clip, transcript }: { clip: Clip; transcript?: boolean }) {
   const [error, setError] = useState(false);
+  const [reading, setReading] = useState(false);
+  const run = useRef(0);
+  useEffect(() => () => { run.current++; stopLine(); }, []);
+  // Chưa có mp3 (hoặc tải lỗi): đọc từng lượt bằng giọng trình duyệt
+  const readAloud = async () => {
+    const my = ++run.current;
+    if (reading) { stopLine(); setReading(false); return; }
+    setReading(true);
+    for (const t of clip.turns) { if (my !== run.current) return; await playLine(t.text, t.voice, { recorded: false }); }
+    if (my === run.current) setReading(false);
+  };
+  if (error) return (
+    <div className="rounded-2xl bg-white p-4">
+      <button type="button" onClick={readAloud} className="btn-primary min-h-[46px] cursor-pointer">{reading ? "Dừng" : "Nghe bài"}</button>
+      <p className="mt-2 text-muted">Bản thu chưa có hoặc chưa tải được, bài này tạm dùng giọng đọc của trình duyệt. Bấm Dừng thì lần sau nghe lại từ đầu.</p>
+      {transcript && <details className="mt-2"><summary className="cursor-pointer min-h-10 flex items-center font-bold text-primary">Xem lời thoại (sau khi đã trả lời)</summary><Transcript clip={clip} /></details>}
+    </div>
+  );
   return (
     <div className="rounded-2xl bg-white p-4">
       <audio controls preload="metadata" src={clipSrc(clip)} onPlay={stopLine} onError={() => setError(true)} aria-label="Bài nghe" className="w-full" />
-      {error && <p role="alert" className="mt-2 text-amber-800">Chưa tải được bài nghe. Kiểm tra mạng rồi tải lại trang.</p>}
       {transcript && <details className="mt-2"><summary className="cursor-pointer min-h-10 flex items-center font-bold text-primary">Xem lời thoại (sau khi đã trả lời)</summary><Transcript clip={clip} /></details>}
     </div>
   );
@@ -361,7 +380,9 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   const runs: { kind: string; qs: Question[] }[] = [];
   for (const q of b.qs) {
     const kind = q.accept ? "fill" : q.options.length > 4 ? "match" : "pick";
-    if (runs[runs.length - 1]?.kind === kind) runs[runs.length - 1].qs.push(q); else runs.push({ kind, qs: [q] });
+    const last = runs[runs.length - 1];
+    // Nhóm nối: khác danh sách lựa chọn là sang nhóm mới
+    if (last?.kind === kind && (kind !== "match" || String(last.qs[0].options) === String(q.options))) last.qs.push(q); else runs.push({ kind, qs: [q] });
   }
   return (
     <div>

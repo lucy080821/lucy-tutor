@@ -1,0 +1,340 @@
+{
+ "p-30-giay": {
+  "level": "A2",
+  "intro": {
+   "vi": "Giới thiệu bản thân trong 30 giây với một người bạn vừa gặp ở sự kiện.",
+   "points": [
+    "Tên và công việc",
+    "Bạn giúp ai, làm được gì cho họ",
+    "Một chi tiết để người ta nhớ",
+    "Kết bằng một câu hỏi lại"
+   ],
+   "seconds": 45,
+   "min": 35
+  }
+ },
+ "p-cong-viec": {
+  "level": "A2",
+  "intro": {
+   "vi": "Kể công việc của bạn cho một người ngoài ngành, không dùng từ chuyên môn.",
+   "points": [
+    "Bạn làm ở đâu, bộ phận nào",
+    "Một ngày bình thường gồm những việc gì",
+    "Bạn thích phần nào nhất và vì sao"
+   ],
+   "seconds": 60,
+   "min": 50
+  }
+ },
+ "p-con-duong": {
+  "level": "B1",
+  "intro": {
+   "vi": "Kể con đường nghề nghiệp của bạn, từ lúc bắt đầu tới dự định sắp tới.",
+   "points": [
+    "Bạn bắt đầu thế nào",
+    "Một lần thay đổi quan trọng và lý do",
+    "Hiện tại bạn làm gì",
+    "Sắp tới bạn muốn gì"
+   ],
+   "seconds": 75,
+   "min": 65
+  }
+ },
+ "p-diem-manh": {
+  "level": "B1",
+  "intro": {
+   "vi": "Nói một điểm mạnh của bạn và chứng minh bằng một chuyện có thật.",
+   "points": [
+    "Nêu điểm mạnh trong một câu",
+    "Chuyện gì đã xảy ra, bạn đã làm gì",
+    "Kết quả ra sao",
+    "Điểm mạnh đó giúp gì cho người nghe"
+   ],
+   "seconds": 75,
+   "min": 65
+  }
+ },
+ "p-giu-chuyen": {
+  "level": "A2",
+  "intro": {
+   "vi": "Trả lời câu “How did you get into your job?” rồi hỏi lại để người kia nói tiếp.",
+   "points": [
+    "Trả lời thẳng, 2 đến 3 câu",
+    "Thêm một chi tiết người kia có thể hỏi tiếp",
+    "Hỏi lại một câu mở, bắt đầu bằng What hoặc How"
+   ],
+   "seconds": 60,
+   "min": 45
+  }
+ },
+ "p-mot-y": {
+  "level": "B1",
+  "intro": {
+   "vi": "Trả lời: Is it better to answer emails right away? Đi đủ ba lớp cho một ý duy nhất.",
+   "points": [
+    "Ý kiến trong một câu",
+    "Lý do: vì sao",
+    "Ví dụ thật của bạn",
+    "Chốt lại bằng câu khác"
+   ],
+   "seconds": 60,
+   "min": 55
+  }
+ },
+ "p-sap-xep": {
+  "level": "B1",
+  "intro": {
+   "vi": "Kể một vấn đề ở chỗ làm hoặc chỗ học và cách bạn xử lý, theo đúng trình tự.",
+   "points": [
+    "Bối cảnh: khi nào, ở đâu",
+    "Vấn đề là gì",
+    "Bạn đã làm gì, theo thứ tự",
+    "Kết quả và điều rút ra"
+   ],
+   "seconds": 90,
+   "min": 75
+  }
+ },
+ "p-tu-noi": {
+  "level": "B1",
+  "intro": {
+   "vi": "Hướng dẫn một người mới làm một việc bạn rất quen, có từ nối giữa các bước.",
+   "points": [
+    "Việc này để làm gì",
+    "Ba bước theo thứ tự",
+    "Một lỗi hay gặp và cách tránh"
+   ],
+   "seconds": 75,
+   "min": 65
+  }
+ },
+ "p-mo-ket": {
+  "level": "B1",
+  "intro": {
+   "vi": "Nói một phút về một thay đổi nên có ở chỗ làm hoặc khu bạn sống. Mở và kết thật rõ.",
+   "points": [
+    "Mở: nói ngay bạn sẽ nói về gì, có mấy ý",
+    "Hai ý, mỗi ý một lý do",
+    "Kết: nhắc lại đề nghị và nói việc tiếp theo"
+   ],
+   "seconds": 75,
+   "min": 65
+  }
+ },
+ "p-lua-chon": {
+  "level": "B1",
+  "intro": {
+   "vi": "So sánh hai lựa chọn: họp trực tiếp hay họp online. Cân nhắc rồi chốt một bên.",
+   "points": [
+    "Nêu hai lựa chọn",
+    "So trên cùng một tiêu chí",
+    "Công nhận điểm hay của bên bạn không chọn",
+    "Chốt và nói điều kiện"
+   ],
+   "seconds": 90,
+   "min": 75
+  }
+ },
+ "p-bat-ngo": {
+  "level": "B1",
+  "intro": {
+   "vi": "Trả lời câu hỏi bất ngờ: What would you change about your city if you were the mayor? Chỉ nghĩ 10 giây.",
+   "points": [
+    "Một câu mua thời gian",
+    "Ý chính",
+    "Lý do và ví dụ",
+    "Câu chốt"
+   ],
+   "seconds": 60,
+   "min": 55
+  }
+ },
+ "work-gioi-thieu": {
+  "title": "Thi cuối module Giới thiệu bản thân",
+  "level": "A2-B1",
+  "intro": {
+   "vi": "Giới thiệu bản thân ở một buổi gặp gỡ doanh nghiệp, trước vài người bạn chưa gặp bao giờ.",
+   "points": [
+    "Bạn là ai, làm gì",
+    "Con đường đưa bạn tới công việc này",
+    "Một điểm mạnh kèm chuyện có thật",
+    "Bạn muốn gặp ai hoặc tìm gì ở buổi này"
+   ],
+   "seconds": 90,
+   "min": 90
+  },
+  "chat": {
+   "voice": "uk-f3",
+   "turns": 14,
+   "who": "Sarah, quản lý sự kiện người Anh, đứng cạnh bạn ở buổi gặp gỡ",
+   "persona": "Sarah, a friendly but curious British event manager who has just heard the learner introduce themself at a business networking evening",
+   "topics": [
+    "follow up on one detail from their introduction",
+    "what a normal working day is like and what is hard about it",
+    "how they got into this work and one decision they made",
+    "a success or a mistake they learned from",
+    "their life outside work",
+    "their plans for the next year, then a polite goodbye with a next step"
+   ],
+   "opener": "Hi, I'm Sarah. I really enjoyed your introduction just now. Have you got a minute to talk?",
+   "openerVi": "Chào bạn, tôi là Sarah. Tôi rất thích phần giới thiệu của bạn lúc nãy. Bạn có rảnh một phút nói chuyện không?"
+  }
+ },
+ "work-trien-khai": {
+  "title": "Thi cuối module Triển khai và sắp xếp ý",
+  "level": "B1",
+  "intro": {
+   "vi": "Trình bày ý kiến: Should people be allowed to choose their own working hours?",
+   "points": [
+    "Mở: ý kiến của bạn và có mấy ý",
+    "Hai ý, mỗi ý có lý do và ví dụ",
+    "Nhắc một ý ngược lại rồi trả lời",
+    "Kết: chốt trong một câu"
+   ],
+   "seconds": 120,
+   "min": 120
+  },
+  "chat": {
+   "voice": "us-m1",
+   "turns": 14,
+   "who": "David, trưởng phòng người Mỹ, chưa tin đề xuất của bạn",
+   "persona": "David, a sceptical but fair American department manager who has just heard the learner argue for or against flexible working hours and is not convinced yet",
+   "topics": [
+    "ask them to explain their strongest reason more clearly",
+    "ask for a concrete example",
+    "raise a counter-argument: customers call at 8 a.m. and nobody is there",
+    "ask them to compare two options and choose one",
+    "ask what the first step would be and in which order they would do things",
+    "ask them to summarise the whole idea in two sentences, then close the talk"
+   ],
+   "opener": "Thanks for that. I'm not sure I agree yet, though. Which of your reasons is the most important one, and why?",
+   "openerVi": "Cảm ơn bạn. Nhưng tôi chưa chắc là mình đồng ý. Lý do nào của bạn quan trọng nhất, và vì sao?"
+  }
+ },
+ "work-hoi-thoai-1": {
+  "title": "Tự giới thiệu và hội thoại dài, Module 6",
+  "level": "A2",
+  "intro": {
+   "vi": "Ngày đầu ở công ty mới, trưởng nhóm mời bạn giới thiệu bản thân với cả nhóm.",
+   "points": [
+    "Tên, vị trí, bạn từ đâu tới",
+    "Trước đây bạn làm gì",
+    "Bạn sẽ phụ trách việc gì",
+    "Một điều ngoài công việc"
+   ],
+   "seconds": 75,
+   "min": 65
+  },
+  "chat": {
+   "voice": "au-f3",
+   "turns": 12,
+   "who": "Emma, đồng nghiệp người Úc ngồi cạnh bạn",
+   "persona": "Emma, a warm Australian colleague who sits next to the learner, on the learner's first day at an international company",
+   "topics": [
+    "small talk about their first morning and something from their introduction",
+    "where they live and how they get to work",
+    "arrange a time to have lunch or coffee this week; the first time they suggest does not suit you",
+    "ask them to take a short phone message for a colleague who is out, and check they understood the name and the time",
+    "a foreign visitor arrives tomorrow: ask how they would welcome this person",
+    "say goodbye for the day"
+   ],
+   "opener": "Hi! You're new here, aren't you? I'm Emma. How's your first morning going?",
+   "openerVi": "Chào bạn! Bạn mới tới phải không? Tôi là Emma. Buổi sáng đầu tiên thế nào?"
+  }
+ },
+ "work-hoi-thoai-2": {
+  "title": "Tự giới thiệu và hội thoại dài, Module 7",
+  "level": "B1",
+  "intro": {
+   "vi": "Bạn mở đầu cuộc gọi đầu tiên với đối tác nước ngoài: giới thiệu bản thân và vai trò của bạn trong dự án.",
+   "points": [
+    "Bạn là ai, phụ trách phần nào",
+    "Kinh nghiệm liên quan, kèm một ví dụ",
+    "Cách bạn thường làm việc với đối tác",
+    "Điều bạn muốn đạt được trong cuộc gọi"
+   ],
+   "seconds": 90,
+   "min": 90
+  },
+  "chat": {
+   "voice": "us-f3",
+   "turns": 14,
+   "who": "Karen, quản lý dự án phía đối tác người Mỹ",
+   "persona": "Karen, a busy American project manager on the partner's side who has worked with unreliable suppliers before",
+   "topics": [
+    "ask one probing question about their experience",
+    "ask for a progress report on the shared project",
+    "react with worry: a delivery is a week late, ask why and what they will do",
+    "ask for something they cannot fully do (a full report by tomorrow) and see how they say no and offer another option",
+    "complain that two emails were not answered",
+    "agree on the next steps, who does what and by when"
+   ],
+   "opener": "Hi, thanks for the introduction. Before we start, can I ask how long you've been doing this kind of work?",
+   "openerVi": "Chào bạn, cảm ơn phần giới thiệu. Trước khi bắt đầu, cho tôi hỏi bạn làm công việc này bao lâu rồi?"
+  }
+ },
+ "work-hoi-thoai-3": {
+  "title": "Tự giới thiệu và hội thoại dài, Module 8",
+  "level": "B2",
+  "intro": {
+   "vi": "Mở đầu buổi phỏng vấn cho vị trí bạn muốn: Tell me about yourself.",
+   "points": [
+    "Hiện tại bạn làm gì, thành tích nổi bật",
+    "Quá khứ: điều gì đưa bạn tới đây",
+    "Vì sao bạn muốn vị trí này",
+    "Bạn mang lại gì khác người khác"
+   ],
+   "seconds": 120,
+   "min": 130
+  },
+  "chat": {
+   "voice": "uk-m2",
+   "turns": 15,
+   "who": "James, giám đốc tuyển dụng người Anh",
+   "persona": "James, a polite but demanding British hiring director interviewing the learner for a job they want",
+   "topics": [
+    "challenge one claim from their introduction and ask for evidence",
+    "ask for a time they disagreed with a manager and what happened",
+    "ask them to explain a complicated part of their work simply, as if to a customer",
+    "say that another candidate has more experience and ask why you should choose them",
+    "negotiate: the salary is lower than they hoped or the start date is too early",
+    "disagree with one of their opinions, then let them ask you a question and close the interview"
+   ],
+   "opener": "Thank you. That's a good summary. You mentioned your experience. Could you give me one result you're really proud of?",
+   "openerVi": "Cảm ơn bạn. Tóm tắt rất tốt. Bạn có nhắc tới kinh nghiệm. Bạn cho tôi một kết quả mà bạn thật sự tự hào được không?"
+  }
+ },
+ "kids-cuoi-khoa": {
+  "title": "Thi cuối khóa: nói về bản thân và trò chuyện",
+  "level": "A1-A2",
+  "intro": {
+   "vi": "Nói về bản thân em cho một người bạn mới từ nước ngoài nghe.",
+   "points": [
+    "Tên gọi, tuổi và tính cách",
+    "Gia đình hoặc bạn thân",
+    "Em thích gì, vì sao",
+    "Một chuyến đi hoặc một ngày vui",
+    "Sau này em muốn làm gì"
+   ],
+   "seconds": 75,
+   "min": 40,
+   "sample": "Hi! I'm Mai and I'm eleven. I'm a bit shy, but I love talking about animals. I live with my parents and my little brother. He's very funny. I like drawing because it makes me feel calm. Last summer we went to Da Nang and I swam in the sea every day. When I grow up, I want to be a vet because I want to help sick cats and dogs."
+  },
+  "chat": {
+   "voice": "b",
+   "turns": 10,
+   "who": "Oliver, một bạn 12 tuổi người Anh muốn làm quen",
+   "persona": "Oliver, a cheerful 12-year-old British boy who has just heard the learner talk about themself and wants to be friends",
+   "topics": [
+    "something from what they said about themself",
+    "their family or best friend",
+    "food they like, or shopping",
+    "what they do on a normal day or at the weekend",
+    "a trip they went on",
+    "invite them to do something fun together, ask what they think, then say goodbye"
+   ],
+   "opener": "Wow, that was cool! I'm Oliver. What do you like doing after school?",
+   "openerVi": "Oa, hay quá! Mình là Oliver. Sau giờ học bạn thích làm gì?"
+  }
+ }
+}

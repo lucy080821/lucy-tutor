@@ -6,6 +6,8 @@ import { LESSON_MINUTES, RESCUE_PHRASES, SELF_MINUTES, SPEAKING_LESSONS, SPEAKIN
 import { WORK_LESSONS, WORK_LEVELS, WORK_RESCUE, WORK_STEPS } from "../src/lib/speaking/work.ts";
 import { VOICES } from "../src/lib/speaking/voices.ts";
 import { TESTS, pronunciationScore, testAudioTexts, totalScore } from "../src/lib/speaking/tests.ts";
+import { TALKS, TALK_PASS, talkAudioTexts } from "../src/lib/speaking/talks.ts";
+import { WORK_BASE, talkSlug } from "../src/lib/speaking/workBase.ts";
 import { IELTS, OPENERS, buildExam, examinerOf } from "../src/lib/speaking/ielts.ts";
 import { IELTS_PART1, ieltsAudioTexts } from "../src/lib/speaking/ieltsPart1.ts";
 import { followUp, liveAudioTexts, topicLine } from "../src/lib/speaking/ieltsLive.ts";
@@ -42,6 +44,8 @@ assert.equal(ratio("I'm nine years old.", "I am 9 years old"), 1);
 assert.equal(ratio("I can't come.", "I cannot come") < 1, true);
 assert.equal(ratio("I can't come.", "um, I can't come"), 1);
 assert.equal(ratio("It's ten pounds.", "It's £10."), 1);
+assert.equal(ratio("It costs sixty dollars at four forty, not twenty-four.", "It costs $60 at 4:40, not 24."), 1);
+assert.ok(ratio("Room sixteen.", "Room 60") < 1);
 assert.equal(ratio("At half past five.", "At 5:30."), 1);
 assert.equal(ratio("Hello!", ""), 0);
 assert.deepEqual(matchSpoken("I like red apples.", "I like apples").words.map((w) => w.ok), [true, true, false, true]);
@@ -56,6 +60,19 @@ for (const [id, t] of Object.entries(TESTS)) {
   if (id === "work-cuoi-khoa") { for (const k of t.tasks) assert.ok(WORK_LESSONS.some((l) => l.slug === k.lesson), k.lesson); continue; }
   for (const k of t.tasks) assert.equal(ALL.find((l) => l.slug === k.lesson)?.level, Number(id.split("-")[1]), `${id}: ${k.lesson} không thuộc module`);
 }
+// Bài tự nói và bài thi hội thoại dài
+assert.deepEqual(require("../../backend/src/data/speakingTalks.json"), TALKS, "talks.json ở frontend và backend phải giống nhau");
+assert.deepEqual(Object.entries(TALKS).filter(([, t]) => t.chat).map(([id]) => id).sort(), ["kids-cuoi-khoa", ...WORK_BASE.slice(3).map((m) => m.exam.testId), ...WORK_LEVELS.map((l) => `work-${talkSlug(l.id)}`)].sort());
+for (const [id, t] of Object.entries(TALKS)) {
+  assert.ok(t.intro.min / t.intro.seconds <= 1.15, `${id}: đòi nói quá nhanh`);
+  if (t.chat) assert.ok(t.title && VOICES[t.chat.voice] && t.chat.turns >= 10 && t.chat.topics.length === 6, id);
+}
+const { talkScore } = require("../../backend/src/utils/talkScore.js");
+const ten = (n) => ({ intro: n, conversation: n, clarity: n, vocabulary: n, grammar: n });
+assert.equal(talkScore(ten(7), { words: 100, minWords: 90, turns: 14, needTurns: 14 }), TALK_PASS);
+assert.equal(talkScore(ten(10), { words: 90, minWords: 90, turns: 7, needTurns: 14 }), 73); // bỏ dở nửa hội thoại
+assert.equal(talkScore(ten(10), { words: 45, minWords: 90, turns: 14, needTurns: 14 }), 78);
+assert.equal(talkScore(ten(6), { words: 200, minWords: 50 }), 60);
 const { speakingScore } = require("../../backend/src/utils/speakingScore.js");
 const seven = { clarity: 7, vocabulary: 7, grammar: 7 };
 assert.equal(speakingScore([7, 7, 7, 7, 7], seven), 70);
@@ -102,7 +119,7 @@ assert.equal(followUp("Do you like rainy days?", "Yes I like them because the ai
 assert.equal(followUp("Do you like rainy days?", ""), null);
 const liveQuestions = (slug) => [...IELTS_PART1[slug].questions, ...IELTS_PART1[slug].more].map((q) => q.q);
 
-const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions), ...testLiveTexts()];
+const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions), ...testLiveTexts(), ...talkAudioTexts()];
 const missing = texts.filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
 console.log(`Nội dung OK. Thiếu ${missing.length}/${texts.length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
 if (process.argv.includes("--list")) missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));

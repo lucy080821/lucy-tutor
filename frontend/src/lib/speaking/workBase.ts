@@ -1,4 +1,4 @@
-// Khung 3 module nền tảng của khóa người đi làm (phát âm, ngữ pháp, từ vựng) + bài thi. File nhẹ, dùng cho lộ trình và
+// Khung 5 module nền tảng của khóa người đi làm (phát âm, ngữ pháp, từ vựng, giới thiệu bản thân, triển khai ý) + bài thi. File nhẹ, dùng cho lộ trình và
 // mục lục; nội dung từng buổi ở lib/courseLessons/work/. Tên và thứ tự buổi chỉ sửa ở đây. 12 buổi tổng hợp ở work.ts.
 export const WORK_SLUG = "giao-tiep-nguoi-di-lam";
 
@@ -9,6 +9,8 @@ export type BaseExam = BaseLesson & { testId: string };
 export type BaseModule = { id: string; name: string; note: string; desc: string; steps: BaseStep[]; lessons: BaseLesson[]; exam: BaseExam };
 
 const steps = (rows: [string, string, number][]): BaseStep[] => rows.map(([id, name, minutes]) => ({ id, name, minutes }));
+
+const TALK_STEPS = steps([["khoi-dong", "Khởi động", 3], ["cach-noi", "Cách nói", 6], ["luyen-tung-phan", "Luyện từng phần", 6], ["noi-theo", "Nói theo", 4], ["tu-noi", "Tự nói", 6]]);
 
 export const WORK_BASE: BaseModule[] = [
   {
@@ -54,11 +56,38 @@ export const WORK_BASE: BaseModule[] = [
     ],
     exam: { slug: "thi-tu-vung", title: "Thi cuối module Từ vựng", goal: "20 câu trong 12 phút, trộn cả 8 chủ đề. Đạt khi đúng từ 14 câu.", testId: "work-tu-vung" },
   },
+  {
+    id: "gioi-thieu", name: "Giới thiệu bản thân", note: "Nền tảng", desc: "Nói về mình cho người khác nhớ: 30 giây ở sự kiện, công việc, con đường nghề nghiệp, điểm mạnh, rồi giữ cuộc trò chuyện. Buổi nào cũng tự nói và được AI góp ý.",
+    steps: TALK_STEPS,
+    lessons: [
+      { slug: "gioi-thieu-30-giay", title: "Giới thiệu trong 30 giây", goal: "Nói bạn là ai, giúp được gì, và kết bằng một câu hỏi lại." },
+      { slug: "noi-ve-cong-viec", title: "Kể công việc cho người ngoài ngành", goal: "Tả công việc bằng từ dễ hiểu, không dùng chức danh khó." },
+      { slug: "con-duong-nghe-nghiep", title: "Con đường nghề nghiệp của bạn", goal: "Kể theo ba chặng: bắt đầu, lần rẽ, bây giờ và sắp tới." },
+      { slug: "diem-manh-co-bang-chung", title: "Điểm mạnh có bằng chứng", goal: "Nói một điểm mạnh và chứng minh bằng một chuyện có thật." },
+      { slug: "giu-cuoc-tro-chuyen", title: "Sau lời giới thiệu: giữ cuộc trò chuyện", goal: "Phản ứng, thêm chi tiết, hỏi lại và kết thúc lịch sự." },
+    ],
+    exam: { slug: "thi-gioi-thieu", title: "Thi cuối module Giới thiệu bản thân", goal: "Tự giới thiệu 90 giây, rồi trò chuyện 14 lượt với AI. Đạt khi được từ 70/100.", testId: "work-gioi-thieu" },
+  },
+  {
+    id: "trien-khai", name: "Triển khai và sắp xếp ý", note: "Nền tảng", desc: "Không còn cảnh nói một câu rồi hết ý. Học cách đào sâu một ý, chọn thứ tự, nối ý, mở và kết, so sánh rồi chốt, và trả lời câu hỏi bất ngờ.",
+    steps: TALK_STEPS,
+    lessons: [
+      { slug: "mot-y-ba-lop", title: "Một ý, ba lớp: ý, lý do, ví dụ", goal: "Từ một ý duy nhất nói được 40 giây." },
+      { slug: "sap-xep-y-theo-trinh-tu", title: "Sắp xếp ý theo trình tự", goal: "Chọn đúng khung: theo thời gian, quan trọng trước, hay vấn đề rồi giải pháp." },
+      { slug: "tu-noi-khi-noi", title: "Từ nối khi nói", goal: "Dùng mười từ nối quen để người nghe theo kịp." },
+      { slug: "mo-dau-va-ket-thuc", title: "Mở đầu và kết thúc cho rõ", goal: "Mở bằng chủ đề và số ý, kết bằng đề nghị và việc tiếp theo." },
+      { slug: "so-sanh-roi-chot", title: "So sánh hai lựa chọn rồi chốt", goal: "So trên cùng tiêu chí, công nhận bên kia, rồi chọn." },
+      { slug: "tra-loi-cau-hoi-bat-ngo", title: "Trả lời câu hỏi bất ngờ", goal: "Mua vài giây, chọn một ý, tìm ví dụ và chốt lại." },
+    ],
+    exam: { slug: "thi-trien-khai", title: "Thi cuối module Triển khai và sắp xếp ý", goal: "Trình bày ý kiến 2 phút, rồi bảo vệ ý kiến qua 14 lượt trò chuyện. Đạt khi được từ 70/100.", testId: "work-trien-khai" },
+  },
 ];
 
 /** Thi cuối khóa có 2 phần: phần kiến thức (khung buổi học) và phần nói (ModuleTest, đề "work-cuoi-khoa") */
 export const WORK_FINAL: BaseExam = { slug: "thi-cuoi-khoa", title: "Thi cuối khóa, phần 1: kiến thức", goal: "24 câu nghe, từ vựng, ngữ pháp và 4 câu đọc to. Đạt khi được từ 70/100.", testId: "work-kien-thuc" };
 export const FINAL_LEVEL = "cuoi-khoa";
+/** Slug bài thi tự giới thiệu + hội thoại dài của 3 module tổng hợp, sau /kiem-tra-noi/. Khóa điểm: "work-<slug>" */
+export const talkSlug = (level: number) => `hoi-thoai-${level}`;
 
 export const EXAM_STEPS = steps([["lam-bai", "Làm bài", 15], ["chua-bai", "Chữa bài", 5]]);
 export const BASE_COUNT = WORK_BASE.reduce((n, m) => n + m.lessons.length, 0);

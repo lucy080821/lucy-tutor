@@ -7,6 +7,7 @@ const { OUTLINED } = await import("../src/lib/courses.ts");
 const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
 const { examItems, itemRight } = await import("../src/lib/courseExams/types.ts");
 const { WORK_BASE, WORK_FINAL, WORK_SLUG, basePlace } = await import("../src/lib/speaking/workBase.ts");
+const { TALKS } = await import("../src/lib/speaking/talks.ts");
 const { nextLesson } = await import("../src/lib/speaking/courses.ts");
 const { WORK_LESSONS } = await import("../src/lib/speaking/work.ts");
 
@@ -37,7 +38,9 @@ const work = COURSE_LESSONS.filter((l) => l.course === WORK_SLUG);
 assert.deepEqual(work.map((l) => l.slug), [...WORK_BASE.flatMap((m) => [...m.lessons, m.exam]), WORK_FINAL].map((l) => l.slug));
 assert.equal(basePlace("am-cuoi").next.slug, "duoi-s-va-ed");
 assert.equal(basePlace("thi-phat-am").next.slug, WORK_BASE[1].lessons[0].slug);
-assert.equal(basePlace("thi-tu-vung").next, undefined);
+assert.equal(basePlace("thi-tu-vung").next.slug, "gioi-thieu-30-giay");
+assert.equal(basePlace("thi-trien-khai").next, undefined);
+for (const b of work.flatMap((l) => l.steps.flatMap((s) => s.blocks)).filter((x) => x.t === "talk")) assert.ok(TALKS[b.id], b.id);
 const vocab = work.flatMap((l) => l.steps.flatMap((s) => s.blocks)).filter((b) => b.t === "cards" && b.mode === "learn").flatMap((b) => b.words);
 assert.equal(vocab.length, 96);
 assert.equal(new Set(vocab.map((w) => w.en.toLowerCase())).size, 96, "từ vựng bị trùng giữa các chủ đề");

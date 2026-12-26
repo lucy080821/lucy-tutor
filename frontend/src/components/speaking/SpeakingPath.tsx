@@ -1,10 +1,12 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import NavIcon from "@/components/nav/NavIcon";
 import { LESSON_MINUTES, SELF_MINUTES } from "@/lib/speaking/lessons";
 import { COURSES, moduleNo, nextLesson, type CourseId } from "@/lib/speaking/courses";
-import { BASE_COUNT, FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, type BaseModule } from "@/lib/speaking/workBase";
+import { BASE_COUNT, FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, talkSlug, type BaseModule } from "@/lib/speaking/workBase";
+import { TALKS } from "@/lib/speaking/talks";
 import { IELTS } from "@/lib/speaking/ielts";
 import { useSpeakingProgress, useStepProgress, useStudyMode, useTestResults } from "./kit";
 
@@ -12,7 +14,7 @@ const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").
 
 type PathLesson = { key: string; title: string; en?: string; goal: string; href: string; steps: { id: string; name: string; minutes: number }[] };
 type PathExam = { title: string; desc: string; href: string; testId: string };
-type PathModule = { no: number; name: string; tag: string; desc: string; length: string; lessons: PathLesson[]; exam: PathExam };
+type PathModule = { no: number; name: string; tag: string; desc: string; length: string; lessons: PathLesson[]; exams: PathExam[] };
 
 /** Lộ trình theo module: mở module → thấy các buổi, mở buổi → thấy các bước. Buổi nào cũng vào được, nút "Học tiếp" gợi ý thứ tự. */
 export default function SpeakingPath({ course }: { course: CourseId }) {
@@ -27,14 +29,15 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
     ...base.map((m, i) => ({
       no: i + 1, name: m.name, tag: m.note, desc: m.desc, length: `${m.lessons.length} buổi × ${m.steps.reduce((t, s) => t + s.minutes, 0)} phút + bài thi`,
       lessons: m.lessons.map((l) => ({ key: baseKey(l.slug), title: l.title, goal: l.goal, href: baseHref(l.slug), steps: m.steps })),
-      exam: { title: m.exam.title, desc: m.exam.goal, href: baseHref(m.exam.slug), testId: m.exam.testId },
+      exams: [{ title: m.exam.title, desc: m.exam.goal, href: baseHref(m.exam.slug), testId: m.exam.testId }],
     })),
     ...levels.map((lv) => {
       const own = lessons.filter((l) => l.level === lv.id), no = moduleNo(course, lv.id);
       return {
         no, name: lv.name, tag: lv.grades, desc: lv.desc, length: `${own.length} buổi × ${minutes} phút + kiểm tra nói`,
         lessons: own.map((l) => ({ key: l.slug, title: l.title, en: l.en, goal: l.goal, href: `${path}/${l.slug}`, steps: ownSteps })),
-        exam: { title: `Kiểm tra nói Module ${no}`, desc: "Đọc 4 câu khó, trả lời, xử lý tình huống và tự nói một chủ đề. Khoảng 10 phút.", href: `${path}/kiem-tra-noi/${lv.id}`, testId: `${course}-${lv.id}` },
+        exams: [{ title: `Kiểm tra nói Module ${no}`, desc: "Đọc 4 câu khó, trả lời, xử lý tình huống và tự nói một chủ đề. Khoảng 15 phút.", href: `${path}/kiem-tra-noi/${lv.id}`, testId: `${course}-${lv.id}` },
+          ...(TALKS[`${course}-${talkSlug(lv.id)}`] ? [{ title: "Tự giới thiệu và hội thoại dài", desc: "Giới thiệu bản thân, rồi trò chuyện thật khoảng 15 phút. AI chấm khó hơn bài kiểm tra trên.", href: `${path}/kiem-tra-noi/${talkSlug(lv.id)}`, testId: `${course}-${talkSlug(lv.id)}` }] : [])],
       };
     }),
   ];
@@ -44,7 +47,7 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
   const nextUp = nextLesson(all, isDone, (l) => ticks(l) > 0);
   const count = all.filter(isDone).length;
   const started = all.some((l) => ticks(l) > 0);
-  const percentOf = (m: PathModule) => Math.floor(((m.lessons.reduce((t, l) => t + ticks(l), 0) + (tests[m.exam.testId]?.pass ? 1 : 0)) / (m.lessons.reduce((t, l) => t + l.steps.length, 0) + 1)) * 100);
+  const percentOf = (m: PathModule) => Math.floor(((m.lessons.reduce((t, l) => t + ticks(l), 0) + m.exams.filter((e) => tests[e.testId]?.pass).length) / (m.lessons.reduce((t, l) => t + l.steps.length, 0) + m.exams.length)) * 100);
 
   return (
     <div>
@@ -58,7 +61,7 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
           {nextUp && <Link href={nextUp.href} className="btn-primary px-5 py-2.5">{started ? "Học tiếp" : "Vào buổi 1"}</Link>}
         </div>
       </section>
-      {/* Khóa dài thì mỗi cột là 1 module, 34 cột không vừa màn hình điện thoại */}
+      {/* Khóa dài thì mỗi cột là 1 module, 45 cột không vừa màn hình điện thoại */}
       {started && <ProgressBars items={base.length
         ? modules.map((m) => ({ href: (m.lessons.find((l) => !isDone(l)) ?? m.lessons[0]).href, label: `Module ${m.no}`, title: m.name, percent: percentOf(m) }))
         : all.map((l, i) => ({ href: l.href, label: `Buổi ${i + 1}`, title: l.title, percent: Math.round((ticks(l) / l.steps.length) * 100) }))} />}
@@ -112,12 +115,17 @@ export default function SpeakingPath({ course }: { course: CourseId }) {
                       </li>
                     );
                   })}
-                  <li className="py-4"><ExamRow label="Cuối module" exam={m.exam} result={tests[m.exam.testId]} /></li>
+                  {m.exams.map((e, i) => <li key={e.testId} className="py-4"><ExamRow label={`Cuối module${m.exams.length > 1 ? `, phần ${i + 1}` : ""}`} exam={e} result={tests[e.testId]} /></li>)}
                 </ul>
               </details>
             </li>
           );
         })}
+        {!base.length && (
+          <li className="ui-card p-5">
+            <ExamRow label="Thi cuối khóa" exam={{ title: "Nói về bản thân và trò chuyện với AI", desc: "Tự nói về mình, rồi nói chuyện 10 lượt với một bạn người Anh. Khoảng 15 phút.", href: `${path}/kiem-tra-noi/${FINAL_LEVEL}`, testId: `${course}-${FINAL_LEVEL}` }} result={tests[`${course}-${FINAL_LEVEL}`]} />
+          </li>
+        )}
         {base.length > 0 && (
           <li className="ui-card p-5">
             <h3 className="text-xl font-extrabold text-primary">Thi cuối khóa</h3>
@@ -202,6 +210,7 @@ const NAV: Record<CourseId | "ielts", CourseNav> = { kids: { ...COURSES.kids, ..
 export function CourseFrame({ course, level, slug, step, onStep, current, children }: {
   course: CourseId | "ielts"; level: number | typeof FINAL_LEVEL; slug?: string; step?: number; onStep?: (i: number) => void; current: string; children: ReactNode;
 }) {
+  const talking = usePathname().includes("/hoi-thoai-");
   const { lessons, levels, base = [], path, name, steps, test, find, min, progress } = NAV[course];
   const before = base.length ? BASE_COUNT : 0;
   const [done] = useSpeakingProgress();
@@ -260,15 +269,17 @@ export function CourseFrame({ course, level, slug, step, onStep, current, childr
                 ))}
                 {!needle && (
                   <li>
-                    <Link href={`${path}/kiem-tra-noi/${lv.id}`} aria-current={!slug && lv.id === level ? "page" : undefined} className="learn-leaf">
+                    <Link href={`${path}/kiem-tra-noi/${lv.id}`} aria-current={!slug && !talking && lv.id === level ? "page" : undefined} className="learn-leaf">
                       <span className="flex-1">{test}</span>{tests[`${course}-${lv.id}`]?.pass && <StepTick on />}
                     </Link>
                   </li>
                 )}
+                {!needle && TALKS[`${course}-${talkSlug(lv.id)}`] && <li><Link href={`${path}/kiem-tra-noi/${talkSlug(lv.id)}`} aria-current={talking && lv.id === level ? "page" : undefined} className="learn-leaf"><span className="flex-1">Hội thoại dài</span>{tests[`${course}-${talkSlug(lv.id)}`]?.pass && <StepTick on />}</Link></li>}
               </ul>
             </details>
           );
         })}
+        {course === "kids" && !needle && <Link href={`${path}/kiem-tra-noi/${FINAL_LEVEL}`} aria-current={level === FINAL_LEVEL ? "page" : undefined} className="learn-leaf"><span className="flex-1">Thi cuối khóa</span>{tests[`${course}-${FINAL_LEVEL}`]?.pass && <StepTick on />}</Link>}
         {base.length > 0 && !needle && ([["Thi cuối khóa: kiến thức", baseHref(WORK_FINAL.slug), WORK_FINAL.testId], ["Thi cuối khóa: nói", `${path}/kiem-tra-noi/${FINAL_LEVEL}`, `${course}-${FINAL_LEVEL}`]] as const).map(([label, href, id]) => (
           <Link key={id} href={href} aria-current={level === FINAL_LEVEL && id.endsWith(FINAL_LEVEL) ? "page" : undefined} className="learn-leaf"><span className="flex-1">{label}</span>{tests[id]?.pass && <StepTick on />}</Link>
         ))}

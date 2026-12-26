@@ -2,7 +2,7 @@
 import { ALL_COURSES, type Course } from "@/lib/courses";
 import { STEPS, moduleTestId } from "@/lib/courseLessons/build";
 import { COURSES, nextLesson } from "@/lib/speaking/courses";
-import { FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, type BaseModule } from "@/lib/speaking/workBase";
+import { FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, talkSlug, type BaseModule } from "@/lib/speaking/workBase";
 import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
 import { useChosenCourses, useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
@@ -19,7 +19,7 @@ const ENTRIES: Entry[] = ALL_COURSES.map((info) => {
   const s = SPEAKING.find((c) => c.path === info.href);
   if (s) return {
     info,
-    tests: [...s.base.map((m) => m.exam.testId), ...s.levels.map((lv) => `${s.id}-${lv.id}`), ...(s.base.length ? [WORK_FINAL.testId, `${s.id}-${FINAL_LEVEL}`] : [])],
+    tests: [...s.base.map((m) => m.exam.testId), ...s.levels.map((lv) => `${s.id}-${lv.id}`), ...(s.base.length ? [...s.levels.map((lv) => `${s.id}-${talkSlug(lv.id)}`), WORK_FINAL.testId] : []), ...(s.id === "ielts" ? [] : [`${s.id}-${FINAL_LEVEL}`])],
     lessons: [
       ...s.base.flatMap((m, i) => m.lessons.map((l) => ({ key: baseKey(l.slug), title: l.title, level: i - s.base.length, href: baseHref(l.slug), steps: m.steps }))),
       ...s.lessons.map((l) => ({ key: l.slug, title: l.title, level: l.level, href: `${s.path}/${l.slug}`, steps: s.steps })),
