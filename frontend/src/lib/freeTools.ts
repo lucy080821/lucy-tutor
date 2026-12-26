@@ -28,10 +28,10 @@ export const FREE_TOOLS: FreeTool[] = [
   },
   {
     href: "/tieng-anh-giao-tiep-cho-hoc-sinh",
-    title: "Tiếng Anh Giao Tiếp Lớp 3–9",
+    title: "Tiếng Anh Giao Tiếp Cho Trẻ Em",
     desc: "Khóa 12 buổi nói với người nước ngoài: nghe giọng Anh, đóng vai, nói với AI. Tự học hoặc học cùng giáo viên.",
     thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-hoc-sinh.webp",
-    alt: "Bài học tiếng Anh giao tiếp cho học sinh: thẻ từ vựng có hình, nút nghe và nút đọc thử",
+    alt: "Bài học tiếng Anh giao tiếp cho trẻ em: thẻ từ vựng có hình, nút nghe và nút đọc thử",
     tag: "Luyện nói",
   },
   {

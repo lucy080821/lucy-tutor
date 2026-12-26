@@ -23,7 +23,7 @@ export type SpeakingCourse = {
 
 export const COURSES: Record<CourseId, SpeakingCourse> = {
   kids: {
-    id: "kids", path: SPEAKING_PATH, name: "Tiếng Anh giao tiếp cho học sinh",
+    id: "kids", path: SPEAKING_PATH, name: "Tiếng Anh giao tiếp cho trẻ em",
     lessons: SPEAKING_LESSONS, levels: SPEAKING_LEVELS, steps: SPEAKING_STEPS, rescue: RESCUE_PHRASES,
     maxSeconds: 15, maxChars: 300,
     privacy: "Đừng nói họ tên đầy đủ, trường học, địa chỉ hay số điện thoại với AI.",

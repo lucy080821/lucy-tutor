@@ -31,7 +31,7 @@ const TOOL_ROUTES = [
 // Ảnh chụp thật trên từng trang (sitemap ảnh giúp Google Images lập chỉ mục)
 const PAGE_IMAGES: Record<string, string[]> = {
   "": [PHOTOS.pronunciation.src, PHOTOS.placement.src],
-  "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.homeFaq.src],
+  "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.placement.src],
   "/kiem-tra-trinh-do-tieng-anh": [PHOTOS.placement.src],
   "/cham-writing-mien-phi": [PHOTOS.writing.src],
   "/ielts-band-calculator": [PHOTOS.ielts.src],

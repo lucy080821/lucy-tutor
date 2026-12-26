@@ -108,7 +108,7 @@ export const OTHER_COURSES: Course[] = [
     modules: fromSpeaking(WORK_LEVELS, WORK_LESSONS),
   },
   {
-    slug: "giao-tiep-hoc-sinh", href: SPEAKING_PATH, name: "Giao tiếp cho học sinh lớp 3–9", short: "Giao tiếp học sinh", open: true,
+    slug: "giao-tiep-hoc-sinh", href: SPEAKING_PATH, name: "Giao tiếp cho trẻ em", short: "Giao tiếp trẻ em", open: true,
     desc: "Nói chuyện được với người nước ngoài qua những tình huống gần gũi với các em.",
     thumb: photo("tre-em-hoc-tieng-anh-tren-may-tinh-bang"), alt: "Em nhỏ cười vui học tiếng Anh trên máy tính bảng",
     modules: fromSpeaking(SPEAKING_LEVELS, SPEAKING_LESSONS),
