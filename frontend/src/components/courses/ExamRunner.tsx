@@ -7,6 +7,7 @@ import { ExamQuestionGroups, type AnswerValue, type ExamQuestion } from "@/compo
 import { ExamReview } from "@/components/ielts/exam/ExamReview";
 import SectionAudio from "@/components/ielts/exam/SectionAudio";
 import { confirmSubmit, isAnswered, useCountdown, useExamDraft, useFontScale } from "@/components/ielts/exam/examHooks";
+import ScoreCard from "./ScoreCard";
 import { useStored, useTestResults } from "@/components/speaking/kit";
 import { modeText, examItems, itemAnswer, itemRight, type CourseExam, type ExamPart, type Item } from "@/lib/courseExams/types";
 import { clipSrc } from "@/lib/courseLessons/types";
@@ -88,11 +89,10 @@ export default function ExamRunner({ exam: e, course, links }: { exam: CourseExa
           <header>
             <Link href={back.href} className="font-bold text-primary hover:underline underline-offset-4">Về {back.label}</Link>
             <h1 className="ui-serif mt-3 text-3xl md:text-4xl">Kết quả {title}</h1>
-            <div className="mt-5 flex flex-wrap gap-x-12 gap-y-3">
-              <p><span className="ui-serif block text-6xl text-primary">{fmtBand(band)}</span>band ước tính</p>
-              <p><span className="ui-serif block text-6xl text-primary">{right}/{items.length}</span>câu đúng</p>
+            <div className="mt-5">
+              <ScoreCard right={right} total={items.length} extra={{ value: band / 9, text: fmtBand(band), label: "band ước tính" }}
+                note={`Band quy đổi theo bảng phổ biến, đề thật có thể lệch 1 đến 2 câu ở mỗi ngưỡng.${result.seen > 0 ? ` Bạn đã xem chữa ${result.seen} câu trước khi nộp nên band có thể cao hơn thực lực.` : ""}`} />
             </div>
-            <p className="mt-4 text-muted max-w-[42em]">Band quy đổi theo bảng phổ biến, đề thật có thể lệch 1 đến 2 câu ở mỗi ngưỡng.{result.seen > 0 && ` Bạn đã xem chữa ${result.seen} câu trước khi nộp nên band có thể cao hơn thực lực.`}</p>
           </header>
           <section aria-labelledby="theo-dang">
             <h2 id="theo-dang" className="ui-serif text-2xl">Theo từng dạng câu</h2>

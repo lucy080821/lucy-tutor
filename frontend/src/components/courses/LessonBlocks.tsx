@@ -9,6 +9,7 @@ import PassageText from "@/components/highlight/PassageText";
 import AddWordButton from "@/components/highlight/AddWordButton";
 import { MatchBank, MatchGroup, MatchSlot } from "@/components/ielts/exam/MatchDrop";
 import AnswerCard from "./AnswerCard";
+import ScoreCard from "./ScoreCard";
 import SpeakBlock, { SpeakReview } from "./SpeakBlock";
 import { FigureView } from "./Figures";
 import WordCards from "./WordCards";
@@ -445,19 +446,6 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   );
 }
 
-function Score({ test, s }: { test: Test; s: Saved }) {
-  const right = rightCount(test, s), read = readScore(test, s), score = examScore(test, s);
-  return (
-    <div>
-    {test.exam && <p className={`mb-5 text-2xl font-bold ${score >= EXAM_PASS ? "text-emerald-700" : "text-amber-800"}`}>{score}/100. {score >= EXAM_PASS ? "Đạt! Bạn đã qua bài thi này." : `Chưa đạt, cần từ ${EXAM_PASS} điểm. Xem chữa bài rồi thi lại nhé.`}</p>}
-    <div className="flex flex-wrap gap-x-12 gap-y-3">
-      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>câu đúng</p>
-      {read !== null && <p><span className="ui-serif block text-6xl text-primary">{read}/100</span>điểm đọc to</p>}
-    </div>
-    </div>
-  );
-}
-
 /** Bước Chữa bài: chỉ nhắc lại câu sai, cả bài đã hiện ngay sau khi nộp */
 function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; stepHref: string }) {
   const [s] = useTest(storeKey);
@@ -465,15 +453,26 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
   return <Results test={test} s={s} wrongOnly />;
 }
 
+const MARK = "min-w-12 h-10 px-2 inline-flex items-center justify-center gap-1 rounded-lg border font-bold";
 function Results({ test, s, wrongOnly }: { test: Test; s: Saved; wrongOnly?: boolean }) {
   const all = test.qs.map((q, i) => ({ q, n: i + 1, ok: isRight(q, s.a[q.id]) })), wrong = all.filter((x) => !x.ok);
+  const read = readScore(test, s), score = examScore(test, s);
   const source = test.passage || test.clip || test.image;
   const shown = wrongOnly ? wrong : all;
   return (
     <div className="space-y-8">
-      <Score test={test} s={s} />
-      <p className="flex flex-wrap items-center gap-2 text-lg">{!wrong.length ? "Bạn làm đúng hết các câu hỏi." : wrongOnly ? "Dưới đây chỉ còn các câu bạn làm sai. Tự nói lại lý do trước khi đọc lời giải thích."
-        : <>Câu cần xem lại:{wrong.map((x) => <button key={x.n} type="button" aria-label={`Tới câu ${x.n}`} onClick={() => document.getElementById(`cau-${x.n}`)?.scrollIntoView({ behavior: "smooth" })} className="min-w-10 min-h-10 rounded-lg border border-red-400 bg-red-50 font-bold text-red-800 cursor-pointer">{x.n}</button>)}</>}</p>
+      <ScoreCard right={all.length - wrong.length} total={all.length} extra={read === null ? undefined : { value: read / 100, text: `${read}/100`, label: "điểm đọc to" }}
+        title={test.exam && `${score}/100. ${score >= EXAM_PASS ? "Đạt! Bạn đã qua bài thi này." : "Chưa đạt lần này."}`}
+        note={test.exam && score < EXAM_PASS ? `Cần từ ${EXAM_PASS} điểm. Xem chữa bài rồi thi lại nhé.` : !wrong.length ? (wrongOnly ? "Không có câu nào phải chữa. Bạn sang bước tiếp theo nhé." : "Bạn đọc lại lời giải thích bên dưới để chắc chắn mình hiểu vì sao đúng.")
+          : wrongOnly ? "Dưới đây chỉ còn các câu bạn làm sai. Tự nói lại lý do trước khi đọc lời giải thích." : "Bấm vào ô đỏ để tới thẳng câu cần xem lại."}>
+        <ol aria-label="Kết quả từng câu" className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
+          {all.map((x) => (
+            <li key={x.n}>{x.ok
+              ? <span className={`${MARK} border-emerald-600 bg-surface text-emerald-700`}>{x.n}<span aria-hidden="true">✓</span><span className="sr-only"> đúng</span></span>
+              : <button type="button" aria-label={`Câu ${x.n} sai, tới xem lại`} onClick={() => document.getElementById(`cau-${x.n}`)?.scrollIntoView({ behavior: "smooth" })} className={`${MARK} border-red-400 bg-red-50 text-red-800 cursor-pointer`}>{x.n}<span aria-hidden="true">✗</span></button>}</li>
+          ))}
+        </ol>
+      </ScoreCard>
       {shown.length > 0 && <div className={source ? "learn-wide grid xl:grid-cols-[1fr_1.15fr] gap-6 items-start" : ""}>
         {source && <div className="order-last xl:order-first xl:sticky xl:top-20 xl:max-h-[calc(100dvh-10rem)] xl:overflow-y-auto space-y-4 rounded-2xl" tabIndex={0} role="region" aria-label={test.passage ? "Bài đọc" : "Bài nghe và lời thoại"}>
           {test.passage && <PassageView p={test.passage} />}
