@@ -5,7 +5,7 @@ import LoginGate from "@/components/speaking/LoginGate";
 import { stopLine, useStepProgress } from "@/components/speaking/kit";
 import { lessonKey, type CourseLesson as Lesson } from "@/lib/courseLessons/types";
 import type { Outline } from "@/lib/courseProgress";
-import LearnFrame, { STEP_PAGE, STEP_TITLE, StepBar } from "./LearnFrame";
+import LearnFrame, { Dot, STEP_PAGE, STEP_TITLE, StepBar } from "./LearnFrame";
 import BlockView from "./LessonBlocks";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
@@ -39,7 +39,17 @@ export default function CourseLesson({ lesson, outline, free, next }: { lesson: 
       <StepBar onBack={at > 0 ? () => go(at - 1) : undefined}>
         {last
           ? allDone
-            ? <p role="status" className="font-bold text-primary text-right">Bạn đã xong phần này. {next ? <Link href={next.href} className="underline underline-offset-4">Học tiếp: {next.title}</Link> : <Link href={outline.href} className="underline underline-offset-4">Về đề cương khóa</Link>}</p>
+            ? (
+              <div className="min-w-0 flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
+                <p role="status" className="flex items-center gap-2 font-bold text-emerald-700"><Dot value={1} />Bạn đã xong phần này</p>
+                <Link href={next?.href ?? outline.href} className="btn-primary group min-h-[46px] max-w-full gap-3 pr-2">
+                  <span className="min-w-0 truncate">{next ? `Học tiếp: ${next.title}` : "Về đề cương khóa"}</span>
+                  <span aria-hidden="true" className="w-8 h-8 shrink-0 grid place-items-center rounded-full bg-white/20">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 motion-safe:transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </Link>
+              </div>
+            )
             : <button type="button" onClick={() => markStep(key, step.id)} className="btn-primary min-h-[46px] cursor-pointer">{lesson.steps.length === 2 ? "Xong bài thi" : "Xong buổi học"}</button>
           : <button type="button" onClick={() => { markStep(key, step.id); go(at + 1); }} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {lesson.steps[at + 1].name}</button>}
       </StepBar>
