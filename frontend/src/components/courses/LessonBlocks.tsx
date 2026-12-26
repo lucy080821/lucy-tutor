@@ -220,8 +220,8 @@ function QuickQuestion({ q, after }: { q: Question; after?: ReactNode }) {
   );
 }
 
-/** Hình tự vẽ, mỗi khẩu hình 1 file. Cách đặt miệng đã có chữ mô tả bên dưới nên không cần alt */
-const MouthPicture = ({ kind, small }: { kind: Mouth; small?: boolean }) => <img src={`/images/mouths/${kind}.svg`} alt="" width={180} height={116} loading="lazy" className={`${small ? "w-28" : "w-36 sm:w-40"} h-auto shrink-0`} />;
+/** Mỗi khẩu hình 1 ảnh. Cách đặt miệng đã có chữ mô tả bên dưới nên không cần alt */
+const MouthPicture = ({ kind, small }: { kind: Mouth; small?: boolean }) => <img src={`/images/mouths/${kind}.webp`} alt="" width={340} height={190} loading="lazy" className={`${small ? "w-28" : "w-44"} h-auto shrink-0 rounded-xl`} />;
 
 function Sounds({ b }: { b: Of<"sounds"> }) {
   return (
