@@ -28,7 +28,7 @@ const stop = (c: Course, levels: readonly { id: number; name: string; grades: st
   return { href: `${c.href}/${list[0].slug}`, name: c.name, note: own.map((l) => `Module ${l.id}: ${l.name} (${l.grades.replace("Gợi ý ", "").replace(" ", "\u00a0").replace("–", "\u2060–\u2060")})`).join(", "), status: `${list.length} buổi`, thumb: c.thumb };
 };
 const STAGES: { name: string; desc: string; stops: Stop[] }[] = [
-  { name: "Cơ bản", desc: "Phát âm cho rõ trước, rồi nói được câu ngắn. Phần giao tiếp chọn một khóa: người đi làm hoặc học sinh.", work: [1], kids: [1, 2] },
+  { name: "Cơ bản", desc: "Phát âm cho rõ trước, rồi nói được câu ngắn. Phần giao tiếp chọn một khóa: người đi làm hoặc trẻ em.", work: [1], kids: [1, 2] },
   { name: "Trung cấp", desc: "Nói qua lại nhiều lượt và xử lý được chuyện phát sinh.", work: [2], kids: [3] },
   { name: "Nâng cao", desc: "Nêu ý kiến kèm lý do, thuyết phục người nghe, bất đồng mà vẫn lịch sự.", work: [3], kids: [4] },
 ].map(({ name, desc, work, kids }, i) => ({

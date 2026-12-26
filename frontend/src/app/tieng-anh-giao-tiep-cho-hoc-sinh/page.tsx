@@ -7,18 +7,18 @@ import { PHOTOS } from "@/lib/photos";
 import CourseHero from "@/components/courses/CourseHero";
 import { ALL_COURSES } from "@/lib/courses";
 
-// Từ khoá chính: "tiếng anh giao tiếp cho học sinh"
-// Từ khoá phụ: tiếng anh giao tiếp cho trẻ em, luyện nói tiếng anh cho học sinh tiểu học / THCS, giáo án dạy nói tiếng anh
+// Từ khoá chính: "tiếng anh giao tiếp cho trẻ em"
+// Từ khoá phụ: tiếng anh giao tiếp cho học sinh, luyện nói tiếng anh cho học sinh tiểu học / THCS, giáo án dạy nói tiếng anh
 // (giả thuyết, chưa có số lượt tìm; đo lại bằng tab SEO Performance sau 4–8 tuần)
-const title = "Tiếng Anh Giao Tiếp Cho Học Sinh Lớp 3–9";
-const description = `${SPEAKING_LESSONS.length} buổi luyện nói tiếng Anh miễn phí cho học sinh lớp 3–9: tự học với AI hoặc học cùng giáo viên. Có giáo án 90 phút và phiếu PDF.`;
+const title = "Tiếng Anh Giao Tiếp Cho Trẻ Em";
+const description = `${SPEAKING_LESSONS.length} buổi luyện nói tiếng Anh miễn phí cho trẻ em: tự học với AI hoặc học cùng giáo viên. Có giáo án 90 phút và phiếu PDF.`;
 export const metadata = pageMetadata({
   title, description, path: SPEAKING_PATH, image: PHOTOS.pronunciation,
-  keywords: ["tiếng anh giao tiếp cho học sinh", "tiếng anh giao tiếp cho trẻ em", "luyện nói tiếng anh cho học sinh tiểu học", "tiếng anh giao tiếp thcs", "giáo án dạy nói tiếng anh", "nói chuyện với người nước ngoài"],
+  keywords: ["tiếng anh giao tiếp cho trẻ em", "tiếng anh giao tiếp cho học sinh", "luyện nói tiếng anh cho học sinh tiểu học", "tiếng anh giao tiếp thcs", "giáo án dạy nói tiếng anh", "nói chuyện với người nước ngoài"],
 });
 
 const course = ALL_COURSES.find((c) => c.slug === "giao-tiep-hoc-sinh")!;
-const crumbs = [{ name: "Khóa học", href: "/khoa-hoc" }, { name: "Tiếng Anh giao tiếp cho học sinh", href: SPEAKING_PATH }];
+const crumbs = [{ name: "Khóa học", href: "/khoa-hoc" }, { name: "Tiếng Anh giao tiếp cho trẻ em", href: SPEAKING_PATH }];
 const faqs: Faq[] = [
   { q: "Trang này có mất phí hay cần đăng nhập không?", a: "Khóa học miễn phí. Xem lộ trình và nội dung từng buổi thì không cần tài khoản, bấm vào học mới cần đăng nhập bằng email (có thể dùng email của phụ huynh). Tiến độ được lưu vào tài khoản, đổi máy vẫn học tiếp được." },
   { q: "Con mới học lớp 3, chưa nói được câu nào thì bắt đầu từ đâu?", a: "Bắt đầu từ buổi 1, Chào hỏi và làm quen. Con nghe từng từ, đọc theo, rồi ghép thành câu ngắn. Lớp ghi ở mỗi module chỉ là gợi ý: lớp 7 mất gốc vẫn có thể học từ Module 1." },
