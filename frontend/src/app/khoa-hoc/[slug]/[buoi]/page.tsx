@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseLessonPlayer from "@/components/courses/CourseLesson";
+import LoginGate from "@/components/speaking/LoginGate";
 import { ALL_COURSES } from "@/lib/courses";
 import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
-import LoginGate from "@/components/speaking/LoginGate";
 import { WORK_FINAL, WORK_SLUG, baseHref, basePlace } from "@/lib/speaking/workBase";
 import { WORK_LESSONS, WORK_PATH } from "@/lib/speaking/work";
 
@@ -19,8 +19,10 @@ const find = async ({ params }: Props) => {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const l = await find(props);
   if (!l) return {};
-  // Khóa chưa mở, hoặc buổi phải đăng nhập mới xem được → không cho Google lập chỉ mục
-  return { ...pageMetadata({ title: l.title, description: l.goal, path: lessonHref(l), keywords: [l.title] }), robots: { index: false, follow: true } };
+  const c = ALL_COURSES.find((x) => x.slug === l.course)!;
+  // Chỉ buổi vào học được ngay (module 1 của khóa đã mở) mới cho Google lập chỉ mục
+  const index = c.open && c.slug !== WORK_SLUG && c.modules[0].lessons.includes(l.title);
+  return { ...pageMetadata({ title: l.title, description: l.goal, path: lessonHref(l), keywords: [l.title] }), ...(!index && { robots: { index: false, follow: true } }) };
 }
 
 export default async function Page(props: Props) {
@@ -33,7 +35,7 @@ export default async function Page(props: Props) {
       : lesson.slug === WORK_FINAL.slug ? { title: "Thi cuối khóa, phần 2: nói", href: `${WORK_PATH}/kiem-tra-noi/cuoi-khoa` }
         : { title: WORK_LESSONS[0].title, href: `${WORK_PATH}/${WORK_LESSONS[0].slug}` };
     return (
-      <LoginGate course={WORK_SLUG} what={lesson.steps.length === 2 ? "bài thi" : "buổi học"} page={{ title: lesson.title, goal: lesson.goal }}>
+      <LoginGate course={WORK_SLUG} what={`${lesson.steps.length === 2 ? "bài" : "buổi"} “${lesson.title}”`} page>
         <CourseLessonPlayer key={lesson.slug} lesson={lesson} course={{ name: course.name, href: course.href }} place={place} next={after} />
       </LoginGate>
     );
@@ -42,8 +44,10 @@ export default async function Page(props: Props) {
   const titles = course.modules.flatMap((m) => m.lessons);
   const number = titles.indexOf(lesson.title) + 1;
   const next = findLesson(course.slug, titles[number]);
-  return (
+  const player = (
     <CourseLessonPlayer lesson={lesson} course={{ name: course.name, href: course.href }}
       place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} next={next && { title: next.title, href: lessonHref(next) }} />
   );
+  // Module đầu ai cũng học được, từ module 2 cần tài khoản miễn phí
+  return at === 0 ? player : <LoginGate course={course.slug} what={`buổi “${lesson.title}”`} page>{player}</LoginGate>;
 }

@@ -2,8 +2,8 @@
 // rồi khai báo trong index.ts; giao diện ở components/courses/CourseLesson.tsx dựng theo từng loại `block`.
 import type { Voice } from "../speaking/voices";
 
-/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3 */
-export const plain = (s: string) => s.replace(/[{}<>[\]]/g, "");
+/** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3, ↗ ↘ = lên, xuống giọng */
+export const plain = (s: string) => s.replace(/[{}<>[\]]|\s*[↗↘]/g, "");
 
 export type Word = { en: string; ipa: string; vi: string; ex: string; exVi: string };
 
@@ -34,6 +34,8 @@ export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.
 
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
 export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round";
+export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
+export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
   | { t: "text"; title?: string; body: string[] }
   | { t: "rules"; title: string; items: { name: string; desc: string }[] }
@@ -45,23 +47,32 @@ export type Block =
   | { t: "pick"; title: string; items: { id: string; sentences: string[]; answer: number; why: string }[] }
   | { t: "quiz"; title: string; intro?: string; passage?: Passage; clip?: Clip; qs: Question[] }
   | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: Mouth; examples: string[]; spelling: string }[] }
+  /** Bảng IPA bấm nghe, mỗi ô "ký hiệu|từ có {chỗ mang âm}|nghĩa" */
+  | { t: "ipa"; title: string; intro: string; groups: { name: string; note: string; items: string[] }[] }
   /** Cặp từ chỉ khác 1 âm: nghe, đọc, máy cho biết nghe ra từ nào */
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
   | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }
   /** Bài có chấm: 1 trong 2 phần có thể trống. Kết quả lưu lại cho bước Chữa bài. */
-  | { t: "test"; /** Bài thi: lưu điểm vào lucy_speaking_tests với khóa này */ exam?: string; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
+  | { t: "test"; /** Bài thi: lưu điểm vào lucy_speaking_tests với khóa này */ exam?: string; /** Tên nhóm câu nối (hơn 4 lựa chọn), mặc định là chọn tiêu đề */ match?: string; /** Chỉ nghe 1 lần */ once?: boolean; image?: { src: string; alt: string }; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
   /** Bài mẫu tách thành phần có nhãn; `voice`: nghe được từng phần */
   | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
   /** Tự viết từng câu rồi so với câu mẫu, không chấm */
   | { t: "compose"; title: string; intro: string; items: { cue: string; sample: string; note?: string }[] }
-  | { t: "chart"; title: string; unit: string; x: string[]; series: { name: string; values: number[] }[] }
+  /** line (mặc định), bar, pie (mỗi x 1 hình tròn), table. `max`: trần của trục dọc */
+  | { t: "chart"; kind?: "line" | "bar" | "pie" | "table"; title: string; unit: string; max?: number; x: string[]; series: { name: string; values: number[] }[] }
+  /** Sơ đồ quy trình; `cycle`: bước cuối quay lại bước đầu */
+  | { t: "process"; title: string; steps: string[]; cycle?: boolean }
+  /** Bản đồ nhiều mốc năm, tọa độ trên lưới 100 × 70, phía trên là hướng bắc */
+  | { t: "map"; title: string; panels: { name: string; items: MapItem[] }[] }
   /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
-  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; min: number; sample: string; checklist: string[] }
-  /** Chữa mọi bài có chấm của buổi (test, essay) */
+  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; /** Số liệu của hình, chỉ gửi cho AI vì AI không nhìn được hình */ facts?: string; min: number; sample: string; checklist: string[] }
+  /** IELTS Speaking Part 2 (thẻ đề, `prep` giây chuẩn bị) hoặc Part 3 (giám khảo đọc câu hỏi), AI ước tính band. `strict`: ẩn chữ, nói 1 lần */
+  | { t: "speak"; part: 2 | 3; intro: string; voice: Voice; prep?: number; seconds: number; strict?: boolean; items: SpeakItem[] }
+  /** Chữa mọi bài có chấm của buổi (test, essay, speak) */
   | { t: "review" }
   /** Thẻ lật lưu vào bộ từ ôn ngắt quãng của học viên. learn = học từ mới, review = ôn từ tới hạn trong `words` */
   | { t: "cards"; mode: "learn" | "review"; words: Word[] }
-  | { t: "words"; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
+  | { t: "words"; /** Chưa có mp3, dùng giọng trình duyệt */ tts?: boolean; title: string; items: { en: string; ipa: string; vi: string; ex: string }[] }
   | { t: "write"; title: string; intro: string; passage: Passage; sample: string }
   | { t: "todo"; title: string; items: string[] };
 
@@ -75,3 +86,5 @@ export type CourseLesson = {
   steps: LessonStep[];
 };
 export type Test = Extract<Block, { t: "test" }>;
+/** Khóa Speaking có trang riêng nên slug đã đủ cả đường dẫn ("part-2/…") */
+export const lessonKey = (l: { course: string; slug: string }) => (l.course === "ielts-speaking" ? l.slug : `${l.course}/${l.slug}`);

@@ -1,11 +1,35 @@
 // Hàm rút gọn khi soạn buổi học: 6 bước cố định, câu chọn và câu điền.
-import type { Block, CourseLesson, Question } from "./types";
+import type { Voice } from "../speaking/voices";
+import type { Block, Clip, CourseLesson, Passage, Question, SpeakItem } from "./types";
 
-const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
+export const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
 type Six = [Block[], Block[], Block[], Block[], Block[], Block[]];
-export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six): CourseLesson =>
-  ({ course, slug, title, goal, steps: STEPS.map(([id, name, minutes], i) => ({ id, name, minutes, blocks: blocks[i] })) });
+/** `minutes`: đổi số phút 6 bước khi cần, tổng vẫn 40 */
+export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six, minutes?: number[]): CourseLesson =>
+  ({ course, slug, title, goal, steps: STEPS.map(([id, name, m], i) => ({ id, name, minutes: minutes?.[i] ?? m, blocks: blocks[i] })) });
 
 type Extra = Pick<Question, "evidence" | "say">;
 export const mc = (id: string, q: string, options: string[], answer: number, why: string, x: Extra = {}): Question => ({ id, q, options, answer, why, ...x });
 export const fill = (id: string, q: string, accept: string[], why: string, x: Extra = {}): Question => ({ id, q, options: [], answer: -1, accept, why, ...x });
+
+export const TF = ["True", "False", "Not Given"];
+export const YN = ["Yes", "No", "Not Given"];
+/** "từ | phiên âm | nghĩa | ví dụ", đọc bằng giọng trình duyệt */
+export const words = (title: string, rows: string[]): Block => ({ t: "words", tts: true, title, items: rows.map((r) => { const [en, ipa, vi, ex] = r.split(" | "); return { en, ipa, vi, ex }; }) });
+/** Bài đọc: mỗi chuỗi 1 đoạn, tự gắn nhãn A, B, C */
+export const passage = (title: string, ...texts: string[]): Passage => ({ title, paras: texts.map((text, i) => ({ label: String.fromCharCode(65 + i), text })) });
+export const todo = (title: string, ...items: string[]): Block[] => [{ t: "todo", title, items }];
+/** "tên | giải thích" */
+export const rules = (title: string, ...rows: string[]): Block => ({ t: "rules", title, items: rows.map((r) => { const [name, desc] = r.split(" | "); return { name, desc }; }) });
+/** Bài nghe, mỗi dòng: [ai nói, lời] */
+export const talk = (id: string, voices: Record<string, Voice>, lines: [string, string][]): Clip => ({ id, turns: lines.map(([who, text]) => ({ who, text, voice: voices[who] })) });
+/** "gợi ý | câu mẫu | ghi chú" */
+export const compose = (title: string, intro: string, ...rows: string[]): Block => ({ t: "compose", title, intro, items: rows.map((r) => { const [cue, sample, note] = r.split(" | "); return { cue, sample, note }; }) });
+/** "nhãn | đoạn mẫu" */
+export const model = (title: string, note: string | undefined, ...rows: string[]): Block => ({ t: "model", title, note, parts: rows.map((r) => { const [label, text] = r.split(" | "); return { label, text }; }) });
+/** Thẻ đề Part 2: [đề, nghĩa, 4 ý "a | b | c | d", bài mẫu] */
+export type CardRow = [q: string, vi: string, points: string, sample: string];
+export const cardItem = ([q, vi, points, sample]: CardRow): SpeakItem => ({ q, vi, points: points.split(" | "), sample });
+export const cards = (voice: Voice, strict: boolean, intro: string, ...rows: CardRow[]): Block => ({ t: "speak", part: 2, voice, intro, prep: 60, seconds: 120, strict, items: rows.map(cardItem) });
+/** Câu hỏi Part 3: [câu hỏi, nghĩa, câu mẫu] */
+export const ask = (voice: Voice, strict: boolean, intro: string, ...rows: [q: string, vi: string, sample: string][]): Block => ({ t: "speak", part: 3, voice, intro, seconds: 60, strict, items: rows.map(([q, vi, sample]) => ({ q, vi, sample })) });

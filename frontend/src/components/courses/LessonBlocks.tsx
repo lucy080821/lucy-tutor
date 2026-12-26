@@ -1,15 +1,19 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { CourseContext, MicButton, PlayButton, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
+import { CourseContext, MicButton, PlayButton, playLine, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
 import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import SpeakBlock, { SpeakReview } from "./SpeakBlock";
+import { FigureView } from "./Figures";
 import WordCards from "./WordCards";
-import { ChartBlock, Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
+import { Compose, Essay, EssayReview, Model } from "./WritingSpeakingBlocks";
 
 type Of<T extends Block["t"]> = Extract<Block, { t: T }>;
 const H3 = "ui-serif text-2xl md:text-[1.7rem]";
 const RIGHT = "border-emerald-600 bg-emerald-50 text-emerald-800";
+/** Câu hỏi viết bằng tiếng Việt thì không gắn lang="en" cho trình đọc màn hình */
+const VI = /[À-ỹ]/;
 const WRONG = "border-red-400 bg-red-50 text-red-800";
 
 export default function BlockView({ block: b, lesson, storeKey }: { block: Block; lesson: CourseLesson; storeKey: string }) {
@@ -35,6 +39,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         <div className="mt-4 space-y-4">{b.qs.map((q) => <QuickQuestion key={q.id} q={q} />)}</div>
       </div>
     );
+    case "ipa": return <IpaChart b={b} />;
     case "sounds": return <Sounds b={b} />;
     case "pairs": return (
       <div>
@@ -56,13 +61,15 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         {lesson.steps.flatMap((st) => st.blocks.map((x, k) => {
           const stepHref = `#${st.id}`, key = `${st.id}${k}`;
           return x.t === "test" ? <Review key={key} test={x} storeKey={storeKey} stepHref={stepHref} />
-            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} /> : null;
+            : x.t === "essay" ? <EssayReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} />
+            : x.t === "speak" ? <SpeakReview key={key} b={x} storeKey={storeKey} stepHref={stepHref} /> : null;
         }))}
       </div>
     );
     case "model": return <Model b={b} />;
     case "compose": return <Compose b={b} storeKey={storeKey} />;
-    case "chart": return <ChartBlock b={b} />;
+    case "chart": case "process": case "map": return <FigureView b={b} />;
+    case "speak": return <SpeakBlock b={b} storeKey={storeKey} />;
     case "essay": return <Essay b={b} storeKey={storeKey} />;
     case "cards": return <WordCards mode={b.mode} words={b.words} />;
     case "words": return (
@@ -72,7 +79,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
           {b.items.map((w) => (
             <li key={w.en} className="flex items-center justify-between gap-4 border-b border-line-strong py-3">
               <div><p><b lang="en" className="text-lg">{w.en}</b> <span className="text-muted">{w.ipa}</span></p><p>{w.vi}</p><p lang="en" className="text-muted">{w.ex}</p></div>
-              <PlayButton text={w.en} />
+              <PlayButton text={w.en} recorded={!b.tts} />
             </li>
           ))}
         </ul>
@@ -241,6 +248,38 @@ function Sounds({ b }: { b: Of<"sounds"> }) {
   );
 }
 
+/** Mỗi ô: ký hiệu, từ ví dụ có gạch chân chỗ mang âm. Bấm là nghe từ đó. */
+function IpaChart({ b }: { b: Of<"ipa"> }) {
+  const [last, setLast] = useState("");
+  return (
+    <div>
+      <h3 className={H3}>{b.title}</h3>
+      <p className="mt-2 text-muted max-w-[42em]">{b.intro}</p>
+      {b.groups.map((g) => (
+        <section key={g.name} aria-label={g.name} className="mt-6">
+          <h4 className="font-bold text-lg">{g.name}</h4>
+          <p className="text-muted">{g.note}</p>
+          <ul className="mt-3 grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
+            {g.items.map((item) => {
+              const [ipa, word, vi] = item.split("|");
+              return (
+                <li key={ipa}>
+                  <button type="button" aria-label={`Nghe âm ${ipa} trong từ ${plain(word)}, ${vi}`} onClick={() => { setLast(ipa); playLine(plain(word)); }}
+                    className={`w-full h-full rounded-2xl border bg-white px-2 py-3 text-center cursor-pointer hover:border-primary ${last === ipa ? "border-primary ring-1 ring-primary" : "border-line"}`}>
+                    <span className="ui-serif block text-3xl text-primary">{ipa}</span>
+                    <span className="block mt-1 text-lg"><Marked text={word} /></span>
+                    <span className="block text-sm text-muted">{vi}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 type Pair = Of<"pairs">["items"][number][number];
 function PairWord({ word, other }: { word: Pair; other: Pair }) {
   const [heard, setHeard] = useState("");
@@ -256,7 +295,7 @@ function PairWord({ word, other }: { word: Pair; other: Pair }) {
         {error ? <span className="text-amber-800">{error}</span>
           : !heard ? null
             : is(word) ? <b className="text-emerald-700">Máy nghe ra “{word.en}”.</b>
-              : is(other) ? <span className="text-red-700">Máy nghe thành <b>“{other.en}”</b>. Nghe lại và để ý môi.</span>
+              : is(other) ? <span className="text-red-700">Máy nghe thành <b>“{other.en}”</b>. Nghe lại hai từ rồi thử lần nữa.</span>
                 : <span className="text-amber-800">Máy nghe thành “{heard}”. Đọc rõ và chậm hơn nhé.</span>}
       </p>
     </div>
@@ -317,9 +356,13 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
   if (!s.endAt) return <div className="max-w-[42em]"><p className="text-lg">{b.intro}</p><button type="button" onClick={() => save({ ...EMPTY, endAt: Date.now() + b.minutes * 60000 })} className="btn-primary mt-5 min-h-[46px] cursor-pointer">Bắt đầu làm bài</button></div>;
 
   const pickOption = (q: Question, i: number | string) => save({ ...s, a: { ...s.a, [q.id]: i } });
-  const fills = b.qs.filter((q) => q.accept);
   const number = (q: Question) => b.qs.indexOf(q) + 1;
-  const headings = b.qs.filter((q) => q.options.length > 4);
+  // Câu liền nhau cùng cách trả lời thì chung 1 khung, giữ đúng thứ tự câu
+  const runs: { kind: string; qs: Question[] }[] = [];
+  for (const q of b.qs) {
+    const kind = q.accept ? "fill" : q.options.length > 4 ? "match" : "pick";
+    if (runs[runs.length - 1]?.kind === kind) runs[runs.length - 1].qs.push(q); else runs.push({ kind, qs: [q] });
+  }
   return (
     <div>
       <div className="sticky top-14 md:top-16 z-10 -mx-5 px-5 py-2 bg-background flex items-center justify-between gap-4 border-b border-line-strong">
@@ -329,39 +372,41 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
       <div className={b.passage ? "mt-5 grid xl:grid-cols-[1.15fr_1fr] gap-6 items-start" : "mt-5"}>
         {b.passage && <div className="xl:sticky xl:top-32 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto rounded-2xl" tabIndex={0} role="region" aria-label="Bài đọc"><PassageView p={b.passage} /></div>}
         <div className="space-y-4 min-w-0">
-          {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">Nghe tối đa 2 lần. Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
-          {headings.length > 0 && (
-            <div className="rounded-2xl bg-white p-5">
-              <p className="font-bold">Câu 1–{headings.length}. Chọn tiêu đề cho từng đoạn</p>
-              <ul lang="en" className="mt-2 leading-relaxed text-muted">{headings[0].options.map((o) => <li key={o}>{o}</li>)}</ul>
-              {headings.map((q) => (
-                <label key={q.id} className="mt-3 grid grid-cols-[4.5em_1fr] items-center gap-3"><b>{q.q}</b>
+          {b.clip && <div className="max-w-[46em]"><p className="mb-3 text-muted">{b.once ? "Nghe đúng 1 lần, không tạm dừng, như thi thật." : "Nghe tối đa 2 lần."} Đọc hết câu hỏi trước khi bấm nghe.</p><ClipPlayer clip={b.clip} /></div>}
+          {b.image && <img src={b.image.src} alt={b.image.alt} width={640} height={560} className="w-full max-w-[40em] h-auto rounded-2xl bg-white" />}
+          {runs.map(({ kind, qs }) => {
+          if (kind === "match") return (
+            <div key={qs[0].id} className="rounded-2xl bg-white p-5">
+              <p className="font-bold">Câu {number(qs[0])}–{number(qs[qs.length - 1])}. {b.match ?? "Chọn tiêu đề cho từng đoạn"}</p>
+              {qs[0].options[0].length > 1 && <ul lang="en" className="mt-2 leading-relaxed text-muted">{qs[0].options.map((o) => <li key={o}>{o}</li>)}</ul>}
+              {qs.map((q) => (
+                <label key={q.id} className={`mt-3 grid items-center gap-x-3 gap-y-1.5 ${q.q.length > 12 ? "" : "grid-cols-[6.5em_1fr]"}`}><span lang="en"><b>{number(q)}.</b> {q.q}</span>
                   <select lang="en" value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, Number(e.target.value))} className="ui-input min-h-11 w-full min-w-0">
-                    <option value="" disabled>Chọn tiêu đề</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
+                    <option value="" disabled>Chọn</option>{q.options.map((o, i) => <option key={o} value={i}>{o}</option>)}
                   </select>
                 </label>
               ))}
             </div>
-          )}
-          {fills.length > 0 && (
-            <div className="rounded-2xl bg-white p-5 max-w-[46em]">
-              <p className="font-bold">Câu {number(fills[0])}–{number(fills[fills.length - 1])}. Điền vào chỗ trống</p>
+          );
+          if (kind === "fill") return (
+            <div key={qs[0].id} className="rounded-2xl bg-white p-5 max-w-[46em]">
+              <p className="font-bold">Câu {number(qs[0])}–{number(qs[qs.length - 1])}. Điền vào chỗ trống</p>
               <ul lang="en" className="mt-2 divide-y divide-line">
-                {fills.map((q) => {
+                {qs.map((q) => {
                   const [before, after] = q.q.split("___");
                   return (
                     <li key={q.id} className="py-2.5 text-lg leading-[2.6]"><b>{number(q)}.</b> {before}
                       <input aria-label={`Câu ${number(q)}: ${q.q.replace("___", "chỗ trống")}`} value={s.a[q.id] ?? ""} onChange={(e) => pickOption(q, e.target.value)} maxLength={60} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-                        className="ui-input inline-block align-middle min-h-11 w-44 max-w-full text-base mx-1" />{after}</li>
+                        className="ui-input inline-block align-middle min-h-11 w-44 max-w-full text-base mx-1" />{after}{q.say && <Say q={q} />}</li>
                   );
                 })}
               </ul>
             </div>
-          )}
-          {b.qs.map((q, n) => q.accept || q.options.length > 4 ? null : (
+          );
+          return qs.map((q) => (
             <fieldset key={q.id} className="rounded-2xl bg-white p-5 max-w-[46em]">
-              <legend className="sr-only">Câu {n + 1}</legend>
-              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{n + 1}.</b> <span lang={q.say ? undefined : "en"}>{q.q}</span></p>
+              <legend className="sr-only">Câu {number(q)}</legend>
+              <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><b>{number(q)}.</b> <span lang={q.say || VI.test(q.q) ? undefined : "en"}>{q.q}</span></p>
                 {q.say && <Say q={q} />}</div>
               <div className={`mt-3 flex gap-2.5 ${q.say ? "flex-wrap" : "flex-col"}`}>
                 {q.options.map((o, i) => (
@@ -371,7 +416,8 @@ function TestBlock({ b, storeKey }: { b: Test; storeKey: string }) {
                 ))}
               </div>
             </fieldset>
-          ))}
+          ));
+          })}
           {b.read && <h3 className={`${H3} pt-4`}>Đọc to {b.read.length} câu</h3>}
           {b.read?.map((r) => <ReadLine key={r.en} line={r} onHeard={(heard) => save({ ...s, heard: { ...s.heard, [r.en]: heard } })} />)}
           <button type="button" onClick={() => { stopLine(); save({ ...s, submitted: true }); if (b.exam) { const n = examScore(b, s); saveResult(b.exam, n, n >= EXAM_PASS); } window.scrollTo({ top: 0 }); }} disabled={!answered} className="btn-primary min-h-[46px] cursor-pointer disabled:opacity-50">Nộp bài{answered < total ? ` (còn ${total - answered} câu trống)` : ""}</button>
@@ -387,7 +433,7 @@ function Score({ test, s }: { test: Test; s: Saved }) {
     <div>
     {test.exam && <p className={`mb-5 text-2xl font-bold ${score >= EXAM_PASS ? "text-emerald-700" : "text-amber-800"}`}>{score}/100. {score >= EXAM_PASS ? "Đạt! Bạn đã qua bài thi này." : `Chưa đạt, cần từ ${EXAM_PASS} điểm. Xem chữa bài rồi thi lại nhé.`}</p>}
     <div className="flex flex-wrap gap-x-12 gap-y-3">
-      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>{test.read && !test.exam ? "câu nghe đúng" : "câu đúng"}</p>
+      <p><span className="ui-serif block text-6xl text-primary">{right}/{test.qs.length}</span>câu đúng</p>
       {read !== null && <p><span className="ui-serif block text-6xl text-primary">{read}/100</span>điểm đọc to</p>}
     </div>
     </div>
@@ -406,7 +452,7 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
           return (
             <li key={q.id} className="rounded-2xl bg-white p-5 max-w-[50em]">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang="en">{q.say ? q.say.text : q.q}</span></p><Say q={q} />
+                <p className="text-lg"><b className={ok ? "text-emerald-700" : "text-red-700"}>{n + 1}. {ok ? "Đúng" : "Sai"}</b> <span lang={!q.say && VI.test(q.q) ? undefined : "en"}>{q.say ? q.say.text : q.q}</span></p><Say q={q} />
               </div>
               {!ok && <p className="mt-1">{q.accept ? "Bạn viết" : "Bạn chọn"}: {(p ?? "") === "" ? "bỏ trống" : <span lang="en">{typeof p === "number" ? q.options[p] : p}</span>}</p>}
               <p>Đáp án: <b lang="en">{answerText(q)}</b></p>

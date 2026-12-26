@@ -2,7 +2,7 @@
 // Hiện có: chấm Writing bằng AI (trang /cham-writing-mien-phi), từ vựng flashcard theo lớp/Unit (trang /flashcard-tieng-anh).
 //
 // Vì ai cũng gọi được, route này phải tự bảo vệ hạn mức Groq của học viên trả phí:
-//  - Giới hạn lượt theo IP mỗi ngày (FREE_WRITING_PER_IP, mặc định 3) — ngày tính theo giờ VN
+//  - Giới hạn lượt theo IP mỗi ngày (FREE_WRITING_PER_IP, mặc định 6: một đề Writing đủ 2 task tốn 2 lượt) — ngày tính theo giờ VN
 //  - Trần tổng toàn hệ thống mỗi ngày (FREE_WRITING_DAILY_CAP, mặc định 200) — chặn bot đổi IP
 //  - Giới hạn độ dài bài (MIN_WORDS–MAX_WORDS từ, MAX_CHARS ký tự) và đề (MAX_PROMPT_CHARS)
 //  - Ô honeypot "website" ẩn trên form: bot điền vào → trả lỗi chung
@@ -15,12 +15,12 @@ const { getFlashcardSnapshotReady } = require('../utils/flashcardCatalog');
 const router = express.Router();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || 'fake_key_for_now' });
 
-const PER_IP = Number(process.env.FREE_WRITING_PER_IP) || 3;
+const PER_IP = Number(process.env.FREE_WRITING_PER_IP) || 6;
 const DAILY_CAP = Number(process.env.FREE_WRITING_DAILY_CAP) || 200;
 const MIN_WORDS = 50;
 const MAX_WORDS = 350;
 const MAX_CHARS = 2500;
-const MAX_PROMPT_CHARS = 600;
+const MAX_PROMPT_CHARS = 1200; // đề Task 1 của khóa Writing kèm số liệu biểu đồ
 const TASK_TYPES = ['IELTS_TASK2', 'IELTS_TASK1', 'GENERAL'];
 
 let usageDay = '';
@@ -66,7 +66,7 @@ const TASK_INFO = {
     criteria: [
       ['TR', 'Nội dung & đáp ứng đề'], ['CC', 'Mạch lạc & liên kết'], ['LR', 'Từ vựng'], ['GRA', 'Ngữ pháp'],
     ],
-    note: 'Không có yêu cầu số từ cố định.',
+    note: 'Không có yêu cầu số từ cố định: đề có thể chỉ yêu cầu viết một phần bài (mở bài, một đoạn). Chấm đúng phần được yêu cầu, KHÔNG trừ điểm vì bài ngắn hoặc thiếu các phần khác.',
   },
 };
 
@@ -127,8 +127,9 @@ Bài viết:
 
 Yêu cầu:
 - ${isIelts ? 'Chấm theo band descriptors IELTS công khai, mỗi tiêu chí band 0-9 (bước 0.5).' : 'Chấm mỗi tiêu chí theo thang 0-9 (bước 0.5) giống thang IELTS để người học dễ so sánh, và ước tính trình độ CEFR (A1, A2, B1, B2, C1, C2).'}
-- Chỉ ra TỐI ĐA 8 lỗi quan trọng nhất (ngữ pháp, từ vựng, collocation, chính tả, liên kết). "original" phải trích NGUYÊN VĂN đoạn ngắn trong bài; "corrected" là bản sửa; "explanation" giải thích ngắn bằng tiếng Việt.
+- Chỉ ra TỐI ĐA 8 lỗi quan trọng nhất (ngữ pháp, từ vựng, collocation, chính tả, liên kết). "original" phải trích NGUYÊN VĂN đoạn ngắn trong bài; "corrected" là bản sửa; "explanation" giải thích ngắn bằng tiếng Việt. Chỉ liệt kê chỗ SAI thật; câu đã đúng mà chỉ có thể viết hay hơn thì không đưa vào "mistakes". Bài ít lỗi thì danh sách ngắn, không cần đủ 8.
 - Nếu bài không phải tiếng Anh hoặc không liên quan đề, cho band thấp và nói rõ trong "overall".
+- Không nêu con số band trong "overall" (hệ thống tự tính).
 - Mọi nhận xét bằng tiếng Việt, ngắn gọn, cụ thể.
 
 Trả về JSON:
@@ -187,7 +188,7 @@ Trả về JSON:
       strengths: list(parsed.strengths, 3),
       improvements: list(parsed.improvements, 4),
       mistakes: (Array.isArray(parsed.mistakes) ? parsed.mistakes : [])
-        .filter((m) => m && m.original && m.corrected)
+        .filter((m) => m && m.original && m.corrected && str(m.original) !== str(m.corrected)) // AI hay liệt kê cả câu vốn đã đúng
         .slice(0, 8)
         .map((m) => ({ original: str(m.original), corrected: str(m.corrected), explanation: str(m.explanation) })),
       remaining: remainingFor(ip),

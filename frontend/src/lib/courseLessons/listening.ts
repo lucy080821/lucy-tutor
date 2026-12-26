@@ -1,12 +1,10 @@
 // IELTS Listening, module 1. Lời thoại ghép thành mp3 bằng scripts/courseAudio.mjs, sửa lời thì xóa file mp3 của bài đó rồi chạy lại.
 import type { Voice } from "../speaking/voices";
-import { fill, lesson, mc } from "./build";
-import type { Clip, CourseLesson } from "./types";
+import { fill, lesson, mc, talk } from "./build";
+import type { CourseLesson } from "./types";
 
 const COURSE = "ielts-listening";
 const say = (text: string, voice: Voice = "b") => ({ say: { text, voice } });
-/** Mỗi dòng: [ai nói, lời] */
-const talk = (id: string, voices: Record<string, Voice>, lines: [string, string][]): Clip => ({ id, turns: lines.map(([who, text]) => ({ who, text, voice: voices[who] })) });
 
 const SWIMMING = talk("listening-01", { Staff: "uk-f3", Mark: "b" }, [
   ["Staff", "Good morning, Riverside Sports Centre. How can I help?"],

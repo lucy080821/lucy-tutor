@@ -20,18 +20,18 @@ export const FREE_TOOLS: FreeTool[] = [
   },
   {
     href: "/ielts-speaking",
-    title: "IELTS Speaking Part 1",
+    title: "IELTS Speaking",
     desc: "42 chủ đề hay gặp, câu mẫu band 6 và 7+. Giám khảo AI hỏi, ước tính band và sửa từng câu bạn nói.",
     thumb: "/images/photos/home/ielts-speaking-part-1.webp",
-    alt: "Trang luyện IELTS Speaking Part 1: câu hỏi của giám khảo và câu trả lời mẫu band 7+",
+    alt: "Trang luyện IELTS Speaking: câu hỏi của giám khảo và câu trả lời mẫu band 7+",
     tag: "42 chủ đề",
   },
   {
     href: "/tieng-anh-giao-tiep-cho-hoc-sinh",
-    title: "Tiếng Anh Giao Tiếp Lớp 3–9",
+    title: "Tiếng Anh Giao Tiếp Cho Trẻ Em",
     desc: "Khóa 12 buổi nói với người nước ngoài: nghe giọng Anh, đóng vai, nói với AI. Tự học hoặc học cùng giáo viên.",
     thumb: "/images/photos/home/tieng-anh-giao-tiep-cho-hoc-sinh.webp",
-    alt: "Bài học tiếng Anh giao tiếp cho học sinh: thẻ từ vựng có hình, nút nghe và nút đọc thử",
+    alt: "Bài học tiếng Anh giao tiếp cho trẻ em: thẻ từ vựng có hình, nút nghe và nút đọc thử",
     tag: "Luyện nói",
   },
   {

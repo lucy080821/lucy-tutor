@@ -68,7 +68,10 @@ export function useExamDraft<A>(key: string | null, initialAnswers: A, durationS
     setFlags((prev) => (prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n]));
   }, []);
 
-  return { checked, savedDraft, running, answers, setAnswers, flags, toggleFlag, extra, setExtra, endAt, startedAt, startFresh, resume, clear };
+  /** Dời giờ kết thúc sau khi tạm dừng */
+  const addTime = useCallback((ms: number) => setEndAt((t) => t + ms), []);
+
+  return { addTime, checked, savedDraft, running, answers, setAnswers, flags, toggleFlag, extra, setExtra, endAt, startedAt, startFresh, resume, clear };
 }
 
 // ── Đồng hồ đếm ngược theo mốc giờ kết thúc + nhắc giờ ở mốc 10 và 5 phút ──

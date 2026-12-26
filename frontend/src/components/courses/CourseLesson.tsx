@@ -2,14 +2,14 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { stopLine, useStepProgress } from "@/components/speaking/kit";
-import type { CourseLesson as Lesson } from "@/lib/courseLessons/types";
+import { lessonKey, type CourseLesson as Lesson } from "@/lib/courseLessons/types";
 import BlockView from "./LessonBlocks";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 
 /** Khung 1 buổi học: mục lục bước, nội dung bước đang mở, Quay lại / Tiếp. Bước nằm trên #hash nên gửi link thẳng được. */
 export default function CourseLesson({ lesson, course, place, next }: { lesson: Lesson; course: { name: string; href: string }; place: string; next?: { title: string; href: string } }) {
-  const key = `${lesson.course}/${lesson.slug}`;
+  const key = lessonKey(lesson);
   const hash = useSyncExternalStore(onHash, () => window.location.hash.slice(1), () => "");
   const at = Math.max(0, lesson.steps.findIndex((s) => s.id === hash));
   const step = lesson.steps[at];

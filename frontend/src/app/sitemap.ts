@@ -4,6 +4,7 @@ import { authorHref, blogFetch, categoryHref } from "@/lib/blog";
 import { FREE_TOOLS } from "@/lib/freeTools";
 import { getFlashGrades, gradeWordCount } from "@/lib/tools/flashcards";
 import { PHOTOS } from "@/lib/photos";
+import { OUTLINED } from "@/lib/courses";
 import { COURSES } from "@/lib/speaking/courses";
 import { IELTS } from "@/lib/speaking/ielts";
 
@@ -23,13 +24,14 @@ const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: "weekly"
 // Công cụ miễn phí (không cần đăng nhập) — ưu tiên cao vì là trang đích từ Google; gồm cả /phonetics và /games/lop-3
 const TOOL_ROUTES = [
   ...FREE_TOOLS.map((t) => ({ path: t.href, priority: 0.9, changeFrequency: "monthly" as const })),
+  ...OUTLINED.filter((c) => c.open).flatMap((c) => [c.href, ...c.slugs!.slice(0, c.modules[0].lessons.length).map((s) => `${c.href}/${s}`)]).map((path) => ({ path, priority: 0.7, changeFrequency: "monthly" as const })),
   ...[...Object.values(COURSES), IELTS].flatMap((c) => c.lessons.map((l) => ({ path: `${c.path}/${l.slug}`, priority: 0.7, changeFrequency: "monthly" as const }))),
 ];
 
 // Ảnh chụp thật trên từng trang (sitemap ảnh giúp Google Images lập chỉ mục)
 const PAGE_IMAGES: Record<string, string[]> = {
   "": [PHOTOS.pronunciation.src, PHOTOS.placement.src],
-  "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.homeFaq.src],
+  "/khoa-hoc": [PHOTOS.ielts.src, PHOTOS.placement.src],
   "/kiem-tra-trinh-do-tieng-anh": [PHOTOS.placement.src],
   "/cham-writing-mien-phi": [PHOTOS.writing.src],
   "/ielts-band-calculator": [PHOTOS.ielts.src],

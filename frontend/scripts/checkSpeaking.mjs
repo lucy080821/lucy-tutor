@@ -9,6 +9,7 @@ import { TESTS, pronunciationScore, testAudioTexts, totalScore } from "../src/li
 import { IELTS, OPENERS, buildExam, examinerOf } from "../src/lib/speaking/ielts.ts";
 import { IELTS_PART1, ieltsAudioTexts } from "../src/lib/speaking/ieltsPart1.ts";
 import { followUp, liveAudioTexts, topicLine } from "../src/lib/speaking/ieltsLive.ts";
+import { testLiveTexts } from "../src/lib/speaking/ieltsTests.ts";
 import { matchSpoken } from "../src/lib/textGrading.ts";
 
 const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
@@ -101,7 +102,7 @@ assert.equal(followUp("Do you like rainy days?", "Yes I like them because the ai
 assert.equal(followUp("Do you like rainy days?", ""), null);
 const liveQuestions = (slug) => [...IELTS_PART1[slug].questions, ...IELTS_PART1[slug].more].map((q) => q.q);
 
-const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions)];
+const texts = [...speakingAudioTexts(ALL, [...RESCUE_PHRASES, ...WORK_RESCUE]), ...testAudioTexts(), ...ieltsAudioTexts(examinerOf), ...liveAudioTexts(liveQuestions), ...testLiveTexts()];
 const missing = texts.filter((t) => !fs.existsSync(new URL(`../public${audioSrc(t.text, t.voice)}`, import.meta.url)));
 console.log(`Nội dung OK. Thiếu ${missing.length}/${texts.length} file giọng đọc${missing.length ? " (trang tự đọc bằng giọng trình duyệt):" : "."}`);
 if (process.argv.includes("--list")) missing.forEach((m) => console.log(` ${m.voice}: ${m.text}`));

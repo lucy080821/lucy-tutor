@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useCourseRows } from "@/components/courses/useCourseRows";
+import { IELTS } from "@/lib/speaking/ielts";
 import { useTestResults } from "@/components/speaking/kit";
 
 export type Attempt = { id: string; skill: string; source: string; score: number; createdAt: string };
@@ -147,7 +148,7 @@ export default function StudyOverview({ userId, skills, target, streak, xp, onLe
         {course ? (
           <Tile title={course.info.name} href={course.info.href} className="max-sm:col-span-2">
             <Big unit={`/${course.lessons.length} ${course.info.unit ?? "buổi"}`}>{course.count}</Big>
-            {course.tests && <p className="text-sm text-muted mt-2">Bài thi: đạt {passed}/{course.tests.length}</p>}
+            {course.tests && <p className="text-sm text-muted mt-2">{course.info.slug === "ielts-speaking" ? "Thi thử Part 1: xong" : "Bài thi: đạt"} {passed}/{course.tests.length}</p>}
             <Split left={<><b className="text-foreground">{course.count}</b> đã xong</>} right={<><b className="text-foreground">{course.lessons.length - course.count}</b> còn lại</>} share={course.count / course.lessons.length} />
           </Tile>
         ) : (

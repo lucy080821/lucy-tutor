@@ -1,4 +1,4 @@
-// Phát âm, module 1, buổi 2–4 (buổi 1 ở pronunciation-01.ts)
+// Phát âm, module 1, buổi 3–5 (buổi 2 ở pronunciation-01.ts)
 import { lesson, mc } from "./build";
 import type { CourseLesson } from "./types";
 
@@ -78,7 +78,7 @@ export const PRONUNCIATION: CourseLesson[] = [
         { en: "S{e}nd me the m<a>p, please.", vi: "Gửi tôi bản đồ nhé." },
         { en: "{E}very S<a>turday I m{e}t my fri{e}nds.", vi: "Thứ Bảy nào tôi cũng gặp bạn bè." },
       ] },
-      { t: "todo", title: "Trước buổi 3", items: ["Đọc 3 câu trên với một tay đặt dưới cằm.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4.", "Tìm 5 từ có a giữa hai phụ âm trong bài bạn đang học và đọc to."] },
+      { t: "todo", title: "Trước buổi 4", items: ["Đọc 3 câu trên với một tay đặt dưới cằm.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4.", "Tìm 5 từ có a giữa hai phụ âm trong bài bạn đang học và đọc to."] },
     ],
   ]),
 
@@ -147,7 +147,7 @@ export const PRONUNCIATION: CourseLesson[] = [
         { en: "<Th>ose coats are {th}ick and warm.", vi: "Những chiếc áo khoác đó dày và ấm." },
         { en: "Bo{th} of <th>em {th}ought about it.", vi: "Cả hai người họ đều đã nghĩ về việc đó." },
       ] },
-      { t: "todo", title: "Trước buổi 4", items: ["Đọc 3 câu trên trước gương. Chỗ nào có th cũng phải nhìn thấy đầu lưỡi.", "Đếm to từ thirty tới thirty-nine, mỗi ngày một lần.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."] },
+      { t: "todo", title: "Trước buổi 5", items: ["Đọc 3 câu trên trước gương. Chỗ nào có th cũng phải nhìn thấy đầu lưỡi.", "Đếm to từ thirty tới thirty-nine, mỗi ngày một lần.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."] },
     ],
   ]),
 
@@ -217,7 +217,7 @@ export const PRONUNCIATION: CourseLesson[] = [
         { en: "I would like oran[ge] [j]uice and fre{sh} fi{sh}.", vi: "Tôi muốn nước cam và cá tươi." },
         { en: "The tea<ch>er {sh}owed us an old bri[dge].", vi: "Thầy cô chỉ cho chúng tôi một cây cầu cổ." },
       ] },
-      { t: "todo", title: "Trước khi sang module 2", items: ["Đọc 3 câu trên trước gương, nhìn môi chu ra.", "Làm lại bài có chấm của cả 4 buổi. Phần nghe đúng 5/6 trở lên là bạn sẵn sàng.", "Chọn âm bạn thấy khó nhất trong module và đọc lại các cặp từ của buổi đó mỗi ngày trong một tuần."] },
+      { t: "todo", title: "Trước khi sang module 2", items: ["Đọc 3 câu trên trước gương, nhìn môi chu ra.", "Làm lại bài có chấm của các buổi 2 đến 5. Phần nghe đúng 5/6 trở lên là bạn sẵn sàng.", "Chọn âm bạn thấy khó nhất trong module và đọc lại các cặp từ của buổi đó mỗi ngày trong một tuần."] },
     ],
   ]),
 ];

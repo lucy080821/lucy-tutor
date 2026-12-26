@@ -2,7 +2,7 @@
 import { IELTS, OPENERS } from "./ielts.ts"; // có đuôi .ts để script node đọc được
 import type { Voice } from "./voices";
 
-export const LIVE = { totalMs: 300_000, answerMs: 35_000, pauseMs: 2_500, silentMs: 8_000, maxFollowUps: 2 /* mỗi chủ đề */ };
+export const LIVE = { totalMs: 300_000, answerMs: 35_000, pauseMs: 2_500, silentMs: 8_000, maxFollowUps: 2 /* mỗi chủ đề */, prepMs: 60_000, talkMs: 120_000, talkPauseMs: 5_000, discussMs: 60_000 };
 
 /** Giám khảo của từng module */
 export const LIVE_EXAMINERS: Record<number, { name: string; voice: Voice }> = {
@@ -30,8 +30,14 @@ export const LINES = {
   start: "Thank you. In this first part, I'd like to ask you some questions about yourself.",
   cut: "Thank you.",
   end: "Thank you. That is the end of Part One.",
+  card: "Now I'm going to give you a card with a topic. You have one minute to prepare, and then I'd like you to talk about it for one to two minutes.",
+  speak: "All right. Please start speaking now. I'll tell you when your time is up.",
+  stop: "Thank you. I'll stop you there.",
+  next: "Thank you. Here is your second card. Again, you have one minute to prepare.",
+  finish: "Thank you very much. That is the end of the speaking test.",
 };
 const FOLLOW = { why: "Why is that?", whyNot: "Why not?", more: "Can you tell me a bit more about that?" };
+export const FOLLOW_LINES = Object.values(FOLLOW);
 
 /** Câu hỏi thêm khi trả lời quá ngắn hoặc chưa có lý do; null = trả lời đủ ý, hỏi câu mới. */
 export function followUp(question: string, answer: string): string | null {
@@ -49,6 +55,6 @@ export const liveAudioTexts = (questions: (slug: string) => string[]): { text: s
   IELTS.levels.flatMap(({ id }) => {
     const { name, voice } = LIVE_EXAMINERS[id];
     const own = IELTS.lessons.filter((l) => l.level === id && !OPENERS.includes(l.slug)).map((l) => l.slug);
-    return [LINES.hello(name), LINES.call, LINES.start, LINES.cut, LINES.end, ...Object.values(FOLLOW),
+    return [LINES.hello(name), LINES.call, LINES.start, LINES.cut, LINES.end, ...FOLLOW_LINES,
       ...OPENERS.map((s) => topicLine(s, true)), ...own.map((s) => topicLine(s, false)), ...[...OPENERS, ...own].flatMap(questions)].map((text) => ({ text, voice }));
   });

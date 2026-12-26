@@ -1,9 +1,9 @@
 "use client";
 import { ALL_COURSES, type Course } from "@/lib/courses";
-import { COURSE_LESSONS } from "@/lib/courseLessons";
+import { STEPS } from "@/lib/courseLessons/build";
 import { COURSES, nextLesson } from "@/lib/speaking/courses";
 import { FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, type BaseModule } from "@/lib/speaking/workBase";
-import { IELTS } from "@/lib/speaking/ielts";
+import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
 import { useChosenCourses, useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
 type Lesson = { key: string; title: string; href: string; level: number; steps: { id: string; name: string }[] };
@@ -12,6 +12,9 @@ type Entry = { info: Course; lessons: Lesson[]; tests?: string[] };
 
 const NO_BASE: BaseModule[] = [];
 const SPEAKING = [...Object.values(COURSES), { ...IELTS, id: "ielts", base: NO_BASE }];
+// Chỉ dùng tên và slug trong đề cương, không import courseLessons: nội dung bài nặng hàng trăm KB
+const SIX = STEPS.map(([id, name]) => ({ id, name }));
+const MORE: Lesson[] = IELTS_MORE.flatMap((m, i) => m.lessons.map((l) => ({ key: l.slug, title: l.title, level: 7 + i, href: `${IELTS.path}/${l.slug}`, steps: SIX })));
 const ENTRIES: Entry[] = ALL_COURSES.map((info) => {
   const s = SPEAKING.find((c) => c.path === info.href);
   if (s) return {
@@ -20,9 +23,11 @@ const ENTRIES: Entry[] = ALL_COURSES.map((info) => {
     lessons: [
       ...s.base.flatMap((m, i) => m.lessons.map((l) => ({ key: baseKey(l.slug), title: l.title, level: i - s.base.length, href: baseHref(l.slug), steps: m.steps }))),
       ...s.lessons.map((l) => ({ key: l.slug, title: l.title, level: l.level, href: `${s.path}/${l.slug}`, steps: s.steps })),
+      ...(s.id === "ielts" ? MORE : []),
     ],
   };
-  return { info, lessons: COURSE_LESSONS.filter((l) => l.course === info.slug).map((l) => ({ key: `${l.course}/${l.slug}`, title: l.title, level: 1, href: `/khoa-hoc/${l.course}/${l.slug}`, steps: l.steps })) };
+  const outline = info.modules.flatMap((m, level) => m.lessons.map((title) => ({ title, level })));
+  return { info, lessons: (info.slugs ?? []).map((slug, i) => ({ key: `${info.slug}/${slug}`, ...outline[i], href: `/khoa-hoc/${info.slug}/${slug}`, steps: SIX })) };
 });
 
 /** Các khóa của học viên (đã chọn, hoặc đã học dở từ trước) kèm tiến độ, và các khóa chưa chọn. */
