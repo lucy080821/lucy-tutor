@@ -108,8 +108,8 @@ export const CONSONANT_LESSONS: CourseLesson[] = [
     warm: ["she | she, see | she | Môi chu, hơi dày: she là cô ấy.", "sip | ship, sip | sip | Môi kéo ngang: sip là nhấp một ngụm.", "shoe | sue, shoe | shoe | Môi chu: shoe là chiếc giày.", "sheet | seat, sheet | sheet | Môi chu: sheet là tờ giấy, ga giường."],
     lecture: { title: "Chu môi là xong một nửa", body: ["Nhiều người Việt đọc sh giống s vì trong tiếng Việt hai chữ này ở nhiều vùng đọc như nhau. Cách phân biệt đơn giản nhất: /ʃ/ thì chu môi ra trước, /s/ thì kéo môi sang ngang.", "/ʒ/ là /ʃ/ có rung. Âm này ít gặp, gần như chỉ ở giữa từ: vision, usually. Nó không có cặp từ để so, nên buổi này so sh với s trước."] },
     sounds: [
-      { ipa: "/ʃ/", name: "Không rung", mouth: "round", how: "Chu môi và thổi như khi bảo người khác im lặng: suỵt. Kéo dài được bao lâu cũng được.", examples: ["she", "shop", "fish"], spelling: "Hay viết là sh. Có khi là ti, ci, ch, s: station, special, machine, sugar." },
-      { ipa: "/ʒ/", name: "Có rung", mouth: "round", how: "Miệng y như trên, thêm rung cổ họng. Hơi vẫn ra đều, không chặn lại.", examples: ["vision", "usually", "television"], spelling: "Hay viết là si, su giữa từ: vision, usual, measure. Từ gốc Pháp là ge: garage." },
+      { ipa: "/ʃ/", name: "Không rung", mouth: "pout", how: "Chu môi và thổi như khi bảo người khác im lặng: suỵt. Kéo dài được bao lâu cũng được.", examples: ["she", "shop", "fish"], spelling: "Hay viết là sh. Có khi là ti, ci, ch, s: station, special, machine, sugar." },
+      { ipa: "/ʒ/", name: "Có rung", mouth: "pout", how: "Miệng y như trên, thêm rung cổ họng. Hơi vẫn ra đều, không chặn lại.", examples: ["vision", "usually", "television"], spelling: "Hay viết là si, su giữa từ: vision, usual, measure. Từ gốc Pháp là ge: garage." },
     ],
     check: ["Soi gương | see: môi ngang. she: môi chu ra trước.", "Tay trên cổ | Kéo dài sh rồi thêm rung là ra /ʒ/.", "Không chặn hơi | Nếu có tiếng bật ở đầu, bạn đang đọc ch hoặc j."],
     pairs: ["she /ʃiː/ cô ấy | see /siː/ nhìn thấy +sea", "shoe /ʃuː/ chiếc giày +shoo | sue /suː/ kiện; tên riêng Sue", "sheet /ʃiːt/ tờ giấy | seat /siːt/ chỗ ngồi", "ship /ʃɪp/ con tàu | sip /sɪp/ nhấp một ngụm", "shock /ʃɒk/ cú sốc | sock /sɒk/ chiếc tất", "shine /ʃaɪn/ tỏa sáng | sign /saɪn/ biển báo"],
@@ -125,8 +125,8 @@ export const CONSONANT_LESSONS: CourseLesson[] = [
     warm: ["choose | shoes, choose | choose | Có tiếng bật ở đầu: choose là chọn.", "wash | wash, watch | wash | Hơi ra đều ở cuối: wash là rửa.", "joke | choke, joke | joke | Cổ họng rung: joke là câu đùa.", "cheap | cheap, jeep | cheap | Không rung: cheap là rẻ."],
     lecture: { title: "Chặn hơi rồi mới bật", body: ["Hai âm này dùng hình môi của buổi trước: chu ra. Điểm mới là đầu lưỡi chặn hơi lại trước, rồi bật thành suỵt thật ngắn. /ʃ/ kéo dài được, /tʃ/ và /dʒ/ thì không.", "ch của tiếng Việt không chu môi và không có hơi, nên cheap dễ thành chíp. j thì hay bị đọc thành gi hoặc d."] },
     sounds: [
-      { ipa: "/tʃ/", name: "Không rung", mouth: "round", how: "Chạm đầu lưỡi vào lợi trên để chặn hơi, chu môi, rồi bật ra.", examples: ["cheap", "chair", "watch"], spelling: "Hay viết là ch, tch: chair, kitchen. Có khi là ture: picture." },
-      { ipa: "/dʒ/", name: "Có rung", mouth: "round", how: "Làm y như trên nhưng cho cổ họng rung. Đừng đọc thành d hay gi của tiếng Việt.", examples: ["job", "jam", "bridge"], spelling: "Hay viết là j, dge. Có khi là g trước e, i, y: large, giant." },
+      { ipa: "/tʃ/", name: "Không rung", mouth: "pout", how: "Chạm đầu lưỡi vào lợi trên để chặn hơi, chu môi, rồi bật ra.", examples: ["cheap", "chair", "watch"], spelling: "Hay viết là ch, tch: chair, kitchen. Có khi là ture: picture." },
+      { ipa: "/dʒ/", name: "Có rung", mouth: "pout", how: "Làm y như trên nhưng cho cổ họng rung. Đừng đọc thành d hay gi của tiếng Việt.", examples: ["job", "jam", "bridge"], spelling: "Hay viết là j, dge. Có khi là g trước e, i, y: large, giant." },
     ],
     check: ["Tay trước miệng | she: gió nhẹ và đều. cheap: một luồng gió bật mạnh.", "Tay trên cổ | cheap rồi jeep. Chỉ jeep rung ngay từ đầu.", "Nhìn môi | Môi phải chu ra trước ở cả hai từ."],
     pairs: ["cheap /tʃiːp/ rẻ | jeep /dʒiːp/ xe jeep", "choke /tʃəʊk/ nghẹn | joke /dʒəʊk/ câu đùa", "rich /rɪtʃ/ giàu | ridge /rɪdʒ/ sống núi", "shoes /ʃuːz/ đôi giày | choose /tʃuːz/ chọn +chews", "wash /wɒʃ/ rửa | watch /wɒtʃ/ xem; đồng hồ", "ship /ʃɪp/ con tàu | chip /tʃɪp/ miếng khoai chiên"],
@@ -178,7 +178,7 @@ export const CONSONANT_LESSONS: CourseLesson[] = [
     warm: ["right | light, right | right | Lưỡi không chạm đâu cả: right là đúng, bên phải.", "glass | glass, grass | glass | Lưỡi chạm lợi: glass là cái ly.", "wrong | long, wrong | wrong | Lưỡi không chạm: wrong là sai.", "play | play, pray | play | Lưỡi chạm lợi: play là chơi."],
     lecture: { title: "Một âm chạm, một âm không chạm", body: ["Đọc /l/, đầu lưỡi chạm lợi trên. Đọc /r/, đầu lưỡi cong lên nhưng không chạm vào đâu, môi hơi tròn. Đừng rung lưỡi như r miền Nam và đừng đọc thành z như miền Bắc.", "/l/ cuối từ là chỗ người Việt hay sai nhất: ball thành bôn hoặc bo. Đọc ơ rất nhẹ rồi đưa đầu lưỡi chạm lợi và giữ đó."] },
     sounds: [
-      { ipa: "/l/", name: "Lưỡi chạm lợi", mouth: "mid", how: "Đầu lưỡi chạm lợi trên và giữ, hơi đi ra hai bên lưỡi. Cổ họng rung.", examples: ["leg", "light", "ball"], spelling: "Viết là l, ll: leg, ball. Câm trong walk, half, could." },
+      { ipa: "/l/", name: "Lưỡi chạm lợi", mouth: "tongue-up", how: "Đầu lưỡi chạm lợi trên và giữ, hơi đi ra hai bên lưỡi. Cổ họng rung.", examples: ["leg", "light", "ball"], spelling: "Viết là l, ll: leg, ball. Câm trong walk, half, could." },
       { ipa: "/r/", name: "Lưỡi không chạm", mouth: "round", how: "Môi hơi tròn, cong đầu lưỡi lên phía sau mà không chạm vào đâu. Cổ họng rung.", examples: ["red", "right", "green"], spelling: "Viết là r, rr, wr: red, sorry, write. Giọng Anh chỉ đọc r khi có nguyên âm ngay sau." },
     ],
     check: ["Kéo dài | llll: lưỡi dính vào lợi. rrrr: lưỡi lơ lửng.", "Nhìn môi | right môi hơi tròn, light thì không.", "Dừng ở cuối ball | Đầu lưỡi phải đang chạm lợi."],

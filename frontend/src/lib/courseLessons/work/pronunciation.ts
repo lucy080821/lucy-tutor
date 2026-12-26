@@ -143,9 +143,9 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { t: "text", title: "Nhìn lưỡi và môi", body: ["Bốn nhóm âm này không có trong tiếng Việt chuẩn, nên ta hay thay bằng t, đ, s, ch hoặc gi. Soi gương là cách sửa nhanh nhất."] },
       { t: "sounds", items: [
         { ipa: "/θ/ /ð/", name: "th", mouth: "teeth", how: "Ló nhẹ đầu lưỡi giữa hai hàm răng rồi thổi hơi. think không rung cổ họng, this có rung.", examples: ["think", "three", "this"], spelling: "Luôn viết là th: month, weather." },
-        { ipa: "/ʃ/", name: "sh", mouth: "round", how: "Chu môi, thổi hơi dài như bảo người khác giữ im lặng.", examples: ["she", "shop", "wash"], spelling: "sh, và ti, ci trong station, special." },
-        { ipa: "/tʃ/", name: "ch", mouth: "round", how: "Chu môi như sh, nhưng chặn hơi lại rồi mới bật ra.", examples: ["chair", "cheap", "watch"], spelling: "ch, tch, và tu trong picture." },
-        { ipa: "/dʒ/", name: "j", mouth: "round", how: "Y như ch nhưng cổ họng rung.", examples: ["job", "joke", "large"], spelling: "j, và g trước e, i: manager." },
+        { ipa: "/ʃ/", name: "sh", mouth: "pout", how: "Chu môi, thổi hơi dài như bảo người khác giữ im lặng.", examples: ["she", "shop", "wash"], spelling: "sh, và ti, ci trong station, special." },
+        { ipa: "/tʃ/", name: "ch", mouth: "pout", how: "Chu môi như sh, nhưng chặn hơi lại rồi mới bật ra.", examples: ["chair", "cheap", "watch"], spelling: "ch, tch, và tu trong picture." },
+        { ipa: "/dʒ/", name: "j", mouth: "pout", how: "Y như ch nhưng cổ họng rung.", examples: ["job", "joke", "large"], spelling: "j, và g trước e, i: manager." },
       ] },
     ],
     [

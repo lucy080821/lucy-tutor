@@ -33,7 +33,7 @@ export const isRight = (q: Question, a: number | string | undefined) => q.accept
 export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.answer];
 
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
-export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round" | "closed" | "lip";
+export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round" | "closed" | "lip" | "pout" | "tongue-up";
 export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
 export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
