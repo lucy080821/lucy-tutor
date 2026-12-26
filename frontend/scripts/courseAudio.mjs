@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { VOICES, audioNeeded } from "./courseData.mjs";
+import { VOICES, audioNeeded, audioSrc } from "./courseData.mjs";
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 const TMP = mkdtempSync(join(tmpdir(), "course-audio-"));
@@ -31,7 +31,10 @@ async function make({ src, text, voice, turns }) {
   if (turns) {
     // Bài nghe: từng lượt nói đưa về cùng độ to, cách nhau 0,45 giây
     const files = [];
-    for (const t of turns) files.push(temp((await speak(t.text, t.voice, "eleven_turbo_v2_5")).audio_base64));
+    for (const t of turns) {
+      const own = join(PUBLIC, audioSrc(t.text, t.voice)); // câu đã có file riêng thì dùng lại, khỏi tốn ký tự
+      files.push(existsSync(own) ? own : temp((await speak(t.text, t.voice, "eleven_turbo_v2_5")).audio_base64));
+    }
     ffmpeg(...files.flatMap((f) => ["-i", f]), "-filter_complex",
       `${files.map((_, i) => `[${i}]aresample=44100,loudnorm=I=-18:TP=-2,aresample=44100,apad=pad_dur=0.45[a${i}]`).join(";")};${files.map((_, i) => `[a${i}]`).join("")}concat=n=${files.length}:v=0:a=1`,
       "-ac", "1", "-b:a", "64k", out);
@@ -46,9 +49,12 @@ async function make({ src, text, voice, turns }) {
 }
 
 const missing = audioNeeded().filter((a) => !existsSync(join(PUBLIC, a.src)));
-console.log(`Thiếu ${missing.length} file, ${missing.flatMap((a) => a.turns ?? [a]).reduce((s, t) => s + t.text.length, 0)} ký tự`);
+console.log(`Thiếu ${missing.length} file, ${missing.flatMap((a) => a.turns ?? [a]).reduce((s, t) => s + t.text.length, 0)} ký tự (tính cả câu dùng chung)`);
 if (process.argv.includes("--list")) missing.forEach((a) => console.log(a.src));
 else {
-  const queue = missing.values(); // 4 luồng lấy chung 1 hàng đợi (gói Creator cho 5 yêu cầu cùng lúc)
-  await Promise.all([1, 2, 3, 4].map(async () => { for (const a of queue) await make(a); }));
+  // Câu lẻ trước, bài nghe ghép sau. 4 luồng lấy chung 1 hàng đợi (gói Creator cho 5 yêu cầu cùng lúc)
+  for (const list of [missing.filter((a) => !a.turns), missing.filter((a) => a.turns)]) {
+    const queue = list.values();
+    await Promise.all([1, 2, 3, 4].map(async () => { for (const a of queue) await make(a); }));
+  }
 }

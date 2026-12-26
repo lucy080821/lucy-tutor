@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CourseContext, MicButton, PlayButton, playLine, PronunciationResult, stopLine, useRecorder, useStored, useTestResults } from "@/components/speaking/kit";
+import AiChat from "@/components/speaking/AiChat";
 import { COURSES } from "@/lib/speaking/courses";
 import { matchSpoken } from "@/lib/textGrading";
-import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
+import { answerText, clipSrc, isRight, plain, type Block, type Clip, type CourseLesson, type Line, type Mouth, type Passage, type Question, type Test } from "@/lib/courseLessons/types";
 import SpeakBlock, { SpeakReview } from "./SpeakBlock";
 import { FigureView } from "./Figures";
 import WordCards from "./WordCards";
@@ -55,6 +56,7 @@ export default function BlockView({ block: b, lesson, storeKey }: { block: Block
         <ul className="mt-4 space-y-4">{b.items.map((l) => <li key={l.en}><ReadLine line={l} /></li>)}</ul>
       </div>
     );
+    case "chat": return <CourseContext.Provider value={COURSES.work}><AiChat slug={lesson.slug} chat={b.chat} voice={b.voice} showVi /></CourseContext.Provider>;
     case "test": return <TestBlock b={b} storeKey={storeKey} />;
     case "review": return (
       <div className="space-y-12">
@@ -293,7 +295,7 @@ function PairWord({ word, other }: { word: Pair; other: Pair }) {
 }
 
 /** Nghe mẫu rồi đọc, so đúng từng chữ. onHeard: bài có chấm lưu lại chữ máy nghe ra. */
-function ReadLine({ line, onHeard }: { line: { en: string; vi: string }; onHeard?: (heard: string) => void }) {
+function ReadLine({ line, onHeard }: { line: Line; onHeard?: (heard: string) => void }) {
   const text = plain(line.en);
   const [r, setR] = useState<{ heard: string; n: number } | null>(null);
   const { state, error, toggle } = useRecorder((heard) => { setR((x) => ({ heard, n: (x?.n ?? 0) + 1 })); onHeard?.(heard); }, { seconds: 15 });
@@ -301,7 +303,7 @@ function ReadLine({ line, onHeard }: { line: { en: string; vi: string }; onHeard
     <div className="rounded-2xl bg-white p-5 max-w-[46em]">
       <p className="text-xl leading-relaxed"><Marked text={line.en} /></p>
       <p className="text-muted">{line.vi}</p>
-      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} /><PlayButton text={text} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
+      <div className="mt-3 flex flex-wrap gap-2"><PlayButton text={text} voice={line.voice} /><PlayButton text={text} voice={line.voice} slow /><MicButton state={state} onClick={toggle} label={r ? "Đọc lại" : "Ghi âm"} /></div>
       <div aria-live="polite">
         {error && <p className="mt-2 text-amber-800">{error}</p>}
         {r && !error && (onHeard ? <p className="mt-2 text-muted">Đã ghi lại. Nộp bài để xem điểm, hoặc đọc lại nếu chưa ưng.</p>
@@ -458,7 +460,7 @@ function Review({ test, storeKey, stepHref }: { test: Test; storeKey: string; st
           <h3 className={H3}>{test.read.length} câu đọc to</h3>
           <p className="mt-2 text-muted max-w-[42em]">Điểm tính theo số từ máy nghe ra đúng. Đây là ước lượng từ máy nhận giọng nói, không phải giám khảo chấm từng âm.</p>
           <CourseContext.Provider value={COURSES.work}>
-            <ul className="mt-4 space-y-4">{test.read.map((r) => <li key={r.en} className="rounded-2xl bg-white p-5 max-w-[50em]"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><Marked text={r.en} /></p><PlayButton text={plain(r.en)} /></div>
+            <ul className="mt-4 space-y-4">{test.read.map((r) => <li key={r.en} className="rounded-2xl bg-white p-5 max-w-[50em]"><div className="flex flex-wrap items-center justify-between gap-3"><p className="text-lg"><Marked text={r.en} /></p><PlayButton text={plain(r.en)} voice={r.voice} /></div>
               {s.heard[r.en] ? <PronunciationResult target={plain(r.en)} heard={s.heard[r.en]} strict /> : <p className="mt-2 text-muted">Bạn chưa đọc câu này.</p>}</li>)}</ul>
           </CourseContext.Provider>
         </div>

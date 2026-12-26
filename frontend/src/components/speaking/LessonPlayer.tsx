@@ -109,7 +109,7 @@ export default function LessonPlayer({ course: courseId, outline, lesson, next, 
     "dong-vai": <Roleplay lesson={lesson} showVi={showVi} />,
     "giai-lao": <Break lesson={lesson} mode={mode} />,
     "nhiem-vu": <Missions lesson={lesson} showVi={showVi} mode={mode} />,
-    "noi-voi-ai": <AiChat lesson={lesson} showVi={showVi} />,
+    "noi-voi-ai": <AiChat slug={lesson.slug} chat={lesson.chat} voice={castOf(lesson)[lesson.chat.voice]} showVi={showVi} />,
     "tro-choi": <SpeakingGame lesson={lesson} timed={!present} onDone={(r) => { if (r >= PASS_RATIO) saveDone(lesson.slug, starsFromRatio(r)); }} />,
     "ve-nha": <Homework lesson={lesson} next={next} stars={done[lesson.slug]} teacher={teacher && !present} />,
   };

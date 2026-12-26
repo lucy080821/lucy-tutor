@@ -10,10 +10,14 @@ export type BaseModule = { id: string; name: string; note: string; desc: string;
 
 const steps = (rows: [string, string, number][]): BaseStep[] => rows.map(([id, name, minutes]) => ({ id, name, minutes }));
 
+/** Phần thực hành chung, chen trước bước cuối cho đủ buổi 90 phút. Nội dung ở lib/courseLessons/work/extra-*.ts */
+const PRACTICE: [string, string, number][] = [["nghe", "Nghe hội thoại", 10], ["noi-theo", "Nói theo từng câu", 12], ["dich", "Việt sang Anh", 12], ["noi-ai", "Nói với AI", 15], ["kiem-tra", "Kiểm tra cuối buổi", 11], ["chua-bai", "Chữa bài", 5]];
+const lessonSteps = (rows: [string, string, number][]) => steps([...rows.slice(0, -1), ...PRACTICE, ...rows.slice(-1)]);
+
 export const WORK_BASE: BaseModule[] = [
   {
     id: "phat-am", name: "Phát âm", note: "Nền tảng", desc: "Sáu lỗi làm người nước ngoài phải hỏi lại nhiều nhất. Vừa đủ để nói rõ, không đi sâu từng âm.",
-    steps: steps([["khoi-dong", "Thử tai", 3], ["cach-doc", "Cách đọc", 6], ["luyen-tu", "Luyện từng từ", 8], ["doc-cau", "Đọc cả câu", 6], ["ve-nha", "Về nhà", 2]]),
+    steps: lessonSteps([["khoi-dong", "Thử tai", 3], ["cach-doc", "Cách đọc", 6], ["luyen-tu", "Luyện từng từ", 8], ["doc-cau", "Đọc cả câu", 6], ["ve-nha", "Về nhà", 2]]),
     lessons: [
       { slug: "am-cuoi", title: "Âm cuối: nói cho hết từ", goal: "Không nuốt âm cuối nữa: price khác prize, right khác ride." },
       { slug: "duoi-s-va-ed", title: "Đuôi -s và -ed", goal: "Đọc đúng ba cách của -s và ba cách của -ed để người nghe biết số nhiều và quá khứ." },
@@ -26,7 +30,7 @@ export const WORK_BASE: BaseModule[] = [
   },
   {
     id: "ngu-phap", name: "Ngữ pháp để nói", note: "Nền tảng", desc: "Tám điểm ngữ pháp dùng nhiều nhất khi trò chuyện và làm việc. Học xong làm bài tập, rồi nói thành câu của mình.",
-    steps: steps([["thu-truoc", "Thử trước", 3], ["quy-tac", "Quy tắc", 6], ["bai-tap", "Bài tập", 8], ["noi", "Nói thành câu", 4], ["dat-cau", "Tự đặt câu", 4]]),
+    steps: lessonSteps([["thu-truoc", "Thử trước", 3], ["quy-tac", "Quy tắc", 6], ["bai-tap", "Bài tập", 8], ["noi", "Nói thành câu", 4], ["dat-cau", "Tự đặt câu", 4]]),
     lessons: [
       { slug: "hien-tai-don-va-tiep-dien", title: "Việc hằng ngày và việc đang làm", goal: "Dùng đúng I work và I'm working khi nói về công việc." },
       { slug: "qua-khu-don", title: "Kể việc đã xong", goal: "Dùng quá khứ đơn để kể hôm qua, tuần trước bạn đã làm gì." },
@@ -41,7 +45,7 @@ export const WORK_BASE: BaseModule[] = [
   },
   {
     id: "tu-vung", name: "Từ vựng theo chủ đề", note: "Nền tảng", desc: "96 từ và cụm từ theo 8 chủ đề, học bằng thẻ lật. Từ nào sắp quên thì hệ thống tự đưa ra ôn lại đúng ngày.",
-    steps: steps([["on-tu", "Ôn từ cũ", 4], ["the-tu", "Học thẻ từ", 8], ["luyen-dung", "Luyện dùng", 7], ["noi", "Nói thành câu", 5], ["ve-nha", "Về nhà", 1]]),
+    steps: lessonSteps([["on-tu", "Ôn từ cũ", 4], ["the-tu", "Học thẻ từ", 8], ["luyen-dung", "Luyện dùng", 7], ["noi", "Nói thành câu", 5], ["ve-nha", "Về nhà", 1]]),
     lessons: [
       { slug: "tu-vung-cong-ty", title: "Công ty và công việc", goal: "12 từ để nói bạn làm gì, ở đâu, với ai." },
       { slug: "tu-vung-email", title: "Email và tin nhắn", goal: "12 từ để viết, gửi và nhắc việc qua email." },

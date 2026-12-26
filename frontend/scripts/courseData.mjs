@@ -14,6 +14,7 @@ export function audioNeeded() {
   const line = (text, voice = "a") => { const src = audioSrc(text, voice); all.set(src, { src, text, voice }); };
   for (const l of COURSE_LESSONS) for (const b of l.steps.flatMap((s) => s.blocks)) {
     for (const q of b.qs ?? []) if (q.say) line(q.say.text, q.say.voice);
+    if (b.t === "chat") line(b.chat.opener, b.voice);
     if (b.clip) all.set(clipSrc(b.clip), { src: clipSrc(b.clip), turns: b.clip.turns });
     if (b.t === "speak" && b.part === 3) b.items.forEach((i) => line(i.q, b.voice));
     if (b.t === "sounds") b.items.forEach((s) => s.examples.forEach((e) => line(e)));
@@ -22,7 +23,7 @@ export function audioNeeded() {
     if (b.t === "cards") b.words.forEach((w) => line(w.en));
     if (b.t === "words" && !b.tts) b.items.forEach((w) => line(w.en));
     if (b.t === "model" && b.voice) b.parts.forEach((p) => line(p.text, b.voice));
-    for (const r of [...(b.read ?? []), ...(b.t === "lines" ? b.items : [])]) line(plain(r.en));
+    for (const r of [...(b.read ?? []), ...(b.t === "lines" ? b.items : [])]) line(plain(r.en), r.voice);
   }
   for (const { clip } of PLACEMENT.LISTEN) all.set(clipSrc(clip), { src: clipSrc(clip), turns: clip.turns });
   for (const i of PLACEMENT.SPEAK) line(i.q);

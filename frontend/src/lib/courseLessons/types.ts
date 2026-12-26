@@ -1,5 +1,6 @@
 // Khung dữ liệu cho mọi buổi học của khóa mới (IELTS, phát âm). Soạn buổi mới = thêm 1 file dữ liệu theo kiểu này
 // rồi khai báo trong index.ts; giao diện ở components/courses/CourseLesson.tsx dựng theo từng loại `block`.
+import type { SpeakingLesson } from "../speaking/lessons";
 import type { Voice } from "../speaking/voices";
 
 /** Cách đánh dấu trong chuỗi tiếng Anh: {ee} = âm 1 của buổi, <i> = âm 2, [j] = âm 3, ↗ ↘ = lên, xuống giọng */
@@ -35,6 +36,8 @@ export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
 export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round" | "closed" | "lip" | "pout" | "tongue-up";
 export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
+/** Câu đọc to; `voice`: giọng đọc mẫu, mặc định "a" */
+export type Line = { en: string; vi: string; voice?: Voice };
 export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
   | { t: "text"; title?: string; body: string[] }
@@ -51,9 +54,11 @@ export type Block =
   | { t: "ipa"; title: string; intro: string; groups: { name: string; note: string; items: string[] }[] }
   /** Cặp từ chỉ khác 1 âm: nghe, đọc, máy cho biết nghe ra từ nào */
   | { t: "pairs"; title: string; intro: string; items: { en: string; ipa: string; vi: string; also?: string[] }[][] }
-  | { t: "lines"; title: string; intro: string; items: { en: string; vi: string }[] }
+  | { t: "lines"; title: string; intro: string; items: Line[] }
+  /** Nói chuyện với AI. Lời dặn cho AI ở backend/src/data/speakingScenes.json, cùng slug với buổi học */
+  | { t: "chat"; chat: SpeakingLesson["chat"]; voice: Voice }
   /** Bài có chấm: 1 trong 2 phần có thể trống. Kết quả lưu lại cho bước Chữa bài. */
-  | { t: "test"; /** Bài thi: lưu điểm vào lucy_speaking_tests với khóa này */ exam?: string; /** Tên nhóm câu nối (hơn 4 lựa chọn), mặc định là chọn tiêu đề */ match?: string; /** Chỉ nghe 1 lần */ once?: boolean; image?: { src: string; alt: string }; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: { en: string; vi: string }[] }
+  | { t: "test"; /** Bài thi: lưu điểm vào lucy_speaking_tests với khóa này */ exam?: string; /** Tên nhóm câu nối (hơn 4 lựa chọn), mặc định là chọn tiêu đề */ match?: string; /** Chỉ nghe 1 lần */ once?: boolean; image?: { src: string; alt: string }; intro: string; minutes: number; passage?: Passage; clip?: Clip; qs: Question[]; read?: Line[] }
   /** Bài mẫu tách thành phần có nhãn; `voice`: nghe được từng phần */
   | { t: "model"; title: string; intro?: string; parts: { label: string; text: string }[]; note?: string; voice?: Voice }
   /** Tự viết từng câu rồi so với câu mẫu, không chấm */

@@ -41,6 +41,16 @@ assert.equal(baseNext("thi-tu-vung"), undefined);
 const vocab = work.flatMap((l) => l.steps.flatMap((s) => s.blocks)).filter((b) => b.t === "cards" && b.mode === "learn").flatMap((b) => b.words);
 assert.equal(vocab.length, 96);
 assert.equal(new Set(vocab.map((w) => w.en.toLowerCase())).size, 96, "từ vựng bị trùng giữa các chủ đề");
+// Buổi 90 phút: có đủ phần thực hành và tình huống AI cùng slug ở backend
+const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
+for (const m of WORK_BASE) for (const { slug } of m.lessons) {
+  const l = work.find((x) => x.slug === slug), blocks = l.steps.flatMap((s) => s.blocks), chat = blocks.find((b) => b.t === "chat").chat;
+  assert.equal(l.steps.reduce((t, s) => t + s.minutes, 0), 90, slug);
+  assert.ok(scenes[slug]?.adult && scenes[slug].twist && scenes[slug].goals.length === 3 && chat.goals.length === 3, `${slug}: tình huống AI`);
+  const test = blocks.find((b) => b.t === "test"), compose = blocks.find((b) => b.title === "Nói ngay bằng tiếng Anh"), talk = blocks.find((b) => b.clip);
+  assert.deepEqual([talk.clip.turns.length, talk.qs.length, compose.items.length, test.qs.length, test.read.length], [12, 5, 10, 10, 4], slug);
+  assert.ok([...talk.clip.turns.flatMap((t) => [t.who, t.text, t.voice]), ...blocks.flatMap((b) => b.t === "lines" ? b.items.flatMap((i) => [i.en, i.vi]) : []), ...compose.items.flatMap((i) => [i.cue, i.sample])].every(Boolean), `${slug}: thiếu cột`);
+}
 for (const w of vocab) assert.ok(w.exVi && new RegExp(`\\b${w.en}\\b`, "i").test(w.ex), `${w.en}: thiếu cột hoặc câu ví dụ không có nguyên dạng của từ`);
 const taught = new Set(WORK_LESSONS.flatMap((l) => l.vocab.map((v) => v.en.toLowerCase())));
 console.log(`Từ trùng với 12 buổi tổng hợp: ${vocab.filter((w) => taught.has(w.en.toLowerCase())).map((w) => w.en).join(", ") || "không"}`);

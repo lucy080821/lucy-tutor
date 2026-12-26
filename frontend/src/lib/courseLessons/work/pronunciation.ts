@@ -2,6 +2,7 @@
 import { WORK_BASE } from "../../speaking/workBase";
 import type { CourseLesson } from "../types";
 import { ask, base, exam, hear, num } from "./build";
+import { EXTRA_1 } from "./extra-1";
 
 const PAIRS = "Nghe cả hai từ, đọc theo vài lần, rồi bấm ghi âm. Máy cho biết nó nghe ra từ nào trong cặp.";
 const CHECK = "Chọn xong hãy bấm Nghe để kiểm tra.";
@@ -53,7 +54,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "We nee{d} to finis{h} this repor{t} tonigh{t}.", vi: "Chúng ta cần làm xong báo cáo này tối nay." },
     ] }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Đọc to 5 tên phòng ban hoặc sản phẩm ở công ty bạn, bật rõ âm cuối.", "Ghi âm câu Can I talk to you about the budget, nghe lại xem đủ ba âm /k/, /t/, /t/ chưa."] }],
-  ]),
+  ], EXTRA_1["am-cuoi"]),
 
   base("duoi-s-va-ed", [
     [WARM, { t: "quiz", title: "Hiện tại hay quá khứ, một hay nhiều?", qs: num("k", [
@@ -91,7 +92,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "Our customer{s} need<ed> the report{s} on Monday.", vi: "Khách hàng của chúng tôi cần báo cáo hôm thứ Hai." },
     ] }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Kể to 5 việc bạn đã làm hôm qua, mỗi việc một động từ đuôi -ed.", "Muốn tra từ khác, mở công cụ Cách phát âm -ed, -s, -es trong menu Công cụ."] }],
-  ]),
+  ], EXTRA_1["duoi-s-va-ed"]),
 
   base("nguyen-am-de-nham", [
     [WARM, { t: "quiz", title: "Bạn nghe thấy từ nào?", qs: num("k", [
@@ -130,7 +131,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "We n{ee}d to m{ee}t the t{ea}m th<i>s w{ee}k.", vi: "Tuần này chúng ta cần gặp cả nhóm." },
     ] }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Đọc leave, live, men, man trước gương và nhìn miệng đổi hình.", "Muốn học kỹ từng âm, vào khóa Phát âm trong trang Khóa học."] }],
-  ]),
+  ], EXTRA_1["nguyen-am-de-nham"]),
 
   base("phu-am-kho", [
     [WARM, { t: "quiz", title: "Bạn nghe thấy từ nào?", qs: num("k", [
@@ -169,7 +170,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "{Th}ank you for joining us {th}is mon{th}.", vi: "Cảm ơn bạn đã tham gia cùng chúng tôi tháng này." },
     ] }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Đọc thank you mười lần trước gương, lần nào cũng phải thấy đầu lưỡi.", "Tìm 3 từ có ch và 3 từ có sh trong email công việc, đọc to từng từ."] }],
-  ]),
+  ], EXTRA_1["phu-am-kho"]),
 
   base("trong-am-tu", [
     [{ t: "text", body: ["Nghe từng từ và tìm âm tiết được đọc to, dài và cao hơn. Đó là trọng âm."] }, { t: "quiz", title: "Trọng âm rơi vào đâu?", qs: num("k", [
@@ -199,7 +200,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "We need a de{ci}sion from the {cus}tomer.", vi: "Chúng tôi cần khách hàng quyết định." },
     ] }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Tra trọng âm của chức danh, phòng ban và ngành của bạn, rồi đọc to 10 lần.", "Từ nay học từ mới thì ghi luôn âm tiết được nhấn, ví dụ inVOICE hay INvoice? Đáp án: INvoice."] }],
-  ]),
+  ], EXTRA_1["trong-am-tu"]),
 
   base("nhip-cau-va-noi-am", [
     [{ t: "text", body: ["Nghe từng câu rồi chọn. Người bản xứ nối từ và lướt từ nhỏ, nên câu quen cũng có thể nghe lạ."] }, { t: "quiz", title: "Bạn nghe thấy gì?", qs: num("k", [
@@ -231,7 +232,7 @@ export const WORK_PRONUNCIATION: CourseLesson[] = [
       { en: "It's on {Tues}day, not {Thurs}day.", vi: "Là thứ Ba, không phải thứ Năm." },
     ] }],
     [{ t: "todo", title: "Trước khi thi", items: ["Chọn một câu bạn hay nói ở chỗ làm, gạch chân từ mang ý, rồi nói lại 5 lần.", "Xem lại phần Luyện từng từ của buổi bạn thấy khó nhất, rồi vào bài thi cuối module."] }],
-  ]),
+  ], EXTRA_1["nhip-cau-va-noi-am"]),
 
   exam(WORK_BASE[0].exam, {
     minutes: 12, intro: "12 câu nghe và 6 câu đọc to. Mỗi câu đọc ghi tối đa 15 giây, máy so từng từ, thiếu âm cuối là mất điểm. Cần 70/100 để đạt, thi lại bao nhiêu lần cũng được.",

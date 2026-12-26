@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { castOf, type SpeakingLesson } from "@/lib/speaking/lessons";
+import type { SpeakingLesson } from "@/lib/speaking/lessons";
+import type { Voice } from "@/lib/speaking/voices";
 import { MicButton, PlayButton, PracticeLine, SPEAKING_API, playLine, stopLine, useCourse, useRecorder } from "./kit";
 
 type Msg = { role: "user" | "assistant"; content: string; vi?: string; better?: string; tip?: string };
 
-export default function AiChat({ lesson, showVi }: { lesson: SpeakingLesson; showVi: boolean }) {
-  const { chat, slug } = lesson;
-  const voice = castOf(lesson)[chat.voice];
+/** `slug`: tình huống ở backend/src/data/speakingScenes.json */
+export default function AiChat({ slug, chat, voice, showVi }: { slug: string; chat: SpeakingLesson["chat"]; voice: Voice; showVi: boolean }) {
   const { rescue, maxChars, privacy } = useCourse();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [goals, setGoals] = useState<number[]>([]);

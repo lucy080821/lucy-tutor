@@ -3,6 +3,7 @@ import { WORK_BASE } from "../../speaking/workBase";
 import { fill as rawFill } from "../build";
 import type { CourseLesson, Question } from "../types";
 import { ask, base, exam, num } from "./build";
+import { EXTRA_1 } from "./extra-1";
 
 const gap = (q: string, accept: string[], why: string) => rawFill("", q, accept, why);
 const row = (name: string, desc: string) => ({ name, desc });
@@ -16,7 +17,7 @@ const gram = (slug: string, title: string, g: G) => base(slug, [
   [{ t: "quiz", title: "Bài tập", intro: "Câu có chỗ trống thì gõ từ còn thiếu, dạng của động từ trong ngoặc phải tự đổi. Viết tắt hay viết đủ đều được.", qs: num("b", g.drill) }],
   [{ t: "lines", title: "Nói thành câu", intro: "Nghe, nói theo, rồi ghi âm. Nói tới khi không cần nhìn chữ.", items: g.lines }],
   [{ t: "compose", title: "Viết về chính bạn", intro: "Tự viết rồi so với câu mẫu. Sau đó đọc to câu của bạn.", items: g.write }, { t: "todo", title: "Trong hôm nay", items: [g.todo] }],
-]);
+], EXTRA_1[slug]);
 
 export const WORK_GRAMMAR: CourseLesson[] = [
   gram("hien-tai-don-va-tiep-dien", "Thường ngày hay ngay lúc này?", {

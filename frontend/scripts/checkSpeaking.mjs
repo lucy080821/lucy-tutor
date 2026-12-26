@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import { LESSON_MINUTES, RESCUE_PHRASES, SELF_MINUTES, SPEAKING_LESSONS, SPEAKING_LEVELS, SPEAKING_STEPS, audioSrc, speakingAudioTexts } from "../src/lib/speaking/lessons.ts";
 import { WORK_LESSONS, WORK_LEVELS, WORK_RESCUE, WORK_STEPS } from "../src/lib/speaking/work.ts";
+import { WORK_BASE } from "../src/lib/speaking/workBase.ts";
 import { VOICES } from "../src/lib/speaking/voices.ts";
 import { TESTS, pronunciationScore, testAudioTexts, totalScore } from "../src/lib/speaking/tests.ts";
 import { IELTS, OPENERS, buildExam, examinerOf } from "../src/lib/speaking/ielts.ts";
@@ -14,7 +15,7 @@ import { matchSpoken } from "../src/lib/textGrading.ts";
 
 const scenes = JSON.parse(fs.readFileSync(new URL("../../backend/src/data/speakingScenes.json", import.meta.url), "utf8"));
 const ALL = [...SPEAKING_LESSONS, ...WORK_LESSONS];
-assert.deepEqual(ALL.map((l) => l.slug).sort(), Object.keys(scenes).sort(), "mỗi buổi phải có tình huống AI cùng slug ở backend (slug không trùng giữa 2 khóa)");
+assert.deepEqual([...ALL, ...WORK_BASE.flatMap((m) => m.lessons)].map((l) => l.slug).sort(), Object.keys(scenes).sort(), "mỗi buổi phải có tình huống AI cùng slug ở backend (slug không trùng giữa 2 khóa)");
 for (const [L, levels, steps, adult] of [[SPEAKING_LESSONS, SPEAKING_LEVELS, SPEAKING_STEPS, false], [WORK_LESSONS, WORK_LEVELS, WORK_STEPS, true]]) {
   assert.deepEqual(steps.map((s) => s.id), SPEAKING_STEPS.map((s) => s.id));
   assert.equal(steps.reduce((t, s) => t + s.minutes, 0), LESSON_MINUTES);

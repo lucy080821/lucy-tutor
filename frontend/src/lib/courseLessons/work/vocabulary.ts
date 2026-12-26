@@ -4,6 +4,7 @@ import { WORK_BASE } from "../../speaking/workBase";
 import { fill } from "../build";
 import type { CourseLesson, Word } from "../types";
 import { ask, base, exam, hear, num } from "./build";
+import { EXTRA_2 } from "./extra-2";
 
 const words = (raw: string): Word[] => raw.trim().split("\n").map((line) => {
   const [en, ipa, vi, ex, exVi] = line.split("|").map((s) => s.trim());
@@ -138,7 +139,7 @@ export const WORK_VOCABULARY: CourseLesson[] = [
     ],
     [{ t: "lines", title: "Nói thành câu", intro: "Nghe, nói theo, rồi ghi âm. Sau đó thay thông tin thành của bạn.", items: [0, 4, 7, 9].map((i) => ({ en: list[i].ex, vi: list[i].exVi })) }],
     [{ t: "todo", title: "Trong hôm nay", items: ["Chọn 3 từ trong 12 từ và nói 3 câu về công việc thật của bạn.", "Ngày mai mở Phòng Gym Từ Vựng ở thanh bên trong trang Khóa của tôi, ôn những từ tới hạn. Mỗi ngày khoảng 5 phút."] }],
-  ])),
+  ], { ...EXTRA_2[slug], test: [...[1, 3, 5, 8, 10].map((i) => meaning(list, i)), ...[0, 2, 4, 7, 9].map((i) => blank(list[i]))] })),
   exam(WORK_BASE[2].exam, {
     minutes: 12, intro: "8 câu điền từ, 8 câu chọn từ và 4 câu nghe, trộn cả 8 chủ đề. Đúng từ 14 câu là đạt. Hết giờ vẫn nộp được, thi lại bao nhiêu lần cũng được.",
     qs: num("t", [
