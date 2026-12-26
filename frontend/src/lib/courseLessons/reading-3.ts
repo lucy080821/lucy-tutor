@@ -1,6 +1,7 @@
 // IELTS Reading, module 4 (Matching Information) và module 5 (Multiple Choice).
 import { lesson, mc, passage, rules, todo, words } from "./build";
 import type { CourseLesson } from "./types";
+import { READING_X as X } from "./reading-extra";
 
 const C = "ielts-reading";
 const AE = ["A", "B", "C", "D", "E"];
@@ -123,6 +124,9 @@ export const READING_3: CourseLesson[] = [
       "disappear | /ˌdɪsəˈpɪə/ | biến mất | Some birds disappear from cities."])],
     todo("Làm thêm trước buổi sau", "Đọc một bài báo khoa học ngắn, khoanh mọi tên người và ghi 3 chữ tóm ý cạnh mỗi tên.", "Tìm một chỗ dùng he, she hoặc they và chắc chắn bạn biết từ đó chỉ ai."),
   ]),
+
+  X["matching-nghien-cuu"],
+  X["phan-loai-nhom"],
 
   lesson(C, "sentence-endings", "Nối hai nửa câu", "Sau buổi này bạn nối nửa câu đầu với nửa câu cuối dựa vào cả nghĩa lẫn ngữ pháp, 7 câu trong 10 phút.", [
     [{
@@ -339,6 +343,9 @@ export const READING_3: CourseLesson[] = [
       "critic | /ˈkrɪtɪk/ | người chỉ trích | Some critics call it a hobby.",
       "oblige | /əˈblaɪdʒ/ | buộc phải | The rules oblige them to help.",
       "spare part | /ˌspeə ˈpɑːt/ | phụ tùng | Spare parts are no longer sold."])],
-    todo("Trước khi sang module Điền từ", "Đọc một bài báo, viết một câu bắt đầu bằng “The writer wants to …” rồi tìm hai câu trong bài làm bằng chứng.", "Đặt lại tên cho bài đó, sao cho phủ được mọi đoạn."),
+    todo("Làm thêm trước buổi sau", "Đọc một bài báo, viết một câu bắt đầu bằng “The writer wants to …” rồi tìm hai câu trong bài làm bằng chứng.", "Đặt lại tên cho bài đó, sao cho phủ được mọi đoạn."),
   ]),
+
+  X["mc-suy-luan"],
+  X["mc-tinh-gio"],
 ];

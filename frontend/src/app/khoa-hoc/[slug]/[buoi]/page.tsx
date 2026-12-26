@@ -3,17 +3,18 @@ import { notFound } from "next/navigation";
 import CourseLessonPlayer from "@/components/courses/CourseLesson";
 import LoginGate from "@/components/speaking/LoginGate";
 import { ALL_COURSES } from "@/lib/courses";
-import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
+import { COURSE_LESSONS, MODULE_TESTS, findLesson, findModuleTest, lessonHref } from "@/lib/courseLessons";
 import { pageMetadata } from "@/lib/seo";
 import { WORK_FINAL, WORK_SLUG, baseHref, basePlace } from "@/lib/speaking/workBase";
 import { WORK_LESSONS, WORK_PATH } from "@/lib/speaking/work";
 
 type Props = { params: Promise<{ slug: string; buoi: string }> };
+const ALL = [...COURSE_LESSONS, ...MODULE_TESTS];
 export const dynamicParams = false;
-export const generateStaticParams = () => COURSE_LESSONS.map((l) => ({ slug: l.course, buoi: l.slug }));
+export const generateStaticParams = () => ALL.map((l) => ({ slug: l.course, buoi: l.slug }));
 const find = async ({ params }: Props) => {
   const { slug, buoi } = await params;
-  return COURSE_LESSONS.find((l) => l.course === slug && l.slug === buoi);
+  return ALL.find((l) => l.course === slug && l.slug === buoi);
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -40,14 +41,16 @@ export default async function Page(props: Props) {
       </LoginGate>
     );
   }
-  const at = course.modules.findIndex((m) => m.lessons.includes(lesson.title));
-  const titles = course.modules.flatMap((m) => m.lessons);
-  const number = titles.indexOf(lesson.title) + 1;
-  const next = findLesson(course.slug, titles[number]);
+  // Thứ tự học: các buổi của module, bài kiểm tra cuối module, rồi module sau; hết khóa thì sang đề thi thử
+  const path = course.modules.flatMap((m, i) => [...m.lessons.map((t) => ({ at: i, l: findLesson(course.slug, t) })), { at: i, l: findModuleTest(course.slug, i + 1) }]).filter((x) => x.l);
+  const here = path.findIndex((x) => x.l === lesson), { at } = path[here], after = path[here + 1]?.l;
+  const isTest = MODULE_TESTS.includes(lesson);
+  const number = course.modules.flatMap((m) => m.lessons).indexOf(lesson.title) + 1;
   const player = (
-    <CourseLessonPlayer lesson={lesson} course={{ name: course.name, href: course.href }}
-      place={`Module ${at + 1}: ${course.modules[at].name}, buổi ${number}`} next={next && { title: next.title, href: lessonHref(next) }} />
+    <CourseLessonPlayer key={lesson.slug} lesson={lesson} course={{ name: course.name, href: course.href }}
+      place={`Module ${at + 1}: ${course.modules[at].name}${isTest ? "" : `, buổi ${number}`}`}
+      next={after ? { title: after.title, href: lessonHref(after) } : isTest ? { title: "Thi thử đủ đề", href: `${course.href}/de-thi/thi-thu` } : undefined} />
   );
-  // Module đầu ai cũng học được, từ module 2 cần tài khoản miễn phí
-  return at === 0 ? player : <LoginGate course={course.slug} what={`buổi “${lesson.title}”`} page>{player}</LoginGate>;
+  // Module đầu ai cũng học được; từ module 2 và mọi bài kiểm tra cần tài khoản miễn phí
+  return at === 0 && !isTest ? player : <LoginGate course={course.slug} what={isTest ? "bài kiểm tra cuối module" : `buổi “${lesson.title}”`} page>{player}</LoginGate>;
 }

@@ -65,9 +65,11 @@ export type Block =
   /** Bản đồ nhiều mốc năm, tọa độ trên lưới 100 × 70, phía trên là hướng bắc */
   | { t: "map"; title: string; panels: { name: string; items: MapItem[] }[] }
   /** Bài viết AI chấm (dùng /api/free-tools/writing-check, tối thiểu 50 từ) */
-  | { t: "essay"; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; /** Số liệu của hình, chỉ gửi cho AI vì AI không nhìn được hình */ facts?: string; min: number; sample: string; checklist: string[] }
+  | { t: "essay"; /** Bài kiểm tra cuối module: lưu band vào lucy_speaking_tests với khóa này */ exam?: string; intro: string; task: "IELTS_TASK2" | "IELTS_TASK1" | "GENERAL"; prompt: string; /** Số liệu của hình, chỉ gửi cho AI vì AI không nhìn được hình */ facts?: string; min: number; sample: string; checklist: string[] }
   /** IELTS Speaking Part 2 (thẻ đề, `prep` giây chuẩn bị) hoặc Part 3 (giám khảo đọc câu hỏi), AI ước tính band. `strict`: ẩn chữ, nói 1 lần */
   | { t: "speak"; part: 2 | 3; intro: string; voice: Voice; prep?: number; seconds: number; strict?: boolean; items: SpeakItem[] }
+  /** Tự nói một bài (AI góp ý), đề có `chat` thì thêm hội thoại dài và chấm điểm. Đề ở lib/speaking/talks.json */
+  | { t: "talk"; id: string }
   /** Chữa mọi bài có chấm của buổi (test, essay, speak) */
   | { t: "review" }
   /** Thẻ lật lưu vào bộ từ ôn ngắt quãng của học viên. learn = học từ mới, review = ôn từ tới hạn trong `words` */

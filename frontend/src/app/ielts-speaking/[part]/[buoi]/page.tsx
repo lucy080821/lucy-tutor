@@ -23,13 +23,13 @@ export default async function Page(props: Props) {
   const i = await find(props), lesson = OWN[i];
   if (!lesson) notFound();
   const mod = IELTS_MORE.find((m) => m.lessons.some((l) => l.slug === lesson.slug))!;
-  const after = OWN[i + 1];
-  const samePart = after?.slug.split("/")[0] === `part-${mod.part}`;
+  const sameModule = mod.lessons.some((l) => l.slug === OWN[i + 1]?.slug);
+  const test = `part-${mod.part}-${IELTS_MORE.filter((m) => m.part === mod.part).indexOf(mod) + 1}`;
   return (
     <LoginGate course="ielts-speaking" what={`buổi “${lesson.title}”`} page>
       <CourseLessonPlayer lesson={lesson} course={{ name: IELTS.name, href: IELTS.path }}
         place={`Part ${mod.part}: ${mod.name}, buổi ${mod.lessons.findIndex((l) => l.slug === lesson.slug) + 1}/${mod.lessons.length}`}
-        next={samePart ? { title: after.title, href: lessonHref(after) } : { title: `Kiểm tra Part ${mod.part}`, href: `${IELTS.path}/kiem-tra-noi/part-${mod.part}` }} />
+        next={sameModule ? { title: OWN[i + 1].title, href: lessonHref(OWN[i + 1]) } : { title: "Kiểm tra cuối module", href: `${IELTS.path}/kiem-tra-noi/${test}` }} />
     </LoginGate>
   );
 }

@@ -1,14 +1,11 @@
 // IELTS Writing, phần Task 2: 5 dạng đề. Đề và bài mẫu tự soạn, không dùng số liệu nghiên cứu bịa.
 import { compose, lesson, mc, model, rules, todo } from "./build";
-import type { Essay } from "./writing-2";
 import type { CourseLesson } from "./types";
+import { WRITING_X as X } from "./writing-extra";
+import { task2, type Essay } from "./writing-kit";
 
 const C = "ielts-writing";
 const short = (min: number, intro: string, prompt: string, sample: string, ...checklist: string[]): Essay => ({ t: "essay", task: "GENERAL", min, intro, prompt, sample, checklist });
-const task2 = (prompt: string, sample: string, ...checklist: string[]): Essay => ({
-  t: "essay", task: "IELTS_TASK2", min: 250, intro: "Viết cả bài từ dàn ý ở bước trước, 25 phút. Bài thi thật cho 40 phút, gồm cả lập dàn ý và soát lại.",
-  prompt: `${prompt}\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\nWrite at least 250 words.`, sample, checklist,
-});
 /** Buổi viết đủ bài: lập dàn ý 8 phút, viết 25 phút */
 const FULL = [2, 2, 8, 25, 2, 1];
 
@@ -69,6 +66,8 @@ export const WRITING_3: CourseLesson[] = [
     [{ t: "review" }],
     todo("Làm thêm trước buổi sau", "Viết thêm một thân bài với lý do thứ hai cho cùng đề.", "Kể 5 chuyện thật của bạn có thể dùng làm ví dụ về học, việc, sức khỏe, môi trường, công nghệ."),
   ]),
+
+  X["t2-opinion-phan-bien"],
 
   lesson(C, "t2-opinion-250-tu", "Opinion: viết đủ 250 từ", "Sau buổi này bạn có một bài Task 2 dạng ý kiến hoàn chỉnh, được chấm theo 4 tiêu chí.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Bài opinion 4 đoạn gồm gì?", ["Mở bài, lý do 1, lý do 2, kết bài", "Mở bài, 4 lý do", "Hai mở bài, hai kết bài"], 0, "Mỗi thân bài một lý do.")] }],
@@ -138,6 +137,8 @@ export const WRITING_3: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Viết nốt thân bài cho phía còn lại.", "Đọc lại bài opinion của bạn và tìm chỗ có thể thêm một câu công nhận."),
   ]),
 
+  X["t2-discussion-chuyen-doan"],
+
   lesson(C, "t2-discussion-250-tu", "Discussion: viết đủ 250 từ", "Sau buổi này bạn có một bài bàn hai quan điểm hoàn chỉnh, đủ ba việc đề yêu cầu.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Ba việc của đề Discuss both views and give your opinion là gì?", ["Phía 1, phía 2, ý mình", "Nguyên nhân, hậu quả, giải pháp", "Mở, thân, kết"], 0, "Đánh dấu từng việc khi soát bài.")] }],
     [rules("Chia chữ cho 270 từ", "Mở bài | 40 từ.", "Hai thân bài | Mỗi đoạn 90 đến 100 từ.", "Kết bài | 35 từ.")],
@@ -204,6 +205,8 @@ export const WRITING_3: CourseLesson[] = [
     [{ t: "review" }],
     todo("Làm thêm trước buổi sau", "Chọn một vấn đề ở khu bạn ở, viết 2 giải pháp mà chính bạn làm được.", "Ôn: encourage … to, invest in, ban … from."),
   ]),
+
+  X["t2-he-qua-day-chuyen"],
 
   lesson(C, "t2-problem-250-tu", "Problem and Solution: viết đủ 250 từ", "Sau buổi này bạn có một bài nguyên nhân và giải pháp hoàn chỉnh, hai phần khớp nhau.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Dạng đề này có cần nêu ý kiến đồng ý hay không đồng ý không?", ["Có", "Không, chỉ cần trả lời hai câu hỏi"], 1, "Mở bài báo trước: this essay sẽ nói nguyên nhân và cách giải quyết, bằng ý cụ thể.")] }],
@@ -273,6 +276,8 @@ export const WRITING_3: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Viết một câu cân cho mỗi loại trong bốn loại.", "Đọc lại đoạn hôm nay, gạch chân câu làm người đọc tin nhất."),
   ]),
 
+  X["t2-loi-hai-hai-mat"],
+
   lesson(C, "t2-loi-hai-250-tu", "Advantages and Disadvantages: viết đủ 250 từ", "Sau buổi này bạn có một bài lợi và hại hoàn chỉnh, có câu trả lời dứt khoát.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Đề có chữ outweigh. Mở bài phải có gì?", ["Danh sách lợi hại", "Câu trả lời bên nào nặng hơn", "Định nghĩa từ khóa"], 1, "Đây là đề ý kiến.")] }],
     [rules("Tránh lặp hai chữ advantage", "Lợi | benefit, positive effect, gain.", "Hại | drawback, risk, downside, cost.")],
@@ -339,6 +344,8 @@ export const WRITING_3: CourseLesson[] = [
     [{ t: "review" }],
     todo("Làm thêm trước buổi sau", "Lấy một bài cũ, xóa mọi từ nối đầu câu, đọc lại và chỉ thêm vào chỗ thật cần.", "Chép 5 câu có this + danh từ từ một bài đọc trong khóa Reading."),
   ]),
+
+  X["t2-two-part-ket-bai"],
 
   lesson(C, "t2-two-part-250-tu", "Two-part Question: viết đủ 250 từ", "Sau buổi này bạn đã viết đủ 5 dạng Task 2 và sẵn sàng làm bài kiểm tra cuối phần.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [mc("k1", "Mở bài dạng này cần gì?", ["Trả lời ngắn cả hai câu hỏi", "Chỉ trả lời câu đầu", "Hỏi ngược người đọc"], 0, "Người đọc biết trước hai câu trả lời.")] }],

@@ -24,7 +24,7 @@ const PARTS = [
 ];
 const faqs: Faq[] = [
   { q: "IELTS Speaking Part 1 hỏi gì?", a: "Giám khảo hỏi về bản thân bạn và vài chủ đề quen thuộc như nơi ở, công việc, sở thích, trong 4 đến 5 phút. Phần này thường mở đầu bằng chuyện học tập, công việc hoặc nơi ở, rồi chuyển sang các chủ đề khác." },
-  { q: "Part 2 và Part 3 học thế nào?", a: "Mỗi phần có 4 module, mỗi module 3 buổi 40 phút: cách làm, các bẫy hay gặp và luyện đúng thời gian thi. Part 2 chia theo loại thẻ đề (người, nơi chốn, đồ vật, trải nghiệm), Part 3 chia theo loại câu hỏi. Học xong mỗi phần có một bài kiểm tra, cuối khóa có một đề thi thử và một đề thi thật đủ 3 part." },
+  { q: "Part 2 và Part 3 học thế nào?", a: "Mỗi phần có 4 module, mỗi module 3 buổi 40 phút: cách làm, các bẫy hay gặp và luyện đúng thời gian thi. Part 2 chia theo loại thẻ đề (người, nơi chốn, đồ vật, trải nghiệm), Part 3 chia theo loại câu hỏi. Cuối mỗi module và cuối mỗi phần đều có bài kiểm tra, cuối khóa có một đề thi thử và một đề thi thật đủ 3 part." },
   { q: "Nên trả lời mỗi câu Part 1 dài bao nhiêu?", a: "Khoảng 2 đến 4 câu. Trả lời thẳng câu hỏi, thêm một lý do, rồi thêm một chi tiết hoặc ví dụ của chính bạn. Trả lời một từ thì không đủ để giám khảo đánh giá, còn nói quá dài thì giám khảo sẽ ngắt." },
   { q: "Có nên học thuộc câu mẫu không?", a: "Không. Hãy mượn cách mở rộng ý và cụm từ, rồi thay bằng chuyện của bạn. Câu trả lời học thuộc nghe đều giọng, lệch câu hỏi và dễ bị giám khảo nhận ra." },
   { q: "Band AI đưa ra có đúng với thi thật không?", a: "Đó là ước tính dựa trên bản chữ của bài nói, theo ba tiêu chí: trôi chảy và mạch lạc, vốn từ, ngữ pháp. AI không chấm phát âm, là tiêu chí thứ tư khi thi thật. Dùng band này để so các lần luyện với nhau." },

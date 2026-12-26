@@ -1,4 +1,4 @@
-// Phát âm, module 2: âm cuối và trọng âm từ
+// Phát âm, module 2 (âm cuối) và buổi đầu của module 3 (trọng âm từ, các buổi sau ở pronunciation-stress.ts)
 import { lesson, mc, todo } from "./build";
 import type { Block, CourseLesson } from "./types";
 
@@ -187,7 +187,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
     ],
   ]),
 
-  lesson("phat-am", "trong-am-tu", "Trọng âm từ", "Sau buổi này bạn biết đọc mạnh vào đâu trong một từ dài, và đọc nhẹ những âm tiết còn lại.", [
+  lesson("phat-am", "trong-am-tu", "Trọng âm từ: nghe ra âm tiết mạnh", "Sau buổi này bạn nghe ra và đọc được âm tiết mạnh trong một từ dài, và đọc nhẹ những âm tiết còn lại.", [
     [warm("Mỗi từ dài có một âm tiết nổi hơn hẳn. Đọc thầm, đoán xem là âm tiết nào, chọn rồi mới nghe."), { t: "quiz", title: "Âm tiết nào mạnh nhất?", qs: [
       BEAT("coffee", 0, "COF-fee: /ˈkɒfi/."),
       BEAT("hotel", 1, "ho-TEL: /həʊˈtel/."),
@@ -195,7 +195,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
     ] }],
     [
       { t: "text", title: "Tiếng Việt đọc đều, tiếng Anh thì không", body: ["Trong tiếng Việt, âm tiết nào cũng rõ ngang nhau. Trong tiếng Anh, một âm tiết được đọc dài hơn, to hơn và cao hơn. Các âm tiết khác bị thu nhỏ lại, nguyên âm thường biến thành /ə/.", "Nhấn sai chỗ khó hiểu hơn cả đọc sai một âm, vì người nghe nhận ra từ qua nhịp của nó."] },
-      { t: "rules", title: "Quy tắc hay dùng", items: [
+      { t: "rules", title: "Xem trước các quy tắc, mỗi buổi sau học kỹ một nhóm", items: [
         { name: "Danh từ, tính từ 2 âm tiết", desc: "Phần lớn nhấn âm tiết 1: TA-ble, MO-ney, HAP-py. Ngoại lệ hay gặp: hotel, idea, asleep." },
         { name: "Động từ 2 âm tiết", desc: "Nhiều từ nhấn âm tiết 2: be-GIN, re-LAX, de-CIDE. Nhưng O-pen, AN-swer, VI-sit nhấn âm tiết 1." },
         { name: "Đuôi -tion, -sion, -ic, -ity", desc: "Nhấn ngay trước đuôi: edu-CA-tion, de-CI-sion, fan-TAS-tic, a-BI-lity." },
@@ -241,7 +241,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
         { en: "The {hos}pital is near the {air}port.", vi: "Bệnh viện ở gần sân bay." },
         { en: "It was a fan{tas}tic ex{pe}rience.", vi: "Đó là một trải nghiệm tuyệt vời." },
       ] },
-      ...todo("Trước khi sang module 3", "Chọn 10 từ dài trong bài bạn đang học, tra dấu ˈ, rồi đọc to và vỗ tay vào âm tiết mạnh.", "Từ nay khi học từ mới, ghi luôn trọng âm bên cạnh nghĩa.", "Đọc lại 3 câu mỗi ngày của cả 4 buổi trong module này."),
+      ...todo("Trước buổi sau", "Chọn 10 từ dài trong bài bạn đang học, tra dấu ˈ, rồi đọc to và vỗ tay vào âm tiết mạnh.", "Từ nay khi học từ mới, ghi luôn trọng âm bên cạnh nghĩa.", "Mở một bài hát bạn thích, tìm 5 từ dài và chỉ ra âm tiết được ngân dài nhất."),
     ],
   ]),
 ];

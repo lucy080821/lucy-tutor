@@ -1,7 +1,7 @@
 // Kiểm tra dữ liệu buổi học của khóa mới: cd frontend && node scripts/checkCourses.mjs
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { COURSE_LESSONS, PLACEMENT, audioNeeded, isRight } from "./courseData.mjs";
+import { COURSE_LESSONS, MODULE_TESTS, PLACEMENT, audioNeeded, isRight } from "./courseData.mjs";
 
 const { OUTLINED } = await import("../src/lib/courses.ts");
 const { COURSE_EXAMS } = await import("../src/lib/courseExams/index.ts");
@@ -48,8 +48,12 @@ console.log(`Từ trùng với 12 buổi tổng hợp: ${vocab.filter((w) => tau
 const L = [1, 2, 3, 4], next = (done, started) => nextLesson(L, (x) => done.includes(x), (x) => started.includes(x));
 assert.deepEqual([next([], []), next([1], [1]), next([3], [3]), next([3, 4], [3, 4]), next(L, L)], [1, 2, 4, 1, undefined]);
 
-for (const l of COURSE_LESSONS) {
-  const id = `${l.course}/${l.slug}`, isWork = l.course === WORK_SLUG;
+// Khóa IELTS: module nào cũng có đúng 1 bài kiểm tra cuối module
+for (const c of OUTLINED.filter((x) => ["ielts-listening", "ielts-reading", "ielts-writing"].includes(x.slug)))
+  assert.deepEqual(MODULE_TESTS.filter((l) => l.course === c.slug).map((l) => l.slug), c.modules.map((_, i) => `kiem-tra-module-${i + 1}`), c.slug);
+
+for (const l of [...COURSE_LESSONS, ...MODULE_TESTS]) {
+  const id = `${l.course}/${l.slug}`, isWork = l.course === WORK_SLUG || MODULE_TESTS.includes(l);
   if (!isWork) assert.equal(l.steps.reduce((t, s) => t + s.minutes, 0), 40, id);
   if (!isWork) assert.equal(new Set(l.steps.map((s) => s.id)).size, 6, id);
   assert.ok(l.steps.every((s) => s.blocks?.length), `${id}: có bước trống`);
@@ -62,7 +66,7 @@ for (const l of COURSE_LESSONS) {
       assert.ok(!ids.has(x.id), `${at}: trùng id`); ids.add(x.id);
       if (x.accept) assert.ok(x.accept.length && x.accept.every((a) => isRight(x, a)), at);
       else assert.ok(x.options[x.answer] && new Set(x.options).size === x.options.length, at);
-      if (isWork && !x.accept) assert.ok(x.options.length <= 4, `${at}: quá 4 lựa chọn sẽ bị hiện thành dạng nối tiêu đề`);
+      if (l.course === WORK_SLUG && !x.accept) assert.ok(x.options.length <= 4, `${at}: quá 4 lựa chọn sẽ bị hiện thành dạng nối tiêu đề`);
       if (b.t === "test" && x.accept) assert.equal(x.q.split("___").length, 2, `${at}: cần đúng 1 chỗ trống`);
       if (b.t === "test" && source.length) assert.ok(x.evidence, `${at}: thiếu câu trích`);
       if (x.evidence) assert.ok(source.some((p) => p.includes(x.evidence)), `${at}: câu trích không có trong bài`);
@@ -105,5 +109,5 @@ for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample
   }
 }
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
-assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);
-console.log(`${COURSE_LESSONS.length} buổi học, ${COURSE_EXAMS.length} đề thi OK, đủ giọng đọc.`);
+if (missing.length) console.warn(`Thiếu ${missing.length} giọng đọc (trang tự đọc bằng giọng trình duyệt), chạy courseAudio.mjs:\n${missing.map((m) => m.src).join("\n")}`);
+console.log(`${COURSE_LESSONS.length} buổi học, ${MODULE_TESTS.length} bài kiểm tra module, ${COURSE_EXAMS.length} đề thi OK.`);

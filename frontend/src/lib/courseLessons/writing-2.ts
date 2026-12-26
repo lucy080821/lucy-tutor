@@ -1,20 +1,12 @@
 // IELTS Writing, phần Task 1: biểu đồ đường, biểu đồ cột/tròn/bảng, quy trình, bản đồ. Đề, số liệu và bài mẫu tự soạn.
 import { compose, lesson, mc, model, rules, todo } from "./build";
 import type { Block, CourseLesson } from "./types";
+import { WRITING_X as X } from "./writing-extra";
+import { chart, facts, short, task1 } from "./writing-kit";
 
 const C = "ielts-writing";
-export type Essay = Extract<Block, { t: "essay" }>;
-const short = (min: number, intro: string, prompt: string, facts: string, sample: string, ...checklist: string[]): Essay => ({ t: "essay", task: "GENERAL", min, intro, prompt, facts, sample, checklist });
-const task1 = (intro: string, topic: string, facts: string, sample: string, ...checklist: string[]): Essay => ({
-  t: "essay", task: "IELTS_TASK1", min: 150, intro, facts, sample, checklist,
-  prompt: `${topic}\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 150 words.`,
-});
 /** Buổi viết đủ bài: 20 phút cho bài viết như thi thật, tổng vẫn 40 */
 const FULL = [3, 4, 7, 20, 4, 2];
-type ChartB = Extract<Block, { t: "chart" }>;
-const chart = (kind: ChartB["kind"], title: string, unit: string, max: number, x: string[], ...series: [string, number[]][]): ChartB => ({ t: "chart", kind, title, unit, max, x, series: series.map(([name, values]) => ({ name, values })) });
-const facts = (b: ChartB) => `Data (${b.unit || "number"}): ${b.series.map((s) => `${s.name}: ${s.values.map((v, i) => `${v} in ${b.x[i]}`).join(", ")}`).join(". ")}.`;
-
 const COFFEE = chart("line", "Cups of coffee and tea sold per day in one café, 2016–2024", "", 400, ["2016", "2018", "2020", "2022", "2024"], ["Coffee", [180, 240, 120, 290, 360]], ["Tea", [200, 190, 90, 150, 160]]);
 const ENERGY = chart("line", "Share of electricity from four sources in one country, 1990–2020", "%", 80, ["1990", "2000", "2010", "2020"], ["Coal", [64, 52, 34, 12]], ["Gas", [18, 26, 36, 38]], ["Wind", [0, 2, 10, 32]], ["Water", [18, 20, 20, 18]]);
 const VISIT = chart("line", "Visitors to three attractions in one city, 2012–2024 (thousands)", "", 400, ["2012", "2015", "2018", "2021", "2024"], ["Museum", [320, 300, 260, 110, 210]], ["Zoo", [180, 190, 200, 160, 195]], ["Old market", [60, 120, 210, 150, 340]]);
@@ -107,6 +99,8 @@ export const WRITING_2: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Thử gom ba đường của bài hôm nay theo cách khác rồi so xem cách nào dễ đọc hơn.", "Học thuộc: overtake, peak at, remain stable, recover to."),
   ]),
 
+  X["t1-cau-xu-huong-da-dang"],
+
   lesson(C, "t1-duong-150-tu", "Biểu đồ đường: viết đủ 150 từ", "Sau buổi này bạn viết trọn một bài biểu đồ đường trong 20 phút.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [
       mc("k1", "Thứ tự nào đúng?", ["Mở bài, tổng quan, thân bài 1, thân bài 2", "Mở bài, thân bài, kết luận nêu ý kiến", "Tổng quan, thân bài, kết luận"], 0, "Task 1 không cần kết luận riêng."),
@@ -196,6 +190,8 @@ export const WRITING_2: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Lấy bảng điểm hoặc bảng giá bất kỳ, khoanh 6 ô đáng viết và nói vì sao.", "Viết lại bài hôm nay, gom Ash và Cedar thành một câu."),
   ]),
 
+  X["t1-ty-le-phan-so"],
+
   lesson(C, "t1-hai-bieu-do", "Hai biểu đồ trong một đề", "Sau buổi này bạn viết trọn một đề có hai biểu đồ và nối được chúng với nhau.", [
     [SPEND, INCOME, { t: "quiz", title: "Hai hình nói gì với nhau?", qs: [
       mc("k1", "Tỷ lệ chi cho đồ ăn giảm một nửa, còn thu nhập gấp ba. Vậy số tiền chi cho đồ ăn…", ["giảm", "tăng", "không đổi"], 1, "36% của 240 là khoảng 86, còn 18% của 720 là khoảng 130."),
@@ -275,6 +271,8 @@ export const WRITING_2: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Viết tổng quan cho quy trình tái chế giấy ở buổi trước.", "Tìm một sơ đồ vòng đời của con vật, chỉ ra chỗ chia đoạn."),
   ]),
 
+  X["t1-vong-doi"],
+
   lesson(C, "t1-quy-trinh-150-tu", "Quy trình: viết đủ 150 từ", "Sau buổi này bạn viết trọn một đề quy trình trong 20 phút mà không bị thiếu từ.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [
       mc("k1", "They ___ in the sun for one to two weeks.", ["dried", "are dried", "is drying"], 1, "Bị động, hiện tại đơn, số nhiều."),
@@ -344,6 +342,8 @@ export const WRITING_2: CourseLesson[] = [
     [{ t: "review" }],
     todo("Làm thêm trước buổi sau", "Viết lại bài theo cách chia theo bản đồ, rồi so hai bản.", "Đọc lại danh sách động từ thay đổi, đặt câu với 5 từ."),
   ]),
+
+  X["t1-mat-bang-toa-nha"],
 
   lesson(C, "t1-ban-do-150-tu", "Bản đồ: viết đủ 150 từ", "Sau buổi này bạn viết trọn một đề bản đồ trong 20 phút và sẵn sàng làm bài kiểm tra Task 1.", [
     [{ t: "quiz", title: "Nhớ lại nhanh", qs: [

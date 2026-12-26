@@ -2,6 +2,7 @@
 // Bài đọc tự viết từ các nghiên cứu, tư liệu công khai; không lấy từ đề có sẵn.
 import { lesson, mc, passage, rules, TF, todo, words, YN } from "./build";
 import type { CourseLesson } from "./types";
+import { READING_X as X } from "./reading-extra";
 
 const C = "ielts-reading";
 
@@ -125,6 +126,9 @@ export const READING_2: CourseLesson[] = [
       "in the wild | /ɪn ðə ˈwaɪld/ | trong tự nhiên | Elephants in the wild sleep less."])],
     todo("Làm thêm trước buổi sau", "Đọc lại 7 câu hỏi của bài hôm nay, đổi một từ nhỏ trong mỗi câu để đáp án thay đổi. Ví dụ đổi every night thành most nights.", "Ghi 5 cặp từ hay bị đánh tráo vào sổ: many và all, usually và always, may và will, one of và the only, more và the most."),
   ]),
+
+  X["tfng-cau-hai-y"],
+  X["tfng-viet-lai"],
 
   lesson(C, "yes-no-not-given", "Yes, No, Not Given: ý của tác giả", "Sau buổi này bạn tách được ý của tác giả với ý của người khác, và làm 8 câu trong 11 phút.", [
     [{
@@ -294,6 +298,9 @@ export const READING_2: CourseLesson[] = [
       "pollution | /pəˈluːʃn/ | ô nhiễm | Cars cause pollution."])],
     todo("Làm thêm trước buổi sau", "Với 3 tiêu đề thừa của bài hôm nay, viết ra câu trong bài đã làm bạn suýt chọn nó.", "Tự viết một tiêu đề quá hẹp và một tiêu đề quá rộng cho đoạn D."),
   ]),
+
+  X["headings-gan-giong"],
+  X["headings-doi-y"],
 
   lesson(C, "headings-tinh-gio", "Chọn tiêu đề cho 6 đoạn, tính giờ", "Sau buổi này bạn làm xong 6 đoạn trong 9 phút, theo thứ tự dễ trước, khó sau.", [
     [{

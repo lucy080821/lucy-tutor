@@ -27,8 +27,8 @@ export default function IeltsPath({ exams }: { exams: Test[] }) {
       <section aria-labelledby="part-1"><h2 id="part-1" className={H}>Part 1: 6 module, {IELTS.lessons.length} chủ đề</h2><PartOne />{row("part-1")}</section>
       {([2, 3] as const).map((part) => (
         <section key={part} aria-labelledby={`part-${part}`}>
-          <h2 id={`part-${part}`} className={H}>Part {part}: 4 module, 12 buổi</h2>
-          <More part={part} />{row(`part-${part}`)}
+          <h2 id={`part-${part}`} className={H}>Part {part}: 4 module, 12 buổi, mỗi module một bài kiểm tra</h2>
+          <More part={part} exams={exams} />{row(`part-${part}`)}
         </section>
       ))}
       <section aria-labelledby="de-du"><h2 id="de-du" className={H}>Đề đủ 3 part cuối khóa</h2>{row("thi-thu")}{row("thi-that")}</section>
@@ -36,7 +36,8 @@ export default function IeltsPath({ exams }: { exams: Test[] }) {
   );
 }
 
-function More({ part }: { part: 2 | 3 }) {
+function More({ part, exams }: { part: 2 | 3; exams: Test[] }) {
+  const [tests] = useTestResults();
   const [stepDone] = useStepProgress();
   const done = (slug: string) => STEPS.every(([id]) => stepDone(slug, id));
   return (
@@ -48,6 +49,7 @@ function More({ part }: { part: 2 | 3 }) {
           <p className="text-muted mt-1">{m.desc}</p>
           <ul className="mt-3 border-t border-line pt-3">
             {m.lessons.map((l) => <li key={l.slug}><Link href={`${IELTS.path}/${l.slug}`} className={ROW}><StepTick on={done(l.slug)} /><b className="min-w-0 flex-1 text-foreground">{l.title}</b><span className="shrink-0 text-sm text-muted">40 phút</span></Link></li>)}
+            {exams.filter((t) => t.id === `part-${part}-${i + 1}`).map((t) => { const band = tests[`ielts-test-${t.id}`]?.score; return <li key={t.id}><Link href={`${IELTS.path}/kiem-tra-noi/${t.id}`} className={ROW}><StepTick on={!!band} /><b className="min-w-0 flex-1 text-primary">{t.title}</b><span className="shrink-0 text-sm text-muted">{band ? `Band ${band.toFixed(1)}` : `${t.minutes} phút`}</span></Link></li>; })}
           </ul>
         </li>
       ))}

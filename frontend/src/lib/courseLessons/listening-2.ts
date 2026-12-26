@@ -2,6 +2,7 @@
 import type { Voice } from "../speaking/voices";
 import { fill, lesson, mc, rules, talk, todo, words } from "./build";
 import type { CourseLesson } from "./types";
+import { LISTENING_X as X } from "./listening-extra";
 
 const C = "ielts-listening";
 const say = (text: string, voice: Voice = "b") => ({ say: { text, voice } });
@@ -199,6 +200,9 @@ export const LISTENING_2: CourseLesson[] = [
     todo("Làm thêm trước buổi sau", "Nghe lại bài, ghi ra 4 chỗ người nói đổi thông tin và từ báo hiệu ở mỗi chỗ.", "Tự nói 5 câu có sửa lại, ví dụ: It's on the fifth. Sorry, the fifteenth."),
   ]),
 
+  X["s1-dia-chi-email"],
+  X["s1-dien-bang"],
+
   lesson(C, "s1-du-10-cau", "Section 1: đủ 10 câu, nghe 1 lần", "Sau buổi này bạn làm trọn một Section 1 trong điều kiện như thi: đọc trước, nghe một lần, viết đủ 10 câu.", [
     [{ t: "quiz", title: "Khởi động tai", qs: [
       mc("k1", "Nghe tên", ["Hartigan", "Hardigan", "Hartagen"], 0, "H-A-R-T-I-G-A-N.", say("My surname is Hartigan. That is H-A-R-T-I-G-A-N.", "us-m1")),
@@ -325,6 +329,9 @@ export const LISTENING_2: CourseLesson[] = [
       "calm | /kɑːm/ | bình tĩnh | Keep people calm."])],
     todo("Làm thêm trước buổi sau", "Viết 2 cách nói khác cho mỗi cụm: cheap, near the station, open late, good for families.", "Nghe lại đoạn cuối của bài và ghi 3 điều tình nguyện viên không được làm hoặc không nên làm."),
   ]),
+
+  X["s2-trac-nghiem"],
+  X["s2-lich-trinh"],
 
   lesson(C, "s2-du-10-cau", "Section 2: đủ 10 câu, nghe 1 lần", "Sau buổi này bạn làm trọn Section 2 với ba dạng câu đi liền nhau, chỉ nghe một lần.", [
     [{ t: "quiz", title: "Khởi động tai", qs: [

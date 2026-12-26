@@ -2,6 +2,7 @@
 import type { Voice } from "../speaking/voices";
 import { fill, lesson, mc, talk } from "./build";
 import type { CourseLesson } from "./types";
+import { LISTENING_X as X } from "./listening-extra";
 
 const COURSE = "ielts-listening";
 const say = (text: string, voice: Voice = "b") => ({ say: { text, voice } });
@@ -320,6 +321,8 @@ export const LISTENING: CourseLesson[] = [
       ],
     }],
     [{ t: "review" }],
-    [{ t: "todo", title: "Trước khi sang module 2", items: ["Mở lời thoại bài vừa làm, gạch 5 chỗ người nói dùng từ khác với câu hỏi.", "Với mỗi từ sau, viết một cách nói khác: expensive, start, children, broken, early.", "Làm lại bài có chấm của cả 4 buổi. Đạt 8/10 trở lên là bạn sẵn sàng."] }],
+    [{ t: "todo", title: "Làm thêm trước buổi sau", items: ["Mở lời thoại bài vừa làm, gạch 5 chỗ người nói dùng từ khác với câu hỏi.", "Với mỗi từ sau, viết một cách nói khác: expensive, start, children, broken, early.", "Làm lại bài có chấm của cả 4 buổi. Đạt 8/10 trở lên là bạn sẵn sàng."] }],
   ]),
+
+  X["nghe-noi-nuot-am"],
 ];

@@ -1,6 +1,7 @@
 // IELTS Reading, module 1, buổi 2–4 (buổi 1 ở reading-01.ts)
 import { fill, lesson, mc } from "./build";
 import type { CourseLesson } from "./types";
+import { READING_X as X } from "./reading-extra";
 
 const COURSE = "ielts-reading";
 
@@ -304,7 +305,9 @@ export const READING: CourseLesson[] = [
           { cue: "Drinking a glass of water before every meal can help people who want to lose weight.", sample: "Drinking water can help people.", note: "Chủ ngữ là cả cụm Drinking a glass of water before every meal." },
         ],
       },
-      { t: "todo", title: "Trước khi sang module 2", items: ["Chọn 5 câu dài nhất trong một bài báo tiếng Anh, gạch chân chủ ngữ và động từ chính.", "Làm lại bài có chấm của cả 4 buổi. Đạt 6/8 câu trở lên là bạn sẵn sàng."] },
+      { t: "todo", title: "Làm thêm trước buổi sau", items: ["Chọn 5 câu dài nhất trong một bài báo tiếng Anh, gạch chân chủ ngữ và động từ chính.", "Làm lại bài có chấm của cả 4 buổi. Đạt 6/8 câu trở lên là bạn sẵn sàng."] },
     ],
   ]),
+
+  X["chia-60-phut"],
 ];

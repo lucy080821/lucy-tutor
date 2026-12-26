@@ -7,8 +7,9 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { OUTLINED, lessonCount } from "@/lib/courses";
 import { ALL_EXAMS, examHref } from "@/lib/courseExams";
 import { MODE_NAME } from "@/lib/courseExams/types";
-import { COURSE_LESSONS, findLesson, lessonHref } from "@/lib/courseLessons";
-import { STEPS } from "@/lib/courseLessons/build";
+import ModuleTestRow from "@/components/courses/ModuleTestRow";
+import { COURSE_LESSONS, findLesson, findModuleTest, lessonHref } from "@/lib/courseLessons";
+import { STEPS, moduleTestId } from "@/lib/courseLessons/build";
 import { pageMetadata } from "@/lib/seo";
 
 // Đề cương các khóa học theo buổi. 3 khóa nói có trang riêng (course.href) nên không nằm ở đây.
@@ -56,7 +57,7 @@ export default async function Page({ params }: Props) {
               <summary className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <span>
                   <h4 className="ui-serif text-[1.4rem]">Module {i + 1}: {m.name}</h4>
-                  <span className="text-muted">{m.note}, {m.lessons.length} buổi</span>
+                  <span className="text-muted">{m.note}, {m.lessons.length} buổi{findModuleTest(c.slug, i + 1) && " và bài kiểm tra"}</span>
                 </span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg>
               </summary>
@@ -69,6 +70,7 @@ export default async function Page({ params }: Props) {
                   );
                 })}
               </ol>
+              {findModuleTest(c.slug, i + 1) && <ModuleTestRow id={moduleTestId(c.slug, i + 1)} href={lessonHref(findModuleTest(c.slug, i + 1)!)} band={c.slug === "ielts-writing"} />}
             </details>
             {m.part !== c.modules[i + 1]?.part && partTest(m.part) && (
               <Link href={examHref(partTest(m.part)!)} className="mt-3.5 min-h-14 rounded-2xl border border-primary px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-5 text-primary hover:bg-primary-soft">

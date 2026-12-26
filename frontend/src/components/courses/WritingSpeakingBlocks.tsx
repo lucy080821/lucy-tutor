@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { WritingResult, type Result as EssayResult } from "@/components/tools/FreeWritingChecker";
-import { PlayButton, useStored } from "@/components/speaking/kit";
+import { PlayButton, useStored, useTestResults } from "@/components/speaking/kit";
 import type { Block } from "@/lib/courseLessons/types";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -60,6 +60,7 @@ const NO_ESSAY: EssayResult | null = null;
 export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
   const [text, setText] = useStored(`${storeKey}:essay`);
   const [result, setResult] = useJson<EssayResult | null>(`${storeKey}:essay-result`, NO_ESSAY);
+  const [, saveResult] = useTestResults();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const words = countWords(text);
@@ -69,7 +70,7 @@ export function Essay({ b, storeKey }: { b: Of<"essay">; storeKey: string }) {
       const res = await fetch(`${API}/api/free-tools/writing-check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ taskType: b.task, prompt: b.facts ? `${b.prompt}\n${b.facts}` : b.prompt, essay: text }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) setError(`${data.error || "Chưa chấm được lúc này."} Bài viết vẫn được giữ trên máy này. Bạn cứ bấm Tiếp để tự đối chiếu với bài mẫu.`);
-      else setResult(data);
+      else { setResult(data); if (b.exam) saveResult(b.exam, data.overallBand, true); }
     } catch { setError("Mạng đang chập chờn. Bài viết vẫn được giữ, bấm chấm lại nhé."); }
     setBusy(false);
   };

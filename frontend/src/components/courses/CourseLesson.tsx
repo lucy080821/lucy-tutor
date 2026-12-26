@@ -66,7 +66,7 @@ export default function CourseLesson({ lesson, course, place, next }: { lesson: 
             {last
               ? allDone
                 ? <p role="status" className="font-bold text-primary">Bạn đã xong phần này. {next ? <Link href={next.href} className="underline underline-offset-4">Học tiếp: {next.title}</Link> : <Link href={course.href} className="underline underline-offset-4">Về đề cương khóa</Link>}</p>
-                : <button type="button" onClick={() => markStep(key, step.id)} className="btn-primary min-h-[46px] cursor-pointer">{lesson.steps.length === 2 ? "Xong bài thi" : "Xong buổi học"}</button>
+                : <button type="button" onClick={() => markStep(key, step.id)} className="btn-primary min-h-[46px] cursor-pointer">{lesson.steps.length <= 2 ? "Xong bài thi" : "Xong buổi học"}</button>
               : <button type="button" onClick={() => { markStep(key, step.id); go(at + 1); }} className="btn-primary min-h-[46px] cursor-pointer">Tiếp: {lesson.steps[at + 1].name}</button>}
           </div>
         </section>

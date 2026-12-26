@@ -1,13 +1,13 @@
 "use client";
 import { ALL_COURSES, type Course } from "@/lib/courses";
-import { STEPS } from "@/lib/courseLessons/build";
+import { STEPS, moduleTestId } from "@/lib/courseLessons/build";
 import { COURSES, nextLesson } from "@/lib/speaking/courses";
 import { FINAL_LEVEL, WORK_FINAL, baseHref, baseKey, type BaseModule } from "@/lib/speaking/workBase";
 import { IELTS, IELTS_MORE } from "@/lib/speaking/ielts";
 import { useChosenCourses, useSpeakingProgress, useStepProgress } from "@/components/speaking/kit";
 
 type Lesson = { key: string; title: string; href: string; level: number; steps: { id: string; name: string }[] };
-/** `tests`: khóa điểm của mọi bài kiểm tra (cuối module, cuối khóa), chỉ có ở 3 khóa nói */
+/** `tests`: khóa điểm của mọi bài kiểm tra (cuối module, cuối khóa), riêng khóa Phát âm chưa có */
 type Entry = { info: Course; lessons: Lesson[]; tests?: string[] };
 
 const NO_BASE: BaseModule[] = [];
@@ -27,7 +27,7 @@ const ENTRIES: Entry[] = ALL_COURSES.map((info) => {
     ],
   };
   const outline = info.modules.flatMap((m, level) => m.lessons.map((title) => ({ title, level })));
-  return { info, lessons: (info.slugs ?? []).map((slug, i) => ({ key: `${info.slug}/${slug}`, ...outline[i], href: `/khoa-hoc/${info.slug}/${slug}`, steps: SIX })) };
+  return { info, tests: info.slug.startsWith("ielts-") ? info.modules.map((_, i) => moduleTestId(info.slug, i + 1)) : undefined, lessons: (info.slugs ?? []).map((slug, i) => ({ key: `${info.slug}/${slug}`, ...outline[i], href: `/khoa-hoc/${info.slug}/${slug}`, steps: SIX })) };
 });
 
 /** Buổi đầu của 1 module, hoặc đề thi thử (bài kiểm tra đầu vào dùng để gợi ý chỗ bắt đầu) */

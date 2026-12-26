@@ -1,12 +1,24 @@
 // Hàm rút gọn khi soạn buổi học: 6 bước cố định, câu chọn và câu điền.
 import type { Voice } from "../speaking/voices";
-import type { Block, Clip, CourseLesson, Passage, Question, SpeakItem } from "./types";
+import type { Block, Clip, CourseLesson, Passage, Question, SpeakItem, Test } from "./types";
 
 export const STEPS = [["khoi-dong", "Khởi động", 3], ["bai-giang", "Bài giảng ngắn", 8], ["luyen-tung-buoc", "Luyện từng bước", 12], ["lam-bai", "Làm bài có chấm", 12], ["chua-bai", "Chữa bài", 3], ["bai-ve-nha", "Bài về nhà", 2]] as const;
 type Six = [Block[], Block[], Block[], Block[], Block[], Block[]];
 /** `minutes`: đổi số phút 6 bước khi cần, tổng vẫn 40 */
 export const lesson = (course: string, slug: string, title: string, goal: string, blocks: Six, minutes?: number[]): CourseLesson =>
   ({ course, slug, title, goal, steps: STEPS.map(([id, name, m], i) => ({ id, name, minutes: minutes?.[i] ?? m, blocks: blocks[i] })) });
+
+/** Bài kiểm tra cuối module: 1 bài có chấm rồi chữa bài. Điểm lưu ở lucy_speaking_tests, khóa "<khóa>-m<số module>" */
+export const moduleTestId = (course: string, n: number) => `${course}-m${n}`;
+export const moduleTestSlug = (n: number) => `kiem-tra-module-${n}`;
+type Essay = Extract<Block, { t: "essay" }>;
+export const moduleTest = (course: string, n: number, goal: string, minutes: number, block: Omit<Test, "exam" | "minutes"> | Omit<Essay, "exam">, before: Block[] = []): CourseLesson => ({
+  course, slug: moduleTestSlug(n), title: `Kiểm tra cuối module ${n}`, goal,
+  steps: [
+    { id: "lam-bai", name: "Làm bài", minutes, blocks: [...before, block.t === "test" ? { ...block, minutes, exam: moduleTestId(course, n) } : { ...block, exam: moduleTestId(course, n) }] },
+    { id: "chua-bai", name: "Chữa bài", minutes: 5, blocks: [{ t: "review" }] },
+  ],
+});
 
 type Extra = Pick<Question, "evidence" | "say">;
 export const mc = (id: string, q: string, options: string[], answer: number, why: string, x: Extra = {}): Question => ({ id, q, options, answer, why, ...x });

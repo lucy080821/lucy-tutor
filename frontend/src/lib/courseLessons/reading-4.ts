@@ -1,6 +1,7 @@
 // IELTS Reading, module 6 (Điền từ) và module 7 (Trả lời ngắn và sơ đồ).
 import { fill, lesson, mc, passage, rules, todo, words } from "./build";
 import type { CourseLesson } from "./types";
+import { READING_X as X } from "./reading-extra";
 
 const C = "ielts-reading";
 const BANK = ["A  owners", "B  weight", "C  soap", "D  heat", "E  height", "F  speed", "G  paint"];
@@ -121,6 +122,9 @@ export const READING_4: CourseLesson[] = [
       "object | /əbˈdʒekt/ | phản đối | Local people objected to the plan."])],
     todo("Làm thêm trước buổi sau", "Viết đoạn tóm tắt 50 từ cho một bài báo bạn vừa đọc, rồi xóa 5 từ quan trọng.", "Tìm một từ cùng nghĩa cho mỗi từ đã xóa. Bạn vừa tự làm ra một danh sách từ như đề thi."),
   ]),
+
+  X["dien-tu-khong-trung-chu"],
+  X["dien-tu-dung-ngu-phap"],
 
   lesson(C, "hoan-thanh-ghi-chu", "Hoàn thành ghi chú, tính giờ", "Sau buổi này bạn làm 8 câu ghi chú trong 9 phút nhờ đi theo các đề mục.", [
     [{
@@ -292,6 +296,9 @@ export const READING_4: CourseLesson[] = [
       "brittle | /ˈbrɪtl/ | giòn | Heat makes the shells brittle."])],
     todo("Làm thêm trước buổi sau", "Tìm công thức nấu ăn bằng tiếng Anh, vẽ lại thành chuỗi mũi tên, mỗi bước không quá 4 từ.", "Làm bảng so sánh 3 loại đồ uống với 3 cột: Name, Made from, Served."),
   ]),
+
+  X["tra-loi-ten-so-nam"],
+  X["luu-do-cac-buoc"],
 
   lesson(C, "ghi-nhan-so-do", "Ghi nhãn sơ đồ, tính giờ", "Sau buổi này bạn ghi được nhãn cho sơ đồ của một thiết bị, dựa vào vị trí và đường đi, trong 9 phút.", [
     [{

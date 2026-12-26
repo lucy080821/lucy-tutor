@@ -1,6 +1,7 @@
 // IELTS Writing, module 1. Bài viết chấm bằng /api/free-tools/writing-check (đề ≤600 ký tự, bài ≥50 từ).
 import { lesson, mc } from "./build";
 import type { CourseLesson } from "./types";
+import { WRITING_X as X } from "./writing-extra";
 
 const COURSE = "ielts-writing";
 const QUICK = "Phần 1 trong 2 phần: 5 câu chọn nhanh. Nộp xong, kéo xuống làm phần viết bên dưới.";
@@ -268,6 +269,7 @@ export const WRITING: CourseLesson[] = [
       },
     ],
     [{ t: "review" }],
-    [{ t: "todo", title: "Trước khi sang module 2", items: ["Viết nốt thân bài 2 và kết bài theo dàn ý của bạn, đủ 250 từ.", "Dán cả bài vào công cụ Chấm Writing miễn phí, chọn IELTS Task 2, để biết band ước tính.", "Lập dàn ý 5 phút cho 2 đề khác, không cần viết bài."] }],
+    [{ t: "todo", title: "Làm thêm trước buổi sau", items: ["Viết nốt thân bài 2 và kết bài theo dàn ý của bạn, đủ 250 từ.", "Dán cả bài vào công cụ Chấm Writing miễn phí, chọn IELTS Task 2, để biết band ước tính.", "Lập dàn ý 5 phút cho 2 đề khác, không cần viết bài."] }],
   ]),
+  X["viet-lai-de-bai"],
 ];
