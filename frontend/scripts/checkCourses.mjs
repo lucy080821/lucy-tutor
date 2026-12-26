@@ -44,13 +44,26 @@ assert.equal(new Set(vocab.map((w) => w.en.toLowerCase())).size, 96, "từ vựn
 for (const w of vocab) assert.ok(w.exVi && new RegExp(`\\b${w.en}\\b`, "i").test(w.ex), `${w.en}: thiếu cột hoặc câu ví dụ không có nguyên dạng của từ`);
 const taught = new Set(WORK_LESSONS.flatMap((l) => l.vocab.map((v) => v.en.toLowerCase())));
 console.log(`Từ trùng với 12 buổi tổng hợp: ${vocab.filter((w) => taught.has(w.en.toLowerCase())).map((w) => w.en).join(", ") || "không"}`);
+// Khóa Phát âm: 44 âm đều có thẻ dạy ở module 2–5, câu nghe chứa đúng đáp án
+{
+  const own = COURSE_LESSONS.filter((l) => l.course === "phat-am"), blocksOf = (l) => l.steps.flatMap((s) => s.blocks);
+  const chart = own.slice(0, 10).flatMap(blocksOf).filter((b) => b.t === "ipa").flatMap((b) => b.groups.flatMap((g) => g.items.map((i) => i.split("|")[0])));
+  const learnt = own.slice(10, 36).flatMap(blocksOf).filter((b) => b.t === "sounds").flatMap((b) => b.items.map((s) => s.ipa.replaceAll("/", "")));
+  assert.equal(new Set(chart).size, 44);
+  assert.deepEqual([...learnt].sort(), [...new Set(chart)].sort());
+  for (const l of own.slice(0, 36)) for (const x of blocksOf(l).flatMap((b) => b.qs ?? [])) if (x.q === "Bạn nghe thấy từ nào?") {
+    const has = (o) => new RegExp(`\\b${o}\\b`, "i").test(x.say.text);
+    assert.ok(has(x.options[x.answer]) && !x.options.some((o, i) => i !== x.answer && has(o)), `${l.slug} câu ${x.id}: ${x.say.text}`);
+  }
+}
 // Học tiếp: người học dở phần sau không bị kéo về đầu
 const L = [1, 2, 3, 4], next = (done, started) => nextLesson(L, (x) => done.includes(x), (x) => started.includes(x));
 assert.deepEqual([next([], []), next([1], [1]), next([3], [3]), next([3, 4], [3, 4]), next(L, L)], [1, 2, 4, 1, undefined]);
 
 for (const l of COURSE_LESSONS) {
   const id = `${l.course}/${l.slug}`, isWork = l.course === WORK_SLUG;
-  if (!isWork) assert.equal(l.steps.reduce((t, s) => t + s.minutes, 0), 40, id);
+  const minutes = l.steps.reduce((t, s) => t + s.minutes, 0), intro = l.course === "phat-am" && COURSE_LESSONS.filter((x) => x.course === l.course).indexOf(l) < 10;
+  if (!isWork) assert.ok(intro ? minutes >= 15 && minutes <= 25 : minutes === 40, `${id}: ${minutes} phút`); // module 1 Phát âm cố ý ngắn
   if (!isWork) assert.equal(new Set(l.steps.map((s) => s.id)).size, 6, id);
   assert.ok(l.steps.every((s) => s.blocks?.length), `${id}: có bước trống`);
   const ids = new Set();

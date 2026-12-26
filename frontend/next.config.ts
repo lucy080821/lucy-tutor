@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
         destination: "/blog/danh-muc/:category",
         permanent: true,
       },
+      // Buổi cũ đã tách thành 2 buổi khi khóa Phát âm dạy đủ 44 âm
+      { source: "/khoa-hoc/phat-am/she-cheap-job", destination: "/khoa-hoc/phat-am/cheap-va-job", permanent: true },
     ];
   },
 };

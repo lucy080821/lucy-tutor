@@ -1,4 +1,4 @@
-// Phát âm, module 3: nói liền mạch cả câu
+// Phát âm, module 7: nói liền mạch cả câu
 import { fill, lesson, mc, todo } from "./build";
 import type { Block, CourseLesson } from "./types";
 
@@ -65,7 +65,7 @@ export const PRONUNCIATION_3: CourseLesson[] = [
         { en: "{Where} did you {put} my {phone}?", vi: "Bạn để điện thoại của tôi ở đâu?" },
         { en: "I'm {looking} for a {quiet} {place} to {work}.", vi: "Tôi đang tìm một chỗ yên tĩnh để làm việc." },
       ] },
-      ...todo("Trước buổi 11", "Chọn một đoạn 5 câu, gạch chân từ mang nghĩa rồi đọc to, gõ nhịp vào từ đó.", "Nói câu I ordered tea ba lần, mỗi lần nhấn một từ khác nhau.", "Dùng điện thoại ghi lại giọng mình, nghe xem có phân biệt được từ mạnh và từ nhẹ không."),
+      ...todo("Trước buổi sau", "Chọn một đoạn 5 câu, gạch chân từ mang nghĩa rồi đọc to, gõ nhịp vào từ đó.", "Nói câu I ordered tea ba lần, mỗi lần nhấn một từ khác nhau.", "Dùng điện thoại ghi lại giọng mình, nghe xem có phân biệt được từ mạnh và từ nhẹ không."),
     ],
   ]),
 
@@ -85,7 +85,7 @@ export const PRONUNCIATION_3: CourseLesson[] = [
       { t: "rules", title: "Lưu ý", items: [
         { name: "Nhìn âm, không nhìn chữ", desc: "an hour nối được vì chữ h không đọc. a university không nối kiểu này vì từ sau bắt đầu bằng âm /j/." },
         { name: "Âm r trong giọng Anh", desc: "Bình thường r cuối từ không đọc, nhưng trước nguyên âm thì hiện ra: far away nghe như fa-raway." },
-        { name: "Âm cuối phải có trước đã", desc: "Nếu bạn nuốt âm cuối thì không có gì để nối. Xem lại buổi 6 nếu cần." },
+        { name: "Âm cuối phải có trước đã", desc: "Nếu bạn nuốt âm cuối thì không có gì để nối. Xem lại buổi Âm cuối nếu cần." },
       ] },
     ],
     [
@@ -123,7 +123,7 @@ export const PRONUNCIATION_3: CourseLesson[] = [
         { en: "Wa{ke u}p, i{t's e}ight o'clock.", vi: "Dậy đi, tám giờ rồi." },
         { en: "Ta{ke o}{ff y}our shoes, please.", vi: "Làm ơn cởi giày ra." },
       ] },
-      ...todo("Trước buổi 12", "Chép 3 câu trên ra giấy, vẽ cung nối giữa các từ rồi đọc theo cung.", "Mở một đoạn hội thoại bạn có lời thoại, tìm 5 chỗ người nói nối âm.", "Học mới động từ như pick up, turn off thì đọc cả cụm một hơi."),
+      ...todo("Trước buổi sau", "Chép 3 câu trên ra giấy, vẽ cung nối giữa các từ rồi đọc theo cung.", "Mở một đoạn hội thoại bạn có lời thoại, tìm 5 chỗ người nói nối âm.", "Học mới động từ như pick up, turn off thì đọc cả cụm một hơi."),
     ],
   ]),
 
@@ -182,7 +182,7 @@ export const PRONUNCIATION_3: CourseLesson[] = [
         { en: "I <can> {cook}, but I {can't} {bake}.", vi: "Tôi biết nấu ăn nhưng không biết làm bánh." },
         { en: "{Lots} <of> {people} {live} <and> {work} here.", vi: "Rất nhiều người sống và làm việc ở đây." },
       ] },
-      ...todo("Trước buổi 13", "Nói 5 việc bạn làm được và 5 việc bạn không làm được, đổi giữa can và can't.", "Nghe một đoạn hội thoại ngắn, đếm số lần có từ to, of, and. Để ý chúng nhẹ tới mức nào.", "Đọc lại 3 câu của buổi Nối âm, lần này đọc nhẹ các từ nhỏ."),
+      ...todo("Trước buổi sau", "Nói 5 việc bạn làm được và 5 việc bạn không làm được, đổi giữa can và can't.", "Nghe một đoạn hội thoại ngắn, đếm số lần có từ to, of, and. Để ý chúng nhẹ tới mức nào.", "Đọc lại 3 câu của buổi Nối âm, lần này đọc nhẹ các từ nhỏ."),
     ],
   ]),
 

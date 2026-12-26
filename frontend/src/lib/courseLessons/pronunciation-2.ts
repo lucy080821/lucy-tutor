@@ -1,4 +1,4 @@
-// Phát âm, module 2: âm cuối và trọng âm từ
+// Phát âm, module 6: âm cuối và trọng âm từ
 import { lesson, mc, todo } from "./build";
 import type { Block, CourseLesson } from "./types";
 
@@ -67,7 +67,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
         { en: "The foo<d> was goo<d> an<d> chea{p}.", vi: "Đồ ăn ngon và rẻ." },
         { en: "Goo<d> nigh{t}, slee{p} well.", vi: "Chúc ngủ ngon." },
       ] },
-      ...todo("Trước buổi 7", "Đọc 3 câu trên, giơ tay trước miệng. Âm /p/, /t/, /k/ phải có chút gió.", "Tìm 5 từ kết thúc bằng d và 5 từ kết thúc bằng t trong bài bạn đang học, đọc to từng cặp.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."),
+      ...todo("Trước buổi sau", "Đọc 3 câu trên, giơ tay trước miệng. Âm /p/, /t/, /k/ phải có chút gió.", "Tìm 5 từ kết thúc bằng d và 5 từ kết thúc bằng t trong bài bạn đang học, đọc to từng cặp.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."),
     ],
   ]),
 
@@ -125,7 +125,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
         { en: "My friend<s> live in big citie<s>.", vi: "Bạn tôi sống ở các thành phố lớn." },
         { en: "He watch[es] two match[es] every week.", vi: "Tuần nào anh ấy cũng xem hai trận đấu." },
       ] },
-      ...todo("Trước buổi 8", "Nhìn quanh phòng, đếm to 10 món đồ ở số nhiều: two chairs, three books.", "Kể 5 việc một người trong nhà làm mỗi ngày, bắt đầu bằng She hoặc He. Đừng quên đuôi -s.", "Muốn tra thêm từ, dùng công cụ Cách phát âm đuôi -ed, -s/-es trong menu Công cụ."),
+      ...todo("Trước buổi sau", "Nhìn quanh phòng, đếm to 10 món đồ ở số nhiều: two chairs, three books.", "Kể 5 việc một người trong nhà làm mỗi ngày, bắt đầu bằng She hoặc He. Đừng quên đuôi -s.", "Muốn tra thêm từ, dùng công cụ Cách phát âm đuôi -ed, -s/-es trong menu Công cụ."),
     ],
   ]),
 
@@ -183,7 +183,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
         { en: "We stay<ed> at home and listen<ed> to music.", vi: "Chúng tôi ở nhà và nghe nhạc." },
         { en: "The film start[ed] at eight and end[ed] at ten.", vi: "Phim bắt đầu lúc tám giờ và hết lúc mười giờ." },
       ] },
-      ...todo("Trước buổi 9", "Kể to 5 việc bạn làm hôm qua bằng động từ có đuôi -ed: I cooked, I called…", "Với mỗi động từ, nói xem đuôi đọc /t/, /d/ hay /ɪd/.", "Đếm âm tiết khi đọc walked, watched, stopped. Từ nào cũng chỉ có một."),
+      ...todo("Trước buổi sau", "Kể to 5 việc bạn làm hôm qua bằng động từ có đuôi -ed: I cooked, I called…", "Với mỗi động từ, nói xem đuôi đọc /t/, /d/ hay /ɪd/.", "Đếm âm tiết khi đọc walked, watched, stopped. Từ nào cũng chỉ có một."),
     ],
   ]),
 
@@ -241,7 +241,7 @@ export const PRONUNCIATION_2: CourseLesson[] = [
         { en: "The {hos}pital is near the {air}port.", vi: "Bệnh viện ở gần sân bay." },
         { en: "It was a fan{tas}tic ex{pe}rience.", vi: "Đó là một trải nghiệm tuyệt vời." },
       ] },
-      ...todo("Trước khi sang module 3", "Chọn 10 từ dài trong bài bạn đang học, tra dấu ˈ, rồi đọc to và vỗ tay vào âm tiết mạnh.", "Từ nay khi học từ mới, ghi luôn trọng âm bên cạnh nghĩa.", "Đọc lại 3 câu mỗi ngày của cả 4 buổi trong module này."),
+      ...todo("Trước khi sang module 7", "Chọn 10 từ dài trong bài bạn đang học, tra dấu ˈ, rồi đọc to và vỗ tay vào âm tiết mạnh.", "Từ nay khi học từ mới, ghi luôn trọng âm bên cạnh nghĩa.", "Đọc lại 3 câu mỗi ngày của cả 4 buổi trong module này."),
     ],
   ]),
 ];

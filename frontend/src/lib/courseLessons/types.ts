@@ -33,7 +33,7 @@ export const isRight = (q: Question, a: number | string | undefined) => q.accept
 export const answerText = (q: Question) => q.accept ? q.accept[0] : q.options[q.answer];
 
 export type Passage = { title: string; paras: { label?: string; text: string }[] };
-export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round";
+export type Mouth = "wide" | "relaxed" | "mid" | "open" | "teeth" | "round" | "closed" | "lip";
 export type MapItem = [kind: "road" | "water" | "green" | "building", x: number, y: number, w: number, h: number, label?: string];
 export type SpeakItem = { q: string; vi: string; /** Các ý gợi ý trên thẻ Part 2 */ points?: string[]; sample: string };
 export type Block =
@@ -46,7 +46,7 @@ export type Block =
   /** Bấm vào câu chứa ý chính */
   | { t: "pick"; title: string; items: { id: string; sentences: string[]; answer: number; why: string }[] }
   | { t: "quiz"; title: string; intro?: string; passage?: Passage; clip?: Clip; qs: Question[] }
-  | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: Mouth; examples: string[]; spelling: string }[] }
+  | { t: "sounds"; items: { ipa: string; name: string; how: string; mouth: Mouth; /** Nguyên âm đôi: hình miệng lúc kết thúc */ to?: Mouth; examples: string[]; spelling: string }[] }
   /** Bảng IPA bấm nghe, mỗi ô "ký hiệu|từ có {chỗ mang âm}|nghĩa" */
   | { t: "ipa"; title: string; intro: string; groups: { name: string; note: string; items: string[] }[] }
   /** Cặp từ chỉ khác 1 âm: nghe, đọc, máy cho biết nghe ra từ nào */

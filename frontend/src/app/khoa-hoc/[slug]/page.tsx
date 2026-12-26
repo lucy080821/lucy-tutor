@@ -37,6 +37,7 @@ export default async function Page({ params }: Props) {
   // Bài kiểm tra cuối phần: "Task 1" ↔ task-1
   const partTest = (part?: string) => own.find((e) => part && e.mode === part.toLowerCase().replace(" ", "-"));
   const have = c.slugs?.length ?? 0;
+  const full = STEPS.reduce((t, [, , m]) => t + m, 0), first = trial?.steps.reduce((t, s) => t + s.minutes, 0) ?? full;
   const starts = c.modules.map((_, i) => c.modules.slice(0, i).reduce((n, m) => n + m.lessons.length, 1));
   return (
     <div className="bg-background">
@@ -93,7 +94,8 @@ export default async function Page({ params }: Props) {
           )}
         </section>
         <aside aria-labelledby="mot-buoi" className="lg:sticky lg:top-24">
-          <h2 id="mot-buoi" className="ui-serif text-3xl">Một buổi học {STEPS.reduce((t, [, , m]) => t + m, 0)} phút</h2>
+          <h2 id="mot-buoi" className="ui-serif text-3xl">Một buổi học {full} phút</h2>
+          {first < full && <p className="mt-2 text-muted">Module 1 ngắn hơn, khoảng {first} phút một buổi.</p>}
           <ul className="mt-4 space-y-3">
             {STEPS.map(([, name, minutes]) => (
               <li key={name} className="grid grid-cols-[5.2em_1fr] items-center gap-3">

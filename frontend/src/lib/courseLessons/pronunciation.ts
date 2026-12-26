@@ -1,4 +1,4 @@
-// Phát âm, module 1, buổi 3–5 (buổi 2 ở pronunciation-01.ts)
+// Phát âm: buổi /e æ/ (module 2) và /θ ð/ (module 4)
 import { lesson, mc } from "./build";
 import type { CourseLesson } from "./types";
 
@@ -7,13 +7,11 @@ const hear = (id: string, text: string, options: [string, string], answer: 0 | 1
 const spell = (labels: string[]) => (word: string, answer: number, why: string) => mc(`s-${word}`, word, labels, answer, why, { say: { text: word, voice: "a" } });
 const E_A = spell(["/e/ như bed", "/æ/ như bad"]);
 const TH = spell(["/θ/ như think", "/ð/ như this"]);
-const SH = spell(["/ʃ/ như she", "/tʃ/ như cheap", "/dʒ/ như job"]);
 const WARM = { t: "text" as const, body: ["Nghe từng từ rồi chọn. Sai cũng không sao, cuối buổi bạn quay lại đây nghe thêm lần nữa."] };
 const PAIRS = "Nghe cả hai từ, đọc theo vài lần, rồi bấm ghi âm. Máy cho biết nó nghe ra từ nào trong cặp.";
 const TEST = "6 câu nghe bằng giọng nam và 4 câu đọc to. Phần đọc ghi tối đa 15 giây mỗi câu, máy so từng từ.";
 
-export const PRONUNCIATION: CourseLesson[] = [
-  lesson(COURSE, "bed-va-bad", "/e/ và /æ/: bed, bad", "Sau buổi này bạn nghe ra và đọc khác nhau được men với man, pen với pan.", [
+export const BED_BAD: CourseLesson = lesson(COURSE, "bed-va-bad", "/e/ và /æ/: bed, bad", "Sau buổi này bạn nghe ra và đọc khác nhau được men với man, pen với pan.", [
     [WARM, {
       t: "quiz", title: "Bạn nghe thấy từ nào?", qs: [
         hear("k1", "bad", ["bed", "bad"], 1, "Miệng mở rộng: bad là tệ.", "a"),
@@ -78,11 +76,11 @@ export const PRONUNCIATION: CourseLesson[] = [
         { en: "S{e}nd me the m<a>p, please.", vi: "Gửi tôi bản đồ nhé." },
         { en: "{E}very S<a>turday I m{e}t my fri{e}nds.", vi: "Thứ Bảy nào tôi cũng gặp bạn bè." },
       ] },
-      { t: "todo", title: "Trước buổi 4", items: ["Đọc 3 câu trên với một tay đặt dưới cằm.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4.", "Tìm 5 từ có a giữa hai phụ âm trong bài bạn đang học và đọc to."] },
+      { t: "todo", title: "Trước buổi sau", items: ["Đọc 3 câu trên với một tay đặt dưới cằm.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4.", "Tìm 5 từ có a giữa hai phụ âm trong bài bạn đang học và đọc to."] },
     ],
-  ]),
+  ]);
 
-  lesson(COURSE, "think-va-this", "/θ/ và /ð/: think, this", "Sau buổi này bạn đặt lưỡi đúng chỗ cho hai âm th, không đọc thành t, đ hay s.", [
+export const THINK_THIS: CourseLesson = lesson(COURSE, "think-va-this", "/θ/ và /ð/: think, this", "Sau buổi này bạn đặt lưỡi đúng chỗ cho hai âm th, không đọc thành t, đ hay s.", [
     [WARM, {
       t: "quiz", title: "Bạn nghe thấy từ nào?", qs: [
         hear("k1", "three", ["three", "tree"], 0, "Có hơi thổi qua lưỡi: three là số ba.", "a"),
@@ -147,77 +145,6 @@ export const PRONUNCIATION: CourseLesson[] = [
         { en: "<Th>ose coats are {th}ick and warm.", vi: "Những chiếc áo khoác đó dày và ấm." },
         { en: "Bo{th} of <th>em {th}ought about it.", vi: "Cả hai người họ đều đã nghĩ về việc đó." },
       ] },
-      { t: "todo", title: "Trước buổi 5", items: ["Đọc 3 câu trên trước gương. Chỗ nào có th cũng phải nhìn thấy đầu lưỡi.", "Đếm to từ thirty tới thirty-nine, mỗi ngày một lần.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."] },
+      { t: "todo", title: "Trước buổi sau", items: ["Đọc 3 câu trên trước gương. Chỗ nào có th cũng phải nhìn thấy đầu lưỡi.", "Đếm to từ thirty tới thirty-nine, mỗi ngày một lần.", "Nghe lại 4 từ ở phần Khởi động. Lần này phải đúng cả 4."] },
     ],
-  ]),
-
-  lesson(COURSE, "she-cheap-job", "/ʃ/, /tʃ/, /dʒ/: she, cheap, job", "Sau buổi này bạn phân biệt được ba âm cần chu môi, và không còn lẫn shoes với choose, joke với choke.", [
-    [WARM, {
-      t: "quiz", title: "Bạn nghe thấy từ nào?", qs: [
-        hear("k1", "choose", ["shoes", "choose"], 1, "Có tiếng bật ở đầu: choose là chọn.", "a"),
-        hear("k2", "wash", ["wash", "watch"], 0, "Hơi ra đều ở cuối: wash là rửa.", "a"),
-        hear("k3", "joke", ["choke", "joke"], 1, "Cổ họng rung: joke là câu đùa.", "a"),
-        hear("k4", "cheap", ["cheap", "jeep"], 0, "Không rung: cheap là rẻ.", "a"),
-      ],
-    }],
-    [
-      { t: "text", title: "Ba âm, một hình môi", body: ["Cả ba âm đều cần chu môi về phía trước. Người Việt hay bỏ qua bước này nên she nghe thành si, cheap nghe thành chíp.", "Khác nhau ở hai điểm: có chặn hơi rồi bật ra không, và cổ họng có rung không."] },
-      {
-        t: "sounds", items: [
-          { ipa: "/ʃ/", name: "Hơi ra đều", mouth: "round", how: "Chu môi và thổi như khi bảo người khác im lặng: suỵt. Kéo dài được bao lâu cũng được.", examples: ["she", "shop", "fish"], spelling: "Hay viết là sh. Có khi là ti, ci, ch: station, special, machine." },
-          { ipa: "/tʃ/", name: "Chặn rồi bật", mouth: "round", how: "Chạm đầu lưỡi vào lợi trên để chặn hơi, rồi bật ra thành suỵt thật ngắn. Môi vẫn chu. Cổ họng không rung.", examples: ["cheap", "chair", "watch"], spelling: "Hay viết là ch, tch: chair, kitchen. Có khi là ture: picture." },
-          { ipa: "/dʒ/", name: "Chặn, bật và rung", mouth: "round", how: "Làm y như âm giữa nhưng cho cổ họng rung. Đừng đọc thành d hay gi của tiếng Việt.", examples: ["job", "jam", "bridge"], spelling: "Hay viết là j, dge. Có khi là g trước e, i, y: large, giant." },
-        ],
-      },
-      { t: "rules", title: "Tự kiểm tra trong 10 giây", items: [
-        { name: "Giơ tay trước miệng", desc: "she: gió nhẹ và đều. cheap: một luồng gió bật mạnh." },
-        { name: "Đặt tay lên cổ", desc: "cheap rồi jeep. Chỉ jeep mới rung ngay từ đầu." },
-        { name: "Nhìn môi", desc: "Đọc cả ba từ, môi phải chu ra trước. Nếu môi nằm yên là chưa đúng." },
-      ] },
-    ],
-    [
-      {
-        t: "pairs", title: "Nghe từng cặp rồi đọc", intro: PAIRS, items: [
-          [{ en: "shoes", ipa: "/ʃuːz/", vi: "đôi giày" }, { en: "choose", ipa: "/tʃuːz/", vi: "chọn", also: ["chews"] }],
-          [{ en: "wash", ipa: "/wɒʃ/", vi: "rửa" }, { en: "watch", ipa: "/wɒtʃ/", vi: "xem; đồng hồ" }],
-          [{ en: "ship", ipa: "/ʃɪp/", vi: "con tàu" }, { en: "chip", ipa: "/tʃɪp/", vi: "miếng khoai chiên" }],
-          [{ en: "cheap", ipa: "/tʃiːp/", vi: "rẻ" }, { en: "jeep", ipa: "/dʒiːp/", vi: "xe jeep" }],
-          [{ en: "choke", ipa: "/tʃəʊk/", vi: "nghẹn" }, { en: "joke", ipa: "/dʒəʊk/", vi: "câu đùa" }],
-          [{ en: "rich", ipa: "/rɪtʃ/", vi: "giàu" }, { en: "ridge", ipa: "/rɪdʒ/", vi: "sống núi" }],
-        ],
-      },
-      {
-        t: "quiz", title: "Nhìn chữ, đoán âm", intro: "Chú ý các chữ ti, ture, dge, ch, tch, ge. Chọn xong hãy bấm Nghe để kiểm tra.", qs: [
-          SH("station", 0, "ti trước on đọc là /ʃ/: /ˈsteɪʃn/."), SH("picture", 1, "ture đọc là /tʃə/: /ˈpɪktʃə/."),
-          SH("bridge", 2, "dge đọc là /dʒ/: /brɪdʒ/."), SH("machine", 0, "Từ gốc Pháp, ch đọc là /ʃ/: /məˈʃiːn/."),
-          SH("kitchen", 1, "tch đọc là /tʃ/: /ˈkɪtʃɪn/."), SH("large", 2, "g trước e cuối từ: /lɑːdʒ/."),
-        ],
-      },
-    ],
-    [{
-      t: "test", minutes: 10, intro: TEST, qs: [
-        hear("1", "Can you watch the dog?", ["wash", "watch"], 1, "watch /wɒtʃ/ là trông chừng, có tiếng bật ở cuối. wash là tắm rửa."),
-        hear("2", "I think he's joking.", ["choking", "joking"], 1, "joking /ˈdʒəʊkɪŋ/ là đang đùa. choking là đang bị nghẹn, nghe nhầm là to chuyện."),
-        hear("3", "Look at those ships.", ["ships", "chips"], 0, "ships /ʃɪps/ là những con tàu, hơi ra đều."),
-        hear("4", "What is the batch number?", ["badge", "batch"], 1, "batch /bætʃ/ là lô hàng, cuối từ không rung. badge /bædʒ/ là huy hiệu."),
-        hear("5", "Can you cash it?", ["cash", "catch"], 0, "cash it /kæʃ/ là đổi nó ra tiền mặt. catch it là bắt lấy nó."),
-        hear("6", "That was a cheap car.", ["cheap", "jeep"], 0, "cheap /tʃiːp/ là rẻ, không rung ở đầu từ."),
-      ],
-      read: [
-        { en: "{Sh}e bought a <ch>eap [j]acket.", vi: "Cô ấy mua một chiếc áo khoác rẻ." },
-        { en: "The <ch>ildren wat<ch>ed a fi{sh}ing {sh}ow.", vi: "Bọn trẻ xem chương trình câu cá." },
-        { en: "[J]ohn <ch>an[g]ed his [j]ob in [J]une.", vi: "John đổi việc hồi tháng Sáu." },
-        { en: "{Sh}e is wa{sh}ing di{sh}es in the ki<tch>en.", vi: "Cô ấy đang rửa bát trong bếp." },
-      ],
-    }],
-    [{ t: "review" }],
-    [
-      { t: "lines", title: "Đọc theo 3 câu này mỗi ngày", intro: "Gạch liền là /ʃ/, gạch chấm là /tʃ/, gạch sóng là /dʒ/. Chỗ nào cũng phải chu môi.", items: [
-        { en: "Whi<ch> {sh}oes did you <ch>oose?", vi: "Bạn đã chọn đôi giày nào?" },
-        { en: "I would like oran[ge] [j]uice and fre{sh} fi{sh}.", vi: "Tôi muốn nước cam và cá tươi." },
-        { en: "The tea<ch>er {sh}owed us an old bri[dge].", vi: "Thầy cô chỉ cho chúng tôi một cây cầu cổ." },
-      ] },
-      { t: "todo", title: "Trước khi sang module 2", items: ["Đọc 3 câu trên trước gương, nhìn môi chu ra.", "Làm lại bài có chấm của các buổi 2 đến 5. Phần nghe đúng 5/6 trở lên là bạn sẵn sàng.", "Chọn âm bạn thấy khó nhất trong module và đọc lại các cặp từ của buổi đó mỗi ngày trong một tuần."] },
-    ],
-  ]),
-];
+  ]);

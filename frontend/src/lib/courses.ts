@@ -92,12 +92,24 @@ export const IELTS_COURSES: Course[] = [
 
 export const OTHER_COURSES: Course[] = [
   {
-    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: true, slugs: ["vi-sao-hoc-ngu-am", "sheep-va-ship", "bed-va-bad", "think-va-this", "she-cheap-job", "am-cuoi", "duoi-s-es", "duoi-ed", "trong-am-tu", "trong-am-cau", "noi-am", "dang-yeu", "ngu-dieu"],
-    desc: "Từ bảng IPA, những âm người Việt hay nhầm tới nối âm và ngữ điệu, có ghi âm chấm điểm.",
+    slug: "phat-am", href: "/khoa-hoc/phat-am", name: "Phát âm", short: "Phát âm", open: true, slugs: ["vi-sao-hoc-ngu-am", "bang-ipa-nguyen-am", "bang-ipa-phu-am", "moi-luoi-hoi-rung", "am-tiet", "trong-am-va-am-o", "chu-cam", "loi-nguoi-viet-hay-mac", "cach-tu-luyen", "kiem-tra-module-1", "sheep-va-ship", "bed-va-bad", "cup-va-car", "hot-va-door", "book-va-food", "about-va-bird", "kiem-tra-module-2", "day-va-my", "go-va-now", "here-va-hair", "boy-va-cure", "kiem-tra-module-3", "pen-va-bag", "tea-va-dog", "key-va-green", "fish-va-very", "think-va-this", "sit-va-zoo", "kiem-tra-module-4", "she-va-vision", "cheap-va-job", "man-va-no", "house-va-sing", "leg-va-red", "wet-va-yes", "kiem-tra-module-5", "am-cuoi", "duoi-s-es", "duoi-ed", "trong-am-tu", "trong-am-cau", "noi-am", "dang-yeu", "ngu-dieu"],
+    desc: "Làm quen bảng IPA, học lần lượt đủ 44 âm, rồi tới âm cuối, trọng âm, nối âm và ngữ điệu. Có ghi âm chấm điểm.",
     thumb: photo("luyen-phat-am-duoi-ed-s"), alt: "Học viên nói vào ống lon nối dây, luyện phát âm tiếng Anh",
     meanwhile: { href: "/phonetics", label: "Nghe bảng 44 âm IPA" },
-    modules: modules([["Bảng IPA và âm dễ nhầm", "Vì sao học ngữ âm, nguyên âm và phụ âm khó"], ["Âm cuối và trọng âm", "Nói rõ từng từ"], ["Nói liền mạch", "Nói tự nhiên cả câu"]], [
-      ["Vì sao học ngữ âm, làm quen bảng IPA", "/iː/ và /ɪ/: sheep, ship", "/e/ và /æ/: bed, bad", "/θ/ và /ð/: think, this", "/ʃ/, /tʃ/, /dʒ/: she, cheap, job"],
+    modules: modules([
+      ["Làm quen", "Vì sao học phát âm, bảng IPA, trọng âm"],
+      ["12 nguyên âm đơn", "Sheep hay ship, bed hay bad"],
+      ["8 nguyên âm đôi", "Miệng trượt từ hình này sang hình kia"],
+      ["12 phụ âm đầu", "Bật hơi, thổi hơi và độ rung"],
+      ["12 phụ âm còn lại", "Chu môi, hơi ra mũi, l và r"],
+      ["Âm cuối và trọng âm", "Nói rõ từng từ"],
+      ["Nói liền mạch", "Nói tự nhiên cả câu"],
+    ], [
+      ["Vì sao nên học phát âm, giới thiệu khóa học", "Bảng IPA: 20 nguyên âm", "Bảng IPA: 24 phụ âm và cách tra từ điển", "Môi, lưỡi, hơi và độ rung", "Âm tiết: đếm nhịp của từ", "Trọng âm và âm /ə/", "Chữ câm và một chữ nhiều cách đọc", "7 lỗi phát âm người Việt hay mắc", "Cách tự luyện mỗi ngày", "Ôn tập và kiểm tra module 1"],
+      ["/iː/ và /ɪ/: sheep, ship", "/e/ và /æ/: bed, bad", "/ʌ/ và /ɑː/: cup, car", "/ɒ/ và /ɔː/: hot, door", "/ʊ/ và /uː/: book, food", "/ə/ và /ɜː/: about, bird", "Ôn tập và kiểm tra module 2"],
+      ["/eɪ/ và /aɪ/: day, my", "/əʊ/ và /aʊ/: go, now", "/ɪə/ và /eə/: here, hair", "/ɔɪ/ và /ʊə/: boy, cure", "Ôn tập và kiểm tra module 3"],
+      ["/p/ và /b/: pen, bag", "/t/ và /d/: tea, dog", "/k/ và /ɡ/: key, green", "/f/ và /v/: fish, very", "/θ/ và /ð/: think, this", "/s/ và /z/: sit, zoo", "Ôn tập và kiểm tra module 4"],
+      ["/ʃ/ và /ʒ/: she, vision", "/tʃ/ và /dʒ/: cheap, job", "/m/ và /n/: man, no", "/h/ và /ŋ/: house, sing", "/l/ và /r/: leg, red", "/w/ và /j/: wet, yes", "Ôn tập và kiểm tra module 5"],
       ["Âm cuối /t/, /d/, /k/, /p/", "Đuôi -s và -es", "Đuôi -ed", "Trọng âm từ"],
       ["Trọng âm câu", "Nối âm", "Dạng yếu: can, to, of", "Ngữ điệu lên và xuống"],
     ]),

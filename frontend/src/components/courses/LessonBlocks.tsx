@@ -220,14 +220,15 @@ function QuickQuestion({ q, after }: { q: Question; after?: ReactNode }) {
   );
 }
 
-/** Miệng nhìn thẳng: rx, ry của khoang miệng. teeth = đầu lưỡi giữa hai hàm răng, round = môi chu tròn */
-const MOUTHS: Record<Mouth, [number, number]> = { wide: [52, 9], relaxed: [36, 13], mid: [44, 16], open: [48, 23], teeth: [44, 12], round: [22, 15] };
+/** Miệng nhìn thẳng: rx, ry của khoang miệng. teeth = đầu lưỡi giữa hai hàm răng, round = môi chu tròn, closed = mím môi, lip = răng trên chạm môi dưới */
+const MOUTHS: Record<Mouth, [number, number]> = { wide: [52, 9], relaxed: [36, 13], mid: [44, 16], open: [48, 23], teeth: [44, 12], round: [22, 15], closed: [44, 1.5], lip: [42, 8] };
 function MouthPicture({ kind }: { kind: Mouth }) {
   const [w, h] = MOUTHS[kind];
   return (
     <svg viewBox="0 0 140 70" className="w-36 h-auto" aria-hidden="true">
       <ellipse cx="70" cy="35" rx={w + (kind === "round" ? 12 : 8)} ry={h + 9} fill="#dfa08f" /><ellipse cx="70" cy="35" rx={w} ry={h} fill="#5b2430" />
-      <path d={`M${70 - w + 7} ${35 - h * 0.55} Q70 ${35 - h * 1.05} ${70 + w - 7} ${35 - h * 0.55} L${70 + w - 13} ${35 - h * 0.1} Q70 ${35 + h * 0.05} ${70 - w + 13} ${35 - h * 0.1} Z`} fill="#fff" />
+      {kind !== "closed" && <path d={`M${70 - w + 7} ${35 - h * 0.55} Q70 ${35 - h * 1.05} ${70 + w - 7} ${35 - h * 0.55} L${70 + w - 13} ${35 - h * 0.1} Q70 ${35 + h * 0.05} ${70 - w + 13} ${35 - h * 0.1} Z`} fill="#fff" />}
+      {kind === "lip" && <ellipse cx="70" cy="45" rx="38" ry="8" fill="#dfa08f" />}
       {kind === "teeth" && <ellipse cx="70" cy="39" rx="21" ry="6" fill="#e58a8a" />}
     </svg>
   );
@@ -238,7 +239,7 @@ function Sounds({ b }: { b: Of<"sounds"> }) {
     <div className="grid md:grid-cols-2 gap-5">
       {b.items.map((s) => (
         <div key={s.ipa} className="rounded-2xl bg-white p-6">
-          <div className="flex items-center justify-between gap-3"><h3><span className="ui-serif text-5xl text-primary">{s.ipa}</span><span className="block mt-1 font-bold">{s.name}</span></h3><MouthPicture kind={s.mouth} /></div>
+          <div className="flex items-center justify-between gap-3"><h3><span className="ui-serif text-5xl text-primary whitespace-nowrap!">{s.ipa}</span><span className="block mt-1 font-bold">{s.name}</span></h3><div className="flex flex-wrap items-center justify-end gap-1"><MouthPicture kind={s.mouth} />{s.to && <><span aria-hidden="true" className="text-2xl text-primary">→</span><MouthPicture kind={s.to} /></>}</div></div>
           <p className="mt-4 text-lg">{s.how}</p>
           <p className="mt-3 text-muted">{s.spelling}</p>
           <div className="mt-4 flex flex-wrap gap-2">{s.examples.map((e) => <PlayButton key={e} text={e} label={e} />)}</div>
