@@ -28,7 +28,7 @@ function tokenize(text: string): { type: "word" | "text"; value: string; start: 
 
 // Rough sentence split — doesn't need to be grammatically perfect, just enough
 // surrounding context for the AI lookup to disambiguate word sense.
-function splitSentences(text: string): { start: number; end: number; text: string }[] {
+export function splitSentences(text: string): { start: number; end: number; text: string }[] {
   const spans: { start: number; end: number; text: string }[] = [];
   const regex = /[^.!?]+[.!?]*/g;
   let m: RegExpExecArray | null;

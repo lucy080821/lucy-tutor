@@ -165,6 +165,18 @@ for (const e of WRITING_EXAMS) for (const t of e.tasks) assert.ok(count(t.sample
   for (const e of ALL_EXAMS) assert.ok(all.some((x) => x.href === examHref(e)), examHref(e));
   assert.deepEqual(Object.fromEntries(IELTS_TESTS.map((t) => [t.id, t.minutes])), SPEAKING_MINUTES);
 }
+{
+  const { explain } = await import("../src/lib/courseLessons/explain.ts");
+  const fill = { id: "x", q: "___", options: [], answer: 0, accept: ["towels"], why: "Đúng.\nBẫy: sheets đã có sẵn." };
+  const tf = { id: "y", q: "?", options: ["True", "False", "Not Given"], answer: 1, why: "Bài nói ngược lại." };
+  assert.deepEqual(explain(fill, "towels"), { right: "Đúng.", notes: ["Bẫy: sheets đã có sẵn."] });
+  assert.equal(explain(fill, "Sheets").mine, "Sheets đã có sẵn.");
+  assert.match(explain(fill, "towel").mine, /thiếu s/);
+  assert.match(explain(fill, "").mine, /bỏ trống/);
+  assert.match(explain(tf, 0).mine, /trái với câu hỏi/);
+  // IELTS Reading và Listening: lời giải phải đủ rõ, không chỉ chép lại vài chữ của bài
+  for (const l of COURSE_LESSONS.filter((x) => /^ielts-(reading|listening)$/.test(x.course))) for (const q of l.steps.flatMap((s) => s.blocks).filter((b) => b.t === "test").flatMap((b) => b.qs)) assert.ok(q.why.length >= 70, `${l.slug} ${q.id}: lời giải quá ngắn`);
+}
 const missing = audioNeeded().filter((a) => !fs.existsSync(new URL(`../public${a.src}`, import.meta.url)));
 assert.equal(missing.length, 0, `Thiếu ${missing.length} giọng đọc, chạy courseAudio.mjs:\n${missing.slice(0, 15).map((a) => a.src).join("\n")}`);
 console.log(`${COURSE_LESSONS.length} buổi học, ${COURSE_EXAMS.length} đề thi OK, đủ giọng đọc.`);

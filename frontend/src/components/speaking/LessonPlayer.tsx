@@ -133,7 +133,7 @@ export default function LessonPlayer({ course: courseId, outline, lesson, next, 
     <LoginGate course={courseId === "work" ? "giao-tiep-nguoi-di-lam" : "giao-tiep-hoc-sinh"} what="buổi học">
     <div ref={root} id="bai-hoc" className={present ? "fixed inset-0 z-[60] bg-surface overflow-y-auto" : `scroll-mt-20 ${STEP_PAGE}`}>
       {!present && (
-        <div className="mb-6 max-w-[58rem]">
+        <div className="mb-6">
           <h2 id="step-title" className={STEP_TITLE}>{current.name}</h2>
           <p className="mt-2 text-lg text-muted max-w-[40em]">{mode === "self" ? current.self.tip : "Giáo viên dẫn bước này qua Zoom hoặc tại lớp và góp ý tại chỗ."}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -167,7 +167,7 @@ export default function LessonPlayer({ course: courseId, outline, lesson, next, 
         )}
 
         {teacher && !present && <TeacherNotes lesson={lesson} step={step} />}
-        <section aria-labelledby="step-title" className={present ? "flex-1 mt-2 lg:[zoom:1.3]" : "w-full max-w-[58rem] mb-12"}>
+        <section aria-labelledby="step-title" className={present ? "flex-1 mt-2 lg:[zoom:1.3]" : "w-full mb-12"}>
           {present && <h2 id="step-title" className="ui-serif text-2xl mb-4">{current.name}</h2>}
           {/* key: đổi bước là dừng hẳn ghi âm/hội thoại của bước cũ */}
           <ActProvider value={(x) => act(prefix + x)}><div key={current.id}>{body[current.id]}</div></ActProvider>

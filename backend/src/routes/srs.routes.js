@@ -118,9 +118,15 @@ router.post('/review/:progressId', async (req, res) => {
 // could only be created as a child of a teacher's classroom-scoped Lesson.
 router.post('/vocab/custom', async (req, res) => {
   try {
-    const { userId, word, meaning, phonetic, pos, example } = req.body;
+    const { userId, word, meaning, phonetic, pos, example, skipIfExists } = req.body;
     if (!userId || !word || !meaning) {
       return res.status(400).json({ error: 'Thiếu từ hoặc nghĩa của từ.' });
+    }
+
+    // Lưu từ bài đọc: từ đã có trong bộ ôn (của giáo viên hoặc tự thêm) thì giữ nguyên tiến độ, không thêm lần nữa
+    if (skipIfExists) {
+      const old = await prisma.userVocabProgress.findFirst({ where: { userId, vocab: { word: { equals: word, mode: 'insensitive' } } }, include: { vocab: true } });
+      if (old) return res.json({ ...old, existed: true });
     }
 
     const vocab = await prisma.vocabItem.create({

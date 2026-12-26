@@ -41,7 +41,7 @@ export default function SpeakBlock({ b, storeKey }: { b: B; storeKey: string }) 
   };
   return (
     <div className="space-y-6">
-      <p className="text-lg max-w-[48rem]">{b.intro}</p>
+      <p className="text-lg">{b.intro}</p>
       {b.items.map((x, i) => <Item key={x.q} b={b} item={x} n={i + 1} said={said[i]} onSay={(text, seconds) => save(i, { text, seconds, tries: (said[i]?.tries ?? 0) + 1 })} />)}
       <div>
         {error && <p role="alert" className="mb-3 text-amber-800">{error}</p>}
@@ -108,7 +108,7 @@ export function SpeakReview({ b, storeKey, stepHref }: { b: B; storeKey: string;
     <div className="space-y-8">
       {result ? <Result result={result} items={b.items.map((x) => ({ topic: "", q: x.q, vi: x.vi }))} answers={said} onRestart={() => { setRaw(""); window.location.hash = stepHref; }} />
         : <p className="text-lg">Bài này chưa được chấm band. <a href={stepHref} className="font-bold text-primary underline underline-offset-4">Quay lại bấm Chấm band</a>, hoặc tự so với bài mẫu.</p>}
-      <section aria-labelledby="noi-mau" className="max-w-[48rem]">
+      <section aria-labelledby="noi-mau">
         <h3 id="noi-mau" className="ui-serif text-xl">Bài nói mẫu</h3>
         <p className="mt-2 text-muted">Nghe cách kéo dài ý, đừng học thuộc.</p>
         {b.items.map((x) => (

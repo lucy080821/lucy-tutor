@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import DOMPurify from "dompurify";
+import AddVocabCard from "./AddVocabCard";
+import { splitSentences } from "@/components/reading/WordLookupText";
 
 // Bảng màu highlight — màu nhạt để chữ vẫn đọc rõ
 export const HIGHLIGHT_COLORS = [
@@ -18,6 +20,7 @@ const COLOR_KEY = "lucy_highlight_color";
 const MARK_SELECTOR = "mark.user-hl";
 
 type Menu = { top: number; left: number; markId?: string };
+type VocabPick = { text: string; sentence: string; top: number; left: number };
 type NoteEditor = { markId: string; top: number; left: number; text: string };
 // Dạng lưu trữ (server): vị trí ký tự [start, end) trong textContent của khối văn bản + đoạn chữ để
 // đối chiếu — nếu bài đọc bị sửa làm lệch vị trí thì tự dò lại theo `text`.
@@ -134,6 +137,39 @@ function restoreHighlights(root: HTMLElement, list: StoredHighlight[]) {
   return notes;
 }
 
+/** Chuột phải vào 1 từ mà chưa bôi đen gì: tự chọn cả từ dưới con trỏ */
+function selectWordAt(x: number, y: number, root: HTMLElement | null) {
+  const doc = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null; caretRangeFromPoint?: (x: number, y: number) => Range | null };
+  const pos = doc.caretPositionFromPoint?.(x, y);
+  const old = pos ? null : doc.caretRangeFromPoint?.(x, y);
+  const node = pos?.offsetNode ?? old?.startContainer, at = pos?.offset ?? old?.startOffset ?? 0;
+  if (!node || node.nodeType !== Node.TEXT_NODE || !root?.contains(node)) return;
+  const text = (node as Text).data;
+  const start = at - (text.slice(0, at).match(/[\p{L}\p{N}'’-]*$/u)?.[0].length ?? 0);
+  const end = at + (text.slice(at).match(/^[\p{L}\p{N}'’-]*/u)?.[0].length ?? 0);
+  if (start === end) return;
+  const range = document.createRange();
+  range.setStart(node, start);
+  range.setEnd(node, end);
+  const box = range.getBoundingClientRect();
+  if (x < box.left - 4 || x > box.right + 4 || y < box.top - 4 || y > box.bottom + 4) return; // bấm vào chỗ trống cạnh dòng chữ
+  const sel = window.getSelection();
+  sel?.removeAllRanges();
+  sel?.addRange(range);
+}
+
+/** Câu chứa vùng chọn, để AI dịch đúng ngữ cảnh. Bỏ nhãn đoạn "A" ở đầu (sau nhãn là dấu cách cứng). */
+function sentenceOf(range: Range, root: HTMLElement) {
+  const el = range.startContainer.nodeType === Node.TEXT_NODE ? range.startContainer.parentElement : (range.startContainer as HTMLElement);
+  const block = el?.closest("p") ?? root;
+  const before = document.createRange();
+  before.setStart(block, 0);
+  before.setEnd(range.startContainer, range.startOffset);
+  const at = before.toString().length;
+  const found = splitSentences(block.textContent || "").find((s) => at >= s.start && at < s.end)?.text ?? range.toString();
+  return found.replace(/^[A-Z]\u00a0\s*/, "").slice(0, 600);
+}
+
 /**
  * Khối văn bản (HTML) cho phép học viên highlight nhiều màu + ghi chú gắn theo từng highlight.
  * Mọi thao tác qua chuột phải: bôi đen → chuột phải → chọn màu / ghi chú; chuột phải vào chỗ đã
@@ -142,11 +178,15 @@ function restoreHighlights(root: HTMLElement, list: StoredHighlight[]) {
  * hồ đếm giờ mỗi giây) không xoá mất highlight. Lưu trữ do trang cha lo: `initialHighlights` vẽ
  * lại lúc mở, `onChange` nhận toàn bộ danh sách mới sau mỗi thao tác (để gửi lên server).
  */
-export default function HighlightableHtml({ html, initialHighlights, onChange, className }: {
+export default function HighlightableHtml({ html, initialHighlights, onChange, className, pen, vocab }: {
   html: string;
   initialHighlights?: StoredHighlight[];
   onChange?: (highlights: StoredHighlight[]) => void;
   className?: string;
+  /** Thanh bút tô phía trên: bật lên thì kéo chuột là tô luôn */
+  pen?: boolean;
+  /** Mục "Dịch và thêm vào Phòng Gym" trong menu chuột phải */
+  vocab?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -154,6 +194,8 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
   const touchRef = useRef<{ x: number; y: number; time: number } | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [noteEditor, setNoteEditor] = useState<NoteEditor | null>(null);
+  const [vocabPick, setVocabPick] = useState<VocabPick | null>(null);
+  const [penOn, setPenOn] = useState(false);
   const [notes, setNotes] = useState<Record<string, string>>({});
   // Màu chỉ hiện trong menu (không render lúc SSR) nên đọc localStorage ngay khi khởi tạo được
   const [color, setColor] = useState(() => {
@@ -183,11 +225,13 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
   const openMenu = (x: number, y: number, markId?: string) => {
     const left = Math.min(Math.max(x, 190), window.innerWidth - 190);
     setNoteEditor(null);
-    setMenu({ top: Math.max(y - 56, 8), left, markId });
+    setVocabPick(null);
+    setMenu({ top: Math.max(8, Math.min(y + 14, window.innerHeight - 330)), left, markId }); // chừa chỗ cho thẻ từ vựng cao nhất
   };
 
   const onContextMenu = (e: React.MouseEvent) => {
     const mark = (e.target as HTMLElement).closest(MARK_SELECTOR) as HTMLElement | null;
+    if (!mark && !selectionInside()) selectWordAt(e.clientX, e.clientY, ref.current);
     if (!mark && !selectionInside()) return; // để menu chuột phải mặc định
     e.preventDefault();
     openMenu(e.clientX, e.clientY, mark?.dataset.hlId);
@@ -195,14 +239,14 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
 
   const onTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
-    touchRef.current = { x: t.clientX, y: t.clientY, time: Date.now() };
+    touchRef.current = { x: t.clientX, y: t.clientY, time: e.timeStamp };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
     const start = touchRef.current;
     touchRef.current = null;
     if (!start) return;
     const t = e.changedTouches[0];
-    if (Math.hypot(t.clientX - start.x, t.clientY - start.y) > 10 || Date.now() - start.time < 450) return;
+    if (Math.hypot(t.clientX - start.x, t.clientY - start.y) > 10 || e.timeStamp - start.time < 450) return;
     const mark = (e.target as HTMLElement).closest(MARK_SELECTOR) as HTMLElement | null;
     if (!mark && !selectionInside()) return;
     e.preventDefault();
@@ -240,13 +284,37 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
     return ok ? id : null;
   };
 
+  const chooseColor = (c: string) => { setColor(c); try { localStorage.setItem(COLOR_KEY, c); } catch {} };
+
   const pickColor = (c: string) => {
     if (menu?.markId) marksOf(menu.markId).forEach((m) => { m.style.backgroundColor = c; m.dataset.color = c; });
     else createFromSelection(c);
-    setColor(c);
-    try { localStorage.setItem(COLOR_KEY, c); } catch {}
+    chooseColor(c);
     setMenu(null);
     persist(notes);
+  };
+
+  // Bút tô đang bật: thả chuột là tô vùng vừa kéo
+  useEffect(() => {
+    if (!penOn) return;
+    const onUp = (e: MouseEvent) => {
+      if (e.button !== 0 || menuRef.current?.contains(e.target as Node) || !selectionInside()) return;
+      if (createFromSelection(color)) persist(notes);
+    };
+    document.addEventListener("mouseup", onUp);
+    return () => document.removeEventListener("mouseup", onUp);
+  });
+
+  const openVocab = () => {
+    if (!menu || !ref.current) return;
+    const mark = menu.markId ? [...marksOf(menu.markId)] : [];
+    const range = document.createRange();
+    const sel = window.getSelection();
+    if (mark.length) { range.setStartBefore(mark[0]); range.setEndAfter(mark[mark.length - 1]); }
+    else if (sel?.rangeCount) { const r = sel.getRangeAt(0); range.setStart(r.startContainer, r.startOffset); range.setEnd(r.endContainer, r.endOffset); }
+    setMenu(null);
+    const text = range.toString().replace(/\s+/g, " ").trim();
+    if (text) setVocabPick({ text, sentence: sentenceOf(range, ref.current), top: menu.top, left: menu.left });
   };
 
   const openNote = () => {
@@ -289,16 +357,28 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
     persist(next);
   };
 
+  const closeVocab = useCallback(() => setVocabPick(null), []);
   const menuNote = menu?.markId ? notes[menu.markId] : undefined;
 
   return (
     <>
+      {pen && (
+        <div lang="vi" className="sticky top-0 z-[5] bg-surface py-1.5 mb-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+          <button type="button" aria-pressed={penOn} onClick={() => setPenOn(!penOn)} className={`min-h-9 px-3.5 rounded-full border font-bold cursor-pointer inline-flex items-center gap-2 ${penOn ? "border-primary bg-primary-soft text-primary" : "border-line-strong text-foreground"}`}>
+            <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full border border-black/10" style={{ backgroundColor: color }} />Bút tô{penOn ? ": đang bật" : ""}
+          </button>
+          {penOn
+            ? <span className="flex flex-wrap gap-1.5">{HIGHLIGHT_COLORS.map((c) => <button key={c.value} type="button" aria-label={`Bút màu ${c.name}`} aria-pressed={color === c.value} title={c.name} onClick={() => chooseColor(c.value)} style={{ backgroundColor: c.value }} className={`w-7 h-7 rounded-full border border-black/10 cursor-pointer ${color === c.value ? "ring-2 ring-primary ring-offset-2 ring-offset-surface" : ""}`} />)}</span>
+            : <span className="text-muted"><span className="pointer-coarse:hidden">Chuột phải</span><span className="hidden pointer-coarse:inline">Ấn giữ</span> vào từ để tô, ghi chú{vocab ? ", dịch và lưu từ" : ""}</span>}
+        </div>
+      )}
       <div ref={ref} className={className} onContextMenu={onContextMenu} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} />
 
       {menu && (
         <div
           ref={menuRef}
           role="menu"
+          lang="vi"
           style={{ position: "fixed", top: menu.top, left: menu.left, transform: "translateX(-50%)", zIndex: 300 }}
           className="bg-surface border border-line rounded-2xl shadow-card-hover p-2 w-[min(360px,calc(100vw-24px))]"
         >
@@ -314,7 +394,8 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
               />
             ))}
           </div>
-          <div className="flex items-center gap-1 mt-2 pt-2 border-t border-line">
+          <div className="flex flex-wrap items-center gap-1 mt-2 pt-2 border-t border-line">
+            {vocab && <button onClick={openVocab} className="w-full px-3 min-h-10 rounded-full text-sm font-bold text-primary hover:bg-primary-soft cursor-pointer">Dịch và thêm vào Phòng Gym</button>}
             <button onClick={openNote} className="flex-1 px-3 py-2 rounded-full text-xs font-bold text-primary hover:bg-primary-soft cursor-pointer">
               {menuNote ? "Sửa ghi chú" : "Thêm ghi chú"}
             </button>
@@ -327,6 +408,8 @@ export default function HighlightableHtml({ html, initialHighlights, onChange, c
           {menuNote && <p className="mt-2 px-2 text-xs text-muted line-clamp-3 whitespace-pre-wrap">📝 {menuNote}</p>}
         </div>
       )}
+
+      {vocabPick && <AddVocabCard key={vocabPick.text + vocabPick.sentence} {...vocabPick} onClose={closeVocab} />}
 
       {noteEditor && (
         <div

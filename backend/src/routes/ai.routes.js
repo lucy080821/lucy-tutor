@@ -392,16 +392,16 @@ Phải có đúng ${count} câu hỏi trong mảng "questions", đúng theo các
 // sense depends heavily on context, unlike a static dictionary lookup.
 router.post('/lookup-word', async (req, res) => {
   try {
-    const { word, sentence } = req.body;
+    const word = String(req.body.word || '').trim().slice(0, 100), sentence = String(req.body.sentence || '').slice(0, 600);
     if (!word || !sentence) return res.status(400).json({ error: 'Missing word or sentence' });
 
-    const prompt = `Học viên đang đọc đoạn văn tiếng Anh và bấm vào 1 từ để tra nghĩa nhanh.
+    const prompt = `Học viên đang đọc đoạn văn tiếng Anh và chọn 1 từ hoặc cụm từ để tra nghĩa nhanh.
 Câu chứa từ: "${sentence}"
 Từ cần tra: "${word}"
 
 Trả về JSON nguyên chất (không markdown code block bọc ngoài), cấu trúc:
 {
-  "word": "dạng từ điển gốc (lemma) của từ, ví dụ bấm vào 'running' thì trả về 'run'",
+  "word": "dạng từ điển gốc (lemma), ví dụ 'running' thì trả về 'run'; cụm từ thì giữ đủ cả cụm, ví dụ 'took part in' thì trả về 'take part in'",
   "meaning": "nghĩa tiếng Việt NGẮN GỌN, đúng theo ngữ cảnh câu trên, không liệt kê hết mọi nghĩa có thể có",
   "phonetic": "phiên âm IPA kiểu Anh-Anh, có dấu / /, để chuỗi rỗng nếu không chắc chắn",
   "pos": "từ loại viết tắt bằng tiếng Anh, ví dụ n. / v. / adj. / adv. / prep. / conj."
@@ -423,6 +423,7 @@ Trả về JSON nguyên chất (không markdown code block bọc ngoài), cấu 
 
     res.json({
       word: data.word || word,
+      found: !!data.meaning,
       meaning: data.meaning || 'Không tra được nghĩa lúc này.',
       phonetic: data.phonetic || '',
       pos: data.pos || ''

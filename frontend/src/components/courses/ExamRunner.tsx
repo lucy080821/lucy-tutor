@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
-import HighlightableHtml from "@/components/highlight/HighlightableHtml";
+import PassageText from "@/components/highlight/PassageText";
 import { ExamFrame, ExamIntro, ExamTopBar, QuestionNavigator, SplitPane, focusQuestion, type MobilePane } from "@/components/ielts/exam/ExamChrome";
 import { ExamQuestionGroups, type AnswerValue, type ExamQuestion } from "@/components/ielts/exam/ExamQuestions";
 import { ExamReview } from "@/components/ielts/exam/ExamReview";
@@ -15,7 +15,6 @@ import { LISTENING_BAND_TABLE, READING_BAND_TABLE_ACADEMIC, fmtBand, rawScoreToB
 type Answers = Record<number, AnswerValue>;
 type Saved = { a: Answers; seen: number };
 const NONE: Answers = {};
-const NO_MARKS: never[] = [];
 
 const html = (p: ExamPart) => (p.paras ?? []).map((t, i) => `<p style="margin:0 0 1em">${p.labels ? `<b>${String.fromCharCode(65 + i)}</b>&nbsp; ` : ""}${t}</p>`).join("");
 const toQuestion = (i: Item): ExamQuestion => ({
@@ -130,7 +129,7 @@ export default function ExamRunner({ exam: e, course, links }: { exam: CourseExa
         ] : [
           "Tạm dừng được bất cứ lúc nào, đồng hồ cũng dừng theo.",
           "Chạm vào một câu rồi bấm Gợi ý hoặc Chữa câu này ở cuối màn hình.",
-          ...(listening ? ["Nghe lại và tua được."] : ["Bôi đen chữ trong bài đọc rồi bấm chuột phải (điện thoại: ấn giữ) để tô màu."]),
+          ...(listening ? ["Nghe lại và tua được."] : ["Trong bài đọc: bật Bút tô để kéo chuột tô màu, hoặc bấm chuột phải (điện thoại: ấn giữ) để tô, ghi chú, dịch và lưu từ."]),
           "Bài làm tự lưu trên máy này, tải lại trang vẫn làm tiếp được.",
         ]}
         draft={d ? { timeLeft: Math.max(0, Math.ceil((d.endAt - (d.extra?.pausedAt ?? openedAt)) / 1000)), answered: Object.values(d.answers).filter(isAnswered).length, total: items.length } : null}
@@ -176,8 +175,7 @@ export default function ExamRunner({ exam: e, course, links }: { exam: CourseExa
             <div key={p.key} className={p.key === active ? "flex-1 min-h-0 overflow-y-auto" : "hidden"}>
               <div className="px-4 sm:px-6 py-5 max-w-[46rem] mx-auto" lang="en">
                 <h2 className="ui-serif text-[1.6em] mb-4">{p.title}</h2>
-                {/* shortcut: phần tô màu chỉ giữ tới khi rời trang, lưu thêm khi học viên cần */}
-                <HighlightableHtml html={p.html} initialHighlights={NO_MARKS} onChange={() => {}} className="text-[1em] leading-[1.75] text-foreground" />
+                <PassageText id={p.title} html={p.html} vocab={!real} className="text-[1em] leading-[1.75] text-foreground" />
               </div>
             </div>
           ))}

@@ -1,5 +1,6 @@
 "use client";
 import { memo } from "react";
+import { MatchBank, MatchGroup, MatchSlot } from "./MatchDrop";
 import { FILL_TYPES, type QuestionType } from "@/lib/readingGrading";
 
 // Hiển thị câu hỏi IELTS theo NHÓM như đề thật: "Questions 1–6" + hướng dẫn chỉ 1 lần cho cả nhóm,
@@ -162,23 +163,12 @@ function ChoiceAnswer({ q, value, onChange, sharedList }: { q: ExamQuestion; val
   const selected = typeof value === "number" ? value : value === undefined ? undefined : Number(value);
   const toggle = (i: number) => onChange(selected === i ? undefined : i);
 
-  // Danh sách chung đã in ở đầu nhóm → mỗi câu chỉ còn dropdown chọn nhãn
+  // Danh sách chung đã in ở đầu nhóm → mỗi câu chỉ còn 1 ô để thả
   if (sharedList) {
     return (
       <div>
         <p className="whitespace-pre-line leading-relaxed">{q.promptText}</p>
-        <select
-          value={selected ?? ""}
-          onChange={(e) => onChange(e.target.value === "" ? undefined : Number(e.target.value))}
-          aria-label={`Câu ${q.questionNumber}`}
-          className="ui-input mt-2 max-w-md font-semibold text-primary cursor-pointer"
-        >
-          <option value="">— Chọn —</option>
-          {opts.map((o, i) => {
-            const { label, text } = splitLabel(o, i);
-            return <option key={i} value={i}>{label}. {text.length > 70 ? `${text.slice(0, 70)}…` : text}</option>;
-          })}
-        </select>
+        <div className="mt-2 max-w-md"><MatchSlot id={String(q.questionNumber)} label={`Câu ${q.questionNumber}`} /></div>
       </div>
     );
   }
@@ -255,7 +245,7 @@ export const ExamQuestionGroups = memo(function ExamQuestionGroups({ questions, 
         const groupImage = g.questions.every((q) => q.imageUrl && q.imageUrl === g.questions[0].imageUrl) ? g.questions[0].imageUrl : null;
         const wordLimit = g.questions.every((q) => q.wordLimit === g.questions[0].wordLimit) ? g.questions[0].wordLimit : null;
 
-        return (
+        const section = (
           <section key={g.key} aria-label={`Questions ${first}–${last}`}>
             <div className="mb-3">
               <h3 className="font-bold text-primary text-[1.05em]">{first === last ? `Question ${first}` : `Questions ${first}–${last}`}</h3>
@@ -269,18 +259,7 @@ export const ExamQuestionGroups = memo(function ExamQuestionGroups({ questions, 
 
             {shared && (
               <div className="mb-4 rounded-xl border border-line bg-background p-3.5">
-                <p className="text-[0.8em] font-bold uppercase tracking-wide text-muted mb-2">Danh sách lựa chọn</p>
-                <ol className="space-y-1.5">
-                  {shared.map((o, i) => {
-                    const { label, text } = splitLabel(o, i);
-                    return (
-                      <li key={i} className="flex gap-2.5 leading-snug">
-                        <span className="shrink-0 min-w-[1.8em] font-bold text-primary">{label}</span>
-                        <span>{text}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
+                <MatchBank />
               </div>
             )}
 
@@ -311,6 +290,13 @@ export const ExamQuestionGroups = memo(function ExamQuestionGroups({ questions, 
               })}
             </div>
           </section>
+        );
+        if (!shared) return section;
+        const once = shared.length > g.questions.length && !/more than once/i.test(g.instruction);
+        return (
+          <MatchGroup key={g.key} options={shared} once={once} values={Object.fromEntries(g.questions.map((q) => [q.questionNumber, answers[q.questionNumber] === undefined ? undefined : Number(answers[q.questionNumber])]))} onChange={(patch) => Object.entries(patch).forEach(([n, v]) => onAnswer(Number(n), v))}>
+            {section}
+          </MatchGroup>
         );
       })}
     </div>

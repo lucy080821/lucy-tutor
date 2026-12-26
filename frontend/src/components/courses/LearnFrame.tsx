@@ -182,7 +182,7 @@ export default function LearnFrame({ outline: o, steps, children }: { outline: O
           </div>
         </dialog>
       )}
-      <div className="min-w-0 px-5 lg:px-11 pt-6 lg:pt-8">
+      <div className="learn-main min-w-0 px-5 lg:px-(--gap) pt-6 lg:pt-8">
         {steps
           ? <h1 className="text-[17px] text-muted">{place.where}: {place.title}{"en" in place && place.en && <> (<span lang="en">{place.en}</span>)</>}</h1>
           : <><p className="text-[17px] text-muted">{place.where}</p><h1 className={STEP_TITLE}>{place.title}</h1></>}
@@ -199,7 +199,7 @@ export const STEP_PAGE = "flex flex-col min-h-[calc(100dvh-10.75rem)] lg:min-h-[
 
 /** Thanh Quay lại / Tiếp luôn nằm ở đáy màn hình. Đặt trong phần nội dung của LearnFrame. */
 export const StepBar = ({ onBack, children }: { onBack?: () => void; children: ReactNode }) => (
-  <div className="sticky bottom-0 z-10 mt-auto -mx-5 lg:-mx-11 px-5 lg:px-11 py-3 bg-surface border-t border-line-strong flex items-center justify-between gap-4">
+  <div className="sticky bottom-0 z-10 mt-auto -mx-5 lg:-mx-(--gap) px-5 lg:px-(--gap) py-3 bg-surface border-t border-line-strong flex items-center justify-between gap-4">
     {onBack ? <button type="button" onClick={onBack} className="min-h-11 shrink-0 font-bold text-primary cursor-pointer hover:underline underline-offset-4">Quay lại</button> : <span />}
     {children}
   </div>
