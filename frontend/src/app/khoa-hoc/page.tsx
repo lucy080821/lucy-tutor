@@ -22,10 +22,10 @@ const LEVEL_TEST = "/kiem-tra-trinh-do-tieng-anh";
 // Lộ trình: 3 chặng nền rồi mới tới IELTS. Khóa giao tiếp trải qua cả 3 chặng nên mỗi chặng dẫn vào đúng module của nó.
 const [PHAT_AM, WORK, KIDS] = OTHER_COURSES;
 type Stop = { href: string; name: string; note: string; status: string; thumb: string };
-const stop = (c: Course, levels: readonly { id: number; name: string; grades: string }[], lessons: { slug: string; level: number }[], ids: number[]): Stop => {
+const stop = (c: Course, levels: readonly { id: number; name: string; grades: string }[], lessons: { slug: string; level: number }[], ids: number[], level: string): Stop => {
   const own = levels.filter((l) => ids.includes(l.id));
   const list = lessons.filter((l) => ids.includes(l.level));
-  return { href: `${c.href}/${list[0].slug}`, name: c.name, note: own.map((l) => `Module ${l.id}: ${l.name} (${l.grades.replace("Gợi ý ", "").replace(" ", "\u00a0").replace("–", "\u2060–\u2060")})`).join(", "), status: `${list.length} buổi`, thumb: c.thumb };
+  return { href: `${c.href}/${list[0].slug}`, name: `${c.name} (${level.toLowerCase().replace(" ", "\u00a0")})`, note: own.map((l) => `Module ${l.id}: ${l.name} (${l.grades.replace("Gợi ý ", "").replace(" ", "\u00a0").replace("–", "\u2060–\u2060")})`).join(", "), status: `${list.length} buổi`, thumb: c.thumb };
 };
 const STAGES: { name: string; desc: string; stops: Stop[] }[] = [
   { name: "Cơ bản", desc: "Phát âm cho rõ trước, rồi nói được câu ngắn. Phần giao tiếp chọn một khóa: người đi làm hoặc trẻ em.", work: [1], kids: [1, 2] },
@@ -35,8 +35,8 @@ const STAGES: { name: string; desc: string; stops: Stop[] }[] = [
   name, desc,
   stops: [
     ...(i === 0 ? [{ href: PHAT_AM.href, name: PHAT_AM.name, note: PHAT_AM.desc, status: courseStatus(PHAT_AM), thumb: PHAT_AM.thumb }] : []),
-    stop(WORK, WORK_LEVELS, WORK_LESSONS, work),
-    stop(KIDS, SPEAKING_LEVELS, SPEAKING_LESSONS, kids),
+    stop(WORK, WORK_LEVELS, WORK_LESSONS, work, name),
+    stop(KIDS, SPEAKING_LEVELS, SPEAKING_LESSONS, kids, name),
   ],
 }));
 const AI_PRACTICE = [
